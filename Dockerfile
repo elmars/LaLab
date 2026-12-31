@@ -1,3 +1,10 @@
+FROM node:22-bookworm-slim AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY web ./
+RUN npm run build
+
 # Debian rather than Alpine: the speech SDK needs glibc.
 FROM python:3.13-slim-bookworm AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /bin/uv
@@ -14,7 +21,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin lalab
 COPY --from=build /app/server/.venv /app/server/.venv
+COPY --from=web /web/dist /app/web
 COPY packs /app/packs
+ENV LALAB_WEB_PATH=/app/web
 WORKDIR /app
 USER 10001
 EXPOSE 8000

@@ -8,6 +8,7 @@ from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import FileResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
@@ -176,6 +177,9 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
         "tag": grade.tag,
         "hint_index": None if solved else grade.hint_index,
         "solution": exercise.accept[0] if final else None,
+        "rule": person.pack.grammar[exercise.item_id].rule
+        if final and not solved and exercise.kind == "grammar"
+        else None,
     }
     conn.execute(
         """INSERT INTO attempts (answer_id, session_id, step, round, final, response)
@@ -189,6 +193,15 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
         outcome: Outcome = "correct" if first_try else "corrected" if solved else "wrong"
         person.memory.record_answer(exercise.item, outcome, body.answer_id, person.now, exercise.id)
     return response
+
+
+@router.get("/audio/{name}")
+def audio(name: str, person: SignedIn) -> FileResponse:
+    # Only names that the pack itself mentions, so a request can never point anywhere else.
+    path = person.pack.audio_file(name)
+    if path is None:
+        raise HTTPException(404, "no such recording")
+    return FileResponse(path, headers={"Cache-Control": "private, max-age=86400"})
 
 
 @router.get("/progress")

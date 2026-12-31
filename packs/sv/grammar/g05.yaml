@@ -1,0 +1,35 @@
+id: g05
+lesson: 3
+title: Eins, zwei, viele
+rule: |-
+  Die Endung der Mehrzahl hängt vom Nomen ab:
+  en-Wörter auf -a: -or (lampor)
+  andere en-Wörter: meist -ar oder -er (skruvar, färger)
+  ett-Wörter auf Vokal: -n (äpplen)
+  ett-Wörter auf Konsonant: keine Endung (två hus)
+contrast: "Auch im Deutschen lernst du die Mehrzahl mit: Lampe, Lampen, aber Nagel, Nägel."
+examples:
+  - {text: Vi köper fem lampor., translation: Wir kaufen fünf Lampen.}
+  - {text: Jag behöver två skruvar., translation: Ich brauche zwei Schrauben.}
+  - {text: Huset har sju fönster., translation: Das Haus hat sieben Fenster.}
+tags:
+  singular: Das ist die Einzahl. Hier brauchst du die Mehrzahl.
+  other_ending: Dieses Nomen bildet die Mehrzahl mit einer anderen Endung.
+  stays_same: ett-Wörter auf Konsonant bleiben in der Mehrzahl gleich.
+exercises:
+  - {id: g05-01, type: choice, prompt: två ___, sentence: två skruvar, accept: [skruvar], choices: [skruv, skruvar, skruvor]}
+  - {id: g05-02, type: gap, prompt: "en lampa, två ___", sentence: två lampor, accept: [lampor], errors: [{answer: lampa, tag: singular}, {answer: lampar, tag: other_ending}, {answer: lamper, tag: other_ending}]}
+  - {id: g05-03, type: gap, prompt: "ett hus, fem ___", sentence: fem hus, accept: [hus], errors: [{answer: husar, tag: stays_same}, {answer: huser, tag: stays_same}, {answer: husen, tag: stays_same}]}
+  - {id: g05-04, type: gap, prompt: "en dörr, tre ___", sentence: tre dörrar, accept: [dörrar], errors: [{answer: dörr, tag: singular}, {answer: dörrer, tag: other_ending}, {answer: dörror, tag: other_ending}]}
+  - {id: g05-05, type: gap, prompt: "ett fönster, sju ___", sentence: sju fönster, accept: [fönster], errors: [{answer: fönstrar, tag: stays_same}, {answer: fönsterar, tag: stays_same}, {answer: fönstren, tag: stays_same}]}
+  - {id: g05-06, type: gap, prompt: "en färg, fyra ___", sentence: fyra färger, accept: [färger], errors: [{answer: färg, tag: singular}, {answer: färgar, tag: other_ending}, {answer: färgor, tag: other_ending}]}
+  - {id: g05-07, type: translate, prompt: Wir brauchen sieben Nägel., accept: [Vi behöver sju spikar.], errors: [{answer: Vi behöver sju spik, tag: singular}, {answer: Vi behöver sju spiker, tag: other_ending}]}
+  - {id: g05-08, type: translate, prompt: Ich habe zwei Schlüssel., accept: [Jag har två nycklar.], errors: [{answer: Jag har två nyckel, tag: singular}, {answer: Jag har två nyckelar, tag: other_ending}]}
+  - {id: g05-09, type: gap, prompt: "en bräda, många ___", sentence: många brädor, accept: [brädor], errors: [{answer: bräda, tag: singular}, {answer: brädar, tag: other_ending}, {answer: bräder, tag: other_ending}]}
+  - {id: g05-10, type: translate, prompt: Das Haus hat vier Fenster., accept: [Huset har fyra fönster.], errors: [{answer: Huset har fyra fönstrar, tag: stays_same}]}
+  - {id: g05-11, type: order, prompt: Wir haben drei Nachbarn., accept: [Vi har tre grannar.]}
+  - {id: g05-12, type: gap, prompt: "ett äpple, fyra ___", sentence: fyra äpplen, accept: [äpplen], errors: [{answer: äpple, tag: singular}, {answer: äpplar, tag: other_ending}, {answer: äppler, tag: other_ending}]}
+  - {id: g05-13, type: translate, prompt: Es gibt hier viele Geschäfte., accept: [Det finns många affärer här., Här finns det många affärer., Här finns många affärer.], errors: [{answer: Det finns många affär här, tag: singular}, {answer: Det finns många affärar här, tag: other_ending}]}
+  - {id: g05-14, type: gap, prompt: "en bok, två ___", sentence: två böcker, accept: [böcker], errors: [{answer: bok, tag: singular}, {answer: bokar, tag: other_ending}, {answer: boker, tag: other_ending}]}
+  - {id: g05-15, type: translate, prompt: Ich kaufe fünf Lampen., accept: [Jag köper fem lampor.], errors: [{answer: Jag köper fem lampa, tag: singular}, {answer: Jag köper fem lampar, tag: other_ending}], holdout: true}
+  - {id: g05-16, type: gap, prompt: "en kniv, tre ___", sentence: tre knivar, accept: [knivar], errors: [{answer: kniv, tag: singular}, {answer: kniver, tag: other_ending}, {answer: knivor, tag: other_ending}], holdout: true}

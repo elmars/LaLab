@@ -1,0 +1,110 @@
+# Teaching order: by lesson, and within a lesson from top to bottom.
+
+# Lesson 1
+- {id: hej, lesson: 1, text: hej, pos: other, meanings: [hallo], accept_meanings: [hi, guten Tag]}
+- {id: jag, lesson: 1, text: jag, pos: other, meanings: [ich]}
+- {id: heta, lesson: 1, text: heter, pos: verb, meanings: [heißen], accept_meanings: [heißt, heiße]}
+- {id: vara, lesson: 1, text: är, pos: verb, meanings: [sein], accept_meanings: [ist, bin, bist, sind, seid]}
+- {id: du, lesson: 1, text: du, pos: other, meanings: [du]}
+- {id: bo, lesson: 1, text: bor, pos: verb, meanings: [wohnen], accept_meanings: [wohnt, wohne, wohnst, leben]}
+- {id: här, lesson: 1, text: här, pos: other, meanings: [hier], accept_meanings: [da]}
+- {id: i, lesson: 1, text: i, pos: other, meanings: [in], accept_meanings: [im]}
+- {id: Tyskland, lesson: 1, text: Tyskland, pos: other, meanings: [Deutschland]}
+- {id: vi, lesson: 1, text: vi, pos: other, meanings: [wir]}
+- {id: komma, lesson: 1, text: kommer, pos: verb, meanings: [kommen], accept_meanings: [kommt, komme, kommst]}
+- {id: från, lesson: 1, text: från, pos: other, meanings: [aus, von]}
+- {id: Sverige, lesson: 1, text: Sverige, pos: other, meanings: [Schweden]}
+- {id: ha, lesson: 1, text: har, pos: verb, meanings: [haben], accept_meanings: [hat, habe, hast, habt]}
+- {id: hus, lesson: 1, text: hus, pos: noun, article: ett, meanings: [Haus], accept_meanings: [Häuser], forms: [huset]}
+- {id: ni, lesson: 1, text: ni, pos: other, meanings: [ihr], accept_meanings: [Sie]}
+- {id: "ja", lesson: 1, text: "ja", pos: other, meanings: ["ja"]}
+- {id: "nej", lesson: 1, text: "nej", pos: other, meanings: ["nein"], accept_meanings: [nee]}
+- {id: och, lesson: 1, text: och, pos: other, meanings: [und]}
+- {id: granne, lesson: 1, text: granne, pos: noun, article: en, meanings: [Nachbar], accept_meanings: [Nachbarin], forms: [grannen, grannar]}
+- {id: där, lesson: 1, text: där, pos: other, meanings: [dort], accept_meanings: [da]}
+- {id: tack, lesson: 1, text: tack, pos: other, meanings: [danke], accept_meanings: [bitte]}
+- {id: också, lesson: 1, text: också, pos: other, meanings: [auch]}
+- {id: namn, lesson: 1, text: namn, pos: noun, article: ett, meanings: [Name], accept_meanings: [Namen], forms: [namnet]}
+- {id: trevlig, lesson: 1, text: trevlig, pos: adjective, meanings: [nett], accept_meanings: [freundlich, angenehm, sympathisch]}
+- {id: notruf, lesson: 1, text: Hjälp! Ring 112!, pos: other, meanings: [Hilfe! Ruf 112 an!], accept_meanings: [Hilfe! Wähle 112!, Hilfe! Rufen Sie 112 an!], forms: [ring 112]}
+
+# Lesson 2
+- {id: köpa, lesson: 2, text: köper, pos: verb, meanings: [kaufen], accept_meanings: [kauft, kaufe, kaufst]}
+- {id: bröd, lesson: 2, text: bröd, pos: noun, article: ett, meanings: [Brot], accept_meanings: [Brote], forms: [brödet]}
+- {id: ost, lesson: 2, text: ost, pos: noun, article: en, meanings: [Käse], forms: [osten, ostar]}
+- {id: kniv, lesson: 2, text: kniv, pos: noun, article: en, meanings: [Messer], forms: [kniven, knivar]}
+- {id: äpple, lesson: 2, text: äpple, pos: noun, article: ett, meanings: [Apfel], forms: [äpplet, äpplen]}
+- {id: ta, lesson: 2, text: tar, pos: verb, meanings: [nehmen], accept_meanings: [nimmt, nehme, nimmst, nehmt]}
+- {id: påse, lesson: 2, text: påse, pos: noun, article: en, meanings: [Tüte], accept_meanings: [Beutel], forms: [påsen, påsar]}
+- {id: det, lesson: 2, text: det, pos: other, meanings: [das, "es (für ett-Wörter)"], accept_meanings: [es, dies]}
+- {id: behöva, lesson: 2, text: behöver, pos: verb, meanings: [brauchen], accept_meanings: [braucht, brauche, brauchst, benötigen]}
+- {id: kvitto, lesson: 2, text: kvitto, pos: noun, article: ett, meanings: [Quittung], accept_meanings: [Kassenbon, Beleg, Kassenzettel, Bon], forms: [kvittot, kvitton]}
+- {id: affär, lesson: 2, text: affär, pos: noun, article: en, meanings: [Geschäft], accept_meanings: [Laden], forms: [affären, affärer]}
+- {id: kosta, lesson: 2, text: kostar, pos: verb, meanings: [kosten], accept_meanings: [kostet]}
+- {id: krona, lesson: 2, text: krona, pos: noun, article: en, meanings: [Krone], accept_meanings: [Kronen], forms: [kronan, kronor]}
+- {id: dyr, lesson: 2, text: dyr, pos: adjective, meanings: [teuer]}
+- {id: bra, lesson: 2, text: bra, pos: adjective, meanings: [gut]}
+- {id: kaffe, lesson: 2, text: kaffe, pos: noun, article: ett, meanings: [Kaffee], forms: [kaffet]}
+- {id: mjölk, lesson: 2, text: mjölk, pos: noun, article: en, meanings: [Milch], forms: [mjölken]}
+- {id: dricka, lesson: 2, text: dricker, pos: verb, meanings: [trinken], accept_meanings: [trinkt, trinke, trinkst]}
+- {id: med, lesson: 2, text: med, pos: other, meanings: [mit]}
+- {id: äta, lesson: 2, text: äter, pos: verb, meanings: [essen], accept_meanings: [isst, esse, esst]}
+- {id: bok, lesson: 2, text: bok, pos: noun, article: en, meanings: [Buch], accept_meanings: [Bücher], forms: [boken, böcker]}
+- {id: men, lesson: 2, text: men, pos: other, meanings: [aber]}
+- {id: den, lesson: 2, text: den, pos: other, meanings: ["es (für en-Wörter)"], accept_meanings: [es, er, sie, ihn, den, die, das]}
+- {id: eller, lesson: 2, text: eller, pos: other, meanings: [oder]}
+- {id: betala, lesson: 2, text: betalar, pos: verb, meanings: [bezahlen], accept_meanings: [bezahlt, bezahle, bezahlst, zahlen, zahlt, zahle]}
+
+# Lesson 3
+- {id: skruv, lesson: 3, text: skruv, pos: noun, article: en, meanings: [Schraube], accept_meanings: [Schrauben], forms: [skruven, skruvar]}
+- {id: två, lesson: 3, text: två, pos: other, meanings: [zwei], accept_meanings: ["2"]}
+- {id: lampa, lesson: 3, text: lampa, pos: noun, article: en, meanings: [Lampe], accept_meanings: [Lampen], forms: [lampan, lampor]}
+- {id: fönster, lesson: 3, text: fönster, pos: noun, article: ett, meanings: [Fenster], forms: [fönstret]}
+- {id: fem, lesson: 3, text: fem, pos: other, meanings: [fünf], accept_meanings: ["5"]}
+- {id: dörr, lesson: 3, text: dörr, pos: noun, article: en, meanings: [Tür], accept_meanings: [Türen], forms: [dörren, dörrar]}
+- {id: färg, lesson: 3, text: färg, pos: noun, article: en, meanings: [Farbe], accept_meanings: [Farben], forms: [färgen, färger]}
+- {id: tre, lesson: 3, text: tre, pos: other, meanings: [drei], accept_meanings: ["3"]}
+- {id: fyra, lesson: 3, text: fyra, pos: other, meanings: [vier], accept_meanings: ["4"]}
+- {id: sju, lesson: 3, text: sju, pos: other, meanings: [sieben], accept_meanings: ["7"]}
+- {id: var, lesson: 3, text: var, pos: other, meanings: [wo]}
+- {id: finnas, lesson: 3, text: finns, pos: verb, meanings: [es gibt], accept_meanings: [gibt es, gibt, sich befinden, ist]}
+- {id: vad, lesson: 3, text: vad, pos: other, meanings: [was]}
+- {id: vem, lesson: 3, text: vem, pos: other, meanings: [wer], accept_meanings: [wen, wem]}
+- {id: nyckel, lesson: 3, text: nyckel, pos: noun, article: en, meanings: [Schlüssel], forms: [nyckeln, nycklar]}
+- {id: hur, lesson: 3, text: hur, pos: other, meanings: [wie]}
+- {id: många, lesson: 3, text: många, pos: other, meanings: [viele]}
+- {id: spik, lesson: 3, text: spik, pos: noun, article: en, meanings: [Nagel], accept_meanings: [Nägel], forms: [spiken, spikar]}
+- {id: hammare, lesson: 3, text: hammare, pos: noun, article: en, meanings: [Hammer], forms: [hammaren]}
+- {id: söka, lesson: 3, text: söker, pos: verb, meanings: [suchen], accept_meanings: [sucht, suche, suchst]}
+- {id: hitta, lesson: 3, text: hittar, pos: verb, meanings: [finden], accept_meanings: [findet, finde, findest]}
+- {id: göra, lesson: 3, text: gör, pos: verb, meanings: [machen], accept_meanings: [tun, macht, mache, machst, tut]}
+- {id: sälja, lesson: 3, text: säljer, pos: verb, meanings: [verkaufen], accept_meanings: [verkauft, verkaufe, verkaufst]}
+- {id: bräda, lesson: 3, text: bräda, pos: noun, article: en, meanings: [Brett], accept_meanings: [Bretter], forms: [brädan, brädor]}
+- {id: tak, lesson: 3, text: tak, pos: noun, article: ett, meanings: [Dach], accept_meanings: [Dächer, Decke], forms: [taket]}
+
+# Lesson 4
+- {id: i-dag, lesson: 4, text: i dag, pos: other, meanings: [heute], accept: [idag]}
+- {id: i-morgon, lesson: 4, text: i morgon, pos: other, meanings: [morgen], accept: [imorgon]}
+- {id: inte, lesson: 4, text: inte, pos: other, meanings: [nicht], accept_meanings: [kein]}
+- {id: nu, lesson: 4, text: nu, pos: other, meanings: [jetzt], accept_meanings: [nun]}
+- {id: hantverkare, lesson: 4, text: hantverkare, pos: noun, article: en, meanings: [Handwerker], forms: [hantverkaren]}
+- {id: arbeta, lesson: 4, text: arbetar, pos: verb, meanings: [arbeiten], accept_meanings: [arbeitet, arbeite, arbeitest]}
+- {id: hemma, lesson: 4, text: hemma, pos: other, meanings: [zu Hause], accept_meanings: [zuhause, daheim]}
+- {id: börja, lesson: 4, text: börjar, pos: verb, meanings: [anfangen], accept_meanings: [beginnen, fängt an, fange an, beginnt, beginne]}
+- {id: på, lesson: 4, text: på, pos: other, meanings: [auf], accept_meanings: [am, an]}
+- {id: måndag, lesson: 4, text: måndag, pos: other, meanings: [Montag]}
+- {id: fredag, lesson: 4, text: fredag, pos: other, meanings: [Freitag]}
+- {id: tid, lesson: 4, text: tid, pos: noun, article: en, meanings: [Termin, Zeit], accept_meanings: [Zeiten, Termine], forms: [tiden, tider]}
+- {id: passa, lesson: 4, text: passar, pos: verb, meanings: [passen], accept_meanings: [passt, passe]}
+- {id: när, lesson: 4, text: när, pos: other, meanings: [wann], accept_meanings: [wenn]}
+- {id: ringa, lesson: 4, text: ringer, pos: verb, meanings: [anrufen], accept_meanings: [ruft an, rufe an, rufst an, telefonieren]}
+- {id: snart, lesson: 4, text: snart, pos: other, meanings: [bald]}
+- {id: onsdag, lesson: 4, text: onsdag, pos: other, meanings: [Mittwoch]}
+- {id: vänta, lesson: 4, text: väntar, pos: verb, meanings: [warten], accept_meanings: [wartet, warte, wartest]}
+- {id: timme, lesson: 4, text: timme, pos: noun, article: en, meanings: [Stunde], accept_meanings: [Stunden], forms: [timmen, timmar]}
+- {id: klocka, lesson: 4, text: klocka, pos: noun, article: en, meanings: [Uhr], accept_meanings: [Uhren], forms: [klockan, klockor]}
+- {id: dag, lesson: 4, text: dag, pos: noun, article: en, meanings: [Tag], accept_meanings: [Tage], forms: [dagen, dagar]}
+- {id: vecka, lesson: 4, text: vecka, pos: noun, article: en, meanings: [Woche], accept_meanings: [Wochen], forms: [veckan, veckor]}
+- {id: ofta, lesson: 4, text: ofta, pos: other, meanings: [oft], accept_meanings: [häufig]}
+- {id: bord, lesson: 4, text: bord, pos: noun, article: ett, meanings: [Tisch], accept_meanings: [Tische], forms: [bordet]}
+- {id: tjugo, lesson: 4, text: tjugo, pos: other, meanings: [zwanzig], accept_meanings: ["20"]}

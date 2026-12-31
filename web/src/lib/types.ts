@@ -27,7 +27,7 @@ export interface WordCard {
   text: string
   meanings: string[]
   audio: { file: string; synthetic: boolean } | null
-  example: Pair | null
+  example: (Pair & { ai: boolean }) | null
 }
 
 export interface RuleCard {

@@ -91,3 +91,63 @@ def test_command_line_fails_on_errors(tmp_path, data, capsys):
     del data["words"][0]["article"]
     assert pack_module.main([str(write_pack(tmp_path, data))]) == 1
     assert "noun_without_article" in capsys.readouterr().err
+
+
+def test_expressions_of_several_words_are_recognised(tmp_path, data):
+    data["words"] += [
+        {"id": "i", "lesson": 1, "text": "i", "pos": "other", "meanings": ["in"]},
+        {"id": "i-dag", "lesson": 2, "text": "i dag", "pos": "other", "meanings": ["heute"],
+         "accept": ["idag"]},
+    ]  # fmt: skip
+    sentence = {"id": "s9", "lesson": 2, "translation": "x", "source": "author"}
+    data["sentences"] += [
+        sentence | {"text": "Jag köper huset i dag."},
+        sentence | {"id": "s10", "text": "Idag!"},
+    ]
+    pack = load_pack(write_pack(tmp_path, data))
+    assert pack.sentences["s9"].uses == {"jag", "köpa", "hus", "i-dag"}
+    assert pack.sentences["s10"].uses == {"i-dag"}
+
+
+def test_part_of_an_expression_is_not_a_word_of_its_own(tmp_path, data):
+    data["words"].append({"id": "i-dag", "lesson": 1, "text": "i dag", "pos": "other", "meanings": ["heute"]})
+    data["sentences"].append(
+        {"id": "s9", "lesson": 2, "text": "Jag köper dag.", "translation": "x", "source": "author"}
+    )
+    assert "unknown_word: dag" in {code for _, _, code in errors(tmp_path, data)}
+
+
+def test_numbers_in_digits_need_no_word(tmp_path, data):
+    data["sentences"].append(
+        {"id": "s9", "lesson": 2, "text": "Jag köper 20 hus.", "translation": "x", "source": "author"}
+    )
+    assert errors(tmp_path, data) == []
+
+
+def change_first_exercise(data, **changes):
+    data["grammar"][0]["exercises"][0].update(changes)
+
+
+def test_answers_must_be_possible_with_the_tiles(tmp_path, data):
+    change_first_exercise(data, accept=["Jag köper inte huset", "Inte huset köper jag i"])
+    assert ("grammar/g08.yaml", "g08-01", "not_possible_with_tiles") in errors(tmp_path, data)
+
+
+def test_known_errors_must_be_possible_with_the_tiles(tmp_path, data):
+    change_first_exercise(data, errors=[{"answer": "Jag köper hus inte", "tag": "inte_position"}])
+    assert errors(tmp_path, data) == [("grammar/g08.yaml", "g08-01", "not_possible_with_tiles")]
+
+
+@pytest.mark.parametrize(
+    ("prompt", "sentence", "code"),
+    [
+        ("Jag ___ inte huset. (kaufen)", "Jag köper inte huset.", None),
+        ("ett hus, jag ___ huset", "Jag köper huset.", None),
+        ("Jag ___ huset.", "Jag köper inte huset.", "gap_does_not_fit"),
+        ("Jag köper inte huset.", "Jag köper inte huset.", "gap_does_not_fit"),
+        ("Jag ___ inte huset.", None, "gap_does_not_fit"),
+    ],
+)
+def test_gap_and_whole_sentence_belong_together(tmp_path, data, prompt, sentence, code):
+    change_first_exercise(data, type="gap", prompt=prompt, sentence=sentence, accept=["köper"], errors=[])
+    assert errors(tmp_path, data) == ([("grammar/g08.yaml", "g08-01", code)] if code else [])

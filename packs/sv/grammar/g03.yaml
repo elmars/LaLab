@@ -1,0 +1,32 @@
+id: g03
+lesson: 2
+title: en oder ett
+rule: >-
+  „Ein“ und „eine“ heißen je nach Nomen en oder ett. Das deutsche Geschlecht hilft dir nicht:
+  ett hus, aber en bok. Lerne jedes Nomen deshalb immer mit seinem Artikel. Etwa drei von
+  vier Nomen haben en.
+contrast: "Deutsch: das Brot, das Messer, das Buch. Schwedisch: ett bröd, en kniv, en bok."
+examples:
+  - {text: Jag köper ett bröd., translation: Ich kaufe ein Brot.}
+  - {text: Jag behöver en kniv., translation: Ich brauche ein Messer.}
+  - {text: Det är ett äpple., translation: Das ist ein Apfel.}
+tags:
+  needs_en: Das ist ein en-Wort.
+  needs_ett: Das ist ein ett-Wort.
+exercises:
+  - {id: g03-01, type: choice, prompt: ___ bröd, sentence: ett bröd, accept: [ett], choices: [en, ett]}
+  - {id: g03-02, type: choice, prompt: ___ kniv, sentence: en kniv, accept: [en], choices: [en, ett]}
+  - {id: g03-03, type: gap, prompt: Jag köper ___ ost., sentence: Jag köper en ost., accept: [en], errors: [{answer: ett, tag: needs_en}]}
+  - {id: g03-04, type: gap, prompt: Vi har ___ hus., sentence: Vi har ett hus., accept: [ett], errors: [{answer: en, tag: needs_ett}]}
+  - {id: g03-05, type: choice, prompt: ___ äpple, sentence: ett äpple, accept: [ett], choices: [en, ett]}
+  - {id: g03-06, type: translate, prompt: Ich nehme ein Brot., accept: [Jag tar ett bröd.], errors: [{answer: Jag tar en bröd, tag: needs_ett}]}
+  - {id: g03-07, type: gap, prompt: "Behöver du ___ påse?", sentence: "Behöver du en påse?", accept: [en], errors: [{answer: ett, tag: needs_en}]}
+  - {id: g03-08, type: translate, prompt: Das ist ein Apfel., accept: [Det är ett äpple.], errors: [{answer: Det är en äpple, tag: needs_ett}]}
+  - {id: g03-09, type: gap, prompt: "Har du ___ kvitto?", sentence: "Har du ett kvitto?", accept: [ett], errors: [{answer: en, tag: needs_ett}]}
+  - {id: g03-10, type: order, prompt: Wir brauchen ein Messer und einen Apfel., accept: [Vi behöver en kniv och ett äpple., Vi behöver ett äpple och en kniv.], errors: [{answer: Vi behöver ett kniv och en äpple, tag: needs_en}]}
+  - {id: g03-11, type: translate, prompt: Ich kaufe ein Buch., accept: [Jag köper en bok.], errors: [{answer: Jag köper ett bok, tag: needs_en}]}
+  - {id: g03-12, type: choice, prompt: ___ affär, sentence: en affär, accept: [en], choices: [en, ett]}
+  - {id: g03-13, type: gap, prompt: Erik är ___ granne., sentence: Erik är en granne., accept: [en], errors: [{answer: ett, tag: needs_en}]}
+  - {id: g03-14, type: translate, prompt: Das ist ein Name aus Schweden., accept: [Det är ett namn från Sverige.], errors: [{answer: Det är en namn från Sverige, tag: needs_ett}]}
+  - {id: g03-15, type: gap, prompt: Vi köper ___ bröd., sentence: Vi köper ett bröd., accept: [ett], errors: [{answer: en, tag: needs_ett}], holdout: true}
+  - {id: g03-16, type: translate, prompt: Wir haben ein Geschäft., accept: [Vi har en affär.], errors: [{answer: Vi har ett affär, tag: needs_en}], holdout: true}

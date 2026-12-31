@@ -15,7 +15,7 @@ export const texts = {
 
   newWord: 'Neues Wort',
   newRule: 'Neue Regel',
-  example: 'Im Satz',
+  writtenByAi: 'Beispielsatz von einer KI',
   next: 'Weiter',
   listen: 'Anhören',
   syntheticVoice: 'Künstliche Stimme',
@@ -23,7 +23,7 @@ export const texts = {
   instructions: {
     hear_meaning: 'Was hörst du?',
     read_meaning: 'Was heißt das auf Deutsch?',
-    write_word: 'Schreib das Wort, bei Nomen mit Artikel',
+    write_word: 'Schreib das Wort: Nomen mit Artikel, Verben in der Gegenwart',
     choice: 'Was passt?',
     gap: 'Was fehlt?',
     order: 'Bring die Wörter in die richtige Reihenfolge',
@@ -50,6 +50,7 @@ export const texts = {
   wordsMissing: 'Am Ende fehlt noch etwas.',
   articleMissing: 'Der Artikel fehlt.',
   articleWrong: 'Der Artikel stimmt nicht.',
+  otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt ist die Grundform mit Artikel.',
 
   report: 'Fehler in der Aufgabe melden',
   reportConfirm: 'Wirklich melden? Dann kommt die Aufgabe bei euch nicht mehr vor.',

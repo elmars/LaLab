@@ -212,11 +212,20 @@ def grammar_exercise(pack: LanguagePack, pattern: GrammarPattern, source: Gramma
         skill="use",
         prompt=source.prompt,
         accept=source.accept,
-        choices=source.choices or (_tiles(pack, source) if source.type == "order" else ()),
+        choices=_choices(pack, source),
         errors={e.answer: e.tag for e in source.errors},
         tag_messages=dict(pattern.tags),
         distinct_letters=pack.meta.distinct_letters,
     )
+
+
+def _choices(pack: LanguagePack, source: GrammarExercise) -> tuple[str, ...]:
+    if source.type == "order":
+        return source.choices or _tiles(pack, source)
+    # Authors tend to write the right answer first.
+    shuffled = list(source.choices)
+    random.Random(source.id).shuffle(shuffled)  # noqa: S311 - shuffling, not security
+    return tuple(shuffled)
 
 
 def _tiles(pack: LanguagePack, source: GrammarExercise) -> tuple[str, ...]:
@@ -251,13 +260,17 @@ def word_exercise(pack: LanguagePack, word: Word, skill: str, rng: random.Random
             **base, type="hear_meaning", prompt="", accept=(meaning,), choices=tuple(choices), audio=audio
         )
     if skill == "read":
-        return Exercise(**base, type="read_meaning", prompt=word.text, accept=word.meanings, audio=audio)
+        accept = (*word.meanings, *word.accept_meanings)
+        if word.article:
+            accept += tuple(f"{a} {m}" for a in pack.meta.base_articles for m in accept)
+        return Exercise(**base, type="read_meaning", prompt=word.text, accept=accept, audio=audio)
     synonyms = [w for w in pack.words.values() if w.id != word.id and w.meanings[0] == meaning]
     accept = tuple(dict.fromkeys(_with_article(w, t) for w in (word, *synonyms) for t in (w.text, *w.accept)))
-    errors = {}
+    # Another form of the same word is a mistake in grammar, however close the spelling is.
+    errors = {a: "other_form" for form in word.forms for a in (form, _with_article(word, form))}
     if word.article:
         articles = {w.article for w in pack.words.values() if w.article} - {word.article}
-        errors = {word.text: "article_missing"} | {
+        errors |= {word.text: "article_missing"} | {
             f"{a} {word.text}": "article_wrong" for a in sorted(articles)
         }
     return Exercise(

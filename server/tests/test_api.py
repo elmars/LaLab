@@ -108,6 +108,29 @@ def test_session_does_not_give_answers_away(anna):
     assert "Haus" not in str(exercise)
 
 
+def test_sentences_written_by_an_ai_are_marked(settings, pack_path):
+    data = base_pack()
+    data["sentences"][0] |= {"source": "ai", "checked_by": "somebody"}
+    write_pack(pack_path, data)
+    with TestClient(create_app(settings)) as client:
+        example = Person(client, "anna").session()["steps"][0]["word"]["example"]
+    assert example == {
+        "text": "Jag köper inte huset.", "translation": "Ich kaufe das Haus nicht.", "ai": True,
+    }  # fmt: skip
+
+
+def test_example_is_not_the_word_itself(settings, pack_path):
+    data = base_pack()
+    data["words"][1]["text"] = "Jag!"
+    sentence = {"lesson": 1, "translation": "x", "source": "author"}
+    data["sentences"] = [sentence | {"id": "a", "text": "Jag."}, sentence | {"id": "b", "text": "Jag, jag."}]
+    write_pack(pack_path, data)
+    with TestClient(create_app(settings)) as client:
+        steps = Person(client, "anna").session()["steps"]
+    word = next(s["word"] for s in steps if s["type"] == "intro" and s["word"]["text"] == "Jag!")
+    assert word["example"]["text"] == "Jag, jag."
+
+
 def test_right_answer(anna):
     session = anna.session()
     body = anna.answer(session, step_of(session, "word:hus:read"), "haus").json()

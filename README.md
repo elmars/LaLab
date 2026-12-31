@@ -6,7 +6,7 @@ and sounds instead of tapping on answers. Built for one household, usable alone 
 The first language pack is **Swedish for German speakers**. Languages live in packs, so nothing about
 Swedish is hard-coded.
 
-> **Status:** early development. Not usable for learning yet.
+> **Status:** early development. Lessons 1 to 4 work for reading, writing and grammar. Sound is still missing.
 
 ## What makes it different
 

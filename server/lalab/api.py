@@ -18,6 +18,7 @@ from .grading import MAX_ANSWER_LENGTH, grade_text
 from .pack import LanguagePack
 from .scheduling import Memory, Outcome
 from .session import WINDOW, Step, compose_session, pattern_status
+from .text import normalise
 
 PROXY_SECRET_HEADER = "X-LaLab-Proxy-Secret"  # noqa: S105 - the name, not the value
 MAX_USERNAME = 150
@@ -117,7 +118,10 @@ def _public_step(pack: LanguagePack, step: Step) -> dict[str, Any]:
             "rule": pattern.model_dump(include={"title", "rule", "contrast", "examples"}),
         }
     word = pack.words[step.card_id or ""]
-    example = next((s for s in pack.sentences.values() if word.id in s.uses), None)
+    itself = normalise(word.text)
+    example = next(
+        (s for s in pack.sentences.values() if word.id in s.uses and normalise(s.text) != itself), None
+    )
     return {
         "type": step.type,
         "new": step.new,
@@ -125,7 +129,8 @@ def _public_step(pack: LanguagePack, step: Step) -> dict[str, Any]:
             "text": f"{word.article} {word.text}" if word.article else word.text,
             "meanings": word.meanings,
             "audio": word.audio and word.audio.model_dump(include={"file", "synthetic"}),
-            "example": example and example.model_dump(include={"text", "translation"}),
+            "example": example
+            and {"text": example.text, "translation": example.translation, "ai": example.source == "ai"},
         },
     }
 

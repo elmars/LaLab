@@ -4,6 +4,7 @@ python -m lalab.pack packs/sv
 """
 
 import argparse
+import re
 import sys
 from collections import Counter
 from collections.abc import Iterable, Iterator
@@ -45,6 +46,8 @@ class Word(_Model):
     pos: Literal["noun", "verb", "adjective", "other"]
     article: str | None = None
     meanings: tuple[str, ...] = Field(min_length=1)
+    # Right as an answer, but not worth showing.
+    accept_meanings: tuple[str, ...] = ()
     accept: tuple[str, ...] = ()
     forms: tuple[str, ...] = ()
     phones: tuple[str, ...] = ()
@@ -118,6 +121,8 @@ class PackMeta(_Model):
     locale: str
     base_language: str
     distinct_letters: str = ""
+    # Articles of the base language, accepted in front of the meaning of a noun.
+    base_articles: tuple[str, ...] = ()
     names: tuple[str, ...] = ()
 
 
@@ -138,7 +143,7 @@ class LanguagePack:
         self.words = {w.id: w for w in sorted(self._all_words, key=lambda w: w.lesson)}
         self.sentences = {s.id: s for s in self._all_sentences}
         self.grammar = {g.id: g for g in sorted(self._all_grammar, key=lambda g: g.lesson)}
-        self._forms = self._collect_forms()
+        self._forms, self._expressions = self._collect_forms()
         self._audio = {i.audio.file for i in (*self._all_words, *self._all_sentences) if i.audio}
         for sentence in self._all_sentences:
             self._link(sentence, sentence.text)
@@ -159,24 +164,37 @@ class LanguagePack:
         file = self.path / "audio" / name
         return file if file.is_file() else None
 
-    def _collect_forms(self) -> dict[str, set[str]]:
+    def _collect_forms(self) -> tuple[dict[str, set[str]], dict[tuple[str, ...], str]]:
         forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}
+        expressions = {}
         for word in self._all_words:
-            for form in (word.id, word.text, *word.accept, *word.forms, word.article or ""):
-                for token in tokens(form):
-                    forms.setdefault(token, set())
-                    if token != normalise(word.article or ""):
-                        forms[token].add(word.id)
-        return forms
+            if word.article:
+                forms.setdefault(normalise(word.article), set())
+            for form in (word.text, *word.accept, *word.forms):
+                parts = tuple(tokens(form))
+                if len(parts) > 1:
+                    expressions[parts] = word.id
+                else:
+                    forms.setdefault(parts[0], set()).add(word.id)
+        return forms, expressions
 
     def _link(self, item: _UsesWords, text: str) -> None:
         used, unknown = set(), []
-        for token in tokens(text):
+        rest = tokens(text)
+        while rest:
+            # The longest expression first: "i dag" is a word of its own, not "i" and "dag".
+            fitting = [e for e in self._expressions if tuple(rest[: len(e)]) == e]
+            if fitting:
+                longest = max(fitting, key=len)
+                used.add(self._expressions[longest])
+                rest = rest[len(longest) :]
+                continue
+            token = rest.pop(0)
+            if token.isdigit():
+                continue
             if token not in self._forms:
                 unknown.append(token)
-                continue
-            candidates = self._forms[token]
-            if candidates:
+            elif candidates := self._forms[token]:
                 # The same form can belong to several words. The one taught first counts.
                 used.add(min(candidates, key=lambda i: (self.words[i].lesson, i)))
         item._uses, item._unknown = frozenset(used), tuple(unknown)
@@ -253,8 +271,26 @@ def _check_grammar(pack: LanguagePack, pattern: GrammarPattern) -> Iterator[tupl
                 yield exercise.id, f"unknown_tag: {error.tag}"
             if normalise(error.answer) in accepted:
                 yield exercise.id, "error_equals_answer"
+        if exercise.type == "order" and not _fits_tiles(exercise):
+            yield exercise.id, "not_possible_with_tiles"
+        if exercise.type in ("gap", "choice") and not _fits_gap(exercise):
+            yield exercise.id, "gap_does_not_fit"
         if exercise.type == "choice" and not accepted <= {normalise(c) for c in exercise.choices}:
             yield exercise.id, "answer_not_in_choices"
+
+
+def _fits_tiles(exercise: GrammarExercise) -> bool:
+    tiles = Counter(tokens(" ".join(exercise.choices) or exercise.accept[0]))
+    answers = [*exercise.accept, *(e.answer for e in exercise.errors)]
+    return all(Counter(tokens(a)) <= tiles for a in answers)
+
+
+def _fits_gap(exercise: GrammarExercise) -> bool:
+    """The prompt, without hints in brackets, has to end in the whole sentence once the gap is filled."""
+    if "___" not in exercise.prompt:
+        return exercise.type == "choice"
+    filled = re.sub(r"\(.*?\)", "", exercise.prompt).replace("___", exercise.accept[0])
+    return bool(exercise.sentence) and normalise(filled).endswith(normalise(exercise.sentence or ""))
 
 
 def main(argv: list[str] | None = None) -> int:

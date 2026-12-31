@@ -1,0 +1,31 @@
+id: g01
+lesson: 1
+title: Das Verb bleibt immer gleich
+rule: >-
+  Das Verb hat in der Gegenwart nur eine Form für alle Personen, meist mit -r am Ende:
+  jag bor, du bor, vi bor. Im Aussagesatz steht es an zweiter Stelle, wie im Deutschen.
+contrast: "Deutsch: ich wohne, du wohnst, wir wohnen. Schwedisch: immer bor."
+examples:
+  - {text: Jag bor i Tyskland., translation: Ich wohne in Deutschland.}
+  - {text: Du bor här., translation: Du wohnst hier.}
+  - {text: Vi kommer från Sverige., translation: Wir kommen aus Schweden.}
+tags:
+  infinitive: Das ist die Grundform. In der Gegenwart endet dieses Verb auf -r.
+  question: Das ist eine Frage. In der Aussage steht zuerst die Person, dann das Verb.
+exercises:
+  - {id: g01-01, type: choice, prompt: Jag ___ i Tyskland., sentence: Jag bor i Tyskland., accept: [bor], choices: [bor, bo]}
+  - {id: g01-02, type: gap, prompt: Vi ___ här. (wohnen), sentence: Vi bor här., accept: [bor], errors: [{answer: bo, tag: infinitive}]}
+  - {id: g01-03, type: translate, prompt: Ich heiße Anna., accept: [Jag heter Anna.], errors: [{answer: Jag heta Anna, tag: infinitive}]}
+  - {id: g01-04, type: transform, prompt: "Jag bor här. (Setze „du“ ein)", accept: [Du bor här.], errors: [{answer: Du bo här, tag: infinitive}, {answer: Bor du här, tag: question}]}
+  - {id: g01-05, type: order, prompt: Wir wohnen in Deutschland., accept: [Vi bor i Tyskland.], errors: [{answer: Bor vi i Tyskland, tag: question}]}
+  - {id: g01-06, type: gap, prompt: Vi ___ från Sverige. (kommen), sentence: Vi kommer från Sverige., accept: [kommer], errors: [{answer: komma, tag: infinitive}]}
+  - {id: g01-07, type: choice, prompt: Ni ___ här., sentence: Ni är här., accept: [är], choices: [vara, är]}
+  - {id: g01-08, type: translate, prompt: Wir haben ein Haus in Schweden., accept: [Vi har ett hus i Sverige.], errors: [{answer: Vi ha ett hus i Sverige, tag: infinitive}]}
+  - {id: g01-09, type: order, prompt: Anna und Erik kommen aus Deutschland., accept: [Anna och Erik kommer från Tyskland., Erik och Anna kommer från Tyskland.]}
+  - {id: g01-10, type: gap, prompt: Du ___ ett hus. (haben), sentence: Du har ett hus., accept: [har], errors: [{answer: ha, tag: infinitive}]}
+  - {id: g01-11, type: translate, prompt: Ihr wohnt auch hier., accept: [Ni bor också här., Ni bor här också.], errors: [{answer: Ni bo också här, tag: infinitive}]}
+  - {id: g01-12, type: transform, prompt: "Du har ett hus. (Setze „ni“ ein)", accept: [Ni har ett hus.], errors: [{answer: Ni ha ett hus, tag: infinitive}, {answer: Har ni ett hus, tag: question}]}
+  - {id: g01-13, type: gap, prompt: Lisa ___ från Sverige. (sein), sentence: Lisa är från Sverige., accept: [är], errors: [{answer: vara, tag: infinitive}]}
+  - {id: g01-14, type: translate, prompt: Johan kommt aus Schweden., accept: [Johan kommer från Sverige., Johan är från Sverige.], errors: [{answer: Johan komma från Sverige, tag: infinitive}]}
+  - {id: g01-15, type: translate, prompt: Du wohnst in Schweden., accept: [Du bor i Sverige.], errors: [{answer: Du bo i Sverige, tag: infinitive}], holdout: true}
+  - {id: g01-16, type: gap, prompt: Ni ___ från Tyskland. (kommen), sentence: Ni kommer från Tyskland., accept: [kommer], errors: [{answer: komma, tag: infinitive}], holdout: true}

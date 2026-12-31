@@ -1,0 +1,30 @@
+id: g02
+lesson: 1
+title: Fragen mit Ja oder Nein
+rule: >-
+  Fragst du ohne Fragewort, steht das Verb ganz vorn und die Person direkt danach: Bor du här?
+  Das ist genau wie im Deutschen.
+contrast: "Aussage: Du bor här. Frage: Bor du här?"
+examples:
+  - {text: "Bor du här?", translation: "Wohnst du hier?"}
+  - {text: "Är du Erik?", translation: "Bist du Erik?"}
+  - {text: "Har ni ett hus?", translation: "Habt ihr ein Haus?"}
+tags:
+  statement: In der Frage steht das Verb vor der Person.
+exercises:
+  - {id: g02-01, type: order, prompt: "Wohnst du hier?", accept: ["Bor du här?"], errors: [{answer: Du bor här, tag: statement}]}
+  - {id: g02-02, type: choice, prompt: "Wohnst du in Deutschland?", sentence: "Bor du i Tyskland?", accept: ["Bor du i Tyskland?"], choices: ["Bor du i Tyskland?", "Du bor i Tyskland?"]}
+  - {id: g02-03, type: transform, prompt: Du heter Anna. (Mach daraus eine Frage), accept: ["Heter du Anna?"], errors: [{answer: Du heter Anna, tag: statement}]}
+  - {id: g02-04, type: gap, prompt: "___ du här? (sein)", sentence: "Är du här?", accept: [är]}
+  - {id: g02-05, type: translate, prompt: "Kommst du aus Schweden?", accept: ["Kommer du från Sverige?", "Är du från Sverige?"], errors: [{answer: Du kommer från Sverige, tag: statement}]}
+  - {id: g02-06, type: order, prompt: "Habt ihr ein Haus?", accept: ["Har ni ett hus?"], errors: [{answer: Ni har ett hus, tag: statement}]}
+  - {id: g02-07, type: transform, prompt: Ni bor här. (Mach daraus eine Frage), accept: ["Bor ni här?"], errors: [{answer: Ni bor här, tag: statement}]}
+  - {id: g02-08, type: translate, prompt: "Ist Lisa nett?", accept: ["Är Lisa trevlig?"], errors: [{answer: Lisa är trevlig, tag: statement}]}
+  - {id: g02-09, type: order, prompt: "Kommt Erik aus Deutschland?", accept: ["Kommer Erik från Tyskland?"], errors: [{answer: Erik kommer från Tyskland, tag: statement}]}
+  - {id: g02-10, type: transform, prompt: Johan har ett hus där. (Mach daraus eine Frage), accept: ["Har Johan ett hus där?"], errors: [{answer: Johan har ett hus där, tag: statement}]}
+  - {id: g02-11, type: translate, prompt: "Wohnt ihr in Schweden?", accept: ["Bor ni i Sverige?"], errors: [{answer: Ni bor i Sverige, tag: statement}]}
+  - {id: g02-12, type: choice, prompt: "Hast du einen Nachbarn?", sentence: "Har du en granne?", accept: ["Har du en granne?"], choices: ["Du har en granne?", "Har du en granne?"]}
+  - {id: g02-13, type: order, prompt: "Heißt du auch Lisa?", accept: ["Heter du också Lisa?", "Heter du Lisa också?"], errors: [{answer: Du heter också Lisa, tag: statement}]}
+  - {id: g02-14, type: gap, prompt: "___ ni från Tyskland? (kommen)", sentence: "Kommer ni från Tyskland?", accept: [kommer]}
+  - {id: g02-15, type: translate, prompt: "Hast du ein Haus in Deutschland?", accept: ["Har du ett hus i Tyskland?"], errors: [{answer: Du har ett hus i Tyskland, tag: statement}], holdout: true}
+  - {id: g02-16, type: transform, prompt: Anna bor här. (Mach daraus eine Frage), accept: ["Bor Anna här?"], errors: [{answer: Anna bor här, tag: statement}], holdout: true}

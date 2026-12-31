@@ -268,3 +268,35 @@ def test_repeated_words_get_a_tile_each():
 
 def test_tiles_written_in_the_pack_are_kept():
     assert order_exercise("ett två", choices=("två", "ett", "tre")).choices == ("två", "ett", "tre")
+
+
+def reading(word, **meta):
+    pack = LanguagePack(META.model_copy(update=meta), [word])
+    return set(word_exercise(pack, word, "read", random.Random(1)).accept)
+
+
+def test_meanings_that_are_accepted_but_not_shown():
+    word = make_word(1, accept_meanings=("wohnt",))
+    assert reading(word) == {"wort1", "wohnt"}
+    pack = LanguagePack(META, [word])
+    assert word_exercise(pack, word, "write", random.Random(1)).prompt == "wort1"
+
+
+def test_nouns_may_be_answered_with_an_article():
+    noun = make_word(1).model_copy(update={"pos": "noun", "article": "en"})
+    assert reading(noun, base_articles=("das", "ein")) == {"wort1", "das wort1", "ein wort1"}
+    assert reading(make_word(2), base_articles=("das",)) == {"wort2"}
+
+
+def test_right_choice_is_not_always_in_the_same_place():
+    positions = set()
+    for n in range(20):
+        source = GrammarExercise(
+            id=f"g1-{n}", type="choice", prompt="?", accept=("ja",), choices=("ja", "nej", "kanske")
+        )
+        pattern = make_pattern(1).model_copy(update={"exercises": (source,)})
+        pack = LanguagePack(META, [make_word(0)], grammar=[pattern])
+        exercise = grammar_exercise(pack, pattern, source)
+        assert sorted(exercise.choices) == ["ja", "kanske", "nej"]
+        positions.add(exercise.choices.index("ja"))
+    assert positions == {0, 1, 2}

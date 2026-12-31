@@ -1,0 +1,32 @@
+id: g06
+lesson: 3
+title: Fragen mit wer, wo, was
+rule: >-
+  Das Fragewort steht vorn, direkt danach kommt das Verb. Zwei Wörter führen Deutsche in die Irre:
+  var heißt „wo“, vem heißt „wer“. Nach dem Namen fragst du mit vad: Vad heter du?
+contrast: "Deutsch: Wie heißt du? Schwedisch wörtlich: Was heißt du?"
+examples:
+  - {text: "Var bor du?", translation: "Wo wohnst du?"}
+  - {text: "Vem är det?", translation: "Wer ist das?"}
+  - {text: "Vad kostar lampan?", translation: "Was kostet die Lampe?"}
+tags:
+  verb_too_late: Direkt nach dem Fragewort kommt das Verb.
+  false_friend: Vorsicht, „var“ heißt „wo“ und „vem“ heißt „wer“.
+  name: Nach dem Namen fragt man mit „vad“.
+exercises:
+  - {id: g06-01, type: choice, prompt: "___ bor du? (wo)", sentence: "Var bor du?", accept: [var], choices: [vem, var, vad]}
+  - {id: g06-02, type: order, prompt: "Wo wohnst du?", accept: ["Var bor du?"], errors: [{answer: Var du bor, tag: verb_too_late}]}
+  - {id: g06-03, type: gap, prompt: "___ är det? (wer)", sentence: "Vem är det?", accept: [vem], errors: [{answer: var, tag: false_friend}]}
+  - {id: g06-04, type: translate, prompt: "Was kostet die Lampe?", accept: ["Vad kostar lampan?"], errors: [{answer: Vad lampan kostar, tag: verb_too_late}]}
+  - {id: g06-05, type: translate, prompt: "Wie heißt du?", accept: ["Vad heter du?"], errors: [{answer: Hur heter du, tag: name}]}
+  - {id: g06-06, type: order, prompt: "Was sucht ihr?", accept: ["Vad söker ni?"], errors: [{answer: Vad ni söker, tag: verb_too_late}]}
+  - {id: g06-07, type: gap, prompt: "___ finns färgen? (wo)", sentence: "Var finns färgen?", accept: [var], errors: [{answer: vem, tag: false_friend}]}
+  - {id: g06-08, type: translate, prompt: "Wer hat den Hammer?", accept: ["Vem har hammaren?"], errors: [{answer: Var har hammaren, tag: false_friend}]}
+  - {id: g06-09, type: order, prompt: "Wie viele Fenster hat das Haus?", accept: ["Hur många fönster har huset?"], errors: [{answer: Hur många fönster huset har, tag: verb_too_late}]}
+  - {id: g06-10, type: translate, prompt: "Was machst du?", accept: ["Vad gör du?"], errors: [{answer: Vad du gör, tag: verb_too_late}]}
+  - {id: g06-11, type: gap, prompt: "___ många skruvar behöver du? (wie)", sentence: "Hur många skruvar behöver du?", accept: [hur]}
+  - {id: g06-12, type: translate, prompt: "Wo finde ich das Brett?", accept: ["Var hittar jag brädan?"], errors: [{answer: Var jag hittar brädan, tag: verb_too_late}, {answer: Vem hittar jag brädan, tag: false_friend}]}
+  - {id: g06-13, type: order, prompt: "Wo ist der Schlüssel?", accept: ["Var är nyckeln?"], errors: [{answer: Var nyckeln är, tag: verb_too_late}]}
+  - {id: g06-14, type: translate, prompt: "Wer wohnt hier?", accept: ["Vem bor här?"], errors: [{answer: Var bor här, tag: false_friend}]}
+  - {id: g06-15, type: translate, prompt: "Wo ist der Hammer?", accept: ["Var är hammaren?", "Var finns hammaren?"], errors: [{answer: Var hammaren är, tag: verb_too_late}, {answer: Vem är hammaren, tag: false_friend}], holdout: true}
+  - {id: g06-16, type: order, prompt: "Wie viele Lampen braucht ihr?", accept: ["Hur många lampor behöver ni?"], errors: [{answer: Hur många lampor ni behöver, tag: verb_too_late}], holdout: true}

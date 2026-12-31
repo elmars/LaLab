@@ -50,6 +50,16 @@ set `E2E_CHROMIUM` to its path.
 
 Settings come from environment variables only, see [.env.example](.env.example).
 
+### Speech service
+
+Once you have a key for Azure Speech, this finds out whether your pricing tier and region can score Swedish.
+A synthetic voice speaks, so nobody has to record anything:
+
+```sh
+cd server
+LALAB_SPEECH_KEY=... LALAB_SPEECH_REGION=germanywestcentral uv run python -m lalab.speech.check
+```
+
 ## Running it
 
 LaLab has no login of its own. It **must** sit behind a reverse proxy that signs people in and adds two

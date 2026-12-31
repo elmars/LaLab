@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 import psycopg
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from psycopg_pool import PoolTimeout
 
 from .api import router
@@ -58,6 +59,7 @@ def create_app(settings: Settings) -> FastAPI:
     ) -> Response:
         response = _refuse(request) or await call_next(request)
         response.headers.update(SECURITY_HEADERS)
+        response.headers.setdefault("Cache-Control", _caching(request.url.path, response.status_code))
         return response
 
     @app.get("/health")
@@ -65,7 +67,18 @@ def create_app(settings: Settings) -> FastAPI:
         up = db.is_up()
         return JSONResponse({"status": "ok" if up else "error", "db": up}, status_code=200 if up else 503)
 
+    if settings.web_path:
+        app.mount("/", StaticFiles(directory=settings.web_path, html=True))
     return app
+
+
+def _caching(path: str, status: int) -> str:
+    if path.startswith("/api"):
+        return "no-store"
+    # File names below /assets contain a hash of their content.
+    if path.startswith("/assets/") and status == 200:
+        return "public, max-age=31536000, immutable"
+    return "no-cache"
 
 
 def _refuse(request: Request) -> Response | None:

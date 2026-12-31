@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     proxy_secret: SecretStr
     user_header: str = "X-authentik-username"
     pack_path: Path = Path("packs/sv")
+    web_path: Path | None = None  # folder with the built page
     timezone: str = "Europe/Berlin"
     day_start_hour: int = 4
     speech_enabled: bool = False

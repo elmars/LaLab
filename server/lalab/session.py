@@ -1,6 +1,7 @@
 """Puts together what somebody practises today."""
 
 import random
+import re
 from collections.abc import Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
@@ -211,11 +212,23 @@ def grammar_exercise(pack: LanguagePack, pattern: GrammarPattern, source: Gramma
         skill="use",
         prompt=source.prompt,
         accept=source.accept,
-        choices=source.choices,
+        choices=source.choices or (_tiles(pack, source) if source.type == "order" else ()),
         errors={e.answer: e.tag for e in source.errors},
         tag_messages=dict(pattern.tags),
         distinct_letters=pack.meta.distinct_letters,
     )
+
+
+def _tiles(pack: LanguagePack, source: GrammarExercise) -> tuple[str, ...]:
+    """The words of the answer in an order that is mixed, but the same each time."""
+    words = [w for w in (re.sub(r"^[^\w]+|[^\w]+$", "", part) for part in source.accept[0].split()) if w]
+    if words and words[0] not in pack.meta.names:
+        # A capital letter would give away which word comes first.
+        words[0] = words[0][:1].lower() + words[0][1:]
+    mixed = sorted(words, key=str.casefold)
+    rng = random.Random(source.id)  # noqa: S311 - shuffling, not security
+    rng.shuffle(mixed)
+    return tuple(mixed if mixed != words else reversed(mixed))
 
 
 def word_exercise(pack: LanguagePack, word: Word, skill: str, rng: random.Random) -> Exercise:

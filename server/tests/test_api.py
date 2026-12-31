@@ -4,8 +4,11 @@ from datetime import timedelta
 import pytest
 from conftest import NOW, PROXY_SECRET
 from fastapi.testclient import TestClient
+from packs import base_pack, write_pack
+from psycopg.types.json import Jsonb
 
 from lalab.app import create_app
+from lalab.session import Step, grammar_exercise
 
 
 def headers(user="anna", secret=PROXY_SECRET):
@@ -62,7 +65,7 @@ def step_of(session, exercise_id):
 
 
 API = [("GET", "/api/me"), ("GET", "/api/progress"), ("POST", "/api/session"), ("POST", "/api/answers"),
-       ("POST", "/api/reports")]  # fmt: skip
+       ("POST", "/api/reports"), ("GET", "/api/audio/{name}")]  # fmt: skip
 BAD_HEADERS = [
     {},
     {"X-authentik-username": "anna"},
@@ -255,3 +258,92 @@ def test_parallel_duplicates_count_once(anna, app):
     assert {r.status_code for r in replies} == {200}
     with app.state.db.transaction() as conn:
         assert conn.execute("SELECT count(*) AS n FROM answers").fetchone()["n"] == 1
+
+
+def test_solution_of_a_grammar_exercise_comes_with_the_rule(anna, app):
+    exercise = grammar_exercise(app.state.pack, *first_order_exercise(app.state.pack))
+    session = stored_session(anna, app, exercise)
+    first = anna.answer(session, 0, "Jag köper huset inte").json()
+    assert first["rule"] is None
+    second = anna.answer(session, 0, "Jag köper huset inte").json()
+    assert second["rule"] == "inte steht direkt nach dem gebeugten Verb."
+
+
+def test_solved_exercises_do_not_repeat_the_rule(anna, app):
+    exercise = grammar_exercise(app.state.pack, *first_order_exercise(app.state.pack))
+    session = stored_session(anna, app, exercise)
+    assert anna.answer(session, 0, "Jag köper inte huset").json()["rule"] is None
+
+
+def first_order_exercise(pack):
+    pattern = pack.grammar["g08"]
+    return pattern, pattern.exercises[0]
+
+
+def stored_session(person, app, exercise):
+    session = person.session()
+    with app.state.db.transaction() as conn:
+        conn.execute(
+            "UPDATE sessions SET steps = %s WHERE id = %s",
+            (Jsonb([Step("exercise", 18, new=True, exercise=exercise).to_dict()]), session["id"]),
+        )
+    return session
+
+
+def test_audio_of_the_pack_is_served(settings, pack_path):
+    data = base_pack()
+    data["words"][0]["audio"] = {"file": "hus.mp3", "source": "test", "licence": "CC0"}
+    write_pack(pack_path, data)
+    (pack_path / "audio").mkdir()
+    (pack_path / "audio" / "hus.mp3").write_bytes(b"sound")
+    (pack_path / "audio" / "other.mp3").write_bytes(b"not mentioned in the pack")
+    with TestClient(create_app(settings)) as client:
+        anna = Person(client, "anna")
+        reply = anna.get("/api/audio/hus.mp3")
+        assert (reply.status_code, reply.content) == (200, b"sound")
+        assert reply.headers["cache-control"] == "private, max-age=86400"
+        for name in ("other.mp3", "..%2Fpack.yaml", "..%2f..%2fetc%2fpasswd", "missing.mp3"):
+            assert anna.get(f"/api/audio/{name}").status_code == 404
+
+
+def test_missing_audio_file_is_not_a_server_error(settings, pack_path):
+    data = base_pack()
+    data["words"][0]["audio"] = {"file": "hus.mp3", "source": "test", "licence": "CC0"}
+    write_pack(pack_path, data)
+    with TestClient(create_app(settings)) as client:
+        assert Person(client, "anna").get("/api/audio/hus.mp3").status_code == 404
+
+
+@pytest.fixture
+def web(settings, tmp_path):
+    folder = tmp_path / "web"
+    (folder / "assets").mkdir(parents=True)
+    (folder / "index.html").write_text("<!doctype html><title>LaLab</title>")
+    (folder / "assets" / "app-1a2b.js").write_text("1")
+    with TestClient(create_app(settings.model_copy(update={"web_path": folder}))) as client:
+        yield client
+
+
+def test_page_is_always_checked_for_a_new_version(web):
+    page = web.get("/")
+    assert "LaLab" in page.text
+    assert page.headers["cache-control"] == "no-cache"
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+
+
+def test_personal_data_is_never_stored_by_the_browser(anna):
+    assert anna.get("/api/progress").headers["cache-control"] == "no-store"
+
+
+def test_built_files_never_change_and_are_kept(web):
+    assert web.get("/assets/app-1a2b.js").headers["cache-control"] == "public, max-age=31536000, immutable"
+
+
+def test_page_does_not_hide_the_api_or_health(web):
+    assert web.get("/health").json()["status"] == "ok"
+    assert web.get("/api/me").status_code == 401
+    assert web.get("/nothing-here").status_code == 404
+
+
+def test_server_runs_without_a_built_page(http):
+    assert http.get("/").status_code == 404

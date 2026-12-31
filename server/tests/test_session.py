@@ -10,7 +10,7 @@ from lalab.clock import Clock
 from lalab.db import Database
 from lalab.pack import GrammarExercise, GrammarPattern, LanguagePack, PackMeta, Word
 from lalab.scheduling import ItemKey, Memory
-from lalab.session import compose_session, grammar_unlocked, mix, word_exercise
+from lalab.session import compose_session, grammar_exercise, grammar_unlocked, mix, word_exercise
 
 META = PackMeta(id="xx", name="Test", locale="xx-XX", base_language="de", distinct_letters="å")
 
@@ -235,3 +235,36 @@ def test_listening_offers_four_different_meanings():
     exercise = word_exercise(LanguagePack(META, words), words[0], "hear", random.Random(1))
     assert len(set(exercise.choices)) == 4
     assert exercise.accept[0] in exercise.choices
+
+
+def order_exercise(answer, choices=(), names=()):
+    source = GrammarExercise(id="g1-01", type="order", prompt="?", accept=(answer,), choices=choices)
+    pattern = make_pattern(1).model_copy(update={"exercises": (source,)})
+    pack = LanguagePack(META.model_copy(update={"names": names}), [make_word(0)], grammar=[pattern])
+    return grammar_exercise(pack, pattern, source)
+
+
+def test_ordering_shows_the_words_shuffled():
+    exercise = order_exercise("Ett två tre fyra fem")
+    assert sorted(exercise.choices) == ["ett", "fem", "fyra", "tre", "två"]
+    assert exercise.choices != ("ett", "två", "tre", "fyra", "fem")
+
+
+def test_capital_letter_does_not_reveal_the_first_word():
+    assert "Ord0" not in order_exercise("Ord0 kommer.").choices
+
+
+def test_names_keep_their_capital_letter():
+    assert "Anna" in order_exercise("Anna köper ett hus.", names=("Anna",)).choices
+
+
+def test_punctuation_is_not_part_of_a_tile():
+    assert set(order_exercise("Kommer du, Anna?", names=("Anna",)).choices) == {"kommer", "du", "Anna"}
+
+
+def test_repeated_words_get_a_tile_each():
+    assert sorted(order_exercise("han ser att han kommer").choices) == ["att", "han", "han", "kommer", "ser"]
+
+
+def test_tiles_written_in_the_pack_are_kept():
+    assert order_exercise("ett två", choices=("två", "ett", "tre")).choices == ("två", "ett", "tre")

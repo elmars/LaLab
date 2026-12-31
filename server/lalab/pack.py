@@ -32,7 +32,7 @@ class _Model(BaseModel):
 
 
 class Audio(_Model):
-    file: str
+    file: str = Field(pattern=r"^[\w\-]+\.(mp3|m4a|wav|ogg)$")
     source: str
     licence: str
     synthetic: bool = False
@@ -139,6 +139,7 @@ class LanguagePack:
         self.sentences = {s.id: s for s in self._all_sentences}
         self.grammar = {g.id: g for g in sorted(self._all_grammar, key=lambda g: g.lesson)}
         self._forms = self._collect_forms()
+        self._audio = {i.audio.file for i in (*self._all_words, *self._all_sentences) if i.audio}
         for sentence in self._all_sentences:
             self._link(sentence, sentence.text)
         for pattern in self._all_grammar:
@@ -151,6 +152,12 @@ class LanguagePack:
             word_id, _, skill = rest.rpartition(":")
             return word_id in self.words and skill in ("hear", "read", "write", "say")
         return any(exercise_id == e.id for pattern in self.grammar.values() for e in pattern.exercises)
+
+    def audio_file(self, name: str) -> Path | None:
+        if self.path is None or name not in self._audio:
+            return None
+        file = self.path / "audio" / name
+        return file if file.is_file() else None
 
     def _collect_forms(self) -> dict[str, set[str]]:
         forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}

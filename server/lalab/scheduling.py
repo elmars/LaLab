@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from typing import Literal, NamedTuple
+from typing import Literal
 from uuid import UUID
 
 from fsrs import Card, Rating, Scheduler
@@ -10,6 +10,7 @@ from psycopg.types.json import Jsonb
 
 from .clock import Clock
 from .db import Connection
+from .exercises import ItemKey
 
 Outcome = Literal["correct", "corrected", "wrong"]
 RATINGS = {"correct": Rating.Good, "corrected": Rating.Hard, "wrong": Rating.Again}
@@ -17,12 +18,6 @@ RECOGNITION = ("hear", "read")
 # No learning steps: they would bring an item back within minutes, but a session repeats
 # mistakes itself. The scheduler only decides on which day something returns.
 SCHEDULER = Scheduler(desired_retention=0.9, learning_steps=(), relearning_steps=())
-
-
-class ItemKey(NamedTuple):
-    kind: str
-    id: str
-    skill: str
 
 
 @dataclass(frozen=True, slots=True)

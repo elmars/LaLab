@@ -1,0 +1,52 @@
+# LaLab
+
+**Language Lab.** A self-hosted trainer for learning a language actively: you produce words, sentences
+and sounds instead of tapping on answers. Built for one household, usable alone or as a couple.
+
+The first language pack is **Swedish for German speakers**. Languages live in packs, so nothing about
+Swedish is hard-coded.
+
+> **Status:** early development. Not usable for learning yet.
+
+## What makes it different
+
+| Principle | In practice |
+| --- | --- |
+| Spaced retrieval | Every word and every grammar pattern has its own schedule ([FSRS](https://github.com/open-spaced-repetition/py-fsrs)) |
+| Production first | You type and say things. Multiple choice is for listening and for meeting a new rule |
+| Explained, then mixed grammar | A short rule, four focused exercises, then always mixed with older topics |
+| Honest feedback | The app says "not sure" instead of guessing, above all for pronunciation |
+| No streaks, points or rankings | Progress means what you can recall, not how often you opened the app |
+
+## How it is built
+
+- `server/` Python, FastAPI and PostgreSQL
+- `packs/` words, sentences, grammar and sounds of each language, as plain YAML
+- `tools/` checks that keep secrets and private data out of this repository
+
+Pronunciation scoring will use an external speech service. It receives the recording and the target
+text, never a name. Everything else stays on your server.
+
+## Development
+
+You need [uv](https://docs.astral.sh/uv/), PostgreSQL 16 and Git.
+
+```sh
+git config core.hooksPath .githooks          # check for secrets before each commit
+cd server
+uv sync
+export TEST_DATABASE_URL=postgresql://test:test@127.0.0.1:5432/test
+uv run pytest
+```
+
+Settings come from environment variables only, see [.env.example](.env.example).
+
+## Running it
+
+LaLab has no login of its own. It **must** sit behind a reverse proxy that signs people in and adds two
+headers to each request: the user name, and a secret shared with LaLab. Read
+[SECURITY.md](SECURITY.md) before you expose it to any network.
+
+## Licence
+
+Not decided yet. Until a licence file is added, all rights are reserved.

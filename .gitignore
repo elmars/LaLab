@@ -1,0 +1,32 @@
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+stack.env
+*.pem
+*.key
+*.p12
+*.age
+age-key*.txt
+secrets/
+.privacy-denylist
+
+# Recordings, database dumps, third-party data under its own licences
+recordings/
+dumps/
+*.dump
+data/
+cv-corpus-*/
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.superpowers/
+.DS_Store

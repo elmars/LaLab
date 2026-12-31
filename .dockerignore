@@ -1,0 +1,6 @@
+*
+!server/pyproject.toml
+!server/uv.lock
+!server/lalab
+!packs
+**/__pycache__

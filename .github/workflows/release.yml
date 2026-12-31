@@ -1,0 +1,63 @@
+name: release
+
+# A tag like v0.1.0 builds the image, tests it once more and publishes it as
+# ghcr.io/elmars/lalab:0.1.0. A version is never overwritten and there is no "latest".
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 5s --health-retries 10
+    env:
+      IMAGE: ghcr.io/elmars/lalab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Only versions that are on main and fit the package
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          grep --quiet --fixed-strings --line-regexp "version = \"${GITHUB_REF_NAME#v}\"" server/pyproject.toml
+      - run: >-
+          docker build --tag "$IMAGE:${GITHUB_REF_NAME#v}"
+          --label "org.opencontainers.image.source=https://github.com/elmars/LaLab"
+          --label "org.opencontainers.image.version=${GITHUB_REF_NAME#v}"
+          --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+      - run: tools/smoke_test.sh "$IMAGE:${GITHUB_REF_NAME#v}"
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          if docker manifest inspect "$IMAGE:${GITHUB_REF_NAME#v}" >/dev/null 2>&1; then
+            echo "This version exists already."; exit 1
+          fi
+          docker push "$IMAGE:${GITHUB_REF_NAME#v}"
+      - name: Can everybody download it?
+        run: |
+          docker logout ghcr.io
+          if docker manifest inspect "$IMAGE:${GITHUB_REF_NAME#v}" >/dev/null 2>&1; then
+            echo "public: yes"
+          else
+            echo "::warning::public: no. Change the visibility in the settings of the package."
+          fi

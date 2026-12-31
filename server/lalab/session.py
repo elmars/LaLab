@@ -64,10 +64,7 @@ def compose_session(
     new: list[Step] = []
     if minutes >= MIN_MINUTES_FOR_NEW and len(due) <= MAX_REVIEWS:
         pattern_id = learner.unlocked()
-        if pattern_id:
-            new = learner.new_pattern(pack.grammar[pattern_id])
-        else:
-            new = learner.new_words(rng)
+        new = learner.new_pattern(pack.grammar[pattern_id]) if pattern_id else learner.new_words(rng)
 
     budget = minutes * 60 - sum(s.seconds for s in new)
     grammar: list[list[Exercise]] = []
@@ -86,6 +83,20 @@ def compose_session(
 def grammar_unlocked(memory: Memory, pack: LanguagePack, now: datetime) -> str | None:
     """The next pattern to teach, if the previous one is settled and its words are known."""
     return _Learner(memory, pack, now, frozenset()).unlocked()
+
+
+def pattern_status(memory: Memory, pack: LanguagePack, now: datetime) -> dict[str, str]:
+    learner = _Learner(memory, pack, now, frozenset())
+    return {
+        p: "open"
+        if p not in learner.patterns
+        else "mastered"
+        if p in learner.mastered
+        else "parked"
+        if p in learner.parked
+        else "practising"
+        for p in pack.grammar
+    }
 
 
 class _Learner:
@@ -160,7 +171,9 @@ class _Learner:
         candidates = [
             w
             for w in self.pack.words.values()
-            if w.id not in self.known_words and (last_lesson is None or w.lesson <= last_lesson)
+            if w.id not in self.known_words
+            and (last_lesson is None or w.lesson <= last_lesson)
+            and self.is_teachable(ItemKey("word", w.id, "read"))
         ]
         chosen = candidates[: max(0, NEW_WORDS_PER_DAY - len(self.new_today))]
         intros = [Step("intro", SECONDS["intro"], new=True, card_id=w.id) for w in chosen]

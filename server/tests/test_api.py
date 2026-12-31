@@ -1,0 +1,257 @@
+import uuid
+from datetime import timedelta
+
+import pytest
+from conftest import NOW, PROXY_SECRET
+from fastapi.testclient import TestClient
+
+from lalab.app import create_app
+
+
+def headers(user="anna", secret=PROXY_SECRET):
+    return {"X-authentik-username": user, "X-LaLab-Proxy-Secret": secret}
+
+
+class Person:
+    def __init__(self, client, name):
+        self.client, self.headers = client, headers(name)
+
+    def get(self, path):
+        return self.client.get(path, headers=self.headers)
+
+    def post(self, path, **body):
+        return self.client.post(path, json=body, headers=self.headers)
+
+    def session(self, **body):
+        response = self.post("/api/session", **body)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    def answer(self, session, step, text, answer_id=None, **extra):
+        return self.post(
+            "/api/answers", answer_id=str(answer_id or uuid.uuid4()), session_id=session["id"],
+            step=step, answer=text, **extra,
+        )  # fmt: skip
+
+
+@pytest.fixture
+def app(settings):
+    app = create_app(settings)
+    app.state.now = lambda: NOW
+    return app
+
+
+@pytest.fixture
+def http(app):
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+@pytest.fixture
+def anna(http):
+    return Person(http, "anna")
+
+
+@pytest.fixture
+def ben(http):
+    return Person(http, "ben")
+
+
+def step_of(session, exercise_id):
+    return next(i for i, s in enumerate(session["steps"]) if s.get("exercise", {}).get("id") == exercise_id)
+
+
+API = [("GET", "/api/me"), ("GET", "/api/progress"), ("POST", "/api/session"), ("POST", "/api/answers"),
+       ("POST", "/api/reports")]  # fmt: skip
+BAD_HEADERS = [
+    {},
+    {"X-authentik-username": "anna"},
+    {"X-LaLab-Proxy-Secret": PROXY_SECRET},
+    headers(secret="wrong-wrong-wrong"),
+    headers(user=" "),
+    headers(user="x" * 200),
+]
+
+
+@pytest.mark.parametrize(("method", "path"), API)
+@pytest.mark.parametrize("bad", BAD_HEADERS)
+def test_everything_needs_sign_in(http, method, path, bad):
+    assert http.request(method, path, headers=bad, json={}).status_code == 401
+
+
+def test_every_api_route_is_covered_by_the_sign_in_test(app):
+    paths = app.openapi()["paths"]
+    found = {(m.upper(), p) for p, methods in paths.items() for m in methods if p.startswith("/api")}
+    assert found == set(API)
+
+
+def test_requests_from_other_sites_are_refused(http):
+    response = http.post("/api/session", json={}, headers=headers() | {"Sec-Fetch-Site": "cross-site"})
+    assert response.status_code == 403
+
+
+def test_me(anna):
+    assert anna.get("/api/me").json() == {
+        "username": "anna", "language": "Schwedisch", "locale": "sv-SE", "distinct_letters": "åäö",
+    }  # fmt: skip
+
+
+def test_session_does_not_give_answers_away(anna):
+    session = anna.session()
+    assert [s["type"] for s in session["steps"]][:2] == ["intro", "intro"]
+    assert session["steps"][0]["word"]["text"] == "ett hus"
+    exercise = session["steps"][step_of(session, "word:hus:read")]["exercise"]
+    assert set(exercise) == {"id", "type", "kind", "skill", "prompt", "choices", "audio"}
+    assert "Haus" not in str(exercise)
+
+
+def test_right_answer(anna):
+    session = anna.session()
+    body = anna.answer(session, step_of(session, "word:hus:read"), "haus").json()
+    assert (body["result"], body["final"], body["solution"]) == ("correct", True, "Haus")
+
+
+def test_second_try_after_a_hint(anna):
+    session = anna.session()
+    step = step_of(session, "word:hus:read")
+    first = anna.answer(session, step, "Maus").json()
+    assert (first["result"], first["final"], first["solution"]) == ("wrong", False, None)
+    second = anna.answer(session, step, "Haus").json()
+    assert (second["result"], second["final"]) == ("correct", True)
+    assert anna.answer(session, step, "Haus").status_code == 409
+
+
+def test_two_wrong_tries_show_the_solution(anna):
+    session = anna.session()
+    step = step_of(session, "word:hus:read")
+    anna.answer(session, step, "Maus")
+    body = anna.answer(session, step, "Laus").json()
+    assert (body["result"], body["final"], body["solution"]) == ("wrong", True, "Haus")
+
+
+def test_giving_up_ends_the_exercise(anna):
+    session = anna.session()
+    body = anna.answer(session, step_of(session, "word:hus:read"), "", give_up=True).json()
+    assert (body["final"], body["solution"]) == (True, "Haus")
+
+
+def test_resending_an_answer_returns_the_same_reply(anna):
+    session = anna.session()
+    step, answer_id = step_of(session, "word:hus:read"), uuid.uuid4()
+    first = anna.answer(session, step, "Maus", answer_id)
+    again = anna.answer(session, step, "Maus", answer_id)
+    assert again.status_code == 200
+    assert again.json() == first.json()
+    assert not again.json()["final"]
+
+
+def test_extra_rounds_do_not_change_the_schedule(anna, app):
+    session = anna.session()
+    step = step_of(session, "word:hus:read")
+    anna.answer(session, step, "", give_up=True)
+
+    def due():
+        with app.state.db.transaction() as conn:
+            return conn.execute("SELECT due FROM item_state WHERE item_id = 'hus'").fetchone()["due"]
+
+    before = due()
+    assert anna.answer(session, step, "Haus", round=1).json()["final"]
+    assert due() == before
+
+
+def test_nobody_reaches_the_session_of_somebody_else(anna, ben):
+    session = anna.session()
+    assert ben.answer(session, step_of(session, "word:hus:read"), "Haus").status_code == 404
+
+
+def test_answer_id_of_somebody_else_reveals_nothing(anna, ben):
+    mine, theirs, answer_id = anna.session(), ben.session(), uuid.uuid4()
+    anna.answer(mine, step_of(mine, "word:hus:read"), "Haus", answer_id)
+    assert ben.answer(theirs, step_of(theirs, "word:hus:read"), "x", answer_id).status_code == 409
+
+
+@pytest.mark.parametrize("step", [-1, 0, 999])
+def test_steps_that_cannot_be_answered(anna, step):
+    assert anna.answer(anna.session(), step, "x").status_code == 422
+
+
+def test_abandoned_words_are_introduced_again(anna):
+    anna.session()
+    assert [s["type"] for s in anna.session()["steps"]][:2] == ["intro", "intro"]
+
+
+def test_progress_is_personal(anna, ben):
+    session = anna.session()
+    anna.answer(session, step_of(session, "word:hus:read"), "Haus")
+    assert anna.get("/api/progress").json()["words"]["read"] == {"met": 1, "secure": 0}
+    assert ben.get("/api/progress").json()["words"]["read"] == {"met": 0, "secure": 0}
+    pattern = anna.get("/api/progress").json()["grammar"][0]
+    assert pattern == {"id": "g08", "title": "Verneinung", "lesson": 2, "status": "open", "right": 0, "of": 0}
+
+
+def test_reported_content_disappears_for_everyone(anna, ben):
+    session = anna.session()
+    step_of(session, "word:hus:read")
+    assert anna.post("/api/reports", kind="content", exercise_id="word:hus:read").status_code == 204
+    for person in (anna, ben):
+        ids = {s["exercise"]["id"] for s in person.session()["steps"] if s.get("exercise")}
+        assert "word:hus:read" not in ids
+
+
+def test_unknown_content_cannot_be_reported(anna):
+    response = anna.post("/api/reports", kind="content", exercise_id="nonsense")
+    assert response.status_code == 404
+
+
+def test_rule_card_and_grammar_answer(anna, app):
+    now = NOW
+    for _ in range(4):
+        app.state.now = lambda moment=now: moment
+        session = anna.session()
+        for index, step in enumerate(session["steps"]):
+            if step["type"] == "rule":
+                assert step["rule"]["title"] == "Verneinung"
+                body = anna.answer(session, index + 1, "Jag köper huset inte").json()
+                assert body["result"] == "known_error"
+                assert body["message"] == "inte steht vor dem Objekt."
+                assert not body["final"]
+                return
+            if step["type"] == "exercise":
+                anna.answer(session, index, "", give_up=True)
+        now += timedelta(days=1)
+    pytest.fail("the rule never appeared")
+
+
+def test_oversized_requests_are_refused(http):
+    response = http.post("/api/answers", content=b"x" * 100_000, headers=headers())
+    assert response.status_code == 413
+
+
+def test_success_is_only_reported_after_the_data_is_saved(app):
+    from contextlib import contextmanager
+
+    with TestClient(app, raise_server_exceptions=False) as client:
+        person = Person(client, "anna")
+        session = person.session()
+        original = app.state.db.transaction
+
+        @contextmanager
+        def failing_commit():
+            with original() as conn:
+                yield conn
+                raise ConnectionError("lost while saving")
+
+        app.state.db.transaction = failing_commit
+        assert person.answer(session, step_of(session, "word:hus:read"), "Haus").status_code == 500
+
+
+def test_parallel_duplicates_count_once(anna, app):
+    from concurrent.futures import ThreadPoolExecutor
+
+    session, answer_id = anna.session(), uuid.uuid4()
+    step = step_of(session, "word:hus:read")
+    with ThreadPoolExecutor(6) as pool:
+        replies = list(pool.map(lambda _: anna.answer(session, step, "Haus", answer_id), range(6)))
+    assert {r.status_code for r in replies} == {200}
+    with app.state.db.transaction() as conn:
+        assert conn.execute("SELECT count(*) AS n FROM answers").fetchone()["n"] == 1

@@ -56,13 +56,6 @@ CREATE TABLE attempts (
 );
 CREATE INDEX attempts_step ON attempts (session_id, step, round);
 
-CREATE TABLE grammar_flags (
-    user_id bigint NOT NULL REFERENCES users ON DELETE CASCADE,
-    pack text NOT NULL,
-    grammar_id text NOT NULL,
-    repeat_after_lesson integer NOT NULL,
-    PRIMARY KEY (user_id, pack, grammar_id)
-);
 
 CREATE TABLE reports (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

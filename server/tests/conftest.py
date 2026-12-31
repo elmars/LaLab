@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from packs import base_pack, write_pack
 
 from lalab.app import create_app
 from lalab.config import Settings
@@ -25,8 +26,13 @@ def database_url():
 
 
 @pytest.fixture
-def settings(database_url):
-    return Settings(_env_file=None, database_url=database_url, proxy_secret=PROXY_SECRET)
+def pack_path(tmp_path):
+    return write_pack(tmp_path / "pack", base_pack())
+
+
+@pytest.fixture
+def settings(database_url, pack_path):
+    return Settings(_env_file=None, database_url=database_url, proxy_secret=PROXY_SECRET, pack_path=pack_path)
 
 
 @pytest.fixture

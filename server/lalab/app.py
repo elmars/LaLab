@@ -3,17 +3,22 @@
 import logging
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 
 import psycopg
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 
+from .api import router
+from .clock import Clock
 from .config import Settings
 from .db import Database
+from .pack import load_pack
 
 log = logging.getLogger("lalab")
 
+MAX_BODY_BYTES = 64 * 1024
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; "
@@ -42,12 +47,16 @@ def create_app(settings: Settings) -> FastAPI:
     app = FastAPI(title="LaLab", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db = db
     app.state.settings = settings
+    app.state.pack = load_pack(settings.pack_path)
+    app.state.clock = Clock(settings.timezone, settings.day_start_hour)
+    app.state.now = lambda: datetime.now(UTC)
+    app.include_router(router)
 
     @app.middleware("http")
     async def add_security_headers(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        response = await call_next(request)
+        response = _refuse(request) or await call_next(request)
         response.headers.update(SECURITY_HEADERS)
         return response
 
@@ -57,6 +66,21 @@ def create_app(settings: Settings) -> FastAPI:
         return JSONResponse({"status": "ok" if up else "error", "db": up}, status_code=200 if up else 503)
 
     return app
+
+
+def _refuse(request: Request) -> Response | None:
+    """Turns away requests that no page of LaLab would ever send."""
+    # A link from elsewhere may open the page, but nothing may act through it.
+    site = request.headers.get("sec-fetch-site", "same-origin")
+    if request.url.path.startswith("/api") and site not in ("same-origin", "none"):
+        return JSONResponse({"detail": "cross-site request"}, status_code=403)
+    if request.method in ("POST", "PUT", "PATCH"):
+        length = request.headers.get("content-length", "")
+        if not length.isdigit():
+            return JSONResponse({"detail": "length required"}, status_code=411)
+        if int(length) > MAX_BODY_BYTES:
+            return JSONResponse({"detail": "too large"}, status_code=413)
+    return None
 
 
 def main() -> FastAPI:

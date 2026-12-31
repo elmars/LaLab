@@ -145,6 +145,13 @@ class LanguagePack:
             for exercise in pattern.exercises:
                 self._link(exercise, exercise.sentence or exercise.accept[0])
 
+    def has_exercise(self, exercise_id: str) -> bool:
+        kind, _, rest = exercise_id.partition(":")
+        if kind == "word":
+            word_id, _, skill = rest.rpartition(":")
+            return word_id in self.words and skill in ("hear", "read", "write", "say")
+        return any(exercise_id == e.id for pattern in self.grammar.values() for e in pattern.exercises)
+
     def _collect_forms(self) -> dict[str, set[str]]:
         forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}
         for word in self._all_words:

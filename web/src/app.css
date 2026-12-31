@@ -1,0 +1,119 @@
+/* An exercise book: ink on cool paper, one ruled line to write on, and a red pencil
+   that is used for corrections only. */
+:root {
+  color-scheme: light dark;
+  --paper: #eaf0f3;
+  --sheet: #fbfdfd;
+  --ink: #1b2b4b;
+  --faded: #55657f;
+  --rule: #a9bac8;
+  --pencil: #b81f3c;
+  --moss: #1f6a4a;
+  --marker: #ffe07a;
+  --ui: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  /* Made for people who learn to read: no two letters look alike. */
+  --writing: 'Andika', 'Schibsted Grotesk Variable', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16233b;
+    --sheet: #20304c;
+    --ink: #e9eff6;
+    --faded: #a9b8cd;
+    --rule: #51658a;
+    --pencil: #ff8c97;
+    --moss: #86d3ad;
+    --marker: #6b5710;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--ui);
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 34rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+    calc(1.5rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+
+.writing {
+  font-family: var(--writing);
+}
+
+.primary {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+}
+
+.quiet {
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--faded);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary:active {
+    transform: translateY(1px);
+  }
+}

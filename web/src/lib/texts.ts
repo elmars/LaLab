@@ -1,0 +1,88 @@
+// Everything the learner reads that does not come from a language pack.
+
+export const texts = {
+  greeting: (name: string) => `Hallo ${name}`,
+  learn: 'Heute lernen',
+  learnHint: 'Höchstens 20 Minuten, mit Neuem',
+  review: 'Kurz wiederholen',
+  reviewHint: 'Etwa 7 Minuten, nichts Neues',
+  progress: 'Fortschritt',
+  back: 'Zurück',
+  leave: 'Einheit beenden',
+
+  nothingDue: 'Gerade ist nichts fällig',
+  nothingDueHint: 'Du hast alles wiederholt. Morgen geht es weiter.',
+
+  newWord: 'Neues Wort',
+  newRule: 'Neue Regel',
+  example: 'Im Satz',
+  next: 'Weiter',
+  listen: 'Anhören',
+  syntheticVoice: 'Künstliche Stimme',
+
+  instructions: {
+    hear_meaning: 'Was hörst du?',
+    read_meaning: 'Was heißt das auf Deutsch?',
+    write_word: 'Schreib das Wort, bei Nomen mit Artikel',
+    choice: 'Was passt?',
+    gap: 'Was fehlt?',
+    order: 'Bring die Wörter in die richtige Reihenfolge',
+    transform: 'Forme den Satz um',
+    translate: 'Übersetze',
+  },
+  answerLabel: 'Deine Antwort',
+  yourSentence: 'Dein Satz',
+  availableWords: 'Verfügbare Wörter',
+  check: 'Prüfen',
+  checkAgain: 'Nochmal prüfen',
+  giveUp: 'Weiß ich nicht',
+
+  right: 'Richtig',
+  almost: 'Noch nicht ganz',
+  wrong: 'Leider falsch',
+  gaveUp: 'So ist es richtig',
+  solution: 'Richtig ist',
+  rule: 'Die Regel dazu',
+  comesBack: 'Die Aufgabe kommt am Ende noch einmal.',
+  typo: 'Richtig, nur ein kleiner Tippfehler.',
+  notYet: 'Das stimmt noch nicht. Versuch es noch einmal.',
+  lookAtMarked: 'Schau dir die markierte Stelle noch einmal an.',
+  wordsMissing: 'Am Ende fehlt noch etwas.',
+  articleMissing: 'Der Artikel fehlt.',
+  articleWrong: 'Der Artikel stimmt nicht.',
+
+  report: 'Fehler in der Aufgabe melden',
+  reportConfirm: 'Wirklich melden? Dann kommt die Aufgabe bei euch nicht mehr vor.',
+  reported: 'Gemeldet. Die Aufgabe kommt nicht mehr vor.',
+
+  done: 'Geschafft',
+  doneCount: (firstTry: number, all: number) =>
+    `${firstTry} von ${all} Aufgaben waren beim ersten Versuch richtig.`,
+  missed: 'Das kommt bald wieder',
+  home: 'Zur Startseite',
+
+  wordsHeading: 'Wörter',
+  wordsExplained: 'Sicher heißt: Du behältst das Wort voraussichtlich mindestens drei Wochen.',
+  skills: { hear: 'Hören', read: 'Lesen', write: 'Schreiben', say: 'Sprechen' },
+  secureOf: (secure: number, met: number) => `${secure} von ${met} sicher`,
+  notMet: 'noch nicht geübt',
+  grammarHeading: 'Grammatik',
+  lesson: (n: number) => `Lektion ${n}`,
+  status: {
+    open: 'kommt noch',
+    practising: 'in Übung',
+    mastered: 'sitzt',
+    parked: 'kommt später wieder',
+  },
+  lastAnswers: (right: number, of: number) => `Zuletzt ${right} von ${of} richtig`,
+
+  loading: 'Lädt …',
+  failure: {
+    offline: 'Keine Verbindung zum Server.',
+    'signed-out': 'Du bist nicht mehr angemeldet.',
+    server: 'Der Server hat gerade ein Problem.',
+    refused: 'Diese Einheit ist nicht mehr gültig.',
+  },
+  retry: 'Nochmal versuchen',
+  signIn: 'Neu anmelden',
+}

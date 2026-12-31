@@ -3,4 +3,10 @@
 !server/uv.lock
 !server/lalab
 !packs
+!web
+web/node_modules
+web/dist
+web/e2e
+web/test-results
+web/playwright-report
 **/__pycache__

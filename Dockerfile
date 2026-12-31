@@ -5,7 +5,7 @@ RUN npm ci --ignore-scripts
 COPY web ./
 RUN npm run build
 
-# Debian rather than Alpine: the speech SDK needs glibc.
+# Debian rather than Alpine, because its ffmpeg and Python packages are the better tested ones.
 FROM python:3.13-slim-bookworm AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /bin/uv
 WORKDIR /app/server

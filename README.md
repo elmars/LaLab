@@ -66,6 +66,9 @@ LaLab has no login of its own. It **must** sit behind a reverse proxy that signs
 headers to each request: the user name, and a secret shared with LaLab. Read
 [SECURITY.md](SECURITY.md) before you expose it to any network.
 
+Each version is published as `ghcr.io/elmars/lalab:<version>`. It needs PostgreSQL 16 and the settings in
+[.env.example](.env.example), and it runs with a read-only file system and without any privileges.
+
 ## Fonts
 
 [Andika](https://software.sil.org/andika/) and [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk),

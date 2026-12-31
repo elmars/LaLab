@@ -1,7 +1,7 @@
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from lalab.app import create_app
 from lalab.config import Settings
@@ -14,10 +14,9 @@ def test_health_ok(client):
     assert r.json() == {"status": "ok", "db": True}
 
 
-def test_health_without_database():
-    broken = Settings(
-        _env_file=None, database_url="postgresql://test:test@127.0.0.1:1/x", proxy_secret="t" * 16
-    )
+def test_health_without_database(settings):
+    nowhere = SecretStr("postgresql://test:test@127.0.0.1:1/x")
+    broken = settings.model_copy(update={"database_url": nowhere})
     with TestClient(create_app(broken)) as client:
         r = client.get("/health")
     assert r.status_code == 503

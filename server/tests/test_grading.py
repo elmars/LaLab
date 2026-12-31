@@ -55,6 +55,9 @@ def test_hint_points_at_the_first_wrong_word():
         ("manga", "många", "wrong"),
         ("mänga", "många", "wrong"),
         ("trevligg", "trevlig", "typo"),
+        ("grunne", "granne", "typo"),  # one letter replaced
+        ("gribne", "granne", "wrong"),  # two letters replaced
+        ("rgannn", "granne", "wrong"),  # letters swapped and one replaced
     ],
 )
 def test_typos_in_single_words(answer, accept, result):

@@ -8,9 +8,16 @@ from conftest import NOW
 
 from lalab.clock import Clock
 from lalab.db import Database
-from lalab.pack import GrammarExercise, GrammarPattern, LanguagePack, PackMeta, Word
+from lalab.pack import Audio, Fallback, GrammarExercise, GrammarPattern, LanguagePack, PackMeta, Word
 from lalab.scheduling import ItemKey, Memory
-from lalab.session import compose_session, grammar_exercise, grammar_unlocked, mix, word_exercise
+from lalab.session import (
+    compose_session,
+    grammar_exercise,
+    grammar_unlocked,
+    mix,
+    pattern_status,
+    word_exercise,
+)
 
 META = PackMeta(id="xx", name="Test", locale="xx-XX", base_language="de", distinct_letters="å")
 
@@ -300,3 +307,73 @@ def test_right_choice_is_not_always_in_the_same_place():
         assert sorted(exercise.choices) == ["ja", "kanske", "nej"]
         positions.add(exercise.choices.index("ja"))
     assert positions == {0, 1, 2}
+
+
+def master(memory, pattern_id, day):
+    item = ItemKey("grammar", pattern_id, "use")
+    memory.introduce(item, day)
+    for n in range(10):
+        memory.record_answer(item, "correct", uuid.uuid4(), day, f"x{n}")
+
+
+def fail(memory, pattern_id, day):
+    item = ItemKey("grammar", pattern_id, "use")
+    memory.introduce(item, day)
+    for n in range(10):
+        memory.record_answer(item, "wrong", uuid.uuid4(), day, f"x{n}")
+
+
+def test_a_mastered_pattern_comes_back_when_it_is_due_with_one_exercise(memory):
+    pack = LanguagePack(META, [make_word(0)], grammar=[make_pattern(1)])
+    learn(memory, ItemKey("word", "w0", "read"))
+    master(memory, "g1", NOW)
+    kinds = [s.exercise.kind for s in compose(memory, pack, NOW + timedelta(days=30)) if s.exercise]
+    assert kinds.count("grammar") == 1
+    assert "grammar" not in [s.exercise.kind for s in compose(memory, pack, NOW) if s.exercise]
+
+
+def test_words_run_at_most_one_lesson_ahead_of_grammar(memory):
+    words = [make_word(n, lesson=n) for n in (1, 2, 3)]
+    patterns = [make_pattern(n, lesson=n, words=(f"ord{n}",)) for n in (1, 2)]
+    pack = LanguagePack(META, words, grammar=patterns)
+    first = [s.card_id for s in compose(memory, pack) if s.type == "intro"]
+    assert first == ["w1", "w2"]
+    learn(memory, ItemKey("word", "w1", "read"))
+    learn(memory, ItemKey("word", "w2", "read"))
+    master(memory, "g1", NOW)
+    later = NOW + timedelta(days=1)  # too early for the next pattern, so it is a day for words
+    assert [s.card_id for s in compose(memory, pack, later) if s.type == "intro"] == ["w3"]
+
+
+def test_status_of_each_pattern(memory):
+    parking = Fallback(below=0.6, after_lesson=2)
+    patterns = [make_pattern(1), make_pattern(2, fallback=parking), make_pattern(3), make_pattern(4)]
+    pack = LanguagePack(META, [make_word(0), make_word(3, lesson=3)], grammar=patterns)
+    learn(memory, ItemKey("word", "w0", "read"))
+    master(memory, "g1", NOW)
+    fail(memory, "g2", NOW)
+    fail(memory, "g3", NOW)
+    expected = {"g1": "mastered", "g2": "parked", "g3": "practising", "g4": "open"}
+    assert pattern_status(memory, pack, NOW) == expected
+    learn(memory, ItemKey("word", "w3", "read"))
+    assert pattern_status(memory, pack, NOW)["g2"] == "practising"
+
+
+def test_words_without_a_recording_are_not_asked_by_ear(memory):
+    sound = Audio(file="a.mp3", source="test", licence="CC0")
+    pack = LanguagePack(META, [make_word(0), make_word(1, audio=sound)])
+    asked = {(s.exercise.item_id, s.exercise.skill) for s in compose(memory, pack) if s.exercise}
+    assert asked == {("w0", "read"), ("w1", "read"), ("w1", "hear")}
+
+
+def test_wrong_choices_are_words_of_the_same_kind():
+    nouns = [make_word(n).model_copy(update={"pos": "noun", "article": "en"}) for n in range(4)]
+    pack = LanguagePack(META, [*nouns, *(make_word(n) for n in range(4, 20))])
+    for seed in range(10):
+        choices = word_exercise(pack, nouns[0], "hear", random.Random(seed)).choices
+        assert set(choices) == {"wort0", "wort1", "wort2", "wort3"}
+
+
+def test_two_tiles_are_never_shown_in_the_right_order():
+    for answer in ("ett två", "två ett"):
+        assert " ".join(order_exercise(answer).choices) != answer

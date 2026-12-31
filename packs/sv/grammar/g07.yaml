@@ -3,7 +3,7 @@ lesson: 4
 title: Morgen komme ich
 rule: >-
   Beginnt der Satz mit einer Zeitangabe, kommt danach sofort das Verb und erst dann die Person:
-  I morgon kommer jag. Das Verb bleibt also immer an zweiter Stelle, wie im Deutschen.
+  I morgon kommer jag. Das Verb bleibt also an zweiter Stelle, wie im Deutschen.
 contrast: "Morgen komme ich. I morgon kommer jag."
 examples:
   - {text: I dag arbetar vi hemma., translation: Heute arbeiten wir zu Hause.}

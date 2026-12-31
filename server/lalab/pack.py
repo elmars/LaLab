@@ -1,0 +1,258 @@
+"""Loads a language pack and checks its content.
+
+python -m lalab.pack packs/sv
+"""
+
+import argparse
+import sys
+from collections import Counter
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+from typing import Any, Literal, NamedTuple
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+
+from .text import normalise, tokens
+
+MIN_SENTENCES_PER_WORD = 2
+MIN_EXERCISES = 12
+MIN_HOLDOUTS = 2
+MAX_RULE_WORDS = 60
+
+
+class PackError(NamedTuple):
+    file: str
+    id: str
+    code: str
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Audio(_Model):
+    file: str
+    source: str
+    licence: str
+    synthetic: bool = False
+
+
+class Word(_Model):
+    id: str
+    lesson: int = Field(ge=1)
+    text: str
+    pos: Literal["noun", "verb", "adjective", "other"]
+    article: str | None = None
+    meanings: tuple[str, ...] = Field(min_length=1)
+    accept: tuple[str, ...] = ()
+    forms: tuple[str, ...] = ()
+    phones: tuple[str, ...] = ()
+    audio: Audio | None = None
+
+
+class _UsesWords(_Model):
+    _uses: frozenset[str] = PrivateAttr(default=frozenset())
+    _unknown: tuple[str, ...] = PrivateAttr(default=())
+
+    @property
+    def uses(self) -> frozenset[str]:
+        """Ids of the words that occur in the text."""
+        return self._uses
+
+
+class Sentence(_UsesWords):
+    id: str
+    lesson: int = Field(ge=1)
+    text: str
+    translation: str
+    source: Literal["native", "author", "ai"]
+    checked_by: str | None = None
+    audio: Audio | None = None
+
+
+class Example(_Model):
+    text: str
+    translation: str
+
+
+class KnownError(_Model):
+    answer: str
+    tag: str
+
+
+class GrammarExercise(_UsesWords):
+    id: str
+    type: Literal["choice", "gap", "order", "transform", "translate"]
+    prompt: str
+    accept: tuple[str, ...] = Field(min_length=1)
+    # The whole sentence, where the answer is only a part of it.
+    sentence: str | None = None
+    choices: tuple[str, ...] = ()
+    errors: tuple[KnownError, ...] = ()
+    holdout: bool = False
+
+
+class Fallback(_Model):
+    """Move on if a pattern does not stick, and come back to it after a later lesson."""
+
+    below: float = Field(gt=0, lt=1)
+    after_lesson: int = Field(ge=1)
+
+
+class GrammarPattern(_Model):
+    id: str
+    lesson: int = Field(ge=1)
+    title: str
+    rule: str
+    contrast: str | None = None
+    examples: tuple[Example, ...] = Field(min_length=1)
+    tags: dict[str, str] = {}
+    fallback: Fallback | None = None
+    exercises: tuple[GrammarExercise, ...]
+
+
+class PackMeta(_Model):
+    id: str = Field(pattern=r"^[a-z]{2,3}$")
+    name: str
+    locale: str
+    base_language: str
+    distinct_letters: str = ""
+    names: tuple[str, ...] = ()
+
+
+class LanguagePack:
+    def __init__(
+        self,
+        meta: PackMeta,
+        words: Iterable[Word],
+        sentences: Iterable[Sentence] = (),
+        grammar: Iterable[GrammarPattern] = (),
+        path: Path | None = None,
+    ) -> None:
+        self.meta = meta
+        self.path = path
+        self._all_words, self._all_sentences = list(words), list(sentences)
+        self._all_grammar = list(grammar)
+        # Teaching order: by lesson, and within a lesson as written in the file.
+        self.words = {w.id: w for w in sorted(self._all_words, key=lambda w: w.lesson)}
+        self.sentences = {s.id: s for s in self._all_sentences}
+        self.grammar = {g.id: g for g in sorted(self._all_grammar, key=lambda g: g.lesson)}
+        self._forms = self._collect_forms()
+        for sentence in self._all_sentences:
+            self._link(sentence, sentence.text)
+        for pattern in self._all_grammar:
+            for exercise in pattern.exercises:
+                self._link(exercise, exercise.sentence or exercise.accept[0])
+
+    def _collect_forms(self) -> dict[str, set[str]]:
+        forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}
+        for word in self._all_words:
+            for form in (word.id, word.text, *word.accept, *word.forms, word.article or ""):
+                for token in tokens(form):
+                    forms.setdefault(token, set())
+                    if token != normalise(word.article or ""):
+                        forms[token].add(word.id)
+        return forms
+
+    def _link(self, item: _UsesWords, text: str) -> None:
+        used, unknown = set(), []
+        for token in tokens(text):
+            if token not in self._forms:
+                unknown.append(token)
+                continue
+            candidates = self._forms[token]
+            if candidates:
+                # The same form can belong to several words. The one taught first counts.
+                used.add(min(candidates, key=lambda i: (self.words[i].lesson, i)))
+        item._uses, item._unknown = frozenset(used), tuple(unknown)
+
+
+def _read(path: Path) -> Any:
+    with path.open(encoding="utf-8") as handle:
+        return yaml.safe_load(handle)
+
+
+def load_pack(path: Path) -> LanguagePack:
+    return LanguagePack(
+        PackMeta.model_validate(_read(path / "pack.yaml")),
+        [Word.model_validate(w) for w in _read(path / "words.yaml") or []],
+        [Sentence.model_validate(s) for s in _read(path / "sentences.yaml") or []],
+        [GrammarPattern.model_validate(_read(f)) for f in sorted((path / "grammar").glob("*.yaml"))],
+        path,
+    )
+
+
+def validate_pack(pack: LanguagePack) -> list[PackError]:
+    errors = [*_check_words(pack), *_check_sentences(pack)]
+    for pattern in pack._all_grammar:
+        errors.extend(PackError(f"grammar/{pattern.id}.yaml", *e) for e in _check_grammar(pack, pattern))
+    return errors
+
+
+def _duplicates(ids: Iterable[str]) -> Iterator[str]:
+    yield from (key for key, count in Counter(ids).items() if count > 1)
+
+
+def _vocabulary(pack: LanguagePack, item: _UsesWords, lesson: int) -> Iterator[str]:
+    yield from (f"unknown_word: {token}" for token in item._unknown)
+    late = sorted(i for i in item.uses if pack.words[i].lesson > lesson)
+    yield from (f"word_not_taught_yet: {word_id}" for word_id in late)
+
+
+def _check_words(pack: LanguagePack) -> Iterator[PackError]:
+    file = "words.yaml"
+    yield from (PackError(file, i, "duplicate_id") for i in _duplicates(w.id for w in pack._all_words))
+    seen = Counter(word_id for s in pack.sentences.values() for word_id in s.uses)
+    for word in pack.words.values():
+        if word.pos == "noun" and not word.article:
+            yield PackError(file, word.id, "noun_without_article")
+        if seen[word.id] < MIN_SENTENCES_PER_WORD:
+            yield PackError(file, word.id, "too_few_sentences")
+
+
+def _check_sentences(pack: LanguagePack) -> Iterator[PackError]:
+    file = "sentences.yaml"
+    yield from (PackError(file, i, "duplicate_id") for i in _duplicates(s.id for s in pack._all_sentences))
+    for sentence in pack.sentences.values():
+        if sentence.source == "ai" and not sentence.checked_by:
+            yield PackError(file, sentence.id, "ai_text_not_checked")
+        for code in _vocabulary(pack, sentence, sentence.lesson):
+            yield PackError(file, sentence.id, code)
+
+
+def _check_grammar(pack: LanguagePack, pattern: GrammarPattern) -> Iterator[tuple[str, str]]:
+    yield from ((i, "duplicate_id") for i in _duplicates(e.id for e in pattern.exercises))
+    holdouts = sum(e.holdout for e in pattern.exercises)
+    if len(pattern.exercises) - holdouts < MIN_EXERCISES:
+        yield pattern.id, "too_few_exercises"
+    if holdouts < MIN_HOLDOUTS:
+        yield pattern.id, "too_few_holdouts"
+    if len(pattern.rule.split()) > MAX_RULE_WORDS:
+        yield pattern.id, "rule_too_long"
+    for exercise in pattern.exercises:
+        accepted = {normalise(a) for a in exercise.accept}
+        for code in _vocabulary(pack, exercise, pattern.lesson):
+            yield exercise.id, code
+        for error in exercise.errors:
+            if error.tag not in pattern.tags:
+                yield exercise.id, f"unknown_tag: {error.tag}"
+            if normalise(error.answer) in accepted:
+                yield exercise.id, "error_equals_answer"
+        if exercise.type == "choice" and not accepted <= {normalise(c) for c in exercise.choices}:
+            yield exercise.id, "answer_not_in_choices"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check a language pack")
+    parser.add_argument("path", type=Path)
+    pack = load_pack(parser.parse_args(argv).path)
+    errors = validate_pack(pack)
+    for error in errors:
+        print(f"{error.file}: {error.id}: {error.code}", file=sys.stderr)
+    print(f"{len(pack.words)} words, {len(pack.sentences)} sentences, {len(pack.grammar)} patterns")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -26,6 +26,9 @@ def evaluate(
         wav = to_wav16k(raw)
     except AudioError:
         return "no_speech"
+    except OSError:
+        log.exception("recordings cannot be converted")
+        return "unavailable"
     length = seconds(wav)
     if length < MIN_SECONDS or is_silent(wav):
         return "no_speech"

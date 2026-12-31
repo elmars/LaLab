@@ -349,6 +349,11 @@ def test_a_failing_service_is_not_a_mistake_of_the_learner(conn):
     assert run(conn, Scripted(SpeechUnavailable("down"))) == "unavailable"
 
 
+def test_a_server_without_ffmpeg_does_not_blame_the_learner(conn, monkeypatch):
+    monkeypatch.setenv("PATH", "/nowhere")
+    assert run(conn, Scripted(spoken([95, 20, 95]))) == "unavailable"
+
+
 def test_works_without_any_service(conn):
     assert run(conn, None) == "unavailable"
 

@@ -33,7 +33,7 @@ def to_wav16k(raw: bytes) -> bytes:
         ]  # fmt: skip
         try:
             done = subprocess.run(command, capture_output=True, timeout=10, check=True)  # noqa: S603
-        except (subprocess.SubprocessError, OSError) as error:
+        except subprocess.SubprocessError as error:
             raise AudioError("cannot be read") from error
     if not done.stdout:
         raise AudioError("no sound track")

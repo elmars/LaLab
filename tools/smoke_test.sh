@@ -34,5 +34,13 @@ check "first session has new words" '"type":"intro"' "${signed_in[@]}" \
     --header 'content-type: application/json' --data '{}' "$base/api/session"
 [[ $(docker exec lalab-smoke id -u) == 10001 ]] || { echo "FAILED: runs as root"; exit 1; }
 echo "ok: runs without root rights"
-docker exec lalab-smoke ffmpeg -version >/dev/null
-echo "ok: ffmpeg is there"
+docker exec --interactive lalab-smoke /app/server/.venv/bin/python - <<'PYTHON'
+import subprocess
+from lalab.speech.audio import is_silent, seconds, to_wav16k
+
+tone = ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=1"]
+as_safari = [*tone, "-c:a", "aac", "-movflags", "frag_keyframe+empty_moov", "-f", "mp4", "pipe:1"]
+wav = to_wav16k(subprocess.run(as_safari, capture_output=True, check=True).stdout)
+assert 0.9 < seconds(wav) < 1.1 and not is_silent(wav)
+print("ok: recordings are converted")
+PYTHON

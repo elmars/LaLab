@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { explain, mark } from '../lib/feedback'
+  import { explain, mark, unbroken } from '../lib/feedback'
   import { texts } from '../lib/texts'
   import type { Reply } from '../lib/types'
 
@@ -47,7 +47,7 @@
   {#if reply.rule}
     <div>
       <p class="label">{texts.rule}</p>
-      <p>{reply.rule}</p>
+      <p class="rule">{unbroken(reply.rule)}</p>
     </div>
   {/if}
   {#if comesBack}<p class="label">{texts.comesBack}</p>{/if}
@@ -68,6 +68,9 @@
   }
   .calm .verdict {
     color: var(--moss);
+  }
+  .rule {
+    white-space: pre-line;
   }
   .label {
     color: var(--faded);

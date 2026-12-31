@@ -17,12 +17,16 @@ export function mark(answer: string, index: number | null) {
   }
 }
 
+/** Keeps "en-Wörter" and "-er" on one line, with an invisible joiner after each hyphen. */
+export const unbroken = (text: string) => text.replaceAll('-', '-\u2060')
+
 export function explain(reply: Reply, answer: string): string | null {
   if (reply.result === 'correct') return null
   if (reply.result === 'typo') return texts.typo
-  if (reply.message) return reply.message
+  if (reply.message) return unbroken(reply.message)
   if (reply.tag === 'article_missing') return texts.articleMissing
   if (reply.tag === 'article_wrong') return texts.articleWrong
+  if (reply.tag === 'other_form') return texts.otherForm
   if (reply.final) return null
   const place = mark(answer, reply.hint_index)
   if (!place || !answer.trim()) return texts.notYet

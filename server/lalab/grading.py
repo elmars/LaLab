@@ -44,6 +44,15 @@ def _first_difference(given: str, accepted: str) -> int:
 
 
 def _is_typo(given: str, accepted: str, distinct_letters: str) -> bool:
+    left, right = given.split(), accepted.split()
+    if len(left) != len(right):
+        return False
+    different = [(a, b) for a, b in zip(left, right, strict=True) if a != b]
+    # Two slips are no slip, and in a short word one letter is a lot.
+    return len(different) == 1 and _is_slip(*different[0], distinct_letters)
+
+
+def _is_slip(given: str, accepted: str, distinct_letters: str) -> bool:
     if len(accepted) < MIN_TYPO_LENGTH or abs(len(given) - len(accepted)) > 1:
         return False
     for letter in distinct_letters:

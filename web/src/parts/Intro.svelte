@@ -19,6 +19,7 @@
   <div class="example">
     <p class="writing" lang={locale}>{word.example.text}</p>
     <p class="translation">{word.example.translation}</p>
+    {#if word.example.ai}<p class="origin">{texts.writtenByAi}</p>{/if}
   </div>
 {/if}
 
@@ -50,5 +51,10 @@
   }
   .example {
     font-size: 1.1875rem;
+  }
+  .origin {
+    margin-top: 0.5rem;
+    color: var(--faded);
+    font-size: 0.875rem;
   }
 </style>

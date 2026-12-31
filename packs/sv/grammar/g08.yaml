@@ -1,0 +1,34 @@
+id: g08
+lesson: 4
+title: Nicht heißt inte
+rule: >-
+  inte heißt „nicht“ und steht direkt nach dem Verb, also vor dem Objekt: Jag köper inte huset.
+  Steht die Person hinter dem Verb, kommt inte danach: I morgon kommer jag inte. Auch „kein“
+  drückst du meist einfach mit inte aus.
+contrast: "Deutsch: Ich kaufe das Haus nicht. Schwedisch wörtlich: Ich kaufe nicht das Haus."
+examples:
+  - {text: Jag köper inte huset., translation: Ich kaufe das Haus nicht.}
+  - {text: I morgon kommer jag inte., translation: Morgen komme ich nicht.}
+  - {text: Vi dricker inte kaffe., translation: Wir trinken keinen Kaffee.}
+tags:
+  too_late: inte steht direkt nach dem Verb, nicht am Satzende.
+  missing: Hier fehlt die Verneinung mit inte.
+  verb_third: Direkt nach der Zeitangabe kommt das Verb, erst dann die Person.
+  stressed: "So betonst du die Person: Nicht ich komme, sondern jemand anders. Neutral steht inte danach."
+exercises:
+  - {id: g08-01, type: choice, prompt: Wir haben den Schlüssel nicht., sentence: Vi har inte nyckeln., accept: [Vi har inte nyckeln.], choices: [Vi har inte nyckeln., Vi har nyckeln inte.]}
+  - {id: g08-02, type: order, prompt: Ich kaufe das Haus nicht., accept: [Jag köper inte huset.], errors: [{answer: Jag köper huset inte, tag: too_late}]}
+  - {id: g08-03, type: transform, prompt: Jag bor här. (Verneine den Satz), accept: [Jag bor inte här.], errors: [{answer: Jag bor här inte, tag: too_late}, {answer: Jag bor här, tag: missing}]}
+  - {id: g08-04, type: translate, prompt: Wir sind nicht zu Hause., accept: [Vi är inte hemma.], errors: [{answer: Vi är hemma inte, tag: too_late}]}
+  - {id: g08-05, type: transform, prompt: Vi köper bordet. (Verneine den Satz), accept: [Vi köper inte bordet.], errors: [{answer: Vi köper bordet inte, tag: too_late}, {answer: Vi köper bordet, tag: missing}]}
+  - {id: g08-06, type: order, prompt: Erik hat den Hammer nicht., accept: [Erik har inte hammaren.], errors: [{answer: Erik har hammaren inte, tag: too_late}]}
+  - {id: g08-07, type: translate, prompt: Ich arbeite heute nicht., accept: [Jag arbetar inte i dag., Jag arbetar inte idag., I dag arbetar jag inte., Idag arbetar jag inte.], errors: [{answer: Jag arbetar i dag inte, tag: too_late}]}
+  - {id: g08-08, type: translate, prompt: Morgen komme ich nicht., accept: [I morgon kommer jag inte., Imorgon kommer jag inte., Jag kommer inte i morgon.], errors: [{answer: I morgon jag kommer inte, tag: verb_third}, {answer: I morgon kommer inte jag, tag: stressed}]}
+  - {id: g08-09, type: transform, prompt: Fredag passar. (Verneine den Satz), accept: [Fredag passar inte.], errors: [{answer: Fredag passar, tag: missing}]}
+  - {id: g08-10, type: order, prompt: Der Handwerker kommt nicht am Mittwoch., accept: [Hantverkaren kommer inte på onsdag., På onsdag kommer hantverkaren inte., På onsdag kommer inte hantverkaren.], errors: [{answer: Hantverkaren kommer på onsdag inte, tag: too_late}]}
+  - {id: g08-11, type: translate, prompt: Ich trinke keinen Kaffee., accept: [Jag dricker inte kaffe., Jag dricker inget kaffe.], errors: [{answer: Jag dricker kaffe inte, tag: too_late}]}
+  - {id: g08-12, type: transform, prompt: Lisa äter ost. (Verneine den Satz), accept: [Lisa äter inte ost., Lisa äter ingen ost.], errors: [{answer: Lisa äter ost inte, tag: too_late}, {answer: Lisa äter ost, tag: missing}]}
+  - {id: g08-13, type: translate, prompt: "Wohnst du nicht hier?", accept: ["Bor du inte här?", "Bor inte du här?"], errors: [{answer: Bor du här inte, tag: too_late}]}
+  - {id: g08-14, type: order, prompt: Jetzt haben wir keine Zeit., accept: [Nu har vi inte tid., Vi har inte tid nu.], errors: [{answer: Nu har vi tid inte, tag: too_late}, {answer: Nu vi har inte tid, tag: verb_third}]}
+  - {id: g08-15, type: translate, prompt: Ich finde den Schlüssel nicht., accept: [Jag hittar inte nyckeln.], errors: [{answer: Jag hittar nyckeln inte, tag: too_late}], holdout: true}
+  - {id: g08-16, type: transform, prompt: Vi säljer huset. (Verneine den Satz), accept: [Vi säljer inte huset.], errors: [{answer: Vi säljer huset inte, tag: too_late}, {answer: Vi säljer huset, tag: missing}], holdout: true}

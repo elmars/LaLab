@@ -51,6 +51,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check . ../tools
       - run: uv run ruff format --check . ../tools
+      - run: uv run python -m lalab.pack ../packs/sv
       - run: uv run pytest
       - run: uv run pip-audit --skip-editable
 

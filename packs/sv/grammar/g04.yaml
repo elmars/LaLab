@@ -1,0 +1,34 @@
+id: g04
+lesson: 2
+title: Der, die, das hängt hinten
+rule: |-
+  „Der, die, das“ hängt als Endung hinten am Nomen:
+  en-Wörter: -en (en ost, osten)
+  ett-Wörter: -et (ett bröd, brödet)
+  Endet das Nomen schon auf einen Vokal, reicht -n oder -t (påsen, äpplet).
+contrast: "Deutsch: ein Haus, das Haus. Schwedisch: ett hus, huset."
+examples:
+  - {text: Osten är dyr., translation: Der Käse ist teuer.}
+  - {text: Vi köper huset., translation: Wir kaufen das Haus.}
+  - {text: Kvittot är i påsen., translation: Die Quittung ist in der Tüte.}
+tags:
+  article_in_front: „Der, die, das“ steht nicht davor, sondern hängt als Endung am Nomen.
+  wrong_ending: en-Wörter enden auf -en oder -n, ett-Wörter auf -et oder -t.
+  no_ending: Hier fehlt die Endung für „der, die, das“.
+exercises:
+  - {id: g04-01, type: choice, prompt: das Haus, sentence: huset, accept: [huset], choices: [huset, det hus, husen]}
+  - {id: g04-02, type: gap, prompt: "ett bröd, ___ (das Brot)", sentence: brödet, accept: [brödet], errors: [{answer: det bröd, tag: article_in_front}, {answer: bröden, tag: wrong_ending}, {answer: bröd, tag: no_ending}]}
+  - {id: g04-03, type: gap, prompt: "en kniv, ___ (das Messer)", sentence: kniven, accept: [kniven], errors: [{answer: den kniv, tag: article_in_front}, {answer: det kniv, tag: article_in_front}, {answer: knivet, tag: wrong_ending}, {answer: kniv, tag: no_ending}]}
+  - {id: g04-04, type: translate, prompt: Der Käse ist teuer., accept: [Osten är dyr.], errors: [{answer: Den ost är dyr, tag: article_in_front}, {answer: Ostet är dyr, tag: wrong_ending}, {answer: Ost är dyr, tag: no_ending}]}
+  - {id: g04-05, type: gap, prompt: "en påse, ___ (die Tüte)", sentence: påsen, accept: [påsen], errors: [{answer: den påse, tag: article_in_front}, {answer: påset, tag: wrong_ending}, {answer: påse, tag: no_ending}]}
+  - {id: g04-06, type: translate, prompt: Ich nehme das Messer., accept: [Jag tar kniven.], errors: [{answer: Jag tar den kniv, tag: article_in_front}, {answer: Jag tar det kniv, tag: article_in_front}, {answer: Jag tar knivet, tag: wrong_ending}]}
+  - {id: g04-07, type: gap, prompt: "ett äpple, ___ (der Apfel)", sentence: äpplet, accept: [äpplet], errors: [{answer: det äpple, tag: article_in_front}, {answer: äpplen, tag: wrong_ending}, {answer: äpple, tag: no_ending}]}
+  - {id: g04-08, type: gap, prompt: ___ är här. (das Geschäft), sentence: Affären är här., accept: [affären], errors: [{answer: den affär, tag: article_in_front}, {answer: det affär, tag: article_in_front}, {answer: affäret, tag: wrong_ending}, {answer: affär, tag: no_ending}]}
+  - {id: g04-09, type: translate, prompt: "Brauchst du die Quittung?", accept: ["Behöver du kvittot?"], errors: [{answer: Behöver du det kvitto, tag: article_in_front}, {answer: Behöver du kvitton, tag: wrong_ending}]}
+  - {id: g04-10, type: order, prompt: Das Buch ist gut., accept: [Boken är bra.]}
+  - {id: g04-11, type: translate, prompt: Wir kaufen das Haus., accept: [Vi köper huset.], errors: [{answer: Vi köper det hus, tag: article_in_front}, {answer: Vi köper husen, tag: wrong_ending}, {answer: Vi köper hus, tag: no_ending}]}
+  - {id: g04-12, type: gap, prompt: Jag dricker ___. (die Milch), sentence: Jag dricker mjölken., accept: [mjölken], errors: [{answer: den mjölk, tag: article_in_front}, {answer: mjölket, tag: wrong_ending}, {answer: mjölk, tag: no_ending}]}
+  - {id: g04-13, type: translate, prompt: Der Nachbar ist nett., accept: [Grannen är trevlig.], errors: [{answer: Den granne är trevlig, tag: article_in_front}, {answer: Grannet är trevlig, tag: wrong_ending}]}
+  - {id: g04-14, type: gap, prompt: ___ är i påsen. (das Brot), sentence: Brödet är i påsen., accept: [brödet], errors: [{answer: det bröd, tag: article_in_front}, {answer: bröden, tag: wrong_ending}, {answer: bröd, tag: no_ending}]}
+  - {id: g04-15, type: translate, prompt: Ich trinke den Kaffee., accept: [Jag dricker kaffet.], errors: [{answer: Jag dricker det kaffe, tag: article_in_front}, {answer: Jag dricker kaffen, tag: wrong_ending}, {answer: Jag dricker kaffe, tag: no_ending}], holdout: true}
+  - {id: g04-16, type: gap, prompt: "Äter du ___? (den Apfel)", sentence: "Äter du äpplet?", accept: [äpplet], errors: [{answer: det äpple, tag: article_in_front}, {answer: äpplen, tag: wrong_ending}, {answer: äpple, tag: no_ending}], holdout: true}

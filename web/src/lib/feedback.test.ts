@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { explain, mark } from './feedback'
+import { explain, mark, unbroken } from './feedback'
 import type { Reply } from './types'
 
 const reply = (extra: Partial<Reply>): Reply => ({
@@ -31,6 +31,12 @@ describe('marking the place', () => {
   })
 })
 
+describe('endings in explanations', () => {
+  test('a hyphen never ends up alone at the end of a line', () => {
+    expect(unbroken('en-Wörter: -or oder -er')).toBe('en-\u2060Wörter: -\u2060or oder -\u2060er')
+  })
+})
+
 describe('explanation', () => {
   test('uses the message of the pack first', () => {
     expect(explain(reply({ result: 'known_error', message: 'Vor dem Objekt.' }), 'a b')).toBe('Vor dem Objekt.')
@@ -39,6 +45,10 @@ describe('explanation', () => {
   test('explains articles', () => {
     expect(explain(reply({ result: 'known_error', tag: 'article_missing' }), 'hus')).toContain('Artikel')
     expect(explain(reply({ result: 'known_error', tag: 'article_wrong' }), 'en hus')).toContain('Artikel')
+  })
+
+  test('tells another form of the word from a wrong word', () => {
+    expect(explain(reply({ result: 'known_error', tag: 'other_form' }), 'en lampan')).toContain('Form')
   })
 
   test('says that words are missing at the end', () => {

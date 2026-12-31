@@ -1,0 +1,7 @@
+id: sv
+name: Schwedisch
+locale: sv-SE
+base_language: de
+distinct_letters: åäö
+base_articles: [der, die, das, den, dem, ein, eine, einen, einem, einer]
+names: [Anna, Erik, Johan, Lisa]

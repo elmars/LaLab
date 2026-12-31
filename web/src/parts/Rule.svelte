@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { unbroken } from '../lib/feedback'
   import { texts } from '../lib/texts'
   import type { RuleCard } from '../lib/types'
 
@@ -9,7 +10,7 @@
   <p class="quiet-text">{texts.newRule}</p>
   <h1><span>{rule.title}</span></h1>
 </div>
-<p class="rule">{rule.rule}</p>
+<p class="rule">{unbroken(rule.rule)}</p>
 <ul>
   {#each rule.examples as example (example.text)}
     <li>
@@ -18,7 +19,7 @@
     </li>
   {/each}
 </ul>
-{#if rule.contrast}<p>{rule.contrast}</p>{/if}
+{#if rule.contrast}<p>{unbroken(rule.contrast)}</p>{/if}
 
 <style>
   .head {
@@ -38,6 +39,7 @@
   .rule {
     font-size: 1.25rem;
     line-height: 1.45;
+    white-space: pre-line;
   }
   .quiet-text {
     color: var(--faded);

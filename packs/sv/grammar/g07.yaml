@@ -1,0 +1,32 @@
+id: g07
+lesson: 4
+title: Morgen komme ich
+rule: >-
+  Beginnt der Satz mit einer Zeitangabe, kommt danach sofort das Verb und erst dann die Person:
+  I morgon kommer jag. Das Verb bleibt also immer an zweiter Stelle, wie im Deutschen.
+contrast: "Morgen komme ich. I morgon kommer jag."
+examples:
+  - {text: I dag arbetar vi hemma., translation: Heute arbeiten wir zu Hause.}
+  - {text: Nu börjar vi., translation: Jetzt fangen wir an.}
+  - {text: På fredag har jag en tid., translation: Am Freitag habe ich einen Termin.}
+tags:
+  verb_third: Direkt nach der Zeitangabe kommt das Verb, erst dann die Person.
+  time_last: Der Satz stimmt, aber hier soll die Zeitangabe am Anfang stehen.
+fallback: {below: 0.6, after_lesson: 7}
+exercises:
+  - {id: g07-01, type: choice, prompt: Heute arbeite ich zu Hause., sentence: I dag arbetar jag hemma., accept: [I dag arbetar jag hemma.], choices: [I dag jag arbetar hemma., I dag arbetar jag hemma.]}
+  - {id: g07-02, type: order, prompt: Morgen komme ich., accept: [I morgon kommer jag.], errors: [{answer: I morgon jag kommer, tag: verb_third}, {answer: Jag kommer i morgon, tag: time_last}]}
+  - {id: g07-03, type: transform, prompt: Jag börjar nu. (Beginne mit „nu“), accept: [Nu börjar jag.], errors: [{answer: Nu jag börjar, tag: verb_third}, {answer: Jag börjar nu, tag: time_last}]}
+  - {id: g07-04, type: translate, prompt: Heute arbeiten wir., accept: [I dag arbetar vi., Idag arbetar vi.], errors: [{answer: I dag vi arbetar, tag: verb_third}, {answer: Vi arbetar i dag, tag: time_last}]}
+  - {id: g07-05, type: transform, prompt: Hantverkaren kommer nu. (Beginne mit „nu“), accept: [Nu kommer hantverkaren.], errors: [{answer: Nu hantverkaren kommer, tag: verb_third}, {answer: Hantverkaren kommer nu, tag: time_last}]}
+  - {id: g07-06, type: gap, prompt: I morgon ___ vi huset. (kaufen), sentence: I morgon köper vi huset., accept: [köper]}
+  - {id: g07-07, type: translate, prompt: Am Montag kommt der Handwerker., accept: [På måndag kommer hantverkaren.], errors: [{answer: På måndag hantverkaren kommer, tag: verb_third}, {answer: Hantverkaren kommer på måndag, tag: time_last}]}
+  - {id: g07-08, type: order, prompt: Bald verkaufen wir das Haus., accept: [Snart säljer vi huset.], errors: [{answer: Snart vi säljer huset, tag: verb_third}, {answer: Vi säljer huset snart, tag: time_last}, {answer: Vi säljer snart huset, tag: time_last}]}
+  - {id: g07-09, type: transform, prompt: Vi köper ett bord på onsdag. (Beginne mit „på onsdag“), accept: [På onsdag köper vi ett bord.], errors: [{answer: På onsdag vi köper ett bord, tag: verb_third}, {answer: Vi köper ett bord på onsdag, tag: time_last}]}
+  - {id: g07-10, type: order, prompt: Um sieben Uhr fange ich an., accept: [Klockan sju börjar jag.], errors: [{answer: Klockan sju jag börjar, tag: verb_third}, {answer: Jag börjar klockan sju, tag: time_last}]}
+  - {id: g07-11, type: translate, prompt: Jetzt rufe ich an., accept: [Nu ringer jag.], errors: [{answer: Nu jag ringer, tag: verb_third}, {answer: Jag ringer nu, tag: time_last}]}
+  - {id: g07-12, type: transform, prompt: Jag har en tid på fredag. (Beginne mit „på fredag“), accept: [På fredag har jag en tid.], errors: [{answer: På fredag jag har en tid, tag: verb_third}, {answer: Jag har en tid på fredag, tag: time_last}]}
+  - {id: g07-13, type: translate, prompt: Am Mittwoch arbeitet Erik zu Hause., accept: [På onsdag arbetar Erik hemma.], errors: [{answer: På onsdag Erik arbetar hemma, tag: verb_third}, {answer: Erik arbetar hemma på onsdag, tag: time_last}]}
+  - {id: g07-14, type: order, prompt: Oft warten wir eine Stunde., accept: [Ofta väntar vi en timme.], errors: [{answer: Ofta vi väntar en timme, tag: verb_third}, {answer: Vi väntar ofta en timme, tag: time_last}]}
+  - {id: g07-15, type: translate, prompt: Morgen kaufe ich einen Tisch., accept: [I morgon köper jag ett bord., Imorgon köper jag ett bord.], errors: [{answer: I morgon jag köper ett bord, tag: verb_third}, {answer: Jag köper ett bord i morgon, tag: time_last}], holdout: true}
+  - {id: g07-16, type: transform, prompt: Vi börjar på måndag. (Beginne mit „på måndag“), accept: [På måndag börjar vi.], errors: [{answer: På måndag vi börjar, tag: verb_third}, {answer: Vi börjar på måndag, tag: time_last}], holdout: true}

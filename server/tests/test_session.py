@@ -88,6 +88,14 @@ def test_never_more_than_five_new_words_a_day(memory):
     assert sum(s.type == "intro" for s in compose(memory, pack, NOW + timedelta(days=1))) == 5
 
 
+def test_a_new_skill_of_an_old_word_is_not_a_new_word(memory):
+    pack = LanguagePack(META, [make_word(n) for n in range(20)])
+    learn(memory, ItemKey("word", "w0", "read"), outcomes=("wrong",))
+    tomorrow = NOW + timedelta(days=1)
+    learn(memory, ItemKey("word", "w0", "read"), tomorrow)  # right today, so writing starts today
+    assert sum(s.type == "intro" for s in compose(memory, pack, tomorrow)) == 5
+
+
 def test_long_break_is_capped_and_brings_nothing_new(memory):
     pack = LanguagePack(META, [make_word(n) for n in range(320)])
     for n in range(300):

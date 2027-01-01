@@ -1,6 +1,6 @@
 [project]
 name = "lalab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Self-hosted language trainer with spaced retrieval, grammar and pronunciation feedback"
 requires-python = ">=3.13"
 dependencies = [

@@ -6,7 +6,7 @@ and sounds instead of tapping on answers. Built for one household, usable alone 
 The first language pack is **Swedish for German speakers**. Languages live in packs, so nothing about
 Swedish is hard-coded.
 
-> **Status:** early development. Lessons 1 to 4 work for reading, writing and grammar. Sound is still missing.
+> **Status:** early development. Lessons 1 to 4 work for reading, writing, grammar, listening and speaking.
 
 ## What makes it different
 
@@ -25,8 +25,9 @@ Swedish is hard-coded.
 - `packs/` words, sentences, grammar and sounds of each language, as plain YAML
 - `tools/` checks that keep secrets and private data out of this repository
 
-Pronunciation scoring will use an external speech service. It receives the recording and the target
-text, never a name. Everything else stays on your server.
+Listening and speaking use an external speech service, Azure Speech. It gets the recording and the expected
+text, never a name, and recordings are not stored. Everything else stays on your server. Without a key for that
+service, LaLab works all the same, but silently.
 
 ## Development
 

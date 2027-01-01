@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const port = 18090
+// A second server with a stand-in for the speech service.
+export const SPEAKING = 'http://127.0.0.1:18091'
 const chromium = process.env.E2E_CHROMIUM
 
 export default defineConfig({
@@ -15,10 +17,10 @@ export default defineConfig({
     ...devices['iPhone 15'],
     ...(chromium ? { defaultBrowserType: 'chromium', launchOptions: { executablePath: chromium } } : {}),
   },
-  webServer: {
-    command: `uv run python tests/demo.py ${port}`,
+  webServer: [`${port}`, '18091 speaking'].map((how) => ({
+    command: `uv run python tests/demo.py ${how}`,
     cwd: '../server',
-    url: `http://127.0.0.1:${port}/health`,
+    url: `http://127.0.0.1:${how.split(' ')[0]}/health`,
     gracefulShutdown: { signal: 'SIGINT', timeout: 5000 },
-  },
+  })),
 })

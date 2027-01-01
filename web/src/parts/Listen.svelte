@@ -2,20 +2,30 @@
   import { play } from '../lib/player'
   import { texts } from '../lib/texts'
 
-  let { url, auto = false, synthetic = false }: { url: string; auto?: boolean; synthetic?: boolean } =
-    $props()
+  let {
+    url,
+    auto = false,
+    synthetic = false,
+    label = texts.listen,
+  }: { url: string; auto?: boolean; synthetic?: boolean; label?: string } = $props()
+
+  let silent = $state(false)
+
+  async function listen() {
+    silent = !(await play(url))
+  }
 
   $effect(() => {
-    if (auto) void play(url)
+    if (auto) void listen()
   })
 </script>
 
 <div>
-  <button type="button" onclick={() => play(url)}>
+  <button type="button" onclick={listen}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
-    {texts.listen}
+    {label}
   </button>
-  {#if synthetic}<small>{texts.syntheticVoice}</small>{/if}
+  {#if silent}<small role="alert">{texts.noSound}</small>{:else if synthetic}<small>{texts.syntheticVoice}</small>{/if}
 </div>
 
 <style>

@@ -7,7 +7,7 @@ import argparse
 import re
 import sys
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal, NamedTuple
 
@@ -32,6 +32,24 @@ class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class Sound(NamedTuple):
+    """One sound of a word, as the letters that make it."""
+
+    letters: str
+    feature: str | None = None
+
+
+# The words of an expression, each as a row of sounds.
+Sounds = tuple[tuple[Sound, ...], ...]
+
+
+class SoundFeature(_Model):
+    """Something that people with this base language tend to get wrong, and what helps."""
+
+    title: str
+    tip: str
+
+
 class Audio(_Model):
     file: str = Field(pattern=r"^[\w\-]+\.(mp3|m4a|wav|ogg)$")
     source: str
@@ -50,8 +68,13 @@ class Word(_Model):
     accept_meanings: tuple[str, ...] = ()
     accept: tuple[str, ...] = ()
     forms: tuple[str, ...] = ()
-    phones: tuple[str, ...] = ()
+    # How it is said, where that is not how it is written: "112" is three words.
+    spoken: str | None = None
     audio: Audio | None = None
+
+    @property
+    def shown(self) -> str:
+        return f"{self.article} {self.text}" if self.article else self.text
 
 
 class _UsesWords(_Model):
@@ -124,6 +147,8 @@ class PackMeta(_Model):
     # Articles of the base language, accepted in front of the meaning of a noun.
     base_articles: tuple[str, ...] = ()
     names: tuple[str, ...] = ()
+    # Synthetic voices, the one for new words first.
+    voices: tuple[str, ...] = ()
 
 
 class LanguagePack:
@@ -134,8 +159,13 @@ class LanguagePack:
         sentences: Iterable[Sentence] = (),
         grammar: Iterable[GrammarPattern] = (),
         path: Path | None = None,
+        features: Mapping[str, SoundFeature] | None = None,
+        sounds: Mapping[str, Sequence[Sounds]] | None = None,
     ) -> None:
         self.meta = meta
+        self.features = dict(features or {})
+        # Every way to say a word. Services and dictionaries differ in whether a silent letter counts.
+        self.sounds = {word_id: tuple(ways) for word_id, ways in (sounds or {}).items()}
         self.path = path
         self._all_words, self._all_sentences = list(words), list(sentences)
         self._all_grammar = list(grammar)
@@ -163,6 +193,14 @@ class LanguagePack:
             return None
         file = self.path / "audio" / name
         return file if file.is_file() else None
+
+    def spoken_text(self, kind: str, item_id: str) -> str | None:
+        """What a voice should say, and what a learner is expected to say."""
+        if kind == "word" and (word := self.words.get(item_id)):
+            return word.spoken or word.shown
+        if kind == "sentence" and (sentence := self.sentences.get(item_id)):
+            return sentence.text
+        return None
 
     def _collect_forms(self) -> tuple[dict[str, set[str]], dict[tuple[str, ...], str]]:
         forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}
@@ -205,18 +243,36 @@ def _read(path: Path) -> Any:
         return yaml.safe_load(handle)
 
 
+def parse_sounds(ways: str | list[str]) -> tuple[Sounds, ...]:
+    """Reads "h u=long_u s". "|" separates words, a list holds several ways to say the same."""
+    return tuple(
+        tuple(
+            tuple(
+                Sound(letters, feature or None)
+                for letters, _, feature in (group.partition("=") for group in word.split())
+            )
+            for word in way.split("|")
+        )
+        for way in ([ways] if isinstance(ways, str) else ways)
+    )
+
+
 def load_pack(path: Path) -> LanguagePack:
+    file = path / "sounds.yaml"
+    speech = _read(file) if file.is_file() else {"features": {}, "words": {}}
     return LanguagePack(
         PackMeta.model_validate(_read(path / "pack.yaml")),
         [Word.model_validate(w) for w in _read(path / "words.yaml") or []],
         [Sentence.model_validate(s) for s in _read(path / "sentences.yaml") or []],
         [GrammarPattern.model_validate(_read(f)) for f in sorted((path / "grammar").glob("*.yaml"))],
         path,
+        {name: SoundFeature.model_validate(f) for name, f in speech["features"].items()},
+        {word_id: parse_sounds(ways) for word_id, ways in speech["words"].items()},
     )
 
 
 def validate_pack(pack: LanguagePack) -> list[PackError]:
-    errors = [*_check_words(pack), *_check_sentences(pack)]
+    errors = [*_check_words(pack), *_check_sentences(pack), *_check_sounds(pack)]
     for pattern in pack._all_grammar:
         errors.extend(PackError(f"grammar/{pattern.id}.yaml", *e) for e in _check_grammar(pack, pattern))
     return errors
@@ -241,6 +297,22 @@ def _check_words(pack: LanguagePack) -> Iterator[PackError]:
             yield PackError(file, word.id, "noun_without_article")
         if seen[word.id] < MIN_SENTENCES_PER_WORD:
             yield PackError(file, word.id, "too_few_sentences")
+
+
+def _check_sounds(pack: LanguagePack) -> Iterator[PackError]:
+    file = "sounds.yaml"
+    if not pack.sounds:
+        return
+    yield from (PackError(file, i, "unknown_word") for i in sorted(pack.sounds.keys() - pack.words.keys()))
+    for word in pack.words.values():
+        if not word.spoken and word.id not in pack.sounds:
+            yield PackError(file, word.id, "word_without_sounds")
+        for way in pack.sounds.get(word.id, ()):
+            if " ".join("".join(s.letters for s in part) for part in way) != word.text:
+                yield PackError(file, word.id, "sounds_do_not_spell_the_word")
+            used = {s.feature for part in way for s in part if s.feature}
+            for feature in sorted(used - pack.features.keys()):
+                yield PackError(file, word.id, f"unknown_feature: {feature}")
 
 
 def _check_sentences(pack: LanguagePack) -> Iterator[PackError]:

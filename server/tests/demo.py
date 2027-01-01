@@ -1,6 +1,7 @@
 """Runs the app with a tiny made-up pack and an empty database, for tests in a real browser.
 
 uv run python tests/demo.py 18090
+uv run python tests/demo.py 18091 speaking    (with a stand-in for the speech service)
 """
 
 import io
@@ -24,6 +25,8 @@ from lalab.config import Settings
 from lalab.db import Database
 from lalab.exercises import ItemKey
 from lalab.scheduling import Memory
+from lalab.speech.base import Assessment, SpeechUnavailable, WordScore
+from lalab.speech.voices import VoiceLibrary
 
 SOUND = {"file": "ton.wav", "source": "test", "licence": "CC0", "synthetic": True}
 WORDS = [
@@ -59,10 +62,38 @@ def tone() -> bytes:
     return buffer.getvalue()
 
 
+class Ear:
+    """Finds the u in "hus" too weak every other time, never understands "inte", and fails for "stor"."""
+
+    def __init__(self) -> None:
+        self.houses = 0
+
+    def assess(self, wav: bytes, reference: str, locale: str) -> Assessment:
+        if reference == "stor":
+            raise SpeechUnavailable("down")
+        accuracy = 10 if reference == "inte" else 92
+        sounds = (95.0, 30.0, 96.0) if reference == "ett hus" and self.houses % 2 == 0 else (95.0, 91.0, 96.0)
+        self.houses += reference == "ett hus"
+        words = [w.strip(".") for w in reference.lower().split()]
+        return Assessment(
+            tuple(WordScore(w, accuracy, "None", sounds if w == "hus" else (accuracy,) * 2) for w in words)
+        )
+
+
+class Mouth:
+    def say(self, text: str, locale: str, voice: str, *, slow: bool = False) -> bytes:
+        return tone()
+
+
 def demo_pack(root: Path) -> Path:
     path = write_pack(root / "pack", {
         "meta": {"id": "sv", "name": "Schwedisch", "locale": "sv-SE", "base_language": "de",
-                 "distinct_letters": "åäö"},
+                 "distinct_letters": "åäö", "voices": ["one", "two"]},
+        "sounds": {
+            "features": {"long_u": {"title": "Das schwedische u", "tip": "Schieb die Lippen eng nach vorn."}},
+            "words": {"jag": "j a g", "köpa": "k ö p a", "hus": "h u=long_u s", "inte": "i n t e",
+                      "stor": "s t o r"},
+        },
         "words": [
             {"id": i, "lesson": 1, "text": i, "pos": pos, "article": article, "meanings": [meaning],
              "forms": forms, "audio": SOUND}
@@ -99,7 +130,7 @@ def knows_all_words(db: Database, clock: Clock, name: str) -> None:
                 memory.record_answer(item, "correct", uuid.uuid4(), yesterday, f"word:{word}:{skill}")
 
 
-def main(port: int) -> None:
+def main(port: int, *, speaking: bool = False) -> None:
     schema = f"demo_{uuid.uuid4().hex}"
     with (
         tempfile.TemporaryDirectory() as folder,
@@ -118,10 +149,14 @@ def main(port: int) -> None:
             with Database(url) as db:
                 db.migrate()
                 knows_all_words(db, Clock(settings.timezone, settings.day_start_hour), "ben")
-            uvicorn.run(create_app(settings), host="127.0.0.1", port=port, log_level="warning")
+            app = create_app(settings)
+            if speaking:
+                app.state.assessor = Ear()
+                app.state.voices = VoiceLibrary(app.state.db, app.state.pack, Mouth(), pause=0.01)
+            uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
         finally:
             admin.execute(f'DROP SCHEMA "{schema}" CASCADE')
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]))
+    main(int(sys.argv[1]), speaking="speaking" in sys.argv)

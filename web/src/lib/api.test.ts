@@ -52,8 +52,10 @@ describe('requests', () => {
     await expect(a.report('g08-01')).resolves.toBeUndefined()
   })
 
-  test('recordings with odd names stay below the audio folder', () => {
-    expect(api().api.audioUrl('a b.mp3')).toBe('https://lab.example/api/audio/a%20b.mp3')
+  test('a slow version exists of the synthetic voice only', () => {
+    const { soundUrl } = api().api
+    expect(soundUrl('voice/word/hus?voice=0', true)).toMatch(/\/api\/voice\/word\/hus\?voice=0&slow=true$/)
+    expect(soundUrl('audio/a.mp3', true)).toMatch(/\/api\/audio\/a\.mp3$/)
   })
 })
 

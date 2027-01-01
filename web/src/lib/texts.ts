@@ -1,9 +1,22 @@
 // Everything the learner reads that does not come from a language pack.
 
+const minutes = (seconds: number) => {
+  const whole = Math.floor(seconds / 60)
+  return whole === 1 ? '1 Minute' : `${whole} Minuten`
+}
+
 export const texts = {
   greeting: (name: string) => `Hallo ${name}`,
   learn: 'Heute lernen',
   learnHint: 'Höchstens 20 Minuten, mit Neuem',
+  more: 'Weiterlernen',
+  moreHint: 'Neue Wörter und freie Übung, so lange du magst',
+  practise: 'Aussprache üben',
+  practiseHint: 'Wörter und Sätze sprechen und prüfen lassen',
+  doneToday: 'Dein Tagespensum ist geschafft.',
+  learnedToday: (seconds: number) =>
+    seconds < 60 ? 'Heute noch keine Minute gelernt' : `Heute ${minutes(seconds)} gelernt`,
+  todayLabel: 'Heute gelernt',
   review: 'Kurz wiederholen',
   reviewHint: 'Etwa 7 Minuten, nichts Neues',
   progress: 'Fortschritt',
@@ -11,19 +24,22 @@ export const texts = {
   leave: 'Einheit beenden',
 
   nothingDue: 'Gerade ist nichts fällig',
-  nothingDueHint: 'Du hast alles wiederholt. Morgen geht es weiter.',
+  nothingDueHint: 'Du hast alles wiederholt. Mit „Weiterlernen“ gibt es trotzdem mehr.',
 
   newWord: 'Neues Wort',
   newRule: 'Neue Regel',
   writtenByAi: 'Beispielsatz von einer KI',
   next: 'Weiter',
   listen: 'Anhören',
+  listenSlowly: 'Langsam',
+  noSound: 'Der Ton ist gerade nicht verfügbar.',
   syntheticVoice: 'Künstliche Stimme',
 
   instructions: {
     hear_meaning: 'Was hörst du?',
     read_meaning: 'Was heißt das auf Deutsch?',
     write_word: 'Schreib das Wort: Nomen mit Artikel, Verben in der Gegenwart',
+    say_word: 'Sprich das Wort: Nomen mit Artikel, Verben in der Gegenwart',
     choice: 'Was passt?',
     gap: 'Was fehlt?',
     order: 'Bring die Wörter in die richtige Reihenfolge',
@@ -52,6 +68,39 @@ export const texts = {
   articleWrong: 'Der Artikel stimmt nicht.',
   otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt ist die Grundform mit Artikel.',
 
+  speak: 'Tippen und sprechen',
+  speakAgain: 'Noch einmal sprechen',
+  stopSpeaking: 'Fertig',
+  listening: 'Ich höre zu …',
+  checking: 'Wird geprüft …',
+  score: (points: number) => `${points} von 100 Punkten`,
+  verdict: {
+    pass: 'Klingt gut',
+    deviates: 'Fast, eine Stelle üben wir noch',
+    unsure: 'Wohl richtig, ganz sicher bin ich nicht',
+    no_speech: 'Ich habe nichts gehört. Sprich etwas näher am Mikrofon.',
+    not_recognised: 'Das habe ich nicht als das gesuchte Wort erkannt.',
+    unavailable: 'Die Prüfung ist gerade nicht erreichbar. Vergleich dich selbst mit dem Vorbild.',
+  },
+  tipAt: (letters: string, word: string) =>
+    letters.toLowerCase() === word.toLowerCase() ? `„${word}“` : `„${letters}“ in „${word}“`,
+  tipMissing: (word: string) => `„${word}“ hat gefehlt.`,
+  tipListen: 'Hör dir das Vorbild noch einmal an und achte genau auf diese Stelle.',
+  compare: 'Vorbild und deine Aufnahme',
+  dispute: 'Das stimmt nicht',
+  disputed: 'Notiert. Häufen sich solche Meldungen, bewertet die App diesen Laut nicht mehr.',
+  withoutSpeaking: 'Ohne Sprechen weiter',
+  microphone: {
+    denied: 'Die App darf das Mikrofon nicht nutzen. Erlaube es in den Einstellungen des Browsers.',
+    missing: 'Es wurde kein Mikrofon gefunden.',
+    unsupported: 'Dieser Browser kann nicht aufnehmen.',
+  },
+  words: 'Wörter',
+  sentences: 'Sätze',
+  nextItem: 'Nächstes',
+  position: (n: number, all: number) => `${n} von ${all}`,
+  noPractice: 'Hier gibt es noch nichts zu üben. Lern zuerst ein paar Wörter.',
+
   report: 'Fehler in der Aufgabe melden',
   reportConfirm: 'Wirklich melden? Dann kommt die Aufgabe bei euch nicht mehr vor.',
   reported: 'Gemeldet. Die Aufgabe kommt nicht mehr vor.',
@@ -60,12 +109,25 @@ export const texts = {
   doneCount: (firstTry: number, all: number) =>
     `${firstTry} von ${all} Aufgaben waren beim ersten Versuch richtig.`,
   missed: 'Das kommt bald wieder',
+  doneTime: (seconds: number) => `Heute hast du ${minutes(seconds)} gelernt.`,
   home: 'Zur Startseite',
 
+  today: 'Heute',
+  days: (n: number) => (n === 1 ? 'Dein erster Lerntag' : `Dein ${n}. Lerntag`),
+  newWords: 'Neue Wörter',
+  solved: 'Aufgaben gelöst',
+  solvedOf: (solved: number, all: number) => (all ? `${solved} von ${all}` : '0'),
+  time: 'Lernzeit',
+  minutes,
+  lessonWords: (met: number, size: number) => `${met} von ${size} Wörtern kennengelernt`,
+
   wordsHeading: 'Wörter',
-  wordsExplained: 'Sicher heißt: Du behältst das Wort voraussichtlich mindestens drei Wochen.',
+  wordsExplained:
+    'Langfristig sicher heißt: Du behältst das Wort voraussichtlich drei Wochen. Das braucht Wiederholungen ' +
+    'an mehreren Tagen und steht deshalb am Anfang bei allen auf 0.',
   skills: { hear: 'Hören', read: 'Lesen', write: 'Schreiben', say: 'Sprechen' },
-  secureOf: (secure: number, met: number) => `${secure} von ${met} sicher`,
+  practised: (met: number) => `${met} geübt`,
+  secure: (secure: number) => `${secure} langfristig sicher`,
   notMet: 'noch nicht geübt',
   grammarHeading: 'Grammatik',
   lesson: (n: number) => `Lektion ${n}`,

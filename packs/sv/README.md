@@ -19,6 +19,11 @@ AI that wrote it:
 | Both languages say the same | The word lists here, compared word by word with spaCy's German model |
 | Translations of single words | [GF WordNet](https://github.com/GrammaticalFramework/gf-wordnet), which covers 70 of 101. The others are function words and very common verbs |
 
+`sounds.yaml` says which letters make which sound, so that the app can point at the right letters. The number of
+sounds of every word was compared with the pronunciation dictionary
+[Braxen](https://github.com/sprakbankental/braxen). The tips for German speakers follow from comparing both sound
+systems. Like the rest, no native speaker has read them.
+
 These sources were only used for checking and are not part of this repository. The checks find wrong forms and
 wrong word order. They do not find a sentence that is correct but that nobody would say.
 

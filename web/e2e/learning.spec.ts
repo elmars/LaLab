@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { answer, button, open, PROXY_SECRET } from './people'
 
 const meanings: Record<string, string> = {
   jag: 'ich',
@@ -7,24 +8,6 @@ const meanings: Record<string, string> = {
   inte: 'nicht',
   stor: 'groß',
 }
-const PROXY_SECRET = 'test-proxy-secret'
-
-async function open(page: Page, user: string) {
-  await page.route('**/*', (route) =>
-    route.continue({
-      headers: {
-        ...route.request().headers(),
-        'x-authentik-username': user,
-        'x-lalab-proxy-secret': PROXY_SECRET,
-      },
-    }),
-  )
-  await page.goto('/')
-}
-
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const answer = (page: Page) => page.getByLabel('Deine Antwort')
-
 test('a whole session: five new words, ten exercises, one mistake with a second try', async ({ page }) => {
   const problems: string[] = []
   page.on('console', (message) => message.type() === 'error' && problems.push(message.text()))

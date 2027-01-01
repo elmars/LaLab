@@ -1,8 +1,10 @@
 // Talks to the server and tells the ways apart in which that can fail.
 
-import type { Me, Progress, Reply, Session } from './types'
+import type { Me, Practice, PracticeItem, Progress, Reply, Session, Spoken } from './types'
 
 const TIMEOUT_MS = 15_000
+// The server itself waits up to ten seconds for the speech service.
+const LISTENING_TIMEOUT_MS = 25_000
 
 export type FailureKind = 'offline' | 'signed-out' | 'server' | 'refused'
 
@@ -22,20 +24,27 @@ export interface Answer {
   giveUp: boolean
 }
 
+export type SpokenAnswer = Omit<Answer, 'answer' | 'giveUp'>
+
 export type Api = ReturnType<typeof createApi>
 
 export function createApi(base: string, fetcher: typeof fetch = (...args) => fetch(...args)) {
-  async function request<T>(path: string, body?: unknown): Promise<T> {
+  async function request<T>(path: string, body?: unknown, keepalive = false): Promise<T> {
+    const recording = body instanceof Blob
     let response: Response
     try {
       response = await fetcher(`${base}/api${path}`, {
         method: body === undefined ? 'GET' : 'POST',
-        body: body === undefined ? undefined : JSON.stringify(body),
-        headers: body === undefined ? {} : { 'content-type': 'application/json' },
+        body: body === undefined ? undefined : recording ? body : JSON.stringify(body),
+        headers:
+          body === undefined
+            ? {}
+            : { 'content-type': recording ? 'application/octet-stream' : 'application/json' },
+        keepalive,
         credentials: 'include',
         // The proxy answers with a redirect to its login page once somebody is signed out.
         redirect: 'manual',
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(recording ? LISTENING_TIMEOUT_MS : TIMEOUT_MS),
       })
     } catch {
       throw new ApiError('offline')
@@ -50,7 +59,7 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
 
   return {
     me: () => request<Me>('/me'),
-    startSession: (minutes: number) => request<Session>('/session', { minutes }),
+    startSession: (minutes: number, extra = false) => request<Session>('/session', { minutes, extra }),
     answer: (a: Answer) =>
       request<Reply>('/answers', {
         answer_id: a.answerId,
@@ -60,9 +69,25 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
         answer: a.answer,
         give_up: a.giveUp,
       }),
+    say: (a: SpokenAnswer, recording: Blob) =>
+      request<Spoken>(
+        `/answers/spoken?${new URLSearchParams({
+          answer_id: a.answerId,
+          session_id: a.sessionId,
+          step: String(a.step),
+          round: String(a.round),
+        })}`,
+        recording,
+      ),
+    tryOut: (item: Pick<PracticeItem, 'kind' | 'id'>, recording: Blob) =>
+      request<Spoken>(`/speech/${item.kind}/${encodeURIComponent(item.id)}`, recording),
+    practice: () => request<Practice>('/practice'),
+    dispute: (resultId: string) => request<void>(`/speech-results/${resultId}/dispute`, {}),
+    /** The running total of one visit, so that a report may be sent twice. */
+    time: (visit: string, seconds: number) => request<{ today: number }>('/time', { visit, seconds }, true),
     progress: () => request<Progress>('/progress'),
     report: (exerciseId: string) =>
       request<void>('/reports', { kind: 'content', exercise_id: exerciseId }),
-    audioUrl: (file: string) => `${base}/api/audio/${encodeURIComponent(file)}`,
+    soundUrl: (path: string, slow = false) => `${base}/api/${path}${slow && path.includes('?') ? '&slow=true' : ''}`,
   }
 }

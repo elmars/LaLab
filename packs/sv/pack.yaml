@@ -5,3 +5,4 @@ base_language: de
 distinct_letters: åäö
 base_articles: [der, die, das, den, dem, ein, eine, einen, einem, einer]
 names: [Anna, Erik, Johan, Lisa]
+voices: [sv-SE-SofieNeural, sv-SE-MattiasNeural]

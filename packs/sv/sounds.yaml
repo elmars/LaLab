@@ -1,0 +1,146 @@
+# Which letters make which sound, and what German speakers tend to get wrong.
+# One group of letters per sound. "=name" points to a feature below. "|" separates words.
+# Several ways to say a word are separated by commas in a list.
+
+features:
+  r:
+    title: Das schwedische r
+    tip: Bilde das r vorn mit der Zungenspitze, nicht hinten im Hals.
+  r_end:
+    title: r am Wortende
+    tip: Sprich das r am Ende deutlich mit der Zungenspitze. Es wird kein a wie in „Vater“.
+  voiced_end:
+    title: Stimmhafter Schluss
+    tip: Lass die Stimme bis zum Schluss weiterklingen. d wird nicht zu t, g nicht zu k und v nicht zu f.
+  s:
+    title: Scharfes s
+    tip: Sprich das s scharf wie in „Wasser“, nicht summend wie in „Sonne“.
+  sp:
+    title: sp am Wortanfang
+    tip: Beginne mit einem scharfen s wie in „Wespe“, nicht mit „sch“.
+  tj:
+    title: Der tj-Laut
+    tip: Sprich ihn fast wie das ch in „ich“, ohne ein t oder k davor.
+  sj:
+    title: Der sj-Laut
+    tip: Runde die Lippen und puste. Der Laut liegt zwischen „sch“ und dem ch in „ach“.
+  soft_g:
+    title: Weiches g
+    tip: Das g klingt hier wie ein deutsches j.
+  long_u:
+    title: Das schwedische u
+    tip: Schieb die Lippen eng nach vorn und halte die Zunge fast wie bei „ü“. Es klingt zwischen „u“ und „ü“.
+  o_as_u:
+    title: o, das wie u klingt
+    tip: Das o klingt hier wie ein deutsches u.
+  v:
+    title: Das schwedische v
+    tip: Das v klingt wie das w in „Wasser“, nicht wie f.
+  merged_r:
+    title: Verschmolzenes r
+    tip: r und der Buchstabe danach werden ein Laut. Zieh die Zungenspitze leicht zurück, sprich kein einzelnes r.
+  å:
+    title: Der Buchstabe å
+    tip: Das å klingt wie ein deutsches o.
+
+words:
+  hej: h e j
+  jag: [j ag, j a g]
+  heta: h e t e r=r_end
+  vara: [är, ä r=r_end]
+  du: d u=long_u
+  bo: b o=o_as_u r=r_end
+  här: h ä r=r_end
+  i: i
+  Tyskland: T y s k l a n d=voiced_end
+  vi: v=v i
+  komma: k o mm e r=r_end
+  från: f r=r å=å n
+  Sverige: S=s v=v e r=r ig=soft_g e
+  ha: h a r=r_end
+  hus: h u=long_u s
+  ni: n i
+  "ja": j a
+  "nej": n e j
+  och: [och, o ch]
+  granne: g r=r a nn e
+  där: d ä r=r_end
+  tack: t a ck
+  också: o ck s=s å=å
+  namn: n a m n
+  trevlig: [t r=r e v=v l i g, t r=r e v=v l ig]
+  köpa: k=tj ö p e r=r_end
+  bröd: b r=r ö d=voiced_end
+  ost: o=o_as_u s t
+  kniv: k n i v=voiced_end
+  äpple: ä pp l e
+  ta: t a r=r_end
+  påse: p å=å s=s e
+  det: [d et, d e t]
+  behöva: b e h ö v=v e r=r_end
+  kvitto: k v=v i tt o=o_as_u
+  affär: a ff ä r=r_end
+  kosta: k o s t a r=r_end
+  krona: k r=r o=o_as_u n a
+  dyr: d y r=r_end
+  bra: b r=r a
+  kaffe: k a ff e
+  mjölk: m j ö l k
+  dricka: d r=r i ck e r=r_end
+  med: [m ed, m e d]
+  äta: ä t e r=r_end
+  bok: b o=o_as_u k
+  men: m e n
+  den: d e n
+  eller: e ll e r=r_end
+  betala: b e t a l a r=r_end
+  skruv: s k r=r u=long_u v=voiced_end
+  två: t v=v å=å
+  lampa: l a m p a
+  fönster: f ö n s t e r=r_end
+  fem: f e m
+  dörr: d ö rr=r_end
+  färg: f ä r=r g=soft_g
+  tre: t r=r e
+  fyra: f y r=r a
+  sju: sj=sj u=long_u
+  var: [v=v ar, v=v a r=r_end]
+  finnas: f i nn s
+  vad: [v=v ad, v=v a d]
+  vem: v=v e m
+  nyckel: n y ck e l
+  hur: h u=long_u r=r_end
+  många: m å=å ng a
+  spik: s=sp p i k
+  hammare: h a mm a r=r e
+  söka: s=s ö k e r=r_end
+  hitta: h i tt a r=r_end
+  göra: g=soft_g ö r=r_end
+  sälja: s=s ä l j e r=r_end
+  bräda: b r=r ä d a
+  tak: t a k
+  i-dag: [i | d ag, i | d a g]
+  i-morgon: [i | m o r=r g o n, i | m o rg=r o n]
+  inte: i n t e
+  nu: n u=long_u
+  hantverkare: h a n t v=v e r=r k a r=r e
+  arbeta: a r=r b e t a r=r_end
+  hemma: h e mm a
+  börja: b ö r=r j a r=r_end
+  på: p å=å
+  måndag: [m å=å n d ag, m å=å n d a g]
+  fredag: [f r=r e d ag, f r=r e d a g]
+  tid: t i d=voiced_end
+  passa: p a ss a r=r_end
+  när: n ä r=r_end
+  ringa: r=r i ng e r=r_end
+  snart: [s n a rt=merged_r, s n a r t]
+  onsdag: [o=o_as_u n s d ag, o=o_as_u n s d a g]
+  vänta: v=v ä n t a r=r_end
+  timme: t i mm e
+  klocka: k l o ck a
+  dag: [d a g=voiced_end, d ag]
+  vecka: v=v e ck a
+  ofta: o f t a
+  bord: [b o=o_as_u rd=merged_r, b o=o_as_u r d]
+  tjugo: tj=tj u=long_u g o=o_as_u

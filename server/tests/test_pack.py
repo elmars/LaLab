@@ -151,3 +151,23 @@ def test_known_errors_must_be_possible_with_the_tiles(tmp_path, data):
 def test_gap_and_whole_sentence_belong_together(tmp_path, data, prompt, sentence, code):
     change_first_exercise(data, type="gap", prompt=prompt, sentence=sentence, accept=["köper"], errors=[])
     assert errors(tmp_path, data) == ([("grammar/g08.yaml", "g08-01", code)] if code else [])
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        ({"hus": "h u"}, "sounds_do_not_spell_the_word"),
+        ({"hus": ["h u s", "h o s"]}, "sounds_do_not_spell_the_word"),
+        ({"hus": "h u=nope s"}, "unknown_feature: nope"),
+        ({"haus": "h"}, "unknown_word"),
+        ({"hus": None}, "word_without_sounds"),
+    ],
+)
+def test_mistakes_in_the_sounds(tmp_path, change, code):
+    data = base_pack()
+    words = {"hus": "h u s", "jag": ["j ag", "j a g"], "köpa": "k ö p e r", "inte": "i n t e"}
+    data["sounds"] = {"features": {}, "words": words}
+    assert validate_pack(load_pack(write_pack(tmp_path / "good", data))) == []
+    data["sounds"]["words"] = {k: v for k, v in (words | change).items() if v}
+    errors = validate_pack(load_pack(write_pack(tmp_path / "bad", data)))
+    assert [e.code for e in errors] == [code]

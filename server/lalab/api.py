@@ -24,6 +24,8 @@ from .session import WINDOW, Speech, Step, compose_session, current_lesson, patt
 from .speaking import speech_for, voice_path
 from .speech.voices import Take
 from .text import normalise
+from .together.overview import waiting
+from .together.pairs import remember_recordable
 
 TRIES = 2
 # With only a few options, a second try would be a guess.
@@ -61,26 +63,29 @@ def signed_in(request: Request, username: Username) -> Iterator[Person]:
 
 # Sign-in comes first, so that a stranger learns nothing from validation errors.
 # "function" scope commits before the reply goes out: success is never reported for lost data.
-_signed_in = Depends(signed_in, scope="function")
-router = APIRouter(prefix="/api", dependencies=[_signed_in])
-SignedIn = Annotated[Person, _signed_in]
+needs_sign_in = Depends(signed_in, scope="function")
+router = APIRouter(prefix="/api", dependencies=[needs_sign_in])
+SignedIn = Annotated[Person, needs_sign_in]
 
 
 @router.get("/me")
-def me(person: SignedIn, *, quiet: bool = False) -> dict[str, Any]:
+def me(person: SignedIn, request: Request, *, quiet: bool = False) -> dict[str, Any]:
+    remember_recordable(person.conn, person.id, may_record(request))
     meta = person.pack.meta
     today = study.summary(person.conn, person.id, meta.id, person.today)
+    speaking = person.speech.can_speak
     return {
         "username": person.username,
         "language": meta.name,
         "locale": meta.locale,
         "distinct_letters": meta.distinct_letters,
-        "speaking": person.speech.can_speak,
+        "speaking": speaking,
         "listening": person.speech.sound(next(iter(person.pack.words.values())), None) is not None,
         "name": name.text if (name := person.pack.values.get("name")) else person.username,
         "today": today,
         # Everything for today is done. Going on is always possible.
         "done": today["answers"] > 0 and not _compose(person, SessionRequest(quiet=quiet)),
+        "together": {"waiting": waiting(person.conn, person.id, meta.id, person.now, person.today, speaking)},
     }
 
 
@@ -107,12 +112,7 @@ def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
     person.memory.catch_up("hear", (i for i, w in pack.words.items() if speech.sound(w, None)), person.now)
     if speech.can_speak:
         person.memory.catch_up("say", pack.words, person.now)
-    hidden = {
-        r["exercise_id"]
-        for r in person.conn.execute(
-            "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'", (pack.meta.id,)
-        )
-    }
+    hidden = study.reported_exercises(person.conn, pack.meta.id)
     known = {s.item.id for s in person.memory.states() if s.item.kind == "word"}
     return compose_session(
         person.memory,

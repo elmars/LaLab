@@ -48,6 +48,17 @@ describe('requests', () => {
     })
   })
 
+  test('giving up in a duel sends nothing that could be right', async () => {
+    const { api: a, calls } = api(json({}), json({}))
+    await a.answerDuel('d', 2, { answerId: 'id-1', answer: 'hus', giveUp: true })
+    await a.answerDuel('d', 3, { answerId: 'id-2', answer: 'hus', giveUp: false })
+    expect(calls[0]?.url).toBe('https://lab.example/api/together/duels/d/answers')
+    expect(calls.map(({ init }) => JSON.parse(String(init.body)))).toEqual([
+      { answer_id: 'id-1', task: 2, answer: '' },
+      { answer_id: 'id-2', task: 3, answer: 'hus' },
+    ])
+  })
+
   test('what somebody tells is replaced and deleted under its own address', async () => {
     const { api: a, calls } = api(json({ sentence: 'x' }), new Response(null, { status: 204 }))
     await a.tell('home', { value: 'Ystad', pronoun: null, sessionId: 's' })

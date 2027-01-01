@@ -137,6 +137,86 @@ export interface Me {
   today: Today
   /** Everything for today is done. Going on is always possible. */
   done: boolean
+  together: { waiting: Waiting | null }
+}
+
+/** The first thing that waits for me, who it is about, and how much more there is. */
+export interface Waiting {
+  what: 'invitation' | 'challenge' | 'unfinished' | 'stake'
+  name: string
+  more: number
+}
+
+export type Who = 'me' | 'partner'
+export type DuelKind = 'words' | 'voice'
+
+export interface Duel {
+  id: string
+  kind: DuelKind
+  status: 'open' | 'finished' | 'expired'
+  challenger: Who
+  expires_at: string
+  /** Whether I am done, and how many tasks or tries that took so far. */
+  done: boolean
+  played: number
+  size: number
+  score: number | null
+  partner_done: boolean
+  /** Only once both are done. */
+  result: { mine: number; theirs: number; winner: Who | null } | null
+  /** What is said in a pronunciation duel. */
+  word: string | null
+  /** Whether there is something to hear or to say. */
+  aloud: boolean
+}
+
+/** A duel with everything needed to play it. */
+export type Arena = Duel & { pair: string; partner: string } & (
+    | { kind: 'words'; tasks: Exercise[] }
+    | { kind: 'voice'; word: string; meaning: string; audio: string }
+  )
+
+export interface DuelOffer {
+  open: Duel | null
+  /** How many words both need to have in common before a duel makes sense. */
+  missing_words: number
+}
+
+export interface GoalPart {
+  mine: number
+  theirs: number
+  total: number
+  goal: number
+  /** What one person can contribute. */
+  most: number
+}
+
+export interface Stake {
+  proposal: string
+  text: string
+  by: Who
+  agreed: boolean
+}
+
+/** Everybody I learn with, or could learn with. */
+export interface People {
+  connected: { id: string; name: string; waiting: Exclude<Waiting['what'], 'invitation'> | null }[]
+  /** Who has invited me. */
+  invitations: string[]
+  /** Whom I have invited. */
+  invited: string[]
+  people: string[]
+}
+
+/** Everything about one pair. */
+export interface PairPage {
+  id: string
+  partner: string
+  goal: { days: GoalPart; words: GoalPart; share: number }
+  duels: { words: DuelOffer; voice: DuelOffer | null }
+  week: { mine: number; theirs: number; stake: Stake | null }
+  last_week: { mine: number; theirs: number; stake: string | null; owes: Who | null } | null
+  finished: Duel[]
 }
 
 export type Skill = 'hear' | 'read' | 'write' | 'say'

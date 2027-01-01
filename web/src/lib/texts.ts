@@ -1,5 +1,7 @@
 // Everything the learner reads that does not come from a language pack.
 
+import type { DuelKind, Waiting } from './types'
+
 const minutes = (seconds: number) => {
   const whole = Math.floor(seconds / 60)
   return whole === 1 ? '1 Minute' : `${whole} Minuten`
@@ -159,6 +161,106 @@ export const texts = {
     parked: 'kommt später wieder',
   },
   lastAnswers: (right: number, of: number) => `Zuletzt ${right} von ${of} richtig`,
+
+  together: 'Zu zweit',
+  togetherHint: (waiting: Waiting | null) => {
+    if (!waiting) return 'Gemeinsames Wochenziel und Duelle'
+    const { what, name, more } = waiting
+    const hint = {
+      invitation: `Einladung von ${name}`,
+      challenge: `${name} hat dich herausgefordert`,
+      unfinished: `Dein Duell mit ${name} wartet`,
+      stake: `${name} schlägt einen Einsatz vor`,
+    }[what]
+    return more ? `${hint}, und noch mehr` : hint
+  },
+  waitingHere: {
+    challenge: 'Hat dich herausgefordert',
+    unfinished: 'Euer Duell wartet auf dich',
+    stake: 'Schlägt einen Einsatz vor',
+  },
+  nothingWaits: 'Wochenziel und Duelle',
+  togetherWith: (name: string) => `Du und ${name}`,
+  you: 'Du',
+  togetherExplained:
+    'Lernt zu zweit: mit einem gemeinsamen Wochenziel und Duellen, die jeder spielt, wann es passt. ' +
+    'Du kannst dich mit mehreren verbinden.',
+  invitationFrom: (name: string) => `${name} möchte mit dir zusammen lernen.`,
+  invitationMeans: 'Ihr seht dann gegenseitig eure Beiträge zum Wochenziel und die Ergebnisse eurer Duelle.',
+  accept: 'Annehmen',
+  decline: 'Ablehnen',
+  inviteHeading: 'Wen möchtest du einladen?',
+  others: 'Mit jemand anderem lernen',
+  invite: (name: string) => `${name} einladen`,
+  invited: (name: string) => `Deine Einladung an ${name} ist unterwegs.`,
+  withdraw: 'Einladung zurückziehen',
+  nobodyThere: 'Hier ist gerade niemand, den du einladen könntest. Wer LaLab einmal geöffnet hat, erscheint hier.',
+  endTogether: 'Verbindung beenden',
+  endConfirm: 'Dann werden eure Duelle und Einsätze gelöscht, auch das Ergebnis dieser Woche.',
+  endYes: 'Ja, beenden',
+  endNo: 'Nein, zurück',
+
+  goal: 'Euer Wochenziel',
+  goalShare: (share: number) => (share >= 1 ? 'Geschafft, zusammen.' : `Zu ${Math.floor(share * 100)} % geschafft`),
+  goalParts: { days: 'Lerntage', words: 'Wörter, die sitzen' },
+  goalBoth: 'Zusammen',
+  of: (n: number, all: number) => `${n} von ${all}`,
+  goalExplained: (days: number, words: number) =>
+    `Ein Lerntag hat mindestens zehn Antworten. Ein Wort sitzt, wenn du es an einem späteren Tag noch weißt. ` +
+    `Pro Person zählen höchstens ${days} Tage und ${words} Wörter.`,
+
+  duels: 'Duelle',
+  duelKinds: { words: 'Wortduell', voice: 'Aussprache-Duell' } satisfies Record<DuelKind, string>,
+  duelStart: {
+    words: 'Bis zu zehn Wörter, die ihr beide kennt',
+    voice: 'Ein Wort, drei Versuche, der beste zählt',
+  } satisfies Record<DuelKind, string>,
+  duelMissing: (missing: number) =>
+    missing === 1
+      ? 'Dafür fehlt euch noch ein Wort, das ihr beide schon einmal richtig hattet.'
+      : `Dafür fehlen euch noch ${missing} Wörter, die ihr beide schon einmal richtig hattet.`,
+  challenged: (name: string) => `${name} hat dich herausgefordert`,
+  yourTurn: 'Du bist an der Reihe',
+  goOn: (n: number, all: number) => `Weiter geht es, ${n} von ${all} sind gespielt`,
+  partnerPlayed: (name: string) => `${name} hat schon gespielt`,
+  waitingFor: (name: string) => `Jetzt ist ${name} dran. Das Ergebnis seht ihr, wenn beide gespielt haben.`,
+  needsSound: 'Mit Hören oder Sprechen, also nichts für leise Momente',
+  openUntil: (date: string) =>
+    `Offen bis ${new Date(date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`,
+  duelScore: {
+    words: (score: number, all: number) => `Du hast ${score} von ${all} richtig.`,
+    voice: (score: number) => `Dein bester Versuch hat ${score} Punkte.`,
+  },
+  duelPause: 'Duell unterbrechen',
+  sameWord: 'Sprich dieses Wort',
+  tryOf: (n: number, all: number) => `Versuch ${n} von ${all}`,
+  best: (score: number) => `Bisher ${score} Punkte`,
+  keepBest: 'Dabei bleiben',
+  played: 'Gespielt',
+  goesTo: (name: string | null) => `Das Duell geht an ${name ?? 'dich'}`,
+  draw: 'Unentschieden',
+  voiceDraw: 'Weniger als drei Punkte Unterschied sind nicht sicher messbar.',
+  expired: 'Abgelaufen',
+  expiredExplained: 'Nach sieben Tagen endet ein Duell ohne Ergebnis.',
+  anotherDuel: 'Noch ein Duell',
+  toTogether: 'Zurück zu euch',
+  lastDuels: 'Letzte Duelle',
+
+  thisWeek: 'Diese Woche',
+  duelsWon: 'Gewonnene Duelle',
+  stake: 'Einsatz',
+  stakeQuestion: 'Worum spielt ihr diese Woche?',
+  stakeHint: 'Zum Beispiel: deckt am Sonntag den Tisch. Einlösen muss es, wer weniger Duelle gewinnt.',
+  propose: 'Vorschlagen',
+  stakeMine: (name: string) => `Dein Vorschlag. ${name} muss noch zustimmen.`,
+  stakeTheirs: (name: string) => `Vorschlag von ${name}`,
+  stakeAgreed: 'Abgemacht, bis Sonntag',
+  agree: 'Einverstanden',
+  changeStake: 'Ändern',
+  otherStake: 'Etwas anderes vorschlagen',
+  lastWeek: 'Letzte Woche',
+  owes: (name: string | null) => (name === null ? 'Du löst den Einsatz ein.' : `${name} löst den Einsatz ein.`),
+  owesNobody: 'Unentschieden, niemand muss etwas einlösen.',
 
   loading: 'Lädt …',
   failure: {

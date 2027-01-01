@@ -1,0 +1,35 @@
+id: g81
+lesson: 41
+title: "In zwei Stunden, seit zwei Stunden"
+rule: |-
+  i: wie lange etwas dauert: i två timmar.
+  om: wann es losgeht: om två timmar.
+  på: wie schnell etwas fertig ist, oder mit inte „seit“: på två timmar.
+  för … sedan: wie lange es her ist: för två timmar sedan.
+contrast: "Deutsch: Der Bus fährt in zehn Minuten. Schwedisch: Bussen går om tio minuter."
+examples:
+  - {text: Vi stannar i tre dagar., translation: Wir bleiben drei Tage.}
+  - {text: Jag kommer om en timme., translation: Ich komme in einer Stunde.}
+  - {text: Hon läste boken på en dag., translation: Sie hat das Buch an einem Tag gelesen.}
+tags:
+  duration: "Wie lange? Dann i."
+  from_now: "In wie viel Zeit? Dann om."
+  finished_in: "In welcher Zeit geschafft? Dann på."
+  ago: "Wie lange her? Dann för … sedan."
+exercises:
+  - {id: g81-01, type: choice, prompt: "Bussen går ___ tio minuter. (in)", sentence: Bussen går om tio minuter., accept: [om], choices: [i, om, på], errors: [{answer: i, tag: from_now}, {answer: på, tag: from_now}]}
+  - {id: g81-02, type: gap, prompt: "Vi stannar i {city} ___ tre dagar. (lang)", sentence: "Vi stannar i {city} i tre dagar.", accept: [i], errors: [{answer: om, tag: duration}, {answer: på, tag: duration}]}
+  - {id: g81-03, type: translate, prompt: Ich komme in einer Stunde., accept: [Jag kommer om en timme.], errors: [{answer: Jag kommer i en timme, tag: from_now}, {answer: Jag kommer på en timme, tag: from_now}]}
+  - {id: g81-04, type: gap, prompt: "Hon målade huset ___ en vecka. (geschafft in)", sentence: Hon målade huset på en vecka., accept: [på], errors: [{answer: om, tag: finished_in}, {answer: i, tag: finished_in}]}
+  - {id: g81-05, type: translate, prompt: Wir haben zwei Stunden gewartet., accept: [Vi väntade i två timmar., Vi har väntat i två timmar.], errors: [{answer: Vi väntade om två timmar, tag: duration}, {answer: Vi väntade på två timmar, tag: duration}]}
+  - {id: g81-06, type: order, prompt: Der Kurs beginnt in zwei Wochen., accept: [Kursen börjar om två veckor.]}
+  - {id: g81-07, type: gap, prompt: "De kom för en månad ___. (vor)", sentence: De kom för en månad sedan., accept: [sedan]}
+  - {id: g81-08, type: translate, prompt: Ich war vor einem Jahr hier., accept: [Jag var här för ett år sedan., För ett år sedan var jag här.], errors: [{answer: Jag var här om ett år, tag: ago}, {answer: Jag var här före ett år, tag: ago}]}
+  - {id: g81-09, type: choice, prompt: "Jag har bott här ___ fem år. (seit)", sentence: Jag har bott här i fem år., accept: [i], choices: [i, om, på], errors: [{answer: om, tag: duration}, {answer: på, tag: duration}]}
+  - {id: g81-10, type: order, prompt: Wir sind in einer Stunde fertig., accept: [Vi är klara om en timme.]}
+  - {id: g81-11, type: gap, prompt: "Tåget går ___ en kvart. (in)", sentence: Tåget går om en kvart., accept: [om], errors: [{answer: i, tag: from_now}, {answer: på, tag: from_now}]}
+  - {id: g81-12, type: translate, prompt: Er hat das Buch in zwei Tagen gelesen., accept: [Han läste boken på två dagar., Han har läst boken på två dagar.], errors: [{answer: Han läste boken om två dagar, tag: finished_in}, {answer: Han läste boken i två dagar, tag: finished_in}]}
+  - {id: g81-13, type: transform, prompt: "Jag reser på måndag. Det är två dagar till måndag. (Sag: Ich reise in zwei Tagen)", accept: [Jag reser om två dagar.], errors: [{answer: Jag reser i två dagar, tag: from_now}]}
+  - {id: g81-14, type: order, prompt: Sie hat drei Stunden geschlafen., accept: [Hon sov i tre timmar.]}
+  - {id: g81-15, type: translate, prompt: Wir fahren in einer Woche nach Hause., accept: [Vi åker hem om en vecka., Om en vecka åker vi hem.], errors: [{answer: Vi åker hem i en vecka, tag: from_now}, {answer: Vi åker hem på en vecka, tag: from_now}], holdout: true}
+  - {id: g81-16, type: gap, prompt: "Vi tältade ___ två nätter. (lang)", sentence: Vi tältade i två nätter., accept: [i], errors: [{answer: om, tag: duration}, {answer: på, tag: duration}], holdout: true}

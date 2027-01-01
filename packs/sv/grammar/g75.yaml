@@ -1,0 +1,33 @@
+id: g75
+lesson: 38
+title: "Ich weiß nicht, wo er wohnt"
+rule: |-
+  Steckt eine Frage in einem Satz, folgt nach dem Fragewort zuerst die Person, dann das Verb: Jag vet inte var han bor.
+  Als eigene Frage: Var bor han?
+  Das Verb rückt nicht ans Ende.
+contrast: "Deutsch: Ich weiß nicht, wo er wohnt. Schwedisch: Jag vet inte var han bor."
+examples:
+  - {text: "Vet du när tåget går?", translation: "Weißt du, wann der Zug fährt?"}
+  - {text: Hon frågar vad det kostar., translation: "Sie fragt, was das kostet."}
+  - {text: "Kan du säga var banken ligger?", translation: "Kannst du sagen, wo die Bank liegt?"}
+tags:
+  inverted: "Nach dem Fragewort kommt hier zuerst die Person, dann das Verb."
+  verb_last: Das Verb rückt nicht ans Satzende.
+  own_question: "Das ist eine eigene Frage: Hier kommt zuerst das Verb."
+exercises:
+  - {id: g75-01, type: choice, prompt: "Jag vet inte var ___. (er wohnt)", sentence: Jag vet inte var han bor., accept: [han bor], choices: [han bor, bor han], errors: [{answer: bor han, tag: inverted}]}
+  - {id: g75-02, type: translate, prompt: "Weißt du, wann der Bus fährt?", accept: ["Vet du när bussen går?"], errors: [{answer: Vet du när går bussen, tag: inverted}]}
+  - {id: g75-03, type: order, prompt: "Ich verstehe nicht, was sie sagt.", accept: [Jag förstår inte vad hon säger.], errors: [{answer: Jag förstår inte vad säger hon, tag: inverted}]}
+  - {id: g75-04, type: translate, prompt: "Er fragt, wie viel das kostet.", accept: [Han frågar hur mycket det kostar., Han frågar vad det kostar.], errors: [{answer: Han frågar hur mycket kostar det, tag: inverted}]}
+  - {id: g75-05, type: choice, prompt: "Var ___? (wohnt er)", sentence: "Var bor han?", accept: [bor han], choices: [han bor, bor han], errors: [{answer: han bor, tag: own_question}]}
+  - {id: g75-06, type: order, prompt: "Kannst du sagen, wo der Geldautomat ist?", accept: ["Kan du säga var bankomaten är?"], errors: [{answer: Kan du säga var är bankomaten, tag: inverted}]}
+  - {id: g75-07, type: transform, prompt: "När börjar kursen? (Beginne mit: Jag undrar …)", accept: [Jag undrar när kursen börjar.], errors: [{answer: Jag undrar när börjar kursen, tag: inverted}]}
+  - {id: g75-08, type: translate, prompt: "Ich weiß nicht, warum er nicht antwortet.", accept: [Jag vet inte varför han inte svarar.], errors: [{answer: Jag vet inte varför svarar han inte, tag: inverted}, {answer: Jag vet inte varför han svarar inte, tag: verb_last}]}
+  - {id: g75-09, type: order, prompt: "Weißt du, wie man das ausspricht?", accept: ["Vet du hur man uttalar det?"], errors: [{answer: Vet du hur uttalar man det, tag: inverted}]}
+  - {id: g75-10, type: transform, prompt: "Vad heter hon? (Beginne mit: Vet du …)", accept: ["Vet du vad hon heter?"], errors: [{answer: Vet du vad heter hon, tag: inverted}]}
+  - {id: g75-11, type: translate, prompt: "Ich frage mich, wo meine Schlüssel sind.", accept: [Jag undrar var mina nycklar är.], errors: [{answer: Jag undrar var är mina nycklar, tag: inverted}]}
+  - {id: g75-12, type: gap, prompt: "Jag har glömt vad filen ___. (heißt)", sentence: Jag har glömt vad filen heter., accept: [heter]}
+  - {id: g75-13, type: order, prompt: "Sie erzählt, wie sie nach Schweden gekommen ist.", accept: [Hon berättar hur hon kom till Sverige.], errors: [{answer: Hon berättar hur kom hon till Sverige, tag: inverted}]}
+  - {id: g75-14, type: transform, prompt: "Hur gammal är han? (Beginne mit: Jag vet inte …)", accept: [Jag vet inte hur gammal han är.], errors: [{answer: Jag vet inte hur gammal är han, tag: inverted}]}
+  - {id: g75-15, type: translate, prompt: "Weißt du, wo die Bank liegt?", accept: ["Vet du var banken ligger?", "Vet du var banken är?"], errors: [{answer: Vet du var ligger banken, tag: inverted}], holdout: true}
+  - {id: g75-16, type: order, prompt: "Ich weiß nicht, wann sie kommen.", accept: [Jag vet inte när de kommer.], errors: [{answer: Jag vet inte när kommer de, tag: inverted}], holdout: true}

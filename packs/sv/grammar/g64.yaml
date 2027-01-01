@@ -1,0 +1,35 @@
+id: g64
+lesson: 32
+title: "Ja, das bin ich"
+rule: |-
+  Auf eine Frage antwortest du gern mit einem kurzen Satz:
+  mit är, har, kan, vill, ska: Ja, det är jag. Nej, det kan jag inte.
+  mit allen anderen Verben nimmst du gör: Bor du här? Ja, det gör jag.
+  jo heißt „doch“.
+contrast: "Deutsch: Wohnst du hier? Ja. Schwedisch: Ja, det gör jag."
+examples:
+  - {text: "Är du trött? Ja, det är jag.", translation: "Bist du müde? Ja."}
+  - {text: "Spelar du golf? Nej, det gör jag inte.", translation: "Spielst du Golf? Nein."}
+  - {text: "Kan du inte simma? Jo, det kan jag.", translation: "Kannst du nicht schwimmen? Doch."}
+tags:
+  do: Bei diesem Verb antwortest du mit gör.
+  repeat: "är, har, kan, vill und ska wiederholst du."
+  order: Nach det kommt gleich das Verb.
+  doch: Auf eine Frage mit inte antwortest du mit jo statt ja.
+exercises:
+  - {id: g64-01, type: gap, prompt: "Bor du här? Ja, det ___ jag.", sentence: "Bor du här? Ja, det gör jag.", accept: [gör], errors: [{answer: bor, tag: do}, {answer: är, tag: do}]}
+  - {id: g64-02, type: gap, prompt: "Är du trött? Ja, det ___ jag.", sentence: "Är du trött? Ja, det är jag.", accept: [är], errors: [{answer: gör, tag: repeat}]}
+  - {id: g64-03, type: choice, prompt: "Kan du simma? Ja, ___.", sentence: "Kan du simma? Ja, det kan jag.", accept: [det kan jag], choices: [det kan jag, det gör jag, jag det kan], errors: [{answer: det gör jag, tag: repeat}, {answer: jag det kan, tag: order}]}
+  - {id: g64-04, type: gap, prompt: "Spelar du handboll? Nej, det ___ jag inte.", sentence: "Spelar du handboll? Nej, det gör jag inte.", accept: [gör], errors: [{answer: spelar, tag: do}, {answer: är, tag: do}]}
+  - {id: g64-05, type: choice, prompt: "Har du inte tid? ___, det har jag. (doch)", sentence: "Har du inte tid? Jo, det har jag.", accept: [Jo], choices: ["Ja", Jo, "Nej"], errors: [{answer: "Ja", tag: doch}]}
+  - {id: g64-06, type: gap, prompt: "Vill du ha kaffe? Ja, det ___ jag.", sentence: "Vill du ha kaffe? Ja, det vill jag.", accept: [vill], errors: [{answer: gör, tag: repeat}]}
+  - {id: g64-07, type: gap, prompt: "Jobbar hon i dag? Nej, det ___ hon inte.", sentence: "Jobbar hon i dag? Nej, det gör hon inte.", accept: [gör], errors: [{answer: jobbar, tag: do}, {answer: är, tag: do}]}
+  - {id: g64-08, type: order, prompt: "Gillar du fisk? (Antworte: Ja, das tue ich.)", accept: ["Ja, det gör jag."], errors: [{answer: "Ja, jag gör det", tag: order}]}
+  - {id: g64-09, type: gap, prompt: "Har ni hund? Ja, det ___ vi.", sentence: "Har ni hund? Ja, det har vi.", accept: [har], errors: [{answer: gör, tag: repeat}]}
+  - {id: g64-10, type: transform, prompt: "Jobbar han? (Antworte mit vier Wörtern: Ja, …)", accept: ["Ja, det gör han."], errors: [{answer: "Ja, det jobbar han", tag: do}, {answer: "Ja, han gör det", tag: order}]}
+  - {id: g64-11, type: transform, prompt: "Är de hemma? (Antworte mit fünf Wörtern: Nej, …)", accept: ["Nej, det är de inte."], errors: [{answer: "Nej, det gör de inte", tag: repeat}, {answer: "Nej, de är det inte", tag: order}]}
+  - {id: g64-12, type: gap, prompt: "Regnar det? Ja, det ___ det.", sentence: "Regnar det? Ja, det gör det.", accept: [gör], errors: [{answer: regnar, tag: do}, {answer: är, tag: do}]}
+  - {id: g64-13, type: choice, prompt: "Kommer du inte? ___, det gör jag. (doch)", sentence: "Kommer du inte? Jo, det gör jag.", accept: [Jo], choices: ["Ja", Jo, "Nej"], errors: [{answer: "Ja", tag: doch}]}
+  - {id: g64-14, type: gap, prompt: "Ska ni resa i sommar? Ja, det ___ vi.", sentence: "Ska ni resa i sommar? Ja, det ska vi.", accept: [ska], errors: [{answer: gör, tag: repeat}]}
+  - {id: g64-15, type: gap, prompt: "Förstår du svenska? Ja, det ___ jag.", sentence: "Förstår du svenska? Ja, det gör jag.", accept: [gör], errors: [{answer: förstår, tag: do}, {answer: är, tag: do}], holdout: true}
+  - {id: g64-16, type: transform, prompt: "Kan hon köra bil? (Antworte mit vier Wörtern: Ja, …)", accept: ["Ja, det kan hon."], errors: [{answer: "Ja, det gör hon", tag: repeat}, {answer: "Ja, hon kan det", tag: order}], holdout: true}

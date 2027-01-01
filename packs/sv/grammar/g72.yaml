@@ -1,0 +1,32 @@
+id: g72
+lesson: 36
+title: "Zuerst, dann, zum Schluss"
+rule: |-
+  Eine Anleitung ordnest du mit först (zuerst), sedan oder sen (dann), efter det (danach) und till sist (zum Schluss).
+  Stehen sie vorn, kommt gleich das Verb: Sedan borrar du två hål.
+  Die Aufforderung geht auch: Borra sedan två hål!
+contrast: "Deutsch: Dann bohrst du zwei Löcher. Schwedisch: Sedan borrar du två hål."
+examples:
+  - {text: Först mäter vi väggen., translation: Zuerst messen wir die Wand aus.}
+  - {text: Till sist målar vi., translation: Zum Schluss streichen wir.}
+  - {text: Efter det tar vi en paus., translation: Danach machen wir eine Pause.}
+tags:
+  verb_third: Nach dem ersten Wort kommt gleich das Verb.
+  sequence: "först ist der Anfang, sedan die Mitte, till sist das Ende."
+exercises:
+  - {id: g72-01, type: choice, prompt: "Sedan ___ två hål. (bohren wir)", sentence: Sedan borrar vi två hål., accept: [borrar vi], choices: [borrar vi, vi borrar], errors: [{answer: vi borrar, tag: verb_third}]}
+  - {id: g72-02, type: translate, prompt: Zuerst messen wir die Wand aus., accept: [Först mäter vi väggen., Vi mäter väggen först.], errors: [{answer: Först vi mäter väggen, tag: verb_third}, {answer: Sedan mäter vi väggen, tag: sequence}]}
+  - {id: g72-03, type: order, prompt: Dann bauen wir die Küche ein., accept: [Sedan monterar vi köket.], errors: [{answer: Sedan vi monterar köket, tag: verb_third}]}
+  - {id: g72-04, type: translate, prompt: Zum Schluss streichen wir das Dach., accept: [Till sist målar vi taket.], errors: [{answer: Till sist vi målar taket, tag: verb_third}, {answer: Först målar vi taket, tag: sequence}]}
+  - {id: g72-05, type: gap, prompt: "___ duschar jag, sedan äter jag frukost. (zuerst)", sentence: "Först duschar jag, sedan äter jag frukost.", accept: [Först], errors: [{answer: Sedan, tag: sequence}]}
+  - {id: g72-06, type: order, prompt: Danach haben wir Kaffeepause gemacht., accept: [Efter det fikade vi.], errors: [{answer: Efter det vi fikade, tag: verb_third}]}
+  - {id: g72-07, type: transform, prompt: "Vi köper virke. (Beginne mit: Sedan …)", accept: [Sedan köper vi virke.], errors: [{answer: Sedan vi köper virke, tag: verb_third}]}
+  - {id: g72-08, type: translate, prompt: Dann bohrst du ein Loch., accept: [Sedan borrar du ett hål., Sen borrar du ett hål.], errors: [{answer: Sedan du borrar ett hål, tag: verb_third}]}
+  - {id: g72-09, type: gap, prompt: "Först äter vi, ___ går vi ut. (dann)", sentence: "Först äter vi, sedan går vi ut.", accept: [sedan], errors: [{answer: först, tag: sequence}]}
+  - {id: g72-10, type: order, prompt: Zuerst brauchen wir einen Plan., accept: [Först behöver vi en ritning.], errors: [{answer: Först vi behöver en ritning, tag: verb_third}]}
+  - {id: g72-11, type: transform, prompt: "Du målar väggen. (Beginne mit: Till sist …)", accept: [Till sist målar du väggen.], errors: [{answer: Till sist du målar väggen, tag: verb_third}]}
+  - {id: g72-12, type: translate, prompt: Zum Schluss räumen wir auf., accept: [Till sist städar vi.], errors: [{answer: Till sist vi städar, tag: verb_third}, {answer: Sedan städar vi, tag: sequence}]}
+  - {id: g72-13, type: gap, prompt: "Till ___ släcker vi lamporna. (zum Schluss)", sentence: Till sist släcker vi lamporna., accept: [sist]}
+  - {id: g72-14, type: translate, prompt: Danach misst du die Tür aus., accept: [Efter det mäter du dörren.], errors: [{answer: Efter det du mäter dörren, tag: verb_third}]}
+  - {id: g72-15, type: translate, prompt: "Zuerst kochen wir, dann essen wir.", accept: ["Först lagar vi mat, sedan äter vi.", "Först lagar vi mat, sen äter vi."], errors: [{answer: "Först vi lagar mat, sedan vi äter", tag: verb_third}], holdout: true}
+  - {id: g72-16, type: order, prompt: Dann schrauben wir das Regal fest., accept: [Sedan skruvar vi fast hyllan.], errors: [{answer: Sedan vi skruvar fast hyllan, tag: verb_third}], holdout: true}

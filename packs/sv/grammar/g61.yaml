@@ -1,0 +1,35 @@
+id: g61
+lesson: 31
+title: Es wird regnen
+rule: |-
+  kommer att + Grundform sagt, was geschehen wird, ohne dass es jemand plant: Det kommer att regna.
+  ska + Grundform sagt, was jemand vorhat: Vi ska bada.
+  inte steht nach kommer: Det kommer inte att regna.
+contrast: "Deutsch hat für beides „werden“. Schwedisch: Det kommer att snöa. Vi ska åka skidor."
+examples:
+  - {text: Det kommer att bli kallt., translation: Es wird kalt werden.}
+  - {text: Du kommer att gilla huset., translation: Du wirst das Haus mögen.}
+  - {text: Vi ska resa i morgon., translation: Wir werden morgen verreisen.}
+tags:
+  plan: "Das hat jemand vor: ska."
+  forecast: "Das plant niemand, es geschieht einfach: kommer att."
+  no_att: Nach kommer steht hier att.
+  place: inte steht gleich nach kommer.
+  present: Danach steht die Grundform.
+exercises:
+  - {id: g61-01, type: choice, prompt: "Det ___ regna i morgon. (wird)", sentence: Det kommer att regna i morgon., accept: [kommer att], choices: [kommer att, ska, blir], errors: [{answer: ska, tag: forecast}]}
+  - {id: g61-02, type: translate, prompt: Es wird heute Nacht schneien., accept: [Det kommer att snöa i natt., I natt kommer det att snöa., Det snöar i natt.], errors: [{answer: Det ska snöa i natt, tag: forecast}, {answer: Det kommer snöa i natt, tag: no_att}]}
+  - {id: g61-03, type: choice, prompt: "Vi ___ köpa en ny bil. (haben vor)", sentence: Vi ska köpa en ny bil., accept: [ska], choices: [ska, kommer att, blir], errors: [{answer: kommer att, tag: plan}]}
+  - {id: g61-04, type: gap, prompt: Du kommer ___ gilla filmen., sentence: Du kommer att gilla filmen., accept: [att]}
+  - {id: g61-05, type: order, prompt: Es wird morgen kalt werden., accept: [Det kommer att bli kallt i morgon.]}
+  - {id: g61-06, type: translate, prompt: Du wirst die Aussicht lieben., accept: [Du kommer att älska utsikten.], errors: [{answer: Du ska älska utsikten, tag: forecast}, {answer: Du kommer att älskar utsikten, tag: present}]}
+  - {id: g61-07, type: gap, prompt: "Det kommer att ___ storm. (werden: bli)", sentence: Det kommer att bli storm., accept: [bli], errors: [{answer: blir, tag: present}]}
+  - {id: g61-08, type: translate, prompt: Es wird nicht regnen., accept: [Det kommer inte att regna., Det kommer inte regna.], errors: [{answer: Det kommer att inte regna, tag: place}, {answer: Det inte kommer att regna, tag: place}]}
+  - {id: g61-09, type: transform, prompt: "Det regnar. (Sag es für morgen voraus)", accept: [Det kommer att regna i morgon., I morgon kommer det att regna.], errors: [{answer: Det ska regna i morgon, tag: forecast}]}
+  - {id: g61-10, type: order, prompt: "Wir werden am Samstag einen Ausflug machen. (Plan)", accept: [Vi ska göra en utflykt på lördag.], errors: [{answer: Vi ska en utflykt göra på lördag, tag: place}]}
+  - {id: g61-11, type: translate, prompt: Die Kinder werden müde sein., accept: [Barnen kommer att vara trötta.], errors: [{answer: Barnen ska vara trötta, tag: forecast}]}
+  - {id: g61-12, type: choice, prompt: "{relative} ___ besöka oss i juli. (hat vor)", sentence: "{relative} ska besöka oss i juli.", accept: [ska], choices: [ska, kommer att, blir], errors: [{answer: kommer att, tag: plan}]}
+  - {id: g61-13, type: translate, prompt: Du wirst es nicht vergessen., accept: [Du kommer inte att glömma det., Du kommer inte glömma det.], errors: [{answer: Du kommer att inte glömma det, tag: place}]}
+  - {id: g61-14, type: order, prompt: Im Winter wird es dunkel sein., accept: [På vintern kommer det att vara mörkt., Det kommer att vara mörkt på vintern.]}
+  - {id: g61-15, type: translate, prompt: Es wird viele Mücken geben., accept: [Det kommer att finnas många myggor.], errors: [{answer: Det ska finnas många myggor, tag: forecast}, {answer: Det kommer finnas många myggor, tag: no_att}], holdout: true}
+  - {id: g61-16, type: gap, prompt: Det ___ att bli varmt på söndag., sentence: Det kommer att bli varmt på söndag., accept: [kommer], errors: [{answer: ska, tag: forecast}], holdout: true}

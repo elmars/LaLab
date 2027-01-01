@@ -1,0 +1,33 @@
+id: g67
+lesson: 34
+title: "Schnell fahren, gut singen"
+rule: |-
+  Beschreibst du, wie jemand etwas tut, bekommt das Adjektiv ein -t: Hon springer snabbt.
+  Gut heißt dann bra, schlecht dåligt.
+  Nach är richtet sich das Adjektiv nach dem Nomen: Bilen är snabb.
+contrast: "Deutsch: Das Auto ist schnell. Das Auto fährt schnell. Schwedisch: Bilen är snabb. Bilen kör snabbt."
+examples:
+  - {text: Han pratar långsamt., translation: Er spricht langsam.}
+  - {text: Du sjunger vackert., translation: Du singst schön.}
+  - {text: Jag sov dåligt i natt., translation: Ich habe heute Nacht schlecht geschlafen.}
+tags:
+  needs_t: "Hier wird beschrieben, wie etwas getan wird: mit -t."
+  adjective: "Hier wird ein Mensch oder Ding beschrieben, nicht die Tätigkeit."
+  good: "„Gut“ bei einer Tätigkeit heißt bra."
+exercises:
+  - {id: g67-01, type: choice, prompt: "Han springer ___. (schnell)", sentence: Han springer snabbt., accept: [snabbt], choices: [snabb, snabbt, snabba], errors: [{answer: snabb, tag: needs_t}, {answer: snabba, tag: needs_t}]}
+  - {id: g67-02, type: choice, prompt: "Bilen är ___. (schnell)", sentence: Bilen är snabb., accept: [snabb], choices: [snabb, snabbt, snabba], errors: [{answer: snabbt, tag: adjective}, {answer: snabba, tag: adjective}]}
+  - {id: g67-03, type: translate, prompt: "Sie spricht langsam. (eine Frau)", accept: [Hon pratar långsamt.], errors: [{answer: Hon pratar långsam, tag: needs_t}]}
+  - {id: g67-04, type: gap, prompt: "Du sjunger så ___. (schön: vacker)", sentence: Du sjunger så vackert., accept: [vackert], errors: [{answer: vacker, tag: needs_t}, {answer: vackra, tag: needs_t}]}
+  - {id: g67-05, type: translate, prompt: Ich habe schlecht geschlafen., accept: [Jag sov dåligt., Jag har sovit dåligt.], errors: [{answer: Jag sov dålig, tag: needs_t}]}
+  - {id: g67-06, type: gap, prompt: "Hon skriver ___. (gut)", sentence: Hon skriver bra., accept: [bra], errors: [{answer: gott, tag: good}, {answer: god, tag: good}]}
+  - {id: g67-07, type: order, prompt: "Du fährst zu schnell. (mit dem Auto)", accept: [Du kör för snabbt.]}
+  - {id: g67-08, type: gap, prompt: "Min hund är ___. (ruhig: lugn)", sentence: Min hund är lugn., accept: [lugn], errors: [{answer: lugnt, tag: adjective}]}
+  - {id: g67-09, type: translate, prompt: "Die Kinder spielen ruhig. (ruhig: lugn)", accept: [Barnen leker lugnt.], errors: [{answer: Barnen leker lugn, tag: needs_t}, {answer: Barnen leker lugna, tag: needs_t}]}
+  - {id: g67-10, type: gap, prompt: "Han svarade ___. (höflich: artig)", sentence: Han svarade artigt., accept: [artigt], errors: [{answer: artig, tag: needs_t}]}
+  - {id: g67-11, type: translate, prompt: Er liest langsam., accept: [Han läser långsamt.], errors: [{answer: Han läser långsam, tag: needs_t}]}
+  - {id: g67-12, type: translate, prompt: Du sprichst gut Schwedisch., accept: [Du pratar bra svenska., Du pratar svenska bra.], errors: [{answer: Du pratar god svenska, tag: good}, {answer: Du pratar gott svenska, tag: good}]}
+  - {id: g67-13, type: order, prompt: Er hat den Text schnell gelesen., accept: [Han läste texten snabbt.]}
+  - {id: g67-14, type: gap, prompt: "Grannen hälsar alltid ___. (freundlich: trevlig)", sentence: Grannen hälsar alltid trevligt., accept: [trevligt], errors: [{answer: trevlig, tag: needs_t}]}
+  - {id: g67-15, type: translate, prompt: Der Junge lief schnell nach Hause., accept: [Pojken sprang snabbt hem., Pojken sprang hem snabbt.], errors: [{answer: Pojken sprang snabb hem, tag: needs_t}], holdout: true}
+  - {id: g67-16, type: gap, prompt: "Hon löste problemet ___. (leicht: lätt)", sentence: Hon löste problemet lätt., accept: [lätt], errors: [{answer: lätta, tag: needs_t}], holdout: true}

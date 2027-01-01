@@ -1,0 +1,34 @@
+id: g79
+lesson: 40
+title: "Sowohl als auch, entweder oder"
+rule: |-
+  Zwei Dinge zusammen: både … och (sowohl … als auch).
+  Eins von beiden: antingen … eller (entweder … oder).
+  Keins von beiden: varken … eller (weder … noch).
+  Bei varken steht kein inte.
+contrast: "Deutsch: weder Zeit noch Geld. Schwedisch: varken tid eller pengar."
+examples:
+  - {text: Hon pratar både tyska och svenska., translation: Sie spricht sowohl Deutsch als auch Schwedisch.}
+  - {text: Vi åker antingen buss eller tåg., translation: Wir fahren entweder Bus oder Zug.}
+  - {text: Jag dricker varken te eller kaffe., translation: Ich trinke weder Tee noch Kaffee.}
+tags:
+  partner: "Zu både gehört och, zu antingen und varken gehört eller."
+  double_no: varken verneint schon. inte ist zu viel.
+  meaning: "både heißt „beides“, antingen „eins von beiden“, varken „keins“."
+exercises:
+  - {id: g79-01, type: choice, prompt: "Jag gillar ___ te och kaffe. (sowohl)", sentence: Jag gillar både te och kaffe., accept: [både], choices: [både, antingen, varken], errors: [{answer: antingen, tag: meaning}, {answer: varken, tag: meaning}]}
+  - {id: g79-02, type: gap, prompt: "Vi kommer antingen i dag ___ i morgon. (oder)", sentence: Vi kommer antingen i dag eller i morgon., accept: [eller], errors: [{answer: och, tag: partner}]}
+  - {id: g79-03, type: translate, prompt: Ich habe weder Zeit noch Geld., accept: [Jag har varken tid eller pengar.], errors: [{answer: Jag har inte varken tid eller pengar, tag: double_no}, {answer: Jag har varken tid och pengar, tag: partner}]}
+  - {id: g79-04, type: order, prompt: Er spricht sowohl Deutsch als auch Englisch., accept: [Han pratar både tyska och engelska., Han pratar både engelska och tyska.]}
+  - {id: g79-05, type: choice, prompt: "Hon äter ___ kött eller fisk. (weder)", sentence: Hon äter varken kött eller fisk., accept: [varken], choices: [både, antingen, varken], errors: [{answer: både, tag: meaning}, {answer: antingen, tag: meaning}]}
+  - {id: g79-06, type: translate, prompt: Wir nehmen entweder den Bus oder den Zug., accept: [Vi tar antingen bussen eller tåget., Vi tar antingen tåget eller bussen.], errors: [{answer: Vi tar antingen bussen och tåget, tag: partner}, {answer: Vi tar varken bussen eller tåget, tag: meaning}]}
+  - {id: g79-07, type: gap, prompt: "Både mamma ___ pappa jobbar. (als auch)", sentence: Både mamma och pappa jobbar., accept: [och], errors: [{answer: eller, tag: partner}]}
+  - {id: g79-08, type: order, prompt: Ich trinke weder Kaffee noch Tee., accept: [Jag dricker varken kaffe eller te., Jag dricker varken te eller kaffe.]}
+  - {id: g79-09, type: translate, prompt: Sowohl die Kinder als auch die Hunde sind müde., accept: [Både barnen och hundarna är trötta.], errors: [{answer: Både barnen eller hundarna är trötta, tag: partner}]}
+  - {id: g79-10, type: gap, prompt: "___ stannar du hemma eller så följer du med. (entweder)", sentence: Antingen stannar du hemma eller så följer du med., accept: [Antingen], errors: [{answer: Både, tag: meaning}, {answer: Varken, tag: meaning}]}
+  - {id: g79-11, type: transform, prompt: "Jag har ingen bil. Jag har ingen cykel. (Sag es in einem Satz mit varken)", accept: [Jag har varken bil eller cykel., Jag har varken cykel eller bil.], errors: [{answer: Jag har inte varken bil eller cykel, tag: double_no}, {answer: Jag har varken bil och cykel, tag: partner}]}
+  - {id: g79-12, type: order, prompt: Das Haus ist sowohl groß als auch billig., accept: [Huset är både stort och billigt., Huset är både billigt och stort.]}
+  - {id: g79-13, type: translate, prompt: "Sie ist weder müde noch krank. (eine Frau)", accept: [Hon är varken trött eller sjuk., Hon är varken sjuk eller trött.], errors: [{answer: Hon är inte varken trött eller sjuk, tag: double_no}]}
+  - {id: g79-14, type: gap, prompt: "Soppan är varken varm ___ god. (noch)", sentence: Soppan är varken varm eller god., accept: [eller], errors: [{answer: och, tag: partner}]}
+  - {id: g79-15, type: translate, prompt: Ich mag sowohl den Sommer als auch den Winter., accept: [Jag gillar både sommaren och vintern., Jag gillar både vintern och sommaren., Jag tycker om både sommaren och vintern.], errors: [{answer: Jag gillar både sommaren eller vintern, tag: partner}], holdout: true}
+  - {id: g79-16, type: gap, prompt: "Vi har ___ bröd eller smör hemma. (weder)", sentence: Vi har varken bröd eller smör hemma., accept: [varken], errors: [{answer: både, tag: meaning}, {answer: inte varken, tag: double_no}], holdout: true}

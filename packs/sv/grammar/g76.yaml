@@ -1,0 +1,33 @@
+id: g76
+lesson: 38
+title: "…, wer hier wohnt"
+rule: |-
+  Ist das Fragewort selbst die Person oder Sache, die etwas tut, kommt som dazu: Jag vet inte vem som bor här.
+  Gibt es eine andere Person im Satz, steht kein som: Jag vet inte vem du känner.
+  Als eigene Frage steht nie som: Vem bor här?
+contrast: "Deutsch: Ich weiß nicht, was passiert ist. Schwedisch: Jag vet inte vad som har hänt."
+examples:
+  - {text: "Vet du vem som ringde?", translation: "Weißt du, wer angerufen hat?"}
+  - {text: "Säg vad som är fel!", translation: "Sag, was falsch ist!"}
+  - {text: Jag undrar vad du tänker på., translation: "Ich frage mich, woran du denkst."}
+tags:
+  needs_som: "Das Fragewort tut hier selbst etwas: Dann kommt som dazu."
+  no_som: "Hier gibt es eine eigene Person im Satz, also kein som."
+  own_question: In einer eigenen Frage steht kein som.
+exercises:
+  - {id: g76-01, type: choice, prompt: "Jag vet inte vem ___ här. (wohnt)", sentence: Jag vet inte vem som bor här., accept: [som bor], choices: [som bor, bor], errors: [{answer: bor, tag: needs_som}]}
+  - {id: g76-02, type: choice, prompt: "Vet du vad ___? (er will)", sentence: "Vet du vad han vill?", accept: [han vill], choices: [han vill, som han vill], errors: [{answer: som han vill, tag: no_som}]}
+  - {id: g76-03, type: translate, prompt: "Ich weiß nicht, was passiert ist.", accept: [Jag vet inte vad som har hänt., Jag vet inte vad som hände.], errors: [{answer: Jag vet inte vad har hänt, tag: needs_som}]}
+  - {id: g76-04, type: order, prompt: "Weißt du, wer angerufen hat?", accept: ["Vet du vem som ringde?"], errors: [{answer: Vet du vem ringde, tag: needs_som}]}
+  - {id: g76-05, type: gap, prompt: "Säg vad ___ är fel!", sentence: "Säg vad som är fel!", accept: [som]}
+  - {id: g76-06, type: choice, prompt: "Vem ___ här? (wohnt)", sentence: "Vem bor här?", accept: [bor], choices: [bor, som bor], errors: [{answer: som bor, tag: own_question}]}
+  - {id: g76-07, type: translate, prompt: "Ich frage mich, wer die Torte gegessen hat.", accept: [Jag undrar vem som har ätit tårtan., Jag undrar vem som åt tårtan.], errors: [{answer: Jag undrar vem har ätit tårtan, tag: needs_som}, {answer: Jag undrar vem åt tårtan, tag: needs_som}]}
+  - {id: g76-08, type: order, prompt: "Ich verstehe nicht, was du sagst.", accept: [Jag förstår inte vad du säger.]}
+  - {id: g76-09, type: transform, prompt: "Vem står där? (Beginne mit: Vet du …)", accept: ["Vet du vem som står där?"], errors: [{answer: Vet du vem står där, tag: needs_som}]}
+  - {id: g76-10, type: gap, prompt: Vi vet inte vem ___ har tagit båten., sentence: Vi vet inte vem som har tagit båten., accept: [som]}
+  - {id: g76-11, type: translate, prompt: "Weißt du, was sie gesagt hat?", accept: ["Vet du vad hon sa?", "Vet du vad hon har sagt?"], errors: [{answer: Vet du vad som hon sa, tag: no_som}]}
+  - {id: g76-12, type: transform, prompt: "Vad ligger på golvet? (Beginne mit: Jag vet inte …)", accept: [Jag vet inte vad som ligger på golvet.], errors: [{answer: Jag vet inte vad ligger på golvet, tag: needs_som}]}
+  - {id: g76-13, type: order, prompt: "Kannst du sagen, wer mitkommt?", accept: ["Kan du säga vem som följer med?"]}
+  - {id: g76-14, type: translate, prompt: "Ich weiß, was du gekauft hast.", accept: [Jag vet vad du har köpt., Jag vet vad du köpte.], errors: [{answer: Jag vet vad som du har köpt, tag: no_som}]}
+  - {id: g76-15, type: translate, prompt: "Weißt du, wer dort wohnt?", accept: ["Vet du vem som bor där?"], errors: [{answer: Vet du vem bor där, tag: needs_som}], holdout: true}
+  - {id: g76-16, type: gap, prompt: Jag undrar vad ___ är i paketet., sentence: Jag undrar vad som är i paketet., accept: [som], holdout: true}

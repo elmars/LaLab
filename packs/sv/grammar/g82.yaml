@@ -1,0 +1,33 @@
+id: g82
+lesson: 41
+title: "Heute Morgen, letzten Sommer"
+rule: |-
+  Vorbei: i morse (heute Morgen), i går kväll (gestern Abend), i somras (letzten Sommer), i vintras (letzten Winter), i måndags.
+  Gerade oder bald: i kväll, i natt, i sommar.
+  Gewöhnlich: på morgonen, på sommaren, på måndagar.
+contrast: "Die Endung -s sagt, dass es vorbei ist: i somras, i fredags."
+examples:
+  - {text: I morse regnade det., translation: Heute Morgen hat es geregnet.}
+  - {text: I somras var vi i Norge., translation: Letzten Sommer waren wir in Norwegen.}
+  - {text: "I sommar ska vi till {cottage}.", translation: "Diesen Sommer fahren wir nach {cottage}."}
+tags:
+  over: "Das ist vorbei: i morse, i somras, i fredags."
+  usual: "Was immer so ist, steht mit på."
+  coming: "Das kommt noch: i kväll, i sommar."
+exercises:
+  - {id: g82-01, type: choice, prompt: "___ regnade det. (heute Morgen)", sentence: I morse regnade det., accept: [I morse], choices: [I morse, På morgonen, I morgon], errors: [{answer: På morgonen, tag: over}, {answer: I morgon, tag: over}]}
+  - {id: g82-02, type: choice, prompt: "___ dricker jag te. (morgens, immer)", sentence: På morgonen dricker jag te., accept: [På morgonen], choices: [I morse, På morgonen, I morgon], errors: [{answer: I morse, tag: usual}, {answer: I morgon, tag: usual}]}
+  - {id: g82-03, type: translate, prompt: "Letzten Sommer waren wir in {city}.", accept: ["I somras var vi i {city}.", "Förra sommaren var vi i {city}."], errors: [{answer: "I sommar var vi i {city}", tag: over}, {answer: "På sommaren var vi i {city}", tag: over}]}
+  - {id: g82-04, type: gap, prompt: "Vad ska ni göra i ___? (diesen Sommer)", sentence: "Vad ska ni göra i sommar?", accept: [sommar], errors: [{answer: somras, tag: coming}]}
+  - {id: g82-05, type: order, prompt: Gestern Abend haben wir einen Film gesehen., accept: [I går kväll såg vi en film.]}
+  - {id: g82-06, type: translate, prompt: Heute Morgen habe ich den Bus verpasst., accept: [I morse missade jag bussen., Jag missade bussen i morse.], errors: [{answer: På morgonen missade jag bussen, tag: over}, {answer: I morgon missade jag bussen, tag: over}]}
+  - {id: g82-07, type: gap, prompt: "Hon ringde i ___. (am Freitag, vorbei: fredag)", sentence: Hon ringde i fredags., accept: [fredags], errors: [{answer: fredag, tag: over}]}
+  - {id: g82-08, type: choice, prompt: "___ ska vi grilla. (heute Abend)", sentence: I kväll ska vi grilla., accept: [I kväll], choices: [I kväll, På kvällen, I går kväll], errors: [{answer: I går kväll, tag: coming}, {answer: På kvällen, tag: coming}]}
+  - {id: g82-09, type: order, prompt: Im Winter ist es hier dunkel., accept: [På vintern är det mörkt här.]}
+  - {id: g82-10, type: translate, prompt: Letzten Winter hat es viel geschneit., accept: [I vintras snöade det mycket., Förra vintern snöade det mycket.], errors: [{answer: I vinter snöade det mycket, tag: over}, {answer: På vintern snöade det mycket, tag: over}]}
+  - {id: g82-11, type: gap, prompt: "Vi städar alltid ___ lördagar. (samstags)", sentence: Vi städar alltid på lördagar., accept: [på], errors: [{answer: i, tag: usual}]}
+  - {id: g82-12, type: order, prompt: "Was hast du heute Morgen gemacht?", accept: ["Vad gjorde du i morse?"]}
+  - {id: g82-13, type: translate, prompt: Abends lese ich immer., accept: [På kvällen läser jag alltid., På kvällarna läser jag alltid., Jag läser alltid på kvällen.], errors: [{answer: I kväll läser jag alltid, tag: usual}, {answer: I går kväll läser jag alltid, tag: usual}]}
+  - {id: g82-14, type: gap, prompt: "I ___ såg vi en älg. (letzten Montag: måndag)", sentence: I måndags såg vi en älg., accept: [måndags], errors: [{answer: måndag, tag: over}]}
+  - {id: g82-15, type: translate, prompt: Letzten Sommer haben wir ein Haus gekauft., accept: [I somras köpte vi ett hus., Förra sommaren köpte vi ett hus.], errors: [{answer: I sommar köpte vi ett hus, tag: over}, {answer: På sommaren köpte vi ett hus, tag: over}], holdout: true}
+  - {id: g82-16, type: gap, prompt: "Jag åt ingen frukost i ___. (heute Morgen)", sentence: Jag åt ingen frukost i morse., accept: [morse], errors: [{answer: morgon, tag: over}, {answer: morgonen, tag: over}], holdout: true}

@@ -1,0 +1,34 @@
+id: g71
+lesson: 36
+title: Man nehme
+rule: |-
+  man heißt auch auf Schwedisch „man“. Es ist immer das Wort vor dem Verb: Man borrar först.
+  In Anleitungen ist es üblich.
+  Dazu gehört sin, sitt, sina: Man måste mäta sin vägg.
+  Nach man steht das Verb wie immer.
+contrast: "Deutsch: Hier darf man nicht parken. Schwedisch: Här får man inte parkera."
+examples:
+  - {text: Man ska mäta två gånger., translation: Man soll zweimal messen.}
+  - {text: "Kan man bada här?", translation: "Kann man hier baden?"}
+  - {text: Så säger man på svenska., translation: So sagt man auf Schwedisch.}
+tags:
+  own: "Zu man gehört sin, sitt oder sina."
+  order: "Nach dem ersten Satzteil kommt das Verb, dann man."
+  not_place: inte steht nach dem ersten Verb.
+exercises:
+  - {id: g71-01, type: choice, prompt: "Här ___ inte parkera. (darf man)", sentence: Här får man inte parkera., accept: [får man], choices: [får man, man får, får], errors: [{answer: man får, tag: order}]}
+  - {id: g71-02, type: translate, prompt: "Kann man hier baden?", accept: ["Kan man bada här?"], errors: [{answer: Man kan bada här, tag: order}]}
+  - {id: g71-03, type: order, prompt: Man muss zuerst messen., accept: [Man måste mäta först., Först måste man mäta.], errors: [{answer: Först man måste mäta, tag: order}]}
+  - {id: g71-04, type: gap, prompt: "Man ska hjälpa ___ grannar. (seinen)", sentence: Man ska hjälpa sina grannar., accept: [sina], errors: [{answer: hans, tag: own}, {answer: sin, tag: own}]}
+  - {id: g71-05, type: translate, prompt: "Wie sagt man das auf Schwedisch?", accept: ["Hur säger man det på svenska?"], errors: [{answer: Hur man säger det på svenska, tag: order}]}
+  - {id: g71-06, type: order, prompt: Im Winter kann man hier nicht wohnen., accept: [På vintern kan man inte bo här.], errors: [{answer: På vintern man kan inte bo här, tag: order}]}
+  - {id: g71-07, type: translate, prompt: Man darf hier nicht grillen., accept: [Man får inte grilla här., Här får man inte grilla.], errors: [{answer: Man inte får grilla här, tag: not_place}, {answer: Här man får inte grilla, tag: order}]}
+  - {id: g71-08, type: gap, prompt: "Man måste ta av ___ skor här. (seine)", sentence: Man måste ta av sina skor här., accept: [sina], errors: [{answer: hans, tag: own}, {answer: sitt, tag: own}]}
+  - {id: g71-09, type: transform, prompt: "Man mäter väggen. (Beginne mit: Först …)", accept: [Först mäter man väggen.], errors: [{answer: Först man mäter väggen, tag: order}]}
+  - {id: g71-10, type: translate, prompt: "Was braucht man?", accept: ["Vad behöver man?"], errors: [{answer: Vad man behöver, tag: order}]}
+  - {id: g71-11, type: order, prompt: Hier darf man nicht schwimmen., accept: [Här får man inte simma.], errors: [{answer: Här man får inte simma, tag: order}]}
+  - {id: g71-12, type: gap, prompt: "I Sverige ___ man ofta klockan tre. (macht Kaffeepause)", sentence: I Sverige fikar man ofta klockan tre., accept: [fikar]}
+  - {id: g71-13, type: translate, prompt: Man kann mit Karte bezahlen., accept: [Man kan betala med kort.], errors: [{answer: Man kan med kort betala, tag: not_place}]}
+  - {id: g71-14, type: transform, prompt: "Man behöver en borrmaskin. (Mach daraus eine Frage)", accept: ["Behöver man en borrmaskin?"], errors: [{answer: Man behöver en borrmaskin, tag: order}]}
+  - {id: g71-15, type: translate, prompt: "Darf man hier parken?", accept: ["Får man parkera här?"], errors: [{answer: Man får parkera här, tag: order}], holdout: true}
+  - {id: g71-16, type: order, prompt: Im Wald kann man Pilze sammeln., accept: [I skogen kan man plocka svamp., Man kan plocka svamp i skogen.], errors: [{answer: I skogen man kan plocka svamp, tag: order}], holdout: true}

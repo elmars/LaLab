@@ -1,0 +1,33 @@
+id: g85
+lesson: 43
+title: Anfangen und aufhören
+rule: |-
+  börja, sluta, försöka und glömma stehen mit der Grundform: Jag började träna. Hon slutade röka.
+  att darf davor stehen, muss aber nicht: Försök (att) sova!
+  Das zweite Verb steht gleich danach, nicht am Ende.
+contrast: "Deutsch: Er hat aufgehört zu rauchen. Schwedisch: Han har slutat röka."
+examples:
+  - {text: Det börjar regna., translation: Es fängt an zu regnen.}
+  - {text: Jag försöker lära mig fem ord om dagen., translation: "Ich versuche, fünf Wörter am Tag zu lernen."}
+  - {text: Hon glömde ringa., translation: Sie hat vergessen anzurufen.}
+tags:
+  present: Das zweite Verb steht in der Grundform.
+  verb_last: "Das zweite Verb steht gleich nach dem ersten, nicht am Ende."
+  start_stop: "börja heißt „anfangen“, sluta „aufhören“."
+exercises:
+  - {id: g85-01, type: choice, prompt: "Det börjar ___. (regnen)", sentence: Det börjar regna., accept: [regna], choices: [regna, regnar, regnade], errors: [{answer: regnar, tag: present}, {answer: regnade, tag: present}]}
+  - {id: g85-02, type: translate, prompt: Er hat aufgehört zu rauchen., accept: [Han har slutat röka., Han har slutat att röka., Han slutade röka., Han slutade att röka.], errors: [{answer: Han har slutat röker, tag: present}, {answer: Han har börjat röka, tag: start_stop}]}
+  - {id: g85-03, type: order, prompt: Ich versuche einzuschlafen., accept: [Jag försöker somna.]}
+  - {id: g85-04, type: gap, prompt: "Hon glömde ___ dörren. (schließen: stänga)", sentence: Hon glömde stänga dörren., accept: [stänga, att stänga], errors: [{answer: stänger, tag: present}, {answer: stängde, tag: present}]}
+  - {id: g85-05, type: translate, prompt: "Wir haben angefangen, Schwedisch zu lernen.", accept: [Vi har börjat lära oss svenska., Vi har börjat att lära oss svenska., Vi började lära oss svenska.], errors: [{answer: Vi har börjat svenska lära oss, tag: verb_last}, {answer: Vi har slutat lära oss svenska, tag: start_stop}]}
+  - {id: g85-06, type: gap, prompt: "När ___ du jobba? (hörst auf)", sentence: "När slutar du jobba?", accept: [slutar], errors: [{answer: börjar, tag: start_stop}]}
+  - {id: g85-07, type: order, prompt: "Versuch, mehr Wasser zu trinken!", accept: ["Försök dricka mer vatten!"]}
+  - {id: g85-08, type: translate, prompt: Es fing an zu schneien., accept: [Det började snöa., Det började att snöa.], errors: [{answer: Det började snöade, tag: present}, {answer: Det slutade snöa, tag: start_stop}]}
+  - {id: g85-09, type: transform, prompt: "Jag tränar varje dag. (Sag, dass du damit anfängst)", accept: [Jag börjar träna varje dag., Jag börjar att träna varje dag.], errors: [{answer: Jag börjar tränar varje dag, tag: present}]}
+  - {id: g85-10, type: gap, prompt: "Barnet har slutat ___. (weinen: gråta)", sentence: Barnet har slutat gråta., accept: [gråta, att gråta], errors: [{answer: gråter, tag: present}, {answer: gråtit, tag: present}]}
+  - {id: g85-11, type: order, prompt: "Ich habe vergessen, Milch zu kaufen.", accept: [Jag glömde köpa mjölk.], errors: [{answer: Jag glömde mjölk köpa, tag: verb_last}]}
+  - {id: g85-12, type: translate, prompt: "Hast du versucht, sie anzurufen?", accept: ["Har du försökt ringa henne?", "Har du försökt att ringa henne?"], errors: [{answer: Har du försökt henne ringa, tag: verb_last}, {answer: Har du försökt ringer henne, tag: present}]}
+  - {id: g85-13, type: gap, prompt: "De har börjat ___ huset. (bauen: bygga)", sentence: De har börjat bygga huset., accept: [bygga, att bygga], errors: [{answer: bygger, tag: present}, {answer: byggt, tag: present}]}
+  - {id: g85-14, type: transform, prompt: "Hon hostar. (Sag, dass sie damit aufhört)", accept: [Hon slutar hosta., Hon slutar att hosta.], errors: [{answer: Hon slutar hostar, tag: present}, {answer: Hon börjar hosta, tag: start_stop}]}
+  - {id: g85-15, type: translate, prompt: Es hört auf zu regnen., accept: [Det slutar regna., Det slutar att regna.], errors: [{answer: Det slutar regnar, tag: present}, {answer: Det börjar regna, tag: start_stop}], holdout: true}
+  - {id: g85-16, type: translate, prompt: "Ich versuche, weniger Zucker zu essen. (weniger: mindre)", accept: [Jag försöker äta mindre socker., Jag försöker att äta mindre socker.], errors: [{answer: Jag försöker mindre socker äta, tag: verb_last}, {answer: Jag försöker äter mindre socker, tag: present}], holdout: true}

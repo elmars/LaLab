@@ -1,0 +1,34 @@
+id: g59
+lesson: 30
+title: "Zu klein, groß genug"
+rule: |-
+  för heißt „zu“: för liten.
+  „Genug“ heißt tillräckligt und steht davor: tillräckligt stor.
+  Das Adjektiv behält seine Endung: Huset är för litet.
+  mycket und väldigt heißen „sehr“, nicht „zu“.
+contrast: "Deutsch: Die Jacke ist groß genug. Schwedisch: Jackan är tillräckligt stor."
+examples:
+  - {text: Skorna är för små., translation: Die Schuhe sind zu klein.}
+  - {text: "Är sängen tillräckligt lång?", translation: "Ist das Bett lang genug?"}
+  - {text: Rummet är för mörkt., translation: Das Zimmer ist zu dunkel.}
+tags:
+  place: "tillräckligt steht vor dem Adjektiv, nicht dahinter."
+  too: "„Zu“ heißt för. mycket und väldigt heißen „sehr“, till ist ein Ziel."
+  ending: Das Adjektiv richtet sich auch hier nach dem Nomen.
+exercises:
+  - {id: g59-01, type: choice, prompt: "Jackan är ___ stor. (zu)", sentence: Jackan är för stor., accept: [för], choices: [för, till, mycket], errors: [{answer: till, tag: too}, {answer: mycket, tag: too}]}
+  - {id: g59-02, type: translate, prompt: Das Zimmer ist zu klein., accept: [Rummet är för litet.], errors: [{answer: Rummet är till litet, tag: too}, {answer: Rummet är för liten, tag: ending}]}
+  - {id: g59-03, type: gap, prompt: "Är soppan ___ varm? (warm genug)", sentence: "Är soppan tillräckligt varm?", accept: [tillräckligt], errors: [{answer: för, tag: too}]}
+  - {id: g59-04, type: translate, prompt: Das Bett ist groß genug., accept: [Sängen är tillräckligt stor.], errors: [{answer: Sängen är stor tillräckligt, tag: place}, {answer: Sängen är stor nog, tag: place}]}
+  - {id: g59-05, type: order, prompt: Die Hose ist zu eng., accept: [Byxorna är för trånga.]}
+  - {id: g59-06, type: gap, prompt: "Skorna är för ___. (groß)", sentence: Skorna är för stora., accept: [stora], errors: [{answer: stor, tag: ending}, {answer: stort, tag: ending}]}
+  - {id: g59-07, type: translate, prompt: "Der Kaffee ist zu heiß. (heiß: varm)", accept: [Kaffet är för varmt.], errors: [{answer: Kaffet är för varm, tag: ending}, {answer: Kaffet är till varmt, tag: too}]}
+  - {id: g59-08, type: order, prompt: "Ist das Haus groß genug?", accept: ["Är huset tillräckligt stort?"]}
+  - {id: g59-09, type: gap, prompt: "Bältet är ___ kort. (zu)", sentence: Bältet är för kort., accept: [för], errors: [{answer: till, tag: too}, {answer: mycket, tag: too}]}
+  - {id: g59-10, type: translate, prompt: Die Handschuhe sind zu teuer., accept: [Handskarna är för dyra.], errors: [{answer: Handskarna är för dyr, tag: ending}, {answer: Handskarna är till dyra, tag: too}]}
+  - {id: g59-11, type: transform, prompt: "Stolen är hård. (Sag, dass er zu hart ist)", accept: [Stolen är för hård.], errors: [{answer: Stolen är till hård, tag: too}, {answer: Stolen är mycket hård, tag: too}]}
+  - {id: g59-12, type: translate, prompt: Ich bin nicht stark genug., accept: [Jag är inte tillräckligt stark.], errors: [{answer: Jag är inte stark tillräckligt, tag: place}]}
+  - {id: g59-13, type: gap, prompt: "Vattnet är ___ kallt för att bada. (zu)", sentence: Vattnet är för kallt för att bada., accept: [för], errors: [{answer: till, tag: too}]}
+  - {id: g59-14, type: order, prompt: Die Straße ist nicht breit genug., accept: [Gatan är inte tillräckligt bred.]}
+  - {id: g59-15, type: translate, prompt: Der Mantel ist zu lang., accept: [Kappan är för lång.], errors: [{answer: Kappan är till lång, tag: too}, {answer: Kappan är mycket lång, tag: too}], holdout: true}
+  - {id: g59-16, type: translate, prompt: "Ist das Wasser warm genug?", accept: ["Är vattnet tillräckligt varmt?"], errors: [{answer: Är vattnet varmt tillräckligt, tag: place}, {answer: Är vattnet tillräckligt varm, tag: ending}], holdout: true}

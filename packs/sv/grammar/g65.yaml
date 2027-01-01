@@ -1,0 +1,35 @@
+id: g65
+lesson: 33
+title: "Der größte, die beste"
+rule: |-
+  „Der größte“ vor einem Nomen bekommt den, det oder de, eine Endung auf -e oder -a und das Nomen mit Endung:
+  -ast wird -aste: den snabbaste bilen
+  störst wird största, bäst wird bästa, äldst wird äldsta.
+  Nach min: min bästa vän.
+contrast: "Deutsch: das größte Haus. Schwedisch: det största huset."
+examples:
+  - {text: Det är den bästa boken., translation: Das ist das beste Buch.}
+  - {text: Hon är min äldsta syster., translation: Sie ist meine älteste Schwester.}
+  - {text: Vi tog det billigaste rummet., translation: Wir haben das billigste Zimmer genommen.}
+tags:
+  ending: Vor dem Nomen endet die Form auf -aste oder -sta.
+  no_article: "Vorn fehlt den, det oder de."
+  noun: "Das Nomen behält seine Endung, außer nach min und din."
+  gender: "den gehört zu en-Wörtern, det zu ett-Wörtern, de zu mehreren."
+exercises:
+  - {id: g65-01, type: choice, prompt: "det ___ huset (größte)", sentence: det största huset, accept: [största], choices: [störst, största, större], errors: [{answer: störst, tag: ending}, {answer: större, tag: ending}]}
+  - {id: g65-02, type: gap, prompt: "Det är den ___ bilen. (schnellste)", sentence: Det är den snabbaste bilen., accept: [snabbaste], errors: [{answer: snabbast, tag: ending}, {answer: snabbare, tag: ending}]}
+  - {id: g65-03, type: translate, prompt: Das ist das beste Buch., accept: [Det är den bästa boken.], errors: [{answer: Det är den bäst boken, tag: ending}, {answer: Det är den bästa bok, tag: noun}, {answer: Det är bästa boken, tag: no_article}]}
+  - {id: g65-04, type: gap, prompt: "Hon är min ___ vän. (beste)", sentence: Hon är min bästa vän., accept: [bästa], errors: [{answer: bäst, tag: ending}, {answer: bättre, tag: ending}]}
+  - {id: g65-05, type: order, prompt: Wir nehmen das billigste Zimmer., accept: [Vi tar det billigaste rummet.]}
+  - {id: g65-06, type: translate, prompt: "Mein ältester Bruder wohnt in {city}.", accept: ["Min äldsta bror bor i {city}."], errors: [{answer: "Min äldst bror bor i {city}", tag: ending}, {answer: "Min äldsta brodern bor i {city}", tag: noun}]}
+  - {id: g65-07, type: gap, prompt: ___ största skåpet är tomt., sentence: Det största skåpet är tomt., accept: [Det], errors: [{answer: Den, tag: gender}, {answer: De, tag: gender}]}
+  - {id: g65-08, type: gap, prompt: "Det är det högsta ___ i Sverige. (Berg)", sentence: Det är det högsta berget i Sverige., accept: [berget], errors: [{answer: berg, tag: noun}]}
+  - {id: g65-09, type: translate, prompt: "Wer ist der stärkste Mann?", accept: ["Vem är den starkaste mannen?"], errors: [{answer: Vem är den starkast mannen, tag: ending}, {answer: Vem är den starkaste man, tag: noun}]}
+  - {id: g65-10, type: order, prompt: Das ist die schönste Stadt., accept: [Det är den vackraste staden.]}
+  - {id: g65-11, type: gap, prompt: "Min ___ son är tre år. (jüngster)", sentence: Min yngsta son är tre år., accept: [yngsta], errors: [{answer: yngst, tag: ending}, {answer: yngre, tag: ending}]}
+  - {id: g65-12, type: translate, prompt: Der kleinste Hund ist am mutigsten., accept: [Den minsta hunden är modigast.], errors: [{answer: Den minst hunden är modigast, tag: ending}, {answer: Den minsta hund är modigast, tag: noun}]}
+  - {id: g65-13, type: transform, prompt: "Huset är äldst i byn. (Beginne mit: Det är det …, ohne „i byn“)", accept: [Det är det äldsta huset.], errors: [{answer: Det är det äldst huset, tag: ending}, {answer: Det är det äldsta hus, tag: noun}]}
+  - {id: g65-14, type: gap, prompt: "Jag köpte de ___ skorna. (billigsten)", sentence: Jag köpte de billigaste skorna., accept: [billigaste], errors: [{answer: billigast, tag: ending}, {answer: billigare, tag: ending}]}
+  - {id: g65-15, type: translate, prompt: Das ist der längste Weg., accept: [Det är den längsta vägen.], errors: [{answer: Det är den längst vägen, tag: ending}, {answer: Det är den längsta väg, tag: noun}, {answer: Det är längsta vägen, tag: no_article}], holdout: true}
+  - {id: g65-16, type: gap, prompt: "Vi bor i det ___ rummet. (kleinsten)", sentence: Vi bor i det minsta rummet., accept: [minsta], errors: [{answer: minst, tag: ending}, {answer: mindre, tag: ending}], holdout: true}

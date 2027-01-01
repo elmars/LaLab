@@ -1,0 +1,34 @@
+id: g62
+lesson: 31
+title: "Wenn es regnet, bleiben wir"
+rule: |-
+  om heißt „wenn“ bei einer Bedingung: Om det regnar stannar vi hemma.
+  Nach dem Satz mit om kommt gleich das Verb.
+  Im Satz mit om steht inte vor dem Verb: om du inte har tid.
+  när nimmst du, wenn es sicher eintritt.
+contrast: "Deutsch: Wenn du keine Zeit hast, gehe ich allein. Schwedisch: Om du inte har tid går jag ensam."
+examples:
+  - {text: Om solen skiner badar vi., translation: "Wenn die Sonne scheint, baden wir."}
+  - {text: Vi kommer om vi hinner., translation: "Wir kommen, wenn wir es schaffen."}
+  - {text: Om du inte äter blir du hungrig., translation: "Wenn du nicht isst, bekommst du Hunger."}
+tags:
+  verb_third: Nach dem Satz mit om kommt gleich das Verb.
+  after_verb: Im Satz mit om steht inte vor dem Verb.
+  verb_last: Das Verb rückt nicht ans Ende.
+exercises:
+  - {id: g62-01, type: choice, prompt: "Om det regnar ___ hemma. (bleiben wir)", sentence: Om det regnar stannar vi hemma., accept: [stannar vi], choices: [stannar vi, vi stannar], errors: [{answer: vi stannar, tag: verb_third}]}
+  - {id: g62-02, type: translate, prompt: "Wenn die Sonne scheint, baden wir.", accept: [Om solen skiner badar vi., När solen skiner badar vi.], errors: [{answer: Om solen skiner vi badar, tag: verb_third}]}
+  - {id: g62-03, type: order, prompt: "Wenn du müde bist, kannst du schlafen.", accept: [Om du är trött kan du sova.], errors: [{answer: Om du är trött du kan sova, tag: verb_third}, {answer: Om du trött är kan du sova, tag: verb_last}]}
+  - {id: g62-04, type: gap, prompt: "Om du ___ har tid går jag ensam. (nicht)", sentence: Om du inte har tid går jag ensam., accept: [inte]}
+  - {id: g62-05, type: translate, prompt: "Wenn du nicht kommst, bin ich traurig.", accept: [Om du inte kommer blir jag ledsen., Om du inte kommer är jag ledsen.], errors: [{answer: Om du kommer inte blir jag ledsen, tag: after_verb}, {answer: Om du inte kommer jag blir ledsen, tag: verb_third}]}
+  - {id: g62-06, type: order, prompt: "Wenn es kalt wird, brauchen wir eine Decke.", accept: [Om det blir kallt behöver vi en filt.], errors: [{answer: Om det blir kallt vi behöver en filt, tag: verb_third}]}
+  - {id: g62-07, type: transform, prompt: "Det snöar. Vi åker inte. (Verbinde: Om …)", accept: [Om det snöar åker vi inte.], errors: [{answer: Om det snöar vi åker inte, tag: verb_third}]}
+  - {id: g62-08, type: translate, prompt: "Wir nehmen den Bus, wenn es regnet.", accept: [Vi tar bussen om det regnar., Vi tar bussen när det regnar.], errors: [{answer: Vi tar bussen om regnar det, tag: verb_last}]}
+  - {id: g62-09, type: gap, prompt: "Om du skyndar dig ___ vi tåget. (nehmen: ta)", sentence: Om du skyndar dig tar vi tåget., accept: [tar]}
+  - {id: g62-10, type: translate, prompt: "Wenn ihr Hunger habt, können wir essen.", accept: [Om ni är hungriga kan vi äta.], errors: [{answer: Om ni är hungriga vi kan äta, tag: verb_third}, {answer: Om ni hungriga är kan vi äta, tag: verb_last}]}
+  - {id: g62-11, type: transform, prompt: "Du har inte tid. Jag går ensam. (Verbinde: Om …)", accept: [Om du inte har tid går jag ensam.], errors: [{answer: Om du har inte tid går jag ensam, tag: after_verb}, {answer: Om du inte har tid jag går ensam, tag: verb_third}]}
+  - {id: g62-12, type: order, prompt: "Wenn das Wetter schön ist, machen wir einen Ausflug.", accept: [Om vädret är fint gör vi en utflykt.], errors: [{answer: Om vädret är fint vi gör en utflykt, tag: verb_third}]}
+  - {id: g62-13, type: translate, prompt: "Ruf mich an, wenn du Hilfe brauchst.", accept: [Ring mig om du behöver hjälp., Ring mig när du behöver hjälp.], errors: [{answer: Ring mig om du hjälp behöver, tag: verb_last}]}
+  - {id: g62-14, type: gap, prompt: "Om det blir storm ___ vi hemma. (bleiben)", sentence: Om det blir storm stannar vi hemma., accept: [stannar]}
+  - {id: g62-15, type: translate, prompt: "Wenn es nicht regnet, essen wir draußen.", accept: [Om det inte regnar äter vi ute.], errors: [{answer: Om det regnar inte äter vi ute, tag: after_verb}, {answer: Om det inte regnar vi äter ute, tag: verb_third}], holdout: true}
+  - {id: g62-16, type: order, prompt: "Wenn du willst, kannst du mitkommen.", accept: [Om du vill kan du följa med.], errors: [{answer: Om du vill du kan följa med, tag: verb_third}], holdout: true}

@@ -1,0 +1,34 @@
+id: g68
+lesson: 34
+title: "Wissen, kennen, können"
+rule: |-
+  veta ist „wissen“: Jag vet var han bor.
+  känna ist „kennen“, bei Menschen: Jag känner henne.
+  kunna ist „können“ und auch „gelernt haben“: Jag kan svenska.
+  „Kennenlernen“ heißt lära känna.
+contrast: "Das passt gut zum Deutschen: wissen – veta, kennen – känna, können – kunna."
+examples:
+  - {text: "Vet du vad klockan är?", translation: "Weißt du, wie spät es ist?"}
+  - {text: "Känner du min bror?", translation: "Kennst du meinen Bruder?"}
+  - {text: "Kan du texten?", translation: "Kannst du den Text auswendig?"}
+tags:
+  know_fact: "Eine Tatsache weißt du: veta."
+  know_person: "Einen Menschen kennst du: känna."
+  know_how: "Was du gelernt hast, kannst du: kunna."
+exercises:
+  - {id: g68-01, type: choice, prompt: Jag ___ inte var han bor., sentence: Jag vet inte var han bor., accept: [vet], choices: [vet, känner, kan], errors: [{answer: känner, tag: know_fact}, {answer: kan, tag: know_fact}]}
+  - {id: g68-02, type: choice, prompt: "___ du min syster?", sentence: "Känner du min syster?", accept: [Känner], choices: [Vet, Känner, Kan], errors: [{answer: Vet, tag: know_person}, {answer: Kan, tag: know_person}]}
+  - {id: g68-03, type: choice, prompt: Hon ___ tre språk., sentence: Hon kan tre språk., accept: [kan], choices: [vet, känner, kan], errors: [{answer: vet, tag: know_how}, {answer: känner, tag: know_how}]}
+  - {id: g68-04, type: translate, prompt: Ich weiß es nicht., accept: [Jag vet inte., Jag vet det inte., Det vet jag inte.], errors: [{answer: Jag känner inte, tag: know_fact}, {answer: Jag kan inte, tag: know_fact}]}
+  - {id: g68-05, type: translate, prompt: "Kennst du {neighbour}?", accept: ["Känner du {neighbour}?"], errors: [{answer: "Vet du {neighbour}", tag: know_person}, {answer: "Kan du {neighbour}", tag: know_person}]}
+  - {id: g68-06, type: gap, prompt: Min son ___ simma., sentence: Min son kan simma., accept: [kan], errors: [{answer: vet, tag: know_how}, {answer: känner, tag: know_how}]}
+  - {id: g68-07, type: order, prompt: "Weißt du, wann der Kurs beginnt?", accept: ["Vet du när kursen börjar?"]}
+  - {id: g68-08, type: gap, prompt: "Jag har ___ honom i tio år. (gekannt: känna)", sentence: Jag har känt honom i tio år., accept: [känt], errors: [{answer: vetat, tag: know_person}, {answer: kunnat, tag: know_person}]}
+  - {id: g68-09, type: translate, prompt: "Kannst du Deutsch?", accept: ["Kan du tyska?"], errors: [{answer: Vet du tyska, tag: know_how}, {answer: Känner du tyska, tag: know_how}]}
+  - {id: g68-10, type: gap, prompt: "___ ni att hon är sjuk?", sentence: "Vet ni att hon är sjuk?", accept: [Vet], errors: [{answer: Känner, tag: know_fact}, {answer: Kan, tag: know_fact}]}
+  - {id: g68-11, type: order, prompt: Ich kenne hier niemanden., accept: [Jag känner ingen här.]}
+  - {id: g68-12, type: translate, prompt: "Er weiß, dass du kommst.", accept: [Han vet att du kommer.], errors: [{answer: Han känner att du kommer, tag: know_fact}, {answer: Han kan att du kommer, tag: know_fact}]}
+  - {id: g68-13, type: gap, prompt: Vi ___ alla våra grannar., sentence: Vi känner alla våra grannar., accept: [känner], errors: [{answer: vet, tag: know_person}, {answer: kan, tag: know_person}]}
+  - {id: g68-14, type: translate, prompt: "Weißt du, wo mein Stift ist?", accept: ["Vet du var min penna är?"], errors: [{answer: Känner du var min penna är, tag: know_fact}, {answer: Kan du var min penna är, tag: know_fact}]}
+  - {id: g68-15, type: translate, prompt: Ich kenne seine Frau., accept: [Jag känner hans fru.], errors: [{answer: Jag vet hans fru, tag: know_person}, {answer: Jag kan hans fru, tag: know_person}], holdout: true}
+  - {id: g68-16, type: gap, prompt: Hon ___ inte vad ordet betyder., sentence: Hon vet inte vad ordet betyder., accept: [vet], errors: [{answer: känner, tag: know_fact}, {answer: kan, tag: know_fact}], holdout: true}

@@ -27,6 +27,7 @@ LaLab trusts its reverse proxy to know who somebody is.
 Lessons ask for a first name, a town and the like, so that sentences are about the learner.
 
 - The answers are in the table `about`. Everybody sees, changes and deletes only their own.
+  The one exception is the name, which connected people see of each other.
 - A sentence that is read aloud or checked goes to the speech service as it is, with these names in it. The
   user name from the proxy is never sent, and nothing tells the service whose sentence it is.
 - Only names and places are accepted: letters, spaces, hyphens and apostrophes, at most 30 characters.
@@ -37,7 +38,8 @@ Lessons ask for a first name, a town and the like, so that sentences are about t
 Everybody who signs in learns for themselves. Nobody sees the answers, progress or learning time of anybody else.
 Learning together adds the following, and nothing more:
 
-- People appear here with their user names. What they have told about themselves stays with them.
+- People appear with their user names until they are connected. From then on, the other one sees the first name they
+  have told LaLab, if there is one. Everything else they have told about themselves stays with them.
 - Everybody who has opened LaLab can see the **user names** of the others who have, in order to invite them. Somebody
   who already has ten connections is left out of that list. Do not give access to people who should not see these names.
 - Before an invitation is accepted, the other person sees that there is one and who sent it.

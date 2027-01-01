@@ -15,6 +15,7 @@
     round,
     me,
     api,
+    ontype,
     onfinish,
   }: {
     exercise: Exercise
@@ -23,6 +24,7 @@
     round: number
     me: Me
     api: Api
+    ontype: () => void
     /** Without an outcome, the word simply comes back another day. */
     onfinish: (outcome?: Outcome) => void
   } = $props()
@@ -106,6 +108,9 @@
   >
 {:else}
   <div class="actions">
+    {#if !revealed}
+      <button class="quiet" type="button" onclick={ontype}>{texts.typeInstead}</button>
+    {/if}
     <button class="quiet" type="button" onclick={giveUp}>{texts.giveUp}</button>
     {#if stuck}
       <button class="quiet" type="button" onclick={() => onfinish()}>{texts.withoutSpeaking}</button>

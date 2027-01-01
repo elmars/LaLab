@@ -118,9 +118,9 @@ def demo_pack(root: Path) -> Path:
 
 
 ALL_WORDS = [w for w, *_ in WORDS]
-# Ben is ready for the first rule. The others come in pairs, to learn together.
+# Ben and Bea are ready for the first rule. The others learn together.
 PEOPLE = {
-    "ben": ALL_WORDS,
+    "ben": ALL_WORDS, "bea": ALL_WORDS,
     "greta": ALL_WORDS, "hugo": ALL_WORDS,
     "ines": ["hus"], "jonas": ["hus"],
     "kira": ALL_WORDS, "leo": ALL_WORDS,

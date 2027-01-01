@@ -30,6 +30,8 @@ export interface Given {
   answerId: string
   answer: string
   giveUp: boolean
+  /** Written although the exercise asks to say it. */
+  typed?: boolean
 }
 
 export interface SpokenAnswer {
@@ -73,8 +75,9 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
   }
 
   return {
-    me: () => request<Me>('/me'),
-    startSession: (minutes: number, extra = false) => request<Session>('/session', { minutes, extra }),
+    me: (quiet = false) => request<Me>(`/me${quiet ? '?quiet=true' : ''}`),
+    startSession: (minutes: number, extra = false, quiet = false) =>
+      request<Session>('/session', { minutes, extra, quiet }),
     answer: (a: Answer) =>
       request<Reply>('/answers', {
         answer_id: a.answerId,
@@ -83,6 +86,7 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
         round: a.round,
         answer: a.answer,
         give_up: a.giveUp,
+        typed: a.typed ?? false,
       }),
     say: (a: SpokenAnswer, recording: Blob) =>
       request<Spoken>(

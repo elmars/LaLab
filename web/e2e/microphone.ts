@@ -55,6 +55,6 @@ export const microphones = (page: Page) =>
   page.evaluate(() => (window as unknown as { microphone: { count: number } }).microphone.count)
 
 export async function speak(page: Page) {
-  await page.getByRole('button', { name: /^(Tippen und|Noch einmal) sprechen$/ }).click()
+  await page.getByRole('button', { name: /^(Jetzt|Noch einmal) sprechen$/ }).click()
   await page.getByRole('button', { name: /^Fertig/ }).click()
 }

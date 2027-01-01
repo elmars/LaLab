@@ -1,0 +1,38 @@
+id: g32
+lesson: 16
+title: "Müssen, dürfen, sollten"
+rule: |-
+  måste ist Pflicht: Du måste vila.
+  får ist Erlaubnis: Du får gå.
+  får inte ist verboten.
+  bör ist ein Rat: Du bör sova.
+  behöver inte heißt „musst nicht“: Du behöver inte komma.
+  Danach steht die Grundform ohne att.
+contrast: "Du måste inte kann „du darfst nicht“ oder „du musst nicht“ heißen. Mit får inte und behöver inte bist du klar."
+examples:
+  - {text: Du får inte bada här., translation: Du darfst hier nicht baden.}
+  - {text: Du behöver inte vänta., translation: Du musst nicht warten.}
+  - {text: Du bör ringa läkaren., translation: Du solltest den Arzt anrufen.}
+tags:
+  duty: "„Müssen“ ist måste."
+  allowed: "„Dürfen“ ist får, „nicht dürfen“ ist får inte."
+  advice: Ein Rat heißt bör.
+  no_need: "„Nicht müssen“ heißt behöver inte."
+  present: "Danach steht die Grundform, nicht die Gegenwart."
+exercises:
+  - {id: g32-01, type: choice, prompt: "Du ___ bada här. (darfst nicht)", sentence: Du får inte bada här., accept: [får inte], choices: [får inte, behöver inte, bör], errors: [{answer: behöver inte, tag: allowed}, {answer: bör, tag: allowed}]}
+  - {id: g32-02, type: gap, prompt: "Jag ___ arbeta i morgon. (muss)", sentence: Jag måste arbeta i morgon., accept: [måste], errors: [{answer: får, tag: duty}, {answer: bör, tag: duty}]}
+  - {id: g32-03, type: translate, prompt: "Darf ich hier sitzen?", accept: ["Får jag sitta här?"], errors: [{answer: Måste jag sitta här, tag: allowed}, {answer: Får jag sitter här, tag: present}]}
+  - {id: g32-04, type: gap, prompt: "Du ___ vila. (solltest)", sentence: Du bör vila., accept: [bör], errors: [{answer: måste, tag: advice}, {answer: får, tag: advice}]}
+  - {id: g32-05, type: choice, prompt: "Du ___ komma i dag. (musst nicht)", sentence: Du behöver inte komma i dag., accept: [behöver inte], choices: [behöver inte, får inte, bör inte], errors: [{answer: får inte, tag: no_need}, {answer: bör inte, tag: no_need}]}
+  - {id: g32-06, type: translate, prompt: Du solltest Wasser trinken., accept: [Du bör dricka vatten.], errors: [{answer: Du måste dricka vatten, tag: advice}, {answer: Du bör dricker vatten, tag: present}]}
+  - {id: g32-07, type: order, prompt: Ihr dürft heute draußen spielen., accept: [Ni får leka ute i dag.]}
+  - {id: g32-08, type: translate, prompt: Ich muss nach Hause gehen., accept: [Jag måste gå hem.], errors: [{answer: Jag får gå hem, tag: duty}, {answer: Jag måste går hem, tag: present}]}
+  - {id: g32-09, type: gap, prompt: "Vi behöver inte ___ nu. (betalen: betala)", sentence: Vi behöver inte betala nu., accept: [betala], errors: [{answer: betalar, tag: present}]}
+  - {id: g32-10, type: translate, prompt: Du darfst nicht rennen., accept: [Du får inte springa.], errors: [{answer: Du måste inte springa, tag: allowed}, {answer: Du behöver inte springa, tag: allowed}]}
+  - {id: g32-11, type: order, prompt: Du musst nicht warten., accept: [Du behöver inte vänta.]}
+  - {id: g32-12, type: gap, prompt: "___ vi äta glass nu? (Dürfen)", sentence: "Får vi äta glass nu?", accept: [Får], errors: [{answer: Måste, tag: allowed}, {answer: Bör, tag: allowed}]}
+  - {id: g32-13, type: translate, prompt: Er sollte den Arzt anrufen., accept: [Han bör ringa läkaren.], errors: [{answer: Han måste ringa läkaren, tag: advice}, {answer: Han bör ringer läkaren, tag: present}]}
+  - {id: g32-14, type: transform, prompt: "Du måste komma. (Sag, dass es nicht nötig ist)", accept: [Du behöver inte komma.], errors: [{answer: Du får inte komma, tag: no_need}, {answer: Du bör inte komma, tag: no_need}]}
+  - {id: g32-15, type: translate, prompt: "Dürfen die Kinder Eis essen?", accept: ["Får barnen äta glass?"], errors: [{answer: Måste barnen äta glass, tag: allowed}, {answer: Får barnen äter glass, tag: present}], holdout: true}
+  - {id: g32-16, type: gap, prompt: "Ni ___ tvätta händerna. (müsst)", sentence: Ni måste tvätta händerna., accept: [måste], errors: [{answer: får, tag: duty}, {answer: bör, tag: duty}], holdout: true}

@@ -52,3 +52,42 @@
   frame_translation: Er oder sie heißt ___.
   default: Johan
   default_pronoun: han
+
+- id: relative
+  after: [vem, min, familj]
+  label: Jemand aus deiner Familie
+  question: Vem är i din familj?
+  translation: Wer gehört zu deiner Familie?
+  hint: Nenn eine Person, zum Beispiel eins deiner Geschwister oder Kinder.
+  frames: {hon: Hon heter ___., han: Han heter ___., hen: Hen heter ___.}
+  frame_translation: Sie oder er heißt ___.
+  default: Lisa
+  default_pronoun: hon
+
+- id: city
+  after: [stad, vilja]
+  label: Eine Stadt, die du magst
+  question: Vilken stad tycker du om?
+  translation: Welche Stadt magst du?
+  frame: Jag tycker om ___.
+  frame_translation: Ich mag ___.
+  default: Stockholm
+
+- id: trip
+  after: [resa, vilja]
+  label: Ein Ort, an den du reisen möchtest
+  question: Vart vill du resa?
+  translation: Wohin möchtest du reisen?
+  frame: Jag vill resa till ___.
+  frame_translation: Ich möchte nach ___ reisen.
+  default: Kiruna
+
+- id: guest
+  after: [bjuda, fest]
+  label: Jemand, den du gern einlädst
+  question: Vem vill du bjuda på fest?
+  translation: Wen möchtest du zu einem Fest einladen?
+  frames: {hon: Hon heter ___., han: Han heter ___., hen: Hen heter ___.}
+  frame_translation: Sie oder er heißt ___.
+  default: Karin
+  default_pronoun: hon

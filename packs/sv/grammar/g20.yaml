@@ -1,0 +1,34 @@
+id: g20
+lesson: 10
+title: "Jemand, etwas, einige"
+rule: |-
+  någon gehört zu en-Wörtern und heißt allein „jemand“.
+  något gehört zu ett-Wörtern und heißt allein „etwas“.
+  några steht bei mehreren: „einige“, „welche“.
+  Oft steht es, wo Deutsch gar nichts sagt: Har du några frågor?
+contrast: "Deutsch: Habt ihr Kinder? Schwedisch: Har ni några barn?"
+examples:
+  - {text: "Är någon hemma?", translation: "Ist jemand zu Hause?"}
+  - {text: "Vill du äta något?", translation: "Möchtest du etwas essen?"}
+  - {text: "Har ni några bullar?", translation: "Haben Sie süße Brötchen?"}
+tags:
+  gender: "någon gehört zu en-Wörtern, något zu ett-Wörtern."
+  plural: Bei mehreren heißt es några.
+  some_body: "någon heißt „jemand“, något heißt „etwas“."
+exercises:
+  - {id: g20-01, type: choice, prompt: "Jag vill äta ___. (etwas)", sentence: Jag vill äta något., accept: [något], choices: [någon, något, några], errors: [{answer: någon, tag: some_body}, {answer: några, tag: plural}]}
+  - {id: g20-02, type: gap, prompt: "Är det ___ hemma? (jemand)", sentence: "Är det någon hemma?", accept: [någon], errors: [{answer: något, tag: some_body}, {answer: några, tag: plural}]}
+  - {id: g20-03, type: translate, prompt: "Habt ihr Kinder?", accept: ["Har ni några barn?", "Har ni barn?"], errors: [{answer: Har ni något barn, tag: plural}]}
+  - {id: g20-04, type: gap, prompt: "Har du ___ kniv?", sentence: "Har du någon kniv?", accept: [någon], errors: [{answer: något, tag: gender}, {answer: några, tag: plural}]}
+  - {id: g20-05, type: translate, prompt: "Möchtest du etwas trinken?", accept: ["Vill du dricka något?"], errors: [{answer: Vill du dricka någon, tag: some_body}, {answer: Vill du något dricka, tag: some_body}]}
+  - {id: g20-06, type: gap, prompt: "Jag behöver ___ skruvar. (einige)", sentence: Jag behöver några skruvar., accept: [några], errors: [{answer: någon, tag: plural}, {answer: något, tag: plural}]}
+  - {id: g20-07, type: order, prompt: "Kann mir jemand helfen?", accept: ["Kan någon hjälpa mig?"]}
+  - {id: g20-08, type: gap, prompt: "Har ni ___ bord ledigt på lördag?", sentence: "Har ni något bord ledigt på lördag?", accept: [något], errors: [{answer: någon, tag: gender}, {answer: några, tag: plural}]}
+  - {id: g20-09, type: translate, prompt: "Spricht hier jemand Deutsch?", accept: ["Pratar någon tyska här?", "Pratar någon här tyska?"], errors: [{answer: Pratar något tyska här, tag: some_body}]}
+  - {id: g20-10, type: gap, prompt: "Vi har ___ kakor hemma. (einige)", sentence: Vi har några kakor hemma., accept: [några], errors: [{answer: någon, tag: plural}, {answer: något, tag: plural}]}
+  - {id: g20-11, type: translate, prompt: Ich suche etwas., accept: [Jag söker något.], errors: [{answer: Jag söker någon, tag: some_body}]}
+  - {id: g20-12, type: order, prompt: "Brauchst du etwas?", accept: ["Behöver du något?"]}
+  - {id: g20-13, type: gap, prompt: "Väntar du på ___? (jemanden)", sentence: "Väntar du på någon?", accept: [någon], errors: [{answer: något, tag: some_body}, {answer: några, tag: plural}]}
+  - {id: g20-14, type: translate, prompt: Ich kaufe einige Bücher., accept: [Jag köper några böcker.], errors: [{answer: Jag köper någon böcker, tag: plural}, {answer: Jag köper något böcker, tag: plural}]}
+  - {id: g20-15, type: translate, prompt: "Will jemand Kaffee?", accept: ["Vill någon ha kaffe?"], errors: [{answer: Vill något ha kaffe, tag: some_body}], holdout: true}
+  - {id: g20-16, type: gap, prompt: "Har du ___ vänner i Sverige?", sentence: "Har du några vänner i Sverige?", accept: [några], errors: [{answer: någon, tag: plural}, {answer: något, tag: plural}], holdout: true}

@@ -119,6 +119,11 @@ def test_templates_follow_the_pronoun():
     assert fill(text, {"x": Value("Bo", "hen")}, "hon")[0] == "Bo ist ein Freund."
 
 
+@pytest.mark.parametrize(("name", "owner"), [("Anna", "Annas"), ("Jonas", "Jonas"), ("Max", "Max")])
+def test_what_belongs_to_somebody(name, owner):
+    assert fill("{x}s hus, {x} sover", {"x": Value(name)}, "") == f"{owner} hus, {name} sover"
+
+
 def test_defaults_are_used_until_somebody_answers(tmp_path, personal_data):
     pack = load_pack(write_pack(tmp_path, personal_data))
     assert validate_pack(pack) == []

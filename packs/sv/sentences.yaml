@@ -205,3 +205,818 @@
 - {id: s4-49, lesson: 4, text: "Har hantverkaren en tid på onsdag?", translation: "Hat der Handwerker am Mittwoch einen Termin?", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-50, lesson: 4, text: Vi kommer i morgon klockan tre., translation: Wir kommen morgen um drei Uhr., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-51, lesson: 4, text: Lampan kostar tjugo kronor., translation: Die Lampe kostet zwanzig Kronen., source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 5
+- {id: s5-01, lesson: 5, text: Det här är min familj., translation: Das hier ist meine Familie., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-02, lesson: 5, text: Min mamma bor i Tyskland., translation: Meine Mama wohnt in Deutschland., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-03, lesson: 5, text: "Vad heter din pappa?", translation: "Wie heißt dein Papa?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-04, lesson: 5, text: "Har du barn?", translation: "Hast du Kinder?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-05, lesson: 5, text: Vi har två barn., translation: Wir haben zwei Kinder., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-06, lesson: 5, text: "Han heter {person}.", translation: "Er heißt {person}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-07, lesson: 5, text: Hon är från Sverige., translation: Sie ist aus Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-08, lesson: 5, text: Min son är fem år., translation: Mein Sohn ist fünf Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-09, lesson: 5, text: "Vad heter din dotter?", translation: "Wie heißt deine Tochter?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-10, lesson: 5, text: Min dotter heter Lisa., translation: Meine Tochter heißt Lisa., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-11, lesson: 5, text: "Har du en bror?", translation: "Hast du einen Bruder?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-12, lesson: 5, text: Min bror bor inte hemma., translation: Mein Bruder wohnt nicht zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-13, lesson: 5, text: Jag har tre systrar., translation: Ich habe drei Schwestern., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-14, lesson: 5, text: Min syster arbetar i en affär., translation: Meine Schwester arbeitet in einem Geschäft., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-15, lesson: 5, text: "Hur gammal är du?", translation: "Wie alt bist du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-16, lesson: 5, text: "Hur gammal är din son?", translation: "Wie alt ist dein Sohn?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-17, lesson: 5, text: Jag är tjugo år., translation: Ich bin zwanzig Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-18, lesson: 5, text: Hon är ung., translation: Sie ist jung., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-19, lesson: 5, text: "Är din granne ung eller gammal?", translation: "Ist dein Nachbar jung oder alt?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-20, lesson: 5, text: Min man heter Johan., translation: Mein Mann heißt Johan., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-21, lesson: 5, text: "Vem är din man?", translation: "Wer ist dein Mann?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-22, lesson: 5, text: "Är din fru hemma?", translation: "Ist deine Frau zu Hause?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-23, lesson: 5, text: Min fru kommer i dag., translation: Meine Frau kommt heute., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-24, lesson: 5, text: De bor här., translation: Sie wohnen hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-25, lesson: 5, text: "Har de barn?", translation: "Haben sie Kinder?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-26, lesson: 5, text: "{relative} är i min familj.", translation: "{relative} gehört zu meiner Familie.", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-27, lesson: 5, text: "Är {neighbour} din vän?", translation: "Ist {neighbour} dein Freund?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-28, lesson: 5, text: Min vän ringer ofta., translation: Mein Freund ruft oft an., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-29, lesson: 5, text: Vi har en hund och två katter., translation: Wir haben einen Hund und zwei Katzen., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-30, lesson: 5, text: Hunden är gammal., translation: Der Hund ist alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-31, lesson: 5, text: "Har ni en katt?", translation: "Habt ihr eine Katze?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-32, lesson: 5, text: Katten är liten., translation: Die Katze ist klein., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-33, lesson: 5, text: Min hund är liten och ung., translation: Mein Hund ist klein und jung., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-34, lesson: 5, text: Barnen leker hemma., translation: Die Kinder spielen zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-35, lesson: 5, text: "Leker ni också här?", translation: "Spielt ihr auch hier?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-36, lesson: 5, text: Vi bor tillsammans., translation: Wir wohnen zusammen., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-37, lesson: 5, text: "{name} och {person} äter tillsammans.", translation: "{name} und {person} essen zusammen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-38, lesson: 5, text: Jag älskar min familj., translation: Ich liebe meine Familie., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-39, lesson: 5, text: "Älskar du kaffe?", translation: "Liebst du Kaffee?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-40, lesson: 5, text: "Var är mamma?", translation: "Wo ist Mama?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-41, lesson: 5, text: Pappa är inte hemma nu., translation: Papa ist jetzt nicht zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-42, lesson: 5, text: "När kommer din bror?", translation: "Wann kommt dein Bruder?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-43, lesson: 5, text: Barnet har en liten katt., translation: Das Kind hat eine kleine Katze., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-44, lesson: 5, text: Din familj är trevlig., translation: Deine Familie ist nett., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-45, lesson: 5, text: "Hon väntar på {relative}.", translation: "Sie wartet auf {relative}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-46, lesson: 5, text: "Hur många barn har ni?", translation: "Wie viele Kinder habt ihr?", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-47, lesson: 5, text: Min son och min dotter leker med hunden., translation: Mein Sohn und meine Tochter spielen mit dem Hund., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-48, lesson: 5, text: Han arbetar inte på fredag., translation: Er arbeitet am Freitag nicht., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-49, lesson: 5, text: "De har ett hus i {cottage}.", translation: "Sie haben ein Haus in {cottage}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s5-50, lesson: 5, text: I dag äter min syster hemma., translation: Heute isst meine Schwester zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-51, lesson: 5, text: Mina vänner kommer från Tyskland., translation: Meine Freunde kommen aus Deutschland., source: ai, checked_by: dictionary-and-parser}
+- {id: s5-52, lesson: 5, text: "Är {relative} hemma?", translation: "Ist {relative} zu Hause?", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 6
+- {id: s6-01, lesson: 6, text: Jag pratar lite svenska., translation: Ich spreche ein bisschen Schwedisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-02, lesson: 6, text: "Pratar du tyska?", translation: "Sprichst du Deutsch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-03, lesson: 6, text: "Kan du prata engelska?", translation: "Kannst du Englisch sprechen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-04, lesson: 6, text: Jag kan inte prata svenska., translation: Ich kann kein Schwedisch sprechen., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-05, lesson: 6, text: "Förlåt, jag förstår inte.", translation: "Entschuldigung, ich verstehe nicht.", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-06, lesson: 6, text: "Förstår du svenska?", translation: "Verstehst du Schwedisch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-07, lesson: 6, text: "Kan du säga det igen?", translation: "Kannst du das noch einmal sagen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-08, lesson: 6, text: "Kan du prata långsamt?", translation: "Kannst du langsam sprechen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-09, lesson: 6, text: Läraren pratar långsamt., translation: Der Lehrer spricht langsam., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-10, lesson: 6, text: "Vad betyder det?", translation: "Was bedeutet das?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-11, lesson: 6, text: "Vad betyder det på tyska?", translation: "Was heißt das auf Deutsch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-12, lesson: 6, text: Jag vill prata svenska., translation: Ich will Schwedisch sprechen., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-13, lesson: 6, text: Vi vill ha ett hus i Sverige., translation: Wir wollen ein Haus in Schweden haben., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-14, lesson: 6, text: Svenska är ett språk., translation: Schwedisch ist eine Sprache., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-15, lesson: 6, text: "Hur många språk pratar du?", translation: "Wie viele Sprachen sprichst du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-16, lesson: 6, text: Min fru pratar engelska., translation: Meine Frau spricht Englisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-17, lesson: 6, text: Jag läser en bok., translation: Ich lese ein Buch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-18, lesson: 6, text: "Kan din son läsa?", translation: "Kann dein Sohn lesen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-19, lesson: 6, text: Jag skriver på tyska., translation: Ich schreibe auf Deutsch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-20, lesson: 6, text: "Kan du skriva ditt namn här?", translation: "Kannst du hier deinen Namen schreiben?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-21, lesson: 6, text: Vi måste börja nu., translation: Wir müssen jetzt anfangen., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-22, lesson: 6, text: "Måste du arbeta i morgon?", translation: "Musst du morgen arbeiten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-23, lesson: 6, text: "Jag vill fråga {neighbour}.", translation: "Ich möchte {neighbour} fragen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-24, lesson: 6, text: Barnen frågar ofta., translation: Die Kinder fragen oft., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-25, lesson: 6, text: Sverige är ett land., translation: Schweden ist ein Land., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-26, lesson: 6, text: Tyskland är också ett land., translation: Deutschland ist auch ein Land., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-27, lesson: 6, text: "{city} är en stad.", translation: "{city} ist eine Stadt.", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-28, lesson: 6, text: "Bor du i en stad?", translation: "Wohnst du in einer Stadt?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-29, lesson: 6, text: "Var är skolan?", translation: "Wo ist die Schule?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-30, lesson: 6, text: Skolan har många elever., translation: Die Schule hat viele Schüler., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-31, lesson: 6, text: Min dotter är elev här., translation: Meine Tochter ist hier Schülerin., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-32, lesson: 6, text: Min mamma är lärare., translation: Meine Mutter ist Lehrerin., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-33, lesson: 6, text: Hon arbetar som läkare., translation: Sie arbeitet als Ärztin., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-34, lesson: 6, text: "Arbetar du som lärare?", translation: "Arbeitest du als Lehrer?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-35, lesson: 6, text: Läkaren pratar lite tyska., translation: Der Arzt spricht ein bisschen Deutsch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-36, lesson: 6, text: "Vad säger hon?", translation: "Was sagt sie?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-37, lesson: 6, text: Jag säger inte nej., translation: Ich sage nicht Nein., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-38, lesson: 6, text: "Kan du ringa igen på fredag?", translation: "Kannst du am Freitag noch einmal anrufen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-39, lesson: 6, text: "Förlåt, är det din hund?", translation: "Entschuldigung, ist das dein Hund?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-40, lesson: 6, text: De kan inte komma i dag., translation: Sie können heute nicht kommen., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-41, lesson: 6, text: "Vill ni äta tillsammans?", translation: "Wollt ihr zusammen essen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-42, lesson: 6, text: "{person} vill köpa en lampa.", translation: "{person} möchte eine Lampe kaufen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-43, lesson: 6, text: Jag måste hitta min nyckel., translation: Ich muss meinen Schlüssel finden., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-44, lesson: 6, text: "Kan hantverkaren komma på måndag?", translation: "Kann der Handwerker am Montag kommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-45, lesson: 6, text: Min bror läser lite engelska., translation: Mein Bruder liest ein bisschen Englisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-46, lesson: 6, text: Vi pratar svenska hemma., translation: Wir sprechen zu Hause Schwedisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-47, lesson: 6, text: "Jag bor i {home} men arbetar i {city}.", translation: "Ich wohne in {home}, aber arbeite in {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-48, lesson: 6, text: "Vill du dricka kaffe?", translation: "Willst du Kaffee trinken?", source: ai, checked_by: dictionary-and-parser}
+- {id: s6-49, lesson: 6, text: Jag vill inte vänta., translation: Ich will nicht warten., source: ai, checked_by: dictionary-and-parser}
+- {id: s6-50, lesson: 6, text: "{relative} kan skriva på svenska.", translation: "{relative} kann auf Schwedisch schreiben.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 7
+- {id: s7-01, lesson: 7, text: "Vad är klockan?", translation: "Wie spät ist es?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-02, lesson: 7, text: Klockan är sex., translation: Es ist sechs Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-03, lesson: 7, text: Klockan är halv åtta., translation: Es ist halb acht., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-04, lesson: 7, text: Klockan är kvart över nio., translation: Es ist Viertel nach neun., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-05, lesson: 7, text: Klockan är kvart i tio., translation: Es ist Viertel vor zehn., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-06, lesson: 7, text: Klockan är tio över elva., translation: Es ist zehn nach elf., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-07, lesson: 7, text: Klockan är fem i tolv., translation: Es ist fünf vor zwölf., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-08, lesson: 7, text: Skolan börjar klockan åtta., translation: Die Schule fängt um acht Uhr an., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-09, lesson: 7, text: Affären öppnar klockan nio., translation: Das Geschäft öffnet um neun Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-10, lesson: 7, text: "När stänger affären?", translation: "Wann schließt das Geschäft?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-11, lesson: 7, text: Skolan slutar klockan två., translation: Die Schule endet um zwei Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-12, lesson: 7, text: "När slutar du i dag?", translation: "Wann hörst du heute auf?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-13, lesson: 7, text: Vi äter klockan halv sju., translation: Wir essen um halb sieben., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-14, lesson: 7, text: "Kan du vänta en kvart?", translation: "Kannst du eine Viertelstunde warten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-15, lesson: 7, text: "Jag kommer snart, vänta fem minuter!", translation: "Ich komme bald, warte fünf Minuten!", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-16, lesson: 7, text: "Har du en minut?", translation: "Hast du eine Minute?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-17, lesson: 7, text: Jag måste börja tidigt i morgon., translation: Ich muss morgen früh anfangen., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-18, lesson: 7, text: Hantverkaren kommer tidigt., translation: Der Handwerker kommt früh., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-19, lesson: 7, text: Min bror kommer ofta sent., translation: Mein Bruder kommt oft spät., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-20, lesson: 7, text: "Arbetar du sent i dag?", translation: "Arbeitest du heute lange?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-21, lesson: 7, text: Jag dricker kaffe på morgonen., translation: Ich trinke morgens Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-22, lesson: 7, text: På kvällen läser jag en bok., translation: Abends lese ich ein Buch., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-23, lesson: 7, text: Vi äter tillsammans på kvällen., translation: Wir essen abends zusammen., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-24, lesson: 7, text: Läkaren arbetar på natten., translation: Der Arzt arbeitet nachts., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-25, lesson: 7, text: "En natt i {city} är dyr.", translation: "Eine Nacht in {city} ist teuer.", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-26, lesson: 7, text: Boken kostar hundra kronor., translation: Das Buch kostet hundert Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-27, lesson: 7, text: Jag har hundra böcker hemma., translation: Ich habe hundert Bücher zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-28, lesson: 7, text: På tisdag måste jag arbeta., translation: Am Dienstag muss ich arbeiten., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-29, lesson: 7, text: "Kan du komma på tisdag?", translation: "Kannst du am Dienstag kommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-30, lesson: 7, text: "Har {neighbour} tid på torsdag?", translation: "Hat {neighbour} am Donnerstag Zeit?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-31, lesson: 7, text: På torsdag kommer min syster., translation: Am Donnerstag kommt meine Schwester., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-32, lesson: 7, text: På lördag leker barnen hemma., translation: Am Samstag spielen die Kinder zu Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-33, lesson: 7, text: Affären stänger tidigt på lördag., translation: Das Geschäft schließt am Samstag früh., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-34, lesson: 7, text: "{relative} kommer på söndag.", translation: "{relative} kommt am Sonntag.", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-35, lesson: 7, text: "Vad gör ni på söndag?", translation: "Was macht ihr am Sonntag?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-36, lesson: 7, text: "Kan du öppna fönstret?", translation: "Kannst du das Fenster öffnen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-37, lesson: 7, text: "Öppna dörren, tack!", translation: "Mach bitte die Tür auf!", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-38, lesson: 7, text: "Stäng fönstret, tack!", translation: "Mach bitte das Fenster zu!", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-39, lesson: 7, text: "Titta, en liten katt!", translation: "Schau mal, eine kleine Katze!", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-40, lesson: 7, text: Vi tittar på ett hus., translation: Wir schauen uns ein Haus an., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-41, lesson: 7, text: Jag har tid mellan nio och elva., translation: Ich habe zwischen neun und elf Zeit., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-42, lesson: 7, text: "Kan ni komma mellan tolv och två?", translation: "Könnt ihr zwischen zwölf und zwei kommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s7-43, lesson: 7, text: Min dotter är elva år., translation: Meine Tochter ist elf Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-44, lesson: 7, text: Min son är nio år., translation: Mein Sohn ist neun Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-45, lesson: 7, text: Jag behöver sex skruvar och åtta spikar., translation: Ich brauche sechs Schrauben und acht Nägel., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-46, lesson: 7, text: Det kostar tio kronor., translation: Es kostet zehn Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-47, lesson: 7, text: Klockan är över tolv., translation: Es ist nach zwölf., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-48, lesson: 7, text: Vi slutar sent på fredag., translation: Wir hören am Freitag spät auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-49, lesson: 7, text: Det är morgon., translation: Es ist Morgen., source: ai, checked_by: dictionary-and-parser}
+- {id: s7-50, lesson: 7, text: "Ring inte på natten!", translation: "Ruf nachts nicht an!", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 8
+- {id: s8-01, lesson: 8, text: "När vaknar du?", translation: "Wann wachst du auf?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-02, lesson: 8, text: Jag vaknar klockan sex., translation: Ich wache um sechs Uhr auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-03, lesson: 8, text: Jag går upp klockan halv sju., translation: Ich stehe um halb sieben auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-04, lesson: 8, text: "När går ni upp på söndag?", translation: "Wann steht ihr am Sonntag auf?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-05, lesson: 8, text: Vi äter frukost tillsammans., translation: Wir frühstücken zusammen., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-06, lesson: 8, text: "Vad äter du till frukost?", translation: "Was isst du zum Frühstück?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-07, lesson: 8, text: Vi äter lunch klockan tolv., translation: Wir essen um zwölf Uhr zu Mittag., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-08, lesson: 8, text: Efter lunch dricker jag kaffe., translation: Nach dem Mittagessen trinke ich Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-09, lesson: 8, text: Middagen börjar klockan sju., translation: Das Abendessen beginnt um sieben Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-10, lesson: 8, text: "Vem lagar middag i dag?", translation: "Wer kocht heute das Abendessen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-11, lesson: 8, text: "{person} lagar mat ibland.", translation: "{person} kocht manchmal.", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-12, lesson: 8, text: Maten är bra här., translation: Das Essen ist gut hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-13, lesson: 8, text: Jag duschar varje morgon., translation: Ich dusche jeden Morgen., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-14, lesson: 8, text: "Duschar du före frukost?", translation: "Duschst du vor dem Frühstück?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-15, lesson: 8, text: Jag åker buss varje dag., translation: Ich fahre jeden Tag Bus., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-16, lesson: 8, text: Bussen går klockan åtta., translation: Der Bus fährt um acht Uhr ab., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-17, lesson: 8, text: "Vill ni åka med?", translation: "Wollt ihr mitfahren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-18, lesson: 8, text: Min bil är gammal., translation: Mein Auto ist alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-19, lesson: 8, text: "Vi åker bil till {city}.", translation: "Wir fahren mit dem Auto nach {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-20, lesson: 8, text: "Har du en cykel?", translation: "Hast du ein Fahrrad?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-21, lesson: 8, text: Min dotter tar cykeln., translation: Meine Tochter nimmt das Fahrrad., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-22, lesson: 8, text: Jag går till skolan., translation: Ich gehe zu Fuß zur Schule., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-23, lesson: 8, text: Jag är alltid trött på kvällen., translation: Ich bin abends immer müde., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-24, lesson: 8, text: Bussen kommer alltid sent., translation: Der Bus kommt immer spät., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-25, lesson: 8, text: Ibland äter vi frukost sent., translation: Manchmal frühstücken wir spät., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-26, lesson: 8, text: Han dricker aldrig kaffe på kvällen., translation: Er trinkt abends nie Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-27, lesson: 8, text: Min son är aldrig trött., translation: Mein Sohn ist nie müde., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-28, lesson: 8, text: "Först duschar jag, sedan äter jag frukost.", translation: "Zuerst dusche ich, dann frühstücke ich.", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-29, lesson: 8, text: Vi äter först., translation: Wir essen zuerst., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-30, lesson: 8, text: Sedan åker vi hem., translation: Dann fahren wir nach Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-31, lesson: 8, text: "När kommer du hem?", translation: "Wann kommst du nach Hause?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-32, lesson: 8, text: Barnen går hem klockan två., translation: Die Kinder gehen um zwei Uhr nach Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-33, lesson: 8, text: "Är du trött?", translation: "Bist du müde?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-34, lesson: 8, text: Katten sover på dagen., translation: Die Katze schläft tagsüber., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-35, lesson: 8, text: "Sover barnen nu?", translation: "Schlafen die Kinder jetzt?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-36, lesson: 8, text: Jag måste sova., translation: Ich muss schlafen., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-37, lesson: 8, text: Hantverkaren lagar taket., translation: Der Handwerker repariert das Dach., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-38, lesson: 8, text: Jag tvättar bilen på lördag., translation: Ich wasche am Samstag das Auto., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-39, lesson: 8, text: "Kan du tvätta äpplena?", translation: "Kannst du die Äpfel waschen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-40, lesson: 8, text: Vi äter middag efter klockan sex., translation: Wir essen nach sechs Uhr zu Abend., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-41, lesson: 8, text: "Kom hem före klockan tio!", translation: "Komm vor zehn Uhr nach Hause!", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-42, lesson: 8, text: "Titta upp!", translation: "Schau nach oben!", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-43, lesson: 8, text: Vi går ofta upp tidigt., translation: Wir stehen oft früh auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-44, lesson: 8, text: Varje kväll läser jag en bok., translation: Jeden Abend lese ich ein Buch., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-45, lesson: 8, text: "{relative} går till skolan.", translation: "{relative} geht zur Schule.", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-46, lesson: 8, text: "Vill du gå eller åka bil?", translation: "Willst du zu Fuß gehen oder mit dem Auto fahren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s8-47, lesson: 8, text: Min granne åker alltid bil., translation: Mein Nachbar fährt immer mit dem Auto., source: ai, checked_by: dictionary-and-parser}
+- {id: s8-48, lesson: 8, text: "Var är min cykel?", translation: "Wo ist mein Fahrrad?", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 9
+- {id: s9-01, lesson: 9, text: Jag är hungrig., translation: Ich habe Hunger., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-02, lesson: 9, text: "Är ni hungriga?", translation: "Habt ihr Hunger?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-03, lesson: 9, text: "Är du törstig?", translation: "Hast du Durst?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-04, lesson: 9, text: Jag är törstig och vill ha vatten., translation: Ich habe Durst und möchte Wasser., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-05, lesson: 9, text: "Ett glas vatten, tack!", translation: "Ein Glas Wasser, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-06, lesson: 9, text: "Vill du ha te eller kaffe?", translation: "Möchtest du Tee oder Kaffee?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-07, lesson: 9, text: Jag dricker te på morgonen., translation: Ich trinke morgens Tee., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-08, lesson: 9, text: "En kopp kaffe, tack!", translation: "Eine Tasse Kaffee, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-09, lesson: 9, text: "Har du en kopp till mig?", translation: "Hast du eine Tasse für mich?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-10, lesson: 9, text: Barnen dricker juice., translation: Die Kinder trinken Saft., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-11, lesson: 9, text: Juicen är god., translation: Der Saft ist lecker., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-12, lesson: 9, text: Jag behöver smör och mjölk., translation: Ich brauche Butter und Milch., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-13, lesson: 9, text: Smöret är dyrt här., translation: Die Butter ist teuer hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-14, lesson: 9, text: Vi köper tio ägg., translation: Wir kaufen zehn Eier., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-15, lesson: 9, text: "Vill du ha ett ägg till frukost?", translation: "Möchtest du ein Ei zum Frühstück?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-16, lesson: 9, text: Jag gillar fisk., translation: Ich mag Fisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-17, lesson: 9, text: Fisken är mycket god., translation: Der Fisch ist sehr lecker., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-18, lesson: 9, text: Min syster äter inte kött., translation: Meine Schwester isst kein Fleisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-19, lesson: 9, text: Jag äter fisk men inte kött., translation: "Ich esse Fisch, aber kein Fleisch.", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-20, lesson: 9, text: Vi äter ofta potatis., translation: Wir essen oft Kartoffeln., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-21, lesson: 9, text: "Köp fem potatisar!", translation: "Kauf fünf Kartoffeln!", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-22, lesson: 9, text: "Vem vill ha sallad?", translation: "Wer möchte Salat?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-23, lesson: 9, text: Salladen är god., translation: Der Salat ist lecker., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-24, lesson: 9, text: Hon lagar soppa i dag., translation: Sie kocht heute Suppe., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-25, lesson: 9, text: Soppan är god., translation: Die Suppe schmeckt gut., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-26, lesson: 9, text: Vi äter mycket frukt., translation: Wir essen viel Obst., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-27, lesson: 9, text: Jag köper frukt till dig., translation: Ich kaufe Obst für dich., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-28, lesson: 9, text: Glasen är på bordet., translation: Die Gläser sind auf dem Tisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-29, lesson: 9, text: Vi behöver fyra tallrikar., translation: Wir brauchen vier Teller., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-30, lesson: 9, text: "Ta en tallrik!", translation: "Nimm einen Teller!", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-31, lesson: 9, text: "Det är mycket gott!", translation: "Das ist sehr lecker!", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-32, lesson: 9, text: "Gillar du {city}?", translation: "Magst du {city}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-33, lesson: 9, text: Jag dricker gärna kaffe., translation: Ich trinke gern Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-34, lesson: 9, text: "{person} äter gärna fisk.", translation: "{person} isst gern Fisch.", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-35, lesson: 9, text: Vi kommer gärna., translation: Wir kommen gern., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-36, lesson: 9, text: "Kan du hjälpa mig?", translation: "Kannst du mir helfen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-37, lesson: 9, text: Jag förstår dig inte., translation: Ich verstehe dich nicht., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-38, lesson: 9, text: Jag gillar dig., translation: Ich mag dich., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-39, lesson: 9, text: "Var är {neighbour}? Jag söker {neighbour:honom|henne}.", translation: "Wo ist {neighbour}? Ich suche {neighbour:ihn|sie}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-40, lesson: 9, text: Min bror kommer. Jag väntar på honom., translation: Mein Bruder kommt. Ich warte auf ihn., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-41, lesson: 9, text: "Gillar du honom?", translation: "Magst du ihn?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-42, lesson: 9, text: "Kan jag hjälpa er?", translation: "Kann ich euch helfen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-43, lesson: 9, text: Min dotter hjälper mig ofta., translation: Meine Tochter hilft mir oft., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-44, lesson: 9, text: "Är det ert hus?", translation: "Ist das euer Haus?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-45, lesson: 9, text: Vår hund gillar ost., translation: Unser Hund mag Käse., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-46, lesson: 9, text: Det är inte vårt glas., translation: Das ist nicht unser Glas., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-47, lesson: 9, text: Jag älskar henne., translation: Ich liebe sie., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-48, lesson: 9, text: "Kan du ringa henne?", translation: "Kannst du sie anrufen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-49, lesson: 9, text: "Vill du äta med oss?", translation: "Willst du mit uns essen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-50, lesson: 9, text: "Kan ni vänta på oss?", translation: "Könnt ihr auf uns warten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-51, lesson: 9, text: Min dotter är alltid hungrig., translation: Meine Tochter hat immer Hunger., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-52, lesson: 9, text: "Vad vill ni dricka till maten?", translation: "Was wollt ihr zum Essen trinken?", source: ai, checked_by: dictionary-and-parser}
+- {id: s9-53, lesson: 9, text: Jag arbetar mycket., translation: Ich arbeite viel., source: ai, checked_by: dictionary-and-parser}
+- {id: s9-54, lesson: 9, text: Vi lagar mat tillsammans på söndag., translation: Wir kochen am Sonntag zusammen., source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 10
+- {id: s10-01, lesson: 10, text: Vi äter på restaurang i kväll., translation: Wir essen heute Abend im Restaurant., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-02, lesson: 10, text: Restaurangen öppnar klockan fem., translation: Das Restaurant öffnet um fünf Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-03, lesson: 10, text: "Kan vi få menyn, tack?", translation: "Können wir bitte die Speisekarte bekommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-04, lesson: 10, text: "Har ni en meny på tyska?", translation: "Haben Sie eine Speisekarte auf Deutsch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-05, lesson: 10, text: "Vill ni beställa nu?", translation: "Möchten Sie jetzt bestellen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-06, lesson: 10, text: Jag beställer en kopp kaffe., translation: Ich bestelle eine Tasse Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-07, lesson: 10, text: "Kan jag boka ett bord till lördag?", translation: "Kann ich für Samstag einen Tisch reservieren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-08, lesson: 10, text: Vi är fyra och vill boka ett bord., translation: Wir sind vier und möchten einen Tisch reservieren., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-09, lesson: 10, text: "Är bordet ledigt?", translation: "Ist der Tisch frei?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-10, lesson: 10, text: "Är du ledig på söndag?", translation: "Hast du am Sonntag frei?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-11, lesson: 10, text: "Får jag fråga dig?", translation: "Darf ich dich fragen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-12, lesson: 10, text: Barnen får en glass., translation: Die Kinder bekommen ein Eis., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-13, lesson: 10, text: "Får vi vänta här?", translation: "Dürfen wir hier warten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-14, lesson: 10, text: "Vill ni dricka något?", translation: "Möchten Sie etwas trinken?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-15, lesson: 10, text: "Är det någon hemma?", translation: "Ist jemand zu Hause?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-16, lesson: 10, text: "Har ni några bullar?", translation: "Haben Sie süße Brötchen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-17, lesson: 10, text: "En bulle och en kopp te, tack!", translation: "Ein süßes Brötchen und eine Tasse Tee, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-18, lesson: 10, text: Jag tar två kakor., translation: Ich nehme zwei Kekse., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-19, lesson: 10, text: "Vem vill ha en kaka?", translation: "Wer möchte einen Keks?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-20, lesson: 10, text: Glassen kostar trettio kronor., translation: Das Eis kostet dreißig Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-21, lesson: 10, text: Jag dricker kaffe utan socker., translation: Ich trinke Kaffee ohne Zucker., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-22, lesson: 10, text: "Vill du ha socker eller mjölk?", translation: "Möchtest du Zucker oder Milch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-23, lesson: 10, text: "En soppa utan kött, tack!", translation: "Eine Suppe ohne Fleisch, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-24, lesson: 10, text: Jag vill bara ha vatten., translation: Ich möchte nur Wasser., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-25, lesson: 10, text: "Vi har bara en dag i {city}.", translation: "Wir haben nur einen Tag in {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-26, lesson: 10, text: Maten smakar bra., translation: Das Essen schmeckt gut., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-27, lesson: 10, text: "Hur smakar fisken?", translation: "Wie schmeckt der Fisch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-28, lesson: 10, text: "Vad tycker du om maten?", translation: "Wie findest du das Essen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-29, lesson: 10, text: "Tycker du om glass?", translation: "Magst du Eis?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-30, lesson: 10, text: "Jag tycker om {city}.", translation: "Ich mag {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-31, lesson: 10, text: Jag tycker det är dyrt., translation: "Ich finde, das ist teuer.", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-32, lesson: 10, text: En lampa kostar tusen kronor., translation: Eine Lampe kostet tausend Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-33, lesson: 10, text: "Har ni vegetarisk mat?", translation: "Haben Sie vegetarisches Essen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-34, lesson: 10, text: "Är soppan vegetarisk?", translation: "Ist die Suppe vegetarisch?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-35, lesson: 10, text: "Kan vi få notan, tack?", translation: "Können wir bitte die Rechnung bekommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-36, lesson: 10, text: "Notan, tack!", translation: "Die Rechnung, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-37, lesson: 10, text: "Kan jag betala med kort?", translation: "Kann ich mit Karte zahlen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-38, lesson: 10, text: "Tar ni kort här?", translation: "Nehmen Sie hier Karten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-39, lesson: 10, text: Vi betalar kontant., translation: Wir zahlen bar., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-40, lesson: 10, text: "Kan jag betala kontant?", translation: "Kann ich bar zahlen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-41, lesson: 10, text: Det kostar fyrtio kronor., translation: Das kostet vierzig Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-42, lesson: 10, text: Min mamma är femtio år., translation: Meine Mutter ist fünfzig Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-43, lesson: 10, text: Menyn kostar fyrtio kronor., translation: Das Menü kostet vierzig Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-44, lesson: 10, text: Jag har bara femtio kronor., translation: Ich habe nur fünfzig Kronen., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-45, lesson: 10, text: "Har du tusen kronor?", translation: "Hast du tausend Kronen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-46, lesson: 10, text: Min bror är trettio år., translation: Mein Bruder ist dreißig Jahre alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s10-47, lesson: 10, text: "Ursäkta, var är restaurangen?", translation: "Entschuldigung, wo ist das Restaurant?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-48, lesson: 10, text: "Ursäkta, kan vi beställa?", translation: "Entschuldigung, können wir bestellen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s10-49, lesson: 10, text: "{relative} vill ha glass.", translation: "{relative} möchte Eis.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 11
+- {id: s11-01, lesson: 11, text: "Vi har en lägenhet i {city}.", translation: "Wir haben eine Wohnung in {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-02, lesson: 11, text: Lägenheten är stor och ny., translation: Die Wohnung ist groß und neu., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-03, lesson: 11, text: "Hur många rum har huset?", translation: "Wie viele Zimmer hat das Haus?", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-04, lesson: 11, text: Mitt rum är litet., translation: Mein Zimmer ist klein., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-05, lesson: 11, text: Köket är stort., translation: Die Küche ist groß., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-06, lesson: 11, text: Vi äter frukost i köket., translation: Wir frühstücken in der Küche., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-07, lesson: 11, text: "Var är badrummet?", translation: "Wo ist das Badezimmer?", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-08, lesson: 11, text: Huset har två badrum., translation: Das Haus hat zwei Badezimmer., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-09, lesson: 11, text: Sovrummet är bredvid köket., translation: Das Schlafzimmer ist neben der Küche., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-10, lesson: 11, text: Vi behöver tre sovrum., translation: Wir brauchen drei Schlafzimmer., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-11, lesson: 11, text: Jag ligger i sängen och läser., translation: Ich liege im Bett und lese., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-12, lesson: 11, text: Katten sover under sängen., translation: Die Katze schläft unter dem Bett., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-13, lesson: 11, text: Stolen står bredvid bordet., translation: Der Stuhl steht neben dem Tisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-14, lesson: 11, text: Vi köper sex nya stolar., translation: Wir kaufen sechs neue Stühle., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-15, lesson: 11, text: Hunden ligger på soffan., translation: Der Hund liegt auf dem Sofa., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-16, lesson: 11, text: Soffan är fin men dyr., translation: "Das Sofa ist schön, aber teuer.", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-17, lesson: 11, text: Kopparna står i skåpet., translation: Die Tassen stehen im Schrank., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-18, lesson: 11, text: Skåpet är gammalt., translation: Der Schrank ist alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-19, lesson: 11, text: Det ligger en matta på golvet., translation: Auf dem Fußboden liegt ein Teppich., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-20, lesson: 11, text: Mattan är ny., translation: Der Teppich ist neu., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-21, lesson: 11, text: Väggen är gammal., translation: Die Wand ist alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-22, lesson: 11, text: Klockan hänger på väggen., translation: Die Uhr hängt an der Wand., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-23, lesson: 11, text: Jag tvättar golvet på fredag., translation: Ich putze am Freitag den Boden., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-24, lesson: 11, text: Trappan är gammal., translation: Die Treppe ist alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-25, lesson: 11, text: Barnen sitter på trappan., translation: Die Kinder sitzen auf der Treppe., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-26, lesson: 11, text: "{person} har en ny bil.", translation: "{person} hat ein neues Auto.", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-27, lesson: 11, text: Vi har ett nytt tak., translation: Wir haben ein neues Dach., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-28, lesson: 11, text: Det är ett fint hus., translation: Das ist ein schönes Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-29, lesson: 11, text: Era lampor är fina., translation: Eure Lampen sind schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-30, lesson: 11, text: Din bok ligger på bordet., translation: Dein Buch liegt auf dem Tisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-31, lesson: 11, text: Bilen står framför huset., translation: Das Auto steht vor dem Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-32, lesson: 11, text: Cykeln står bakom huset., translation: Das Fahrrad steht hinter dem Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-33, lesson: 11, text: "Vem står där?", translation: "Wer steht da?", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-34, lesson: 11, text: "Får jag sitta här?", translation: "Darf ich hier sitzen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-35, lesson: 11, text: Lampan hänger över bordet., translation: Die Lampe hängt über dem Tisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-36, lesson: 11, text: "Vi bygger ett hus i {cottage}.", translation: "Wir bauen ein Haus in {cottage}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-37, lesson: 11, text: Hantverkaren bygger en trappa., translation: Der Handwerker baut eine Treppe., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-38, lesson: 11, text: Nyckeln ligger under mattan., translation: Der Schlüssel liegt unter dem Teppich., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-39, lesson: 11, text: "Sitt bredvid mig!", translation: "Setz dich neben mich!", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-40, lesson: 11, text: Min granne står bakom dig., translation: Mein Nachbar steht hinter dir., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-41, lesson: 11, text: Hunden väntar framför dörren., translation: Der Hund wartet vor der Tür., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-42, lesson: 11, text: Huset har stora fönster., translation: Das Haus hat große Fenster., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-43, lesson: 11, text: Vi har små barn., translation: Wir haben kleine Kinder., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-44, lesson: 11, text: Barnen har ett stort rum., translation: Die Kinder haben ein großes Zimmer., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-45, lesson: 11, text: "{neighbour} har två stora hundar.", translation: "{neighbour} hat zwei große Hunde.", source: ai, checked_by: dictionary-and-parser}
+- {id: s11-46, lesson: 11, text: Mina nya grannar är trevliga., translation: Meine neuen Nachbarn sind nett., source: ai, checked_by: dictionary-and-parser}
+- {id: s11-47, lesson: 11, text: "Har ni ett ledigt rum?", translation: "Haben Sie ein freies Zimmer?", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 12
+- {id: s12-01, lesson: 12, text: "Hur är vädret i {home}?", translation: "Wie ist das Wetter in {home}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-02, lesson: 12, text: Vädret är bra i dag., translation: Das Wetter ist heute gut., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-03, lesson: 12, text: Solen skiner., translation: Die Sonne scheint., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-04, lesson: 12, text: "Skiner solen i {cottage}?", translation: "Scheint in {cottage} die Sonne?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-05, lesson: 12, text: Det regnar., translation: Es regnet., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-06, lesson: 12, text: "Regnar det ute?", translation: "Regnet es draußen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-07, lesson: 12, text: Jag gillar inte regn., translation: Ich mag keinen Regen., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-08, lesson: 12, text: Regnet slutar snart., translation: Der Regen hört bald auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-09, lesson: 12, text: Det snöar mycket här., translation: Hier schneit es viel., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-10, lesson: 12, text: "Snöar det i morgon?", translation: "Schneit es morgen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-11, lesson: 12, text: Barnen leker i snön., translation: Die Kinder spielen im Schnee., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-12, lesson: 12, text: Snön kommer snart., translation: Der Schnee kommt bald., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-13, lesson: 12, text: Det blåser mycket i dag., translation: Es ist heute sehr windig., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-14, lesson: 12, text: "Blåser det på sjön?", translation: "Weht auf dem See Wind?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-15, lesson: 12, text: Det är kallt ute., translation: Draußen ist es kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-16, lesson: 12, text: Vattnet är kallt., translation: Das Wasser ist kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-17, lesson: 12, text: I huset är det varmt., translation: Im Haus ist es warm., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-18, lesson: 12, text: Soppan är varm., translation: Die Suppe ist warm., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-19, lesson: 12, text: Det är bara två grader., translation: Es sind nur zwei Grad., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-20, lesson: 12, text: "Hur många grader är det?", translation: "Wie viel Grad sind es?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-21, lesson: 12, text: "På sommaren bor vi i {cottage}.", translation: "Im Sommer wohnen wir in {cottage}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-22, lesson: 12, text: Sommaren är varm i år., translation: Der Sommer ist dieses Jahr warm., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-23, lesson: 12, text: "Vad gör ni i sommar?", translation: "Was macht ihr diesen Sommer?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-24, lesson: 12, text: Vintern är kall., translation: Der Winter ist kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-25, lesson: 12, text: På vintern är det mörkt., translation: Im Winter ist es dunkel., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-26, lesson: 12, text: På våren kommer blommorna., translation: Im Frühling kommen die Blumen., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-27, lesson: 12, text: Våren är vacker här., translation: Der Frühling ist schön hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-28, lesson: 12, text: På hösten regnar det ofta., translation: Im Herbst regnet es oft., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-29, lesson: 12, text: Jag gillar hösten., translation: Ich mag den Herbst., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-30, lesson: 12, text: Ett år har tolv månader., translation: Ein Jahr hat zwölf Monate., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-31, lesson: 12, text: Vi är här en månad., translation: Wir sind einen Monat hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-32, lesson: 12, text: Det är ljust på sommaren., translation: Im Sommer ist es hell., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-33, lesson: 12, text: Köket är stort och ljust., translation: Die Küche ist groß und hell., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-34, lesson: 12, text: Rummet är mörkt., translation: Das Zimmer ist dunkel., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-35, lesson: 12, text: Det finns en sjö bakom skogen., translation: Hinter dem Wald gibt es einen See., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-36, lesson: 12, text: Sjön är stor och vacker., translation: Der See ist groß und schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-37, lesson: 12, text: Vi går ofta i skogen., translation: Wir gehen oft im Wald spazieren., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-38, lesson: 12, text: Skogen börjar bakom huset., translation: Der Wald beginnt hinter dem Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-39, lesson: 12, text: Det står ett träd framför huset., translation: Vor dem Haus steht ein Baum., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-40, lesson: 12, text: Träden är gamla., translation: Die Bäume sind alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-41, lesson: 12, text: "Jag köper blommor till {person}.", translation: "Ich kaufe Blumen für {person}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-42, lesson: 12, text: Blomman är vacker., translation: Die Blume ist schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-43, lesson: 12, text: "Kan du se huset?", translation: "Kannst du das Haus sehen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-44, lesson: 12, text: Jag ser två katter ute., translation: Ich sehe draußen zwei Katzen., source: ai, checked_by: dictionary-and-parser}
+- {id: s12-45, lesson: 12, text: "Vi ses på lördag!", translation: "Wir sehen uns am Samstag!", source: ai, checked_by: dictionary-and-parser}
+- {id: s12-46, lesson: 12, text: Vi äter ute på sommaren., translation: Im Sommer essen wir draußen., source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 13
+- {id: s13-01, lesson: 13, text: Jag måste köpa nya kläder., translation: Ich muss neue Kleidung kaufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-02, lesson: 13, text: Dina kläder ligger på golvet., translation: Deine Kleidung liegt auf dem Boden., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-03, lesson: 13, text: Tröjan är för stor., translation: Der Pullover ist zu groß., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-04, lesson: 13, text: Jag vill ha en varm tröja., translation: Ich möchte einen warmen Pullover., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-05, lesson: 13, text: Byxorna är för långa., translation: Die Hose ist zu lang., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-06, lesson: 13, text: "Var är mina byxor?", translation: "Wo ist meine Hose?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-07, lesson: 13, text: "Har du en jacka? Det är kallt ute.", translation: "Hast du eine Jacke? Draußen ist es kalt.", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-08, lesson: 13, text: Jag söker en blå jacka., translation: Ich suche eine blaue Jacke., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-09, lesson: 13, text: Min pappa har en vit skjorta., translation: Mein Vater hat ein weißes Hemd., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-10, lesson: 13, text: "Kan du tvätta skjortan?", translation: "Kannst du das Hemd waschen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-11, lesson: 13, text: Hon köper en röd klänning., translation: Sie kauft ein rotes Kleid., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-12, lesson: 13, text: Klänningen är mycket fin., translation: Das Kleid ist sehr schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-13, lesson: 13, text: Skorna är svarta., translation: Die Schuhe sind schwarz., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-14, lesson: 13, text: Jag behöver skor till barnen., translation: Ich brauche Schuhe für die Kinder., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-15, lesson: 13, text: Dina strumpor är bruna., translation: Deine Socken sind braun., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-16, lesson: 13, text: Det är bara en strumpa här., translation: Hier ist nur eine Socke., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-17, lesson: 13, text: "Ta en mössa, det snöar!", translation: "Nimm eine Mütze, es schneit!", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-18, lesson: 13, text: Min mössa är grå., translation: Meine Mütze ist grau., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-19, lesson: 13, text: Huset är rött., translation: Das Haus ist rot., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-20, lesson: 13, text: Vi har röda hus i Sverige., translation: In Schweden haben wir rote Häuser., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-21, lesson: 13, text: Sjön är blå i dag., translation: Der See ist heute blau., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-22, lesson: 13, text: Träden är gröna på sommaren., translation: Im Sommer sind die Bäume grün., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-23, lesson: 13, text: Jag gillar grönt te., translation: Ich mag grünen Tee., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-24, lesson: 13, text: Solen är gul., translation: Die Sonne ist gelb., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-25, lesson: 13, text: "Har ni gula blommor?", translation: "Haben Sie gelbe Blumen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-26, lesson: 13, text: "Bilen är inte vit, den är grå.", translation: "Das Auto ist nicht weiß, es ist grau.", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-27, lesson: 13, text: Katten är svart och vit., translation: Die Katze ist schwarz und weiß., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-28, lesson: 13, text: Hunden är brun., translation: Der Hund ist braun., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-29, lesson: 13, text: "Vilken färg vill du ha?", translation: "Welche Farbe möchtest du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-30, lesson: 13, text: "Vilket hus är ditt?", translation: "Welches Haus ist deins?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-31, lesson: 13, text: "Vilka skor är dina?", translation: "Welche Schuhe sind deine?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-32, lesson: 13, text: "Vilken storlek har du?", translation: "Welche Größe hast du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-33, lesson: 13, text: "Har ni en annan storlek?", translation: "Haben Sie eine andere Größe?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-34, lesson: 13, text: "Får jag prova den här jackan?", translation: "Darf ich diese Jacke anprobieren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-35, lesson: 13, text: "Vill du prova skorna?", translation: "Willst du die Schuhe anprobieren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-36, lesson: 13, text: Vi handlar på fredag., translation: Wir kaufen am Freitag ein., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-37, lesson: 13, text: Jag måste handla mat., translation: Ich muss Essen einkaufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-38, lesson: 13, text: "Är det här för mig?", translation: "Ist das hier für mich?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-39, lesson: 13, text: Jackan är billig., translation: Die Jacke ist billig., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-40, lesson: 13, text: Äpplena är billiga i dag., translation: Die Äpfel sind heute billig., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-41, lesson: 13, text: Min bror är lång., translation: Mein Bruder ist groß., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-42, lesson: 13, text: Vi tar en annan buss., translation: Wir nehmen einen anderen Bus., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-43, lesson: 13, text: De andra barnen är ute., translation: Die anderen Kinder sind draußen., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-44, lesson: 13, text: "{relative} har en grön mössa.", translation: "{relative} hat eine grüne Mütze.", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-45, lesson: 13, text: Den där tröjan är fin., translation: Der Pullover da ist schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s13-46, lesson: 13, text: "Passar skorna?", translation: "Passen die Schuhe?", source: ai, checked_by: dictionary-and-parser}
+- {id: s13-47, lesson: 13, text: "{person} gillar blå skjortor.", translation: "{person} mag blaue Hemden.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 14
+- {id: s14-01, lesson: 14, text: "Ursäkta, hur kommer jag till stationen?", translation: "Entschuldigung, wie komme ich zum Bahnhof?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-02, lesson: 14, text: Stationen ligger nära torget., translation: Der Bahnhof liegt nahe am Marktplatz., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-03, lesson: 14, text: "Gå rakt fram!", translation: "Gehen Sie geradeaus!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-04, lesson: 14, text: "Gå till höger vid kyrkan!", translation: "Gehen Sie an der Kirche nach rechts!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-05, lesson: 14, text: Banken ligger till vänster., translation: Die Bank liegt links., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-06, lesson: 14, text: "Ta vägen till höger!", translation: "Nimm den Weg nach rechts!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-07, lesson: 14, text: "Vilken väg är det till {city}?", translation: "Welcher Weg führt nach {city}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-08, lesson: 14, text: Gatan är lång., translation: Die Straße ist lang., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-09, lesson: 14, text: "Vad heter gatan?", translation: "Wie heißt die Straße?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-10, lesson: 14, text: Tåget går klockan tio., translation: Der Zug fährt um zehn Uhr ab., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-11, lesson: 14, text: "Vi tar tåget till {city}.", translation: "Wir nehmen den Zug nach {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-12, lesson: 14, text: "Var är hållplatsen?", translation: "Wo ist die Haltestelle?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-13, lesson: 14, text: Hållplatsen är framför biblioteket., translation: Die Haltestelle ist vor der Bibliothek., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-14, lesson: 14, text: Jag vill köpa två biljetter., translation: Ich möchte zwei Fahrkarten kaufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-15, lesson: 14, text: "Vad kostar en biljett till {city}?", translation: "Was kostet eine Fahrkarte nach {city}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-16, lesson: 14, text: Apoteket ligger till höger., translation: Die Apotheke liegt rechts., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-17, lesson: 14, text: "Finns det ett apotek här?", translation: "Gibt es hier eine Apotheke?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-18, lesson: 14, text: Skolan ligger till vänster om kyrkan., translation: Die Schule liegt links von der Kirche., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-19, lesson: 14, text: "Bor du nära skolan?", translation: "Wohnst du nahe an der Schule?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-20, lesson: 14, text: "Är det långt till sjön?", translation: "Ist es weit bis zum See?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-21, lesson: 14, text: Det är inte långt till centrum., translation: Es ist nicht weit bis ins Zentrum., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-22, lesson: 14, text: Vi bor i centrum., translation: Wir wohnen im Zentrum., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-23, lesson: 14, text: "Kom hit!", translation: "Komm her!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-24, lesson: 14, text: "Kan ni komma hit på söndag?", translation: "Könnt ihr am Sonntag herkommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-25, lesson: 14, text: "Hur kommer jag dit?", translation: "Wie komme ich dorthin?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-26, lesson: 14, text: Vi åker dit varje sommar., translation: Wir fahren jeden Sommer dorthin., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-27, lesson: 14, text: Banken stänger klockan tre., translation: Die Bank schließt um drei Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-28, lesson: 14, text: Barnen läser på biblioteket., translation: Die Kinder lesen in der Bibliothek., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-29, lesson: 14, text: Vi äter glass på torget., translation: Wir essen Eis auf dem Marktplatz., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-30, lesson: 14, text: Kyrkan är gammal och vit., translation: Die Kirche ist alt und weiß., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-31, lesson: 14, text: "Gå över bron!", translation: "Gehen Sie über die Brücke!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-32, lesson: 14, text: Bron är mycket gammal., translation: Die Brücke ist sehr alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-33, lesson: 14, text: Vi bor vid en sjö., translation: Wir wohnen an einem See., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-34, lesson: 14, text: "Barnen är hos {neighbour}.", translation: "Die Kinder sind bei {neighbour}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-35, lesson: 14, text: Jag bor hos min syster., translation: Ich wohne bei meiner Schwester., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-36, lesson: 14, text: Vi går genom skogen., translation: Wir gehen durch den Wald., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-37, lesson: 14, text: "Tåget går genom {city}.", translation: "Der Zug fährt durch {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-38, lesson: 14, text: "Finns det en ledig plats här?", translation: "Ist hier ein Platz frei?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-39, lesson: 14, text: Det är en vacker plats., translation: Das ist ein schöner Ort., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-40, lesson: 14, text: Vi reser till Sverige i sommar., translation: Wir reisen diesen Sommer nach Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-41, lesson: 14, text: Min man reser mycket., translation: Mein Mann reist viel., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-42, lesson: 14, text: Jag reser gärna med tåg., translation: Ich reise gern mit dem Zug., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-43, lesson: 14, text: "Gå fram till bordet!", translation: "Geh zum Tisch hin!", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-44, lesson: 14, text: Tåget kommer fram klockan nio., translation: Der Zug kommt um neun Uhr an., source: ai, checked_by: dictionary-and-parser}
+- {id: s14-45, lesson: 14, text: "Är det rakt fram till banken?", translation: "Geht es geradeaus zur Bank?", source: ai, checked_by: dictionary-and-parser}
+- {id: s14-46, lesson: 14, text: "{home} ligger långt från {cottage}.", translation: "{home} liegt weit weg von {cottage}.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 15
+- {id: s15-01, lesson: 15, text: "Vad gör du på fritiden?", translation: "Was machst du in deiner Freizeit?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-02, lesson: 15, text: Jag har lite fritid., translation: Ich habe wenig Freizeit., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-03, lesson: 15, text: "Vad gör ni i helgen?", translation: "Was macht ihr am Wochenende?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-04, lesson: 15, text: På helgen går vi upp sent., translation: Am Wochenende stehen wir spät auf., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-05, lesson: 15, text: Min son spelar handboll., translation: Mein Sohn spielt Handball., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-06, lesson: 15, text: Handboll är roligt., translation: Handball macht Spaß., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-07, lesson: 15, text: "Spelar du fotboll?", translation: "Spielst du Fußball?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-08, lesson: 15, text: Barnen spelar fotboll i skolan., translation: Die Kinder spielen in der Schule Fußball., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-09, lesson: 15, text: Vi spelar golf på lördag., translation: Wir spielen am Samstag Golf., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-10, lesson: 15, text: Golf är inte tråkigt., translation: Golf ist nicht langweilig., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-11, lesson: 15, text: "När börjar matchen?", translation: "Wann beginnt das Spiel?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-12, lesson: 15, text: Vi tittar på en match., translation: Wir schauen uns ein Spiel an., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-13, lesson: 15, text: Jag tränar varje vecka., translation: Ich trainiere jede Woche., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-14, lesson: 15, text: "Tränar du i dag?", translation: "Trainierst du heute?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-15, lesson: 15, text: "Kan du simma?", translation: "Kannst du schwimmen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-16, lesson: 15, text: Vi simmar i sjön., translation: Wir schwimmen im See., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-17, lesson: 15, text: Barnen badar varje dag., translation: Die Kinder baden jeden Tag., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-18, lesson: 15, text: "Vill du bada? Vattnet är varmt.", translation: "Willst du baden? Das Wasser ist warm.", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-19, lesson: 15, text: Jag springer i skogen., translation: Ich laufe im Wald., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-20, lesson: 15, text: "Spring inte på trappan!", translation: "Renn nicht auf der Treppe!", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-21, lesson: 15, text: Hon dansar mycket bra., translation: Sie tanzt sehr gut., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-22, lesson: 15, text: "Vill du dansa med mig?", translation: "Willst du mit mir tanzen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-23, lesson: 15, text: Min mamma sjunger gärna., translation: Meine Mutter singt gern., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-24, lesson: 15, text: Vi sjunger på svenska., translation: Wir singen auf Schwedisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-25, lesson: 15, text: Jag lyssnar på musik., translation: Ich höre Musik., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-26, lesson: 15, text: Musiken är fin., translation: Die Musik ist schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-27, lesson: 15, text: "Lyssna på mig!", translation: "Hör mir zu!", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-28, lesson: 15, text: "Vill ni se en film?", translation: "Wollt ihr einen Film sehen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-29, lesson: 15, text: Filmen är rolig., translation: Der Film ist lustig., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-30, lesson: 15, text: Boken är lite tråkig., translation: Das Buch ist ein bisschen langweilig., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-31, lesson: 15, text: Det här spelet är nytt., translation: Dieses Spiel ist neu., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-32, lesson: 15, text: Vi spelar ett spel i kväll., translation: Wir spielen heute Abend ein Spiel., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-33, lesson: 15, text: Jag målar huset rött., translation: Ich streiche das Haus rot., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-34, lesson: 15, text: Min dotter målar gärna., translation: Meine Tochter malt gern., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-35, lesson: 15, text: "Vi träffar {neighbour} på lördag.", translation: "Wir treffen {neighbour} am Samstag.", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-36, lesson: 15, text: "Roligt att träffa dig!", translation: "Schön, dich zu treffen!", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-37, lesson: 15, text: Jag tycker om att läsa., translation: Ich lese gern., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-38, lesson: 15, text: Jag tycker att det är roligt., translation: "Ich finde, dass es Spaß macht.", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-39, lesson: 15, text: "Så roligt!", translation: "Wie schön!", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-40, lesson: 15, text: Det är så kallt i dag., translation: Es ist heute so kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-41, lesson: 15, text: Det är kul att träffa er., translation: "Es ist schön, euch zu treffen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-42, lesson: 15, text: Det är kul att spela., translation: Es macht Spaß zu spielen., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-43, lesson: 15, text: "{relative} tränar med {person}.", translation: "{relative} trainiert mit {person}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s15-44, lesson: 15, text: Vi vill inte titta på tv., translation: Wir wollen nicht fernsehen., source: ai, checked_by: dictionary-and-parser}
+- {id: s15-45, lesson: 15, text: Det finns en tv i sovrummet., translation: Im Schlafzimmer gibt es einen Fernseher., source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 16
+- {id: s16-01, lesson: 16, text: "Hur mår du?", translation: "Wie geht es dir?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-02, lesson: 16, text: "Jag mår bra, tack.", translation: "Mir geht es gut, danke.", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-03, lesson: 16, text: Jag mår inte bra i dag., translation: Mir geht es heute nicht gut., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-04, lesson: 16, text: Jag har ont i huvudet., translation: Ich habe Kopfschmerzen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-05, lesson: 16, text: "Har du ont i magen?", translation: "Hast du Bauchschmerzen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-06, lesson: 16, text: Min son har ont i halsen., translation: Mein Sohn hat Halsschmerzen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-07, lesson: 16, text: "Huvudet är varmt. Har hon feber?", translation: "Der Kopf ist warm. Hat sie Fieber?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-08, lesson: 16, text: "Ta en varm tröja, halsen är kall.", translation: "Nimm einen warmen Pullover, der Hals ist kalt.", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-09, lesson: 16, text: "Tvätta händerna före maten!", translation: "Wasch dir vor dem Essen die Hände!", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-10, lesson: 16, text: "Ta min hand!", translation: "Nimm meine Hand!", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-11, lesson: 16, text: Mina fötter är kalla., translation: Meine Füße sind kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-12, lesson: 16, text: Jag har ont i foten., translation: Mir tut der Fuß weh., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-13, lesson: 16, text: Hon har ont i armen., translation: Ihr tut der Arm weh., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-14, lesson: 16, text: Mina armar är trötta., translation: Meine Arme sind müde., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-15, lesson: 16, text: Hunden har fyra ben., translation: Der Hund hat vier Beine., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-16, lesson: 16, text: Jag har ont i benet., translation: Mir tut das Bein weh., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-17, lesson: 16, text: Min rygg är trött., translation: Mein Rücken ist müde., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-18, lesson: 16, text: Katten ligger på min mage., translation: Die Katze liegt auf meinem Bauch., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-19, lesson: 16, text: "Har du ont i ryggen?", translation: "Hast du Rückenschmerzen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-20, lesson: 16, text: Barnet har blå ögon., translation: Das Kind hat blaue Augen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-21, lesson: 16, text: "Öppna ögonen!", translation: "Mach die Augen auf!", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-22, lesson: 16, text: Katten har små öron., translation: Die Katze hat kleine Ohren., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-23, lesson: 16, text: Jag har ont i örat., translation: Ich habe Ohrenschmerzen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-24, lesson: 16, text: Min dotter har en ny tand., translation: Meine Tochter hat einen neuen Zahn., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-25, lesson: 16, text: Läkaren tittar på mina tänder., translation: Der Arzt schaut sich meine Zähne an., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-26, lesson: 16, text: Kroppen behöver vatten., translation: Der Körper braucht Wasser., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-27, lesson: 16, text: Vi tränar kroppen varje dag., translation: Wir trainieren jeden Tag den Körper., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-28, lesson: 16, text: "Är du sjuk?", translation: "Bist du krank?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-29, lesson: 16, text: Läraren är sjuk i dag., translation: Der Lehrer ist heute krank., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-30, lesson: 16, text: Nu är jag frisk igen., translation: Jetzt bin ich wieder gesund., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-31, lesson: 16, text: Barnen är friska., translation: Die Kinder sind gesund., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-32, lesson: 16, text: "Har hon feber?", translation: "Hat sie Fieber?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-33, lesson: 16, text: Han har feber och ligger i sängen., translation: Er hat Fieber und liegt im Bett., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-34, lesson: 16, text: Jag måste ta medicin., translation: Ich muss ein Medikament nehmen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-35, lesson: 16, text: Medicinen finns på apoteket., translation: Das Medikament gibt es in der Apotheke., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-36, lesson: 16, text: "Var ligger sjukhuset?", translation: "Wo liegt das Krankenhaus?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-37, lesson: 16, text: Min mamma arbetar på ett sjukhus., translation: Meine Mutter arbeitet in einem Krankenhaus., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-38, lesson: 16, text: "Känner du {neighbour}?", translation: "Kennst du {neighbour}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-39, lesson: 16, text: "Jag känner många i {home}.", translation: "Ich kenne viele in {home}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-40, lesson: 16, text: Du måste vila., translation: Du musst dich ausruhen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-41, lesson: 16, text: Jag vilar lite på soffan., translation: Ich ruhe mich ein bisschen auf dem Sofa aus., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-42, lesson: 16, text: "Sätt dig här!", translation: "Setz dich hierher!", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-43, lesson: 16, text: Jag sätter barnet på stolen., translation: Ich setze das Kind auf den Stuhl., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-44, lesson: 16, text: Du bör ringa läkaren., translation: Du solltest den Arzt anrufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-45, lesson: 16, text: Vi bör gå hem nu., translation: Wir sollten jetzt nach Hause gehen., source: ai, checked_by: dictionary-and-parser}
+- {id: s16-46, lesson: 16, text: "Varför kommer du inte?", translation: "Warum kommst du nicht?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-47, lesson: 16, text: "Varför är du trött?", translation: "Warum bist du müde?", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-48, lesson: 16, text: "Jag är sjuk, därför är jag hemma.", translation: "Ich bin krank, deshalb bin ich zu Hause.", source: ai, checked_by: dictionary-and-parser}
+- {id: s16-49, lesson: 16, text: "Det regnar, därför åker vi bil.", translation: "Es regnet, deshalb fahren wir mit dem Auto.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 17
+- {id: s17-01, lesson: 17, text: "Vad gjorde du i går?", translation: "Was hast du gestern gemacht?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-02, lesson: 17, text: I går arbetade jag hemma., translation: Gestern habe ich zu Hause gearbeitet., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-03, lesson: 17, text: I måndags regnade det., translation: Am Montag hat es geregnet., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-04, lesson: 17, text: Vi städade hela huset i måndags., translation: Am Montag haben wir das ganze Haus geputzt., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-05, lesson: 17, text: Alla kom tidigt., translation: Alle sind früh gekommen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-06, lesson: 17, text: "Är alla hemma nu?", translation: "Sind jetzt alle zu Hause?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-07, lesson: 17, text: "Är klockan redan tio?", translation: "Ist es schon zehn Uhr?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-08, lesson: 17, text: Jag betalade redan., translation: Ich habe schon bezahlt., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-09, lesson: 17, text: Förra veckan var jag sjuk., translation: Letzte Woche war ich krank., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-10, lesson: 17, text: Förra året köpte vi ett hus., translation: Letztes Jahr haben wir ein Haus gekauft., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-11, lesson: 17, text: Jag måste städa köket., translation: Ich muss die Küche aufräumen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-12, lesson: 17, text: Vi packade bilen i går., translation: Wir haben gestern das Auto gepackt., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-13, lesson: 17, text: "Packar du redan?", translation: "Packst du schon?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-14, lesson: 17, text: Jag hämtar barnen klockan två., translation: Ich hole um zwei Uhr die Kinder ab., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-15, lesson: 17, text: "{person} hämtade mig på stationen.", translation: "{person} hat mich am Bahnhof abgeholt.", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-16, lesson: 17, text: "Jag lämnade nyckeln hos {neighbour}.", translation: "Ich habe den Schlüssel bei {neighbour} abgegeben.", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-17, lesson: 17, text: Vi lämnar huset klockan åtta., translation: Wir verlassen um acht Uhr das Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-18, lesson: 17, text: Jag glömde min jacka., translation: Ich habe meine Jacke vergessen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-19, lesson: 17, text: "Glöm inte biljetten!", translation: "Vergiss die Fahrkarte nicht!", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-20, lesson: 17, text: Jag tänker ofta på dig., translation: Ich denke oft an dich., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-21, lesson: 17, text: "Vad tänker du på?", translation: "Woran denkst du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-22, lesson: 17, text: Jag tror att det regnar i morgon., translation: "Ich glaube, dass es morgen regnet.", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-23, lesson: 17, text: "Tror du det?", translation: "Glaubst du das?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-24, lesson: 17, text: Vi stannade hemma hela dagen., translation: Wir sind den ganzen Tag zu Hause geblieben., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-25, lesson: 17, text: Bussen stannar vid skolan., translation: Der Bus hält an der Schule., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-26, lesson: 17, text: Jag måste göra en sak först., translation: Ich muss zuerst eine Sache machen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-27, lesson: 17, text: "Var är alla dina saker?", translation: "Wo sind all deine Sachen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-28, lesson: 17, text: Min telefon ligger på bordet., translation: Mein Telefon liegt auf dem Tisch., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-29, lesson: 17, text: Jag letade efter telefonen., translation: Ich habe nach dem Telefon gesucht., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-30, lesson: 17, text: Hon skrev ett brev till mormor., translation: Sie hat Oma einen Brief geschrieben., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-31, lesson: 17, text: Brevet kom i går., translation: Der Brief ist gestern gekommen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-32, lesson: 17, text: Mormor ringde i går., translation: Oma hat gestern angerufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-33, lesson: 17, text: Min farfar var lärare., translation: Mein Opa war Lehrer., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-34, lesson: 17, text: Farfar berättade om familjen., translation: Opa hat von der Familie erzählt., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-35, lesson: 17, text: Vi fikar klockan tre., translation: Wir machen um drei Uhr Kaffeepause., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-36, lesson: 17, text: "Vill du fika med oss?", translation: "Willst du mit uns Kaffee trinken?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-37, lesson: 17, text: "Berätta om din dag!", translation: "Erzähl von deinem Tag!", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-38, lesson: 17, text: "Vad letar du efter?", translation: "Wonach suchst du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-39, lesson: 17, text: "Kan du visa mig vägen?", translation: "Kannst du mir den Weg zeigen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-40, lesson: 17, text: Han visade oss huset., translation: Er hat uns das Haus gezeigt., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-41, lesson: 17, text: "Ge mig boken, tack!", translation: "Gib mir bitte das Buch!", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-42, lesson: 17, text: Jag gav henne en blomma., translation: Ich habe ihr eine Blume gegeben., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-43, lesson: 17, text: Barnen är glada., translation: Die Kinder sind fröhlich., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-44, lesson: 17, text: Jag är glad att du är här., translation: "Ich bin froh, dass du hier bist.", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-45, lesson: 17, text: "Hade ni roligt i {city}?", translation: "Hattet ihr Spaß in {city}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s17-46, lesson: 17, text: Jag åt fisk och drack vatten., translation: Ich habe Fisch gegessen und Wasser getrunken., source: ai, checked_by: dictionary-and-parser}
+- {id: s17-47, lesson: 17, text: "Vi såg {neighbour} i skogen.", translation: "Wir haben {neighbour} im Wald gesehen.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 18
+- {id: s18-01, lesson: 18, text: "När har du semester?", translation: "Wann hast du Urlaub?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-02, lesson: 18, text: Vi hade semester förra veckan., translation: Wir hatten letzte Woche Urlaub., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-03, lesson: 18, text: "Hur var resan?", translation: "Wie war die Reise?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-04, lesson: 18, text: Resan tar fem timmar., translation: Die Reise dauert fünf Stunden., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-05, lesson: 18, text: Vi pratade om våra resor., translation: Wir haben über unsere Reisen gesprochen., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-06, lesson: 18, text: Vi bodde på ett hotell., translation: Wir haben in einem Hotel gewohnt., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-07, lesson: 18, text: Hotellet låg vid havet., translation: Das Hotel lag am Meer., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-08, lesson: 18, text: Vi hyrde en stuga i fjället., translation: Wir haben eine Hütte im Gebirge gemietet., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-09, lesson: 18, text: Stugan var liten men fin., translation: "Die Hütte war klein, aber schön.", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-10, lesson: 18, text: Barnen sov i tältet., translation: Die Kinder haben im Zelt geschlafen., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-11, lesson: 18, text: "Har ni ett stort tält?", translation: "Habt ihr ein großes Zelt?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-12, lesson: 18, text: Vi låg på stranden hela dagen., translation: Wir lagen den ganzen Tag am Strand., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-13, lesson: 18, text: Stranden var vacker., translation: Der Strand war schön., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-14, lesson: 18, text: Vi badade i havet., translation: Wir haben im Meer gebadet., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-15, lesson: 18, text: "Finns det hus på ön?", translation: "Gibt es Häuser auf der Insel?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-16, lesson: 18, text: Vi åkte båt till ön., translation: Wir sind mit dem Boot zur Insel gefahren., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-17, lesson: 18, text: Båten går klockan nio., translation: Das Boot fährt um neun Uhr ab., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-18, lesson: 18, text: Jag fiskade med min bror., translation: Ich habe mit meinem Bruder geangelt., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-19, lesson: 18, text: "Får jag fiska i sjön?", translation: "Darf ich im See angeln?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-20, lesson: 18, text: Jag packar väskan i kväll., translation: Ich packe heute Abend die Tasche., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-21, lesson: 18, text: Väskan är för stor., translation: Die Tasche ist zu groß., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-22, lesson: 18, text: "Har du en karta?", translation: "Hast du eine Karte?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-23, lesson: 18, text: Vi tittade på kartan., translation: Wir haben auf die Karte geschaut., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-24, lesson: 18, text: "Vill du se mina bilder?", translation: "Willst du meine Bilder sehen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-25, lesson: 18, text: Hon tog en bild på huset., translation: Sie hat ein Foto vom Haus gemacht., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-26, lesson: 18, text: Vi såg en älg i går., translation: Wir haben gestern einen Elch gesehen., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-27, lesson: 18, text: Älgen stod på vägen., translation: Der Elch stand auf der Straße., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-28, lesson: 18, text: Min dotter älskar djur., translation: Meine Tochter liebt Tiere., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-29, lesson: 18, text: Det finns många djur i skogen., translation: Im Wald gibt es viele Tiere., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-30, lesson: 18, text: Fåglarna sjunger på morgonen., translation: Morgens singen die Vögel., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-31, lesson: 18, text: "Ser du fågeln där?", translation: "Siehst du den Vogel dort?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-32, lesson: 18, text: Vi vandrade i fjället., translation: Wir sind im Gebirge gewandert., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-33, lesson: 18, text: "Vandrar ni ofta?", translation: "Wandert ihr oft?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-34, lesson: 18, text: "Jag flyger till {city} på fredag.", translation: "Ich fliege am Freitag nach {city}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-35, lesson: 18, text: "Flög ni eller åkte ni tåg?", translation: "Seid ihr geflogen oder mit dem Zug gefahren?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-36, lesson: 18, text: Vi vill hyra en bil., translation: Wir möchten ein Auto mieten., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-37, lesson: 18, text: "Var är min ryggsäck?", translation: "Wo ist mein Rucksack?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-38, lesson: 18, text: Ryggsäcken står i köket., translation: Der Rucksack steht in der Küche., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-39, lesson: 18, text: Vi satt vid elden och sjöng., translation: Wir saßen am Feuer und haben gesungen., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-40, lesson: 18, text: Elden var varm., translation: Das Feuer war warm., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-41, lesson: 18, text: Jag var här en gång., translation: Ich war einmal hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-42, lesson: 18, text: Vi var där tre gånger., translation: Wir waren dreimal dort., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-43, lesson: 18, text: Min kompis har en båt., translation: Mein Freund hat ein Boot., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-44, lesson: 18, text: Jag reste med två kompisar., translation: Ich bin mit zwei Freunden gereist., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-45, lesson: 18, text: "Minns du sommaren i {cottage}?", translation: "Erinnerst du dich an den Sommer in {cottage}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-46, lesson: 18, text: Jag minns inte vad den heter., translation: "Ich weiß nicht mehr, wie es heißt.", source: ai, checked_by: dictionary-and-parser}
+- {id: s18-47, lesson: 18, text: Vi kom hit för tre år sedan., translation: Wir sind vor drei Jahren hierhergekommen., source: ai, checked_by: dictionary-and-parser}
+- {id: s18-48, lesson: 18, text: Det finns en affär som säljer tält., translation: "Es gibt ein Geschäft, das Zelte verkauft.", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 19
+- {id: s19-01, lesson: 19, text: Min bror är äldre än jag., translation: Mein Bruder ist älter als ich., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-02, lesson: 19, text: "{relative} är yngre än {person}.", translation: "{relative} ist jünger als {person}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-03, lesson: 19, text: Huset är större än lägenheten., translation: Das Haus ist größer als die Wohnung., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-04, lesson: 19, text: Jag vill ha mer kaffe., translation: Ich möchte mehr Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-05, lesson: 19, text: "Vill du ha lite mer soppa?", translation: "Möchtest du noch etwas Suppe?", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-06, lesson: 19, text: "Vad gillar du mest?", translation: "Was magst du am meisten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-07, lesson: 19, text: Mest gillar jag sommaren., translation: Am meisten mag ich den Sommer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-08, lesson: 19, text: Vi är lika gamla., translation: Wir sind gleich alt., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-09, lesson: 19, text: Den här tröjan är lika dyr., translation: Dieser Pullover ist genauso teuer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-10, lesson: 19, text: Vi går i samma skola., translation: Wir gehen in dieselbe Schule., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-11, lesson: 19, text: Det är samma pris., translation: Das ist derselbe Preis., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-12, lesson: 19, text: Tåget är snabbare än bussen., translation: Der Zug ist schneller als der Bus., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-13, lesson: 19, text: "Du är snabb!", translation: "Du bist schnell!", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-14, lesson: 19, text: Svenska är lätt att läsa., translation: Schwedisch ist leicht zu lesen., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-15, lesson: 19, text: Den här boken är lättare., translation: Dieses Buch ist leichter., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-16, lesson: 19, text: "Är det svårt att läsa svenska?", translation: "Ist es schwer, Schwedisch zu lesen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-17, lesson: 19, text: Engelska är inte så svårt., translation: Englisch ist nicht so schwer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-18, lesson: 19, text: Berget är högt., translation: Der Berg ist hoch., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-19, lesson: 19, text: "Priserna är högre i {city}.", translation: "Die Preise sind in {city} höher.", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-20, lesson: 19, text: Det är ett lågt pris., translation: Das ist ein niedriger Preis., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-21, lesson: 19, text: Priset är lägre här., translation: Der Preis ist hier niedriger., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-22, lesson: 19, text: Min pappa är stark., translation: Mein Vater ist stark., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-23, lesson: 19, text: Kaffet är för starkt., translation: Der Kaffee ist zu stark., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-24, lesson: 19, text: Väskan är tung., translation: Die Tasche ist schwer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-25, lesson: 19, text: Min ryggsäck är tyngre än din., translation: Mein Rucksack ist schwerer als deiner., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-26, lesson: 19, text: Sjön är djup., translation: Der See ist tief., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-27, lesson: 19, text: Havet är djupare än sjön., translation: Das Meer ist tiefer als der See., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-28, lesson: 19, text: Det är lugnt här på vintern., translation: Im Winter ist es hier ruhig., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-29, lesson: 19, text: Jag vill bo på en lugn plats., translation: Ich möchte an einem ruhigen Ort wohnen., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-30, lesson: 19, text: Det är viktigt att vila., translation: "Es ist wichtig, sich auszuruhen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-31, lesson: 19, text: Familjen är viktigast., translation: Die Familie ist am wichtigsten., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-32, lesson: 19, text: Kakan är för söt., translation: Der Kuchen ist zu süß., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-33, lesson: 19, text: "Katten är så söt!", translation: "Die Katze ist so süß!", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-34, lesson: 19, text: "Det bor många människor i {city}.", translation: "In {city} wohnen viele Menschen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-35, lesson: 19, text: Alla människor behöver vatten., translation: Alle Menschen brauchen Wasser., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-36, lesson: 19, text: "Ett kilo äpplen, tack!", translation: "Ein Kilo Äpfel, bitte!", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-37, lesson: 19, text: Jag köper två kilo potatis., translation: Ich kaufe zwei Kilo Kartoffeln., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-38, lesson: 19, text: Det är två kilometer till stationen., translation: Bis zum Bahnhof sind es zwei Kilometer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-39, lesson: 19, text: Jag sprang fem kilometer., translation: Ich bin fünf Kilometer gelaufen., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-40, lesson: 19, text: Vi vandrade upp på berget., translation: Wir sind auf den Berg gewandert., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-41, lesson: 19, text: Norr om sjön ligger ett berg., translation: Nördlich vom See liegt ein Berg., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-42, lesson: 19, text: Vi bor i norr., translation: Wir wohnen im Norden., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-43, lesson: 19, text: I söder är det varmare., translation: Im Süden ist es wärmer., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-44, lesson: 19, text: "Söder om {city} finns det stränder.", translation: "Südlich von {city} gibt es Strände.", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-45, lesson: 19, text: "Vad är skillnaden?", translation: "Was ist der Unterschied?", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-46, lesson: 19, text: Det är stor skillnad., translation: Das ist ein großer Unterschied., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-47, lesson: 19, text: "Är du ännu här?", translation: "Bist du noch hier?", source: ai, checked_by: dictionary-and-parser}
+- {id: s19-48, lesson: 19, text: I dag är det ännu kallare., translation: Heute ist es noch kälter., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-49, lesson: 19, text: Min svenska är bättre nu., translation: Mein Schwedisch ist jetzt besser., source: ai, checked_by: dictionary-and-parser}
+- {id: s19-50, lesson: 19, text: "Vem är bäst på golf?", translation: "Wer ist am besten im Golf?", source: ai, checked_by: dictionary-and-parser}
+
+# Lesson 20
+- {id: s20-01, lesson: 20, text: "När har du födelsedag?", translation: "Wann hast du Geburtstag?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-02, lesson: 20, text: "Grattis på födelsedagen!", translation: "Herzlichen Glückwunsch zum Geburtstag!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-03, lesson: 20, text: Min dotter fyller tio år i maj., translation: Meine Tochter wird im Mai zehn., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-04, lesson: 20, text: "Hur mycket fyller du?", translation: "Wie alt wirst du?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-05, lesson: 20, text: "Grattis! Du var bäst!", translation: "Glückwunsch! Du warst am besten!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-06, lesson: 20, text: Vi har fest på lördag., translation: Wir feiern am Samstag eine Party., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-07, lesson: 20, text: "Kommer du till festen?", translation: "Kommst du zum Fest?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-08, lesson: 20, text: "Vi firar jul i {home}.", translation: "Wir feiern Weihnachten in {home}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-09, lesson: 20, text: "Hur firar ni midsommar?", translation: "Wie feiert ihr Mittsommer?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-10, lesson: 20, text: Jag har en present till dig., translation: Ich habe ein Geschenk für dich., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-11, lesson: 20, text: Barnen fick många presenter., translation: Die Kinder haben viele Geschenke bekommen., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-12, lesson: 20, text: "Vem vill ha tårta?", translation: "Wer möchte Torte?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-13, lesson: 20, text: "Tårtan är mycket god!", translation: "Die Torte ist sehr lecker!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-14, lesson: 20, text: Gästerna kommer klockan sex., translation: Die Gäste kommen um sechs Uhr., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-15, lesson: 20, text: "Hur många gäster kommer?", translation: "Wie viele Gäste kommen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-16, lesson: 20, text: "Vi bjuder {guest} på middag.", translation: "Wir laden {guest} zum Abendessen ein.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-17, lesson: 20, text: Jag vill bjuda alla grannar., translation: Ich möchte alle Nachbarn einladen., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-18, lesson: 20, text: "Vad ska du göra i sommar?", translation: "Was wirst du diesen Sommer machen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-19, lesson: 20, text: "Vi ska resa till {trip}.", translation: "Wir werden nach {trip} reisen.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-20, lesson: 20, text: "Ska vi äta ute i kväll?", translation: "Wollen wir heute Abend essen gehen?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-21, lesson: 20, text: Jag hoppas att du kommer., translation: "Ich hoffe, dass du kommst.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-22, lesson: 20, text: Vi hoppas på bra väder., translation: Wir hoffen auf gutes Wetter., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-23, lesson: 20, text: "Vad önskar du dig?", translation: "Was wünschst du dir?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-24, lesson: 20, text: Jag önskar mig en cykel., translation: Ich wünsche mir ein Fahrrad., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-25, lesson: 20, text: Nästa vecka har jag semester., translation: Nächste Woche habe ich Urlaub., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-26, lesson: 20, text: Nästa år bygger vi en stuga., translation: Nächstes Jahr bauen wir eine Hütte., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-27, lesson: 20, text: "God jul!", translation: "Frohe Weihnachten!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-28, lesson: 20, text: "Snöar det på julen?", translation: "Schneit es an Weihnachten?", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-29, lesson: 20, text: "Gott nytt år!", translation: "Ein gutes neues Jahr!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-30, lesson: 20, text: "På nyår är vi i {cottage}.", translation: "An Silvester sind wir in {cottage}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-31, lesson: 20, text: Vi firar nyår med våra vänner., translation: Wir feiern Silvester mit unseren Freunden., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-32, lesson: 20, text: På midsommar dansar alla., translation: An Mittsommer tanzen alle., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-33, lesson: 20, text: I januari är det kallt., translation: Im Januar ist es kalt., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-34, lesson: 20, text: Skolan börjar igen i januari., translation: Die Schule fängt im Januar wieder an., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-35, lesson: 20, text: I maj är skogen grön., translation: Im Mai ist der Wald grün., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-36, lesson: 20, text: Midsommar är i juni., translation: Mittsommer ist im Juni., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-37, lesson: 20, text: I juni är det ljust på natten., translation: Im Juni ist es nachts hell., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-38, lesson: 20, text: I juli badar vi varje dag., translation: Im Juli baden wir jeden Tag., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-39, lesson: 20, text: "{person} har semester i juli.", translation: "{person} hat im Juli Urlaub.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-40, lesson: 20, text: I augusti åker vi hem., translation: Im August fahren wir nach Hause., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-41, lesson: 20, text: Skolan börjar i augusti., translation: Die Schule fängt im August an., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-42, lesson: 20, text: I december är det mörkt., translation: Im Dezember ist es dunkel., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-43, lesson: 20, text: Julen är i december., translation: Weihnachten ist im Dezember., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-44, lesson: 20, text: I dag är det den första juni., translation: Heute ist der erste Juni., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-45, lesson: 20, text: Det är min första dag här., translation: Das ist mein erster Tag hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-46, lesson: 20, text: Jag fyller år den tredje augusti., translation: Ich habe am dritten August Geburtstag., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-47, lesson: 20, text: Det är tredje gången jag är här., translation: Ich bin zum dritten Mal hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-48, lesson: 20, text: "Den fjärde juli kommer {guest}.", translation: "Am vierten Juli kommt {guest}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-49, lesson: 20, text: "Ta den fjärde gatan till höger!", translation: "Nimm die vierte Straße rechts!", source: ai, checked_by: dictionary-and-parser}
+- {id: s20-50, lesson: 20, text: Den femte maj är en torsdag., translation: Der fünfte Mai ist ein Donnerstag., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-51, lesson: 20, text: Jag hämtar dig den femte januari., translation: Ich hole dich am fünften Januar ab., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-52, lesson: 20, text: Den sjätte juni firar vi Sverige., translation: Am sechsten Juni feiern wir Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-53, lesson: 20, text: Den sjätte december har jag tid., translation: Am sechsten Dezember habe ich Zeit., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-54, lesson: 20, text: Vi kommer den tionde., translation: Wir kommen am Zehnten., source: ai, checked_by: dictionary-and-parser}
+- {id: s20-55, lesson: 20, text: Hon fyller år den tionde januari., translation: Sie hat am zehnten Januar Geburtstag., source: ai, checked_by: dictionary-and-parser}

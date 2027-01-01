@@ -86,7 +86,7 @@ export const texts = {
   wordsMissing: 'Am Ende fehlt noch etwas.',
   articleMissing: 'Der Artikel fehlt.',
   articleWrong: 'Der Artikel stimmt nicht.',
-  otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt ist die Grundform mit Artikel.',
+  otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt sind Nomen in der Einzahl mit Artikel und Verben in der Gegenwart.',
 
   speak: 'Jetzt sprechen',
   speakAgain: 'Noch einmal sprechen',

@@ -1,0 +1,35 @@
+id: g16
+lesson: 8
+title: Gehen oder fahren
+rule: |-
+  gå heißt immer: zu Fuß.
+  Mit Bus, Auto oder Zug heißt es åka.
+  „Mit dem Bus“ ist einfach åker buss, ohne med und ohne Artikel.
+  Der Bus selbst „geht“: Bussen går klockan åtta.
+contrast: "Deutsch: Ich gehe nach Schweden zurück. Schwedisch: Jag åker till Sverige."
+examples:
+  - {text: Jag går till affären., translation: Ich gehe zum Geschäft.}
+  - {text: Vi åker till Sverige., translation: Wir fahren nach Schweden.}
+  - {text: Hon åker buss till skolan., translation: Sie fährt mit dem Bus zur Schule.}
+tags:
+  walk: "gå heißt „zu Fuß gehen“. Mit einem Fahrzeug heißt es åka."
+  ride: "åka heißt „fahren“. Zu Fuß heißt es gå."
+  with: "„Mit dem Bus“ ist åker buss, ohne med und ohne Artikel."
+  departs: "Ein Bus „geht“ auf Schwedisch: bussen går."
+exercises:
+  - {id: g16-01, type: choice, prompt: "Vi ___ till Sverige. (fahren)", sentence: Vi åker till Sverige., accept: [åker], choices: [går, åker, kommer], errors: [{answer: går, tag: walk}]}
+  - {id: g16-02, type: translate, prompt: "Ich gehe nach Hause. (zu Fuß)", accept: [Jag går hem.], errors: [{answer: Jag åker hem, tag: ride}]}
+  - {id: g16-03, type: gap, prompt: Hon ___ buss varje dag., sentence: Hon åker buss varje dag., accept: [åker], errors: [{answer: går, tag: walk}]}
+  - {id: g16-04, type: translate, prompt: Ich fahre mit dem Bus., accept: [Jag åker buss.], errors: [{answer: Jag går buss, tag: walk}, {answer: Jag åker med bussen, tag: with}, {answer: Jag åker med buss, tag: with}]}
+  - {id: g16-05, type: gap, prompt: "Bussen ___ klockan nio. (fährt ab)", sentence: Bussen går klockan nio., accept: [går], errors: [{answer: åker, tag: departs}]}
+  - {id: g16-06, type: order, prompt: Wir fahren morgen nach Deutschland., accept: [Vi åker till Tyskland i morgon.]}
+  - {id: g16-07, type: translate, prompt: "Fährst du mit dem Auto?", accept: ["Åker du bil?"], errors: [{answer: Går du bil, tag: walk}, {answer: Åker du med bilen, tag: with}, {answer: Åker du med bil, tag: with}]}
+  - {id: g16-08, type: gap, prompt: "Min son är liten men han ___ till skolan. (zu Fuß)", sentence: Min son är liten men han går till skolan., accept: [går], errors: [{answer: åker, tag: ride}]}
+  - {id: g16-09, type: transform, prompt: "Jag går till {city}. (Sag, dass du den Bus nimmst)", accept: ["Jag åker buss till {city}."], errors: [{answer: "Jag går buss till {city}", tag: walk}, {answer: "Jag åker med bussen till {city}", tag: with}]}
+  - {id: g16-10, type: translate, prompt: "Die Kinder gehen zur Schule. (zu Fuß)", accept: [Barnen går till skolan.], errors: [{answer: Barnen åker till skolan, tag: ride}]}
+  - {id: g16-11, type: gap, prompt: Vi måste ___ hem nu. Bilen är här., sentence: Vi måste åka hem nu. Bilen är här., accept: [åka], errors: [{answer: gå, tag: walk}]}
+  - {id: g16-12, type: order, prompt: "Mein Mann fährt mit dem Auto nach {city}.", accept: ["Min man åker bil till {city}."]}
+  - {id: g16-13, type: translate, prompt: "Wann fährt der Bus ab?", accept: ["När går bussen?"], errors: [{answer: När åker bussen, tag: departs}]}
+  - {id: g16-14, type: gap, prompt: "Kan vi ___ till affären? (zu Fuß)", sentence: "Kan vi gå till affären?", accept: [gå], errors: [{answer: åka, tag: ride}]}
+  - {id: g16-15, type: translate, prompt: Wir fahren nach Schweden., accept: [Vi åker till Sverige.], errors: [{answer: Vi går till Sverige, tag: walk}], holdout: true}
+  - {id: g16-16, type: gap, prompt: "___ du bil till skolan?", sentence: "Åker du bil till skolan?", accept: [Åker], errors: [{answer: Går, tag: walk}], holdout: true}

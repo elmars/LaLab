@@ -1,0 +1,33 @@
+id: g19
+lesson: 10
+title: Ich möchte einen Kaffee
+rule: |-
+  Willst du ein Ding haben, brauchst du vill ha: Jag vill ha kaffe.
+  Willst du etwas tun, steht nur vill und das Verb: Jag vill betala.
+  Auf Deutsch fällt „haben“ oft weg, auf Schwedisch nie.
+contrast: "Deutsch: Ich will einen Kaffee. Schwedisch: Jag vill ha en kopp kaffe."
+examples:
+  - {text: Vi vill ha glass., translation: Wir möchten Eis.}
+  - {text: "Vill du ha socker?", translation: "Möchtest du Zucker?"}
+  - {text: Jag vill beställa nu., translation: Ich möchte jetzt bestellen.}
+tags:
+  no_ha: Bei einem Ding braucht es vill ha.
+  extra_ha: Vor einem Verb steht kein ha.
+  present: "Nach vill steht die Grundform: ha, nicht har."
+exercises:
+  - {id: g19-01, type: choice, prompt: Jag vill ___ glass., sentence: Jag vill ha glass., accept: [ha], choices: [ha, har, få ha], errors: [{answer: har, tag: present}]}
+  - {id: g19-02, type: translate, prompt: Ich möchte Wasser., accept: [Jag vill ha vatten.], errors: [{answer: Jag vill vatten, tag: no_ha}, {answer: Jag vill har vatten, tag: present}]}
+  - {id: g19-03, type: order, prompt: "Möchtest du ein Ei?", accept: ["Vill du ha ett ägg?"]}
+  - {id: g19-04, type: translate, prompt: Ich möchte bezahlen., accept: [Jag vill betala.], errors: [{answer: Jag vill ha betala, tag: extra_ha}, {answer: Jag vill betalar, tag: present}]}
+  - {id: g19-05, type: gap, prompt: "Vad vill du ___? (Was möchtest du?)", sentence: "Vad vill du ha?", accept: [ha], errors: [{answer: har, tag: present}]}
+  - {id: g19-06, type: translate, prompt: Wir möchten zwei Tassen Kaffee., accept: [Vi vill ha två koppar kaffe.], errors: [{answer: Vi vill två koppar kaffe, tag: no_ha}]}
+  - {id: g19-07, type: transform, prompt: "Jag vill ha te. (Mach daraus eine Frage mit „du“)", accept: ["Vill du ha te?"], errors: [{answer: Vill du te, tag: no_ha}, {answer: Vill du har te, tag: present}]}
+  - {id: g19-08, type: gap, prompt: Min son vill ___ en hund., sentence: Min son vill ha en hund., accept: [ha], errors: [{answer: har, tag: present}]}
+  - {id: g19-09, type: translate, prompt: Meine Tochter möchte schlafen., accept: [Min dotter vill sova.], errors: [{answer: Min dotter vill ha sova, tag: extra_ha}, {answer: Min dotter vill sover, tag: present}]}
+  - {id: g19-10, type: order, prompt: Ich möchte die Speisekarte., accept: [Jag vill ha menyn.]}
+  - {id: g19-11, type: translate, prompt: "Möchtet ihr Saft?", accept: ["Vill ni ha juice?"], errors: [{answer: Vill ni juice, tag: no_ha}]}
+  - {id: g19-12, type: choice, prompt: "Vi vill ___ ett bord. (reservieren)", sentence: Vi vill boka ett bord., accept: [boka], choices: [boka, ha boka, bokar], errors: [{answer: ha boka, tag: extra_ha}, {answer: bokar, tag: present}]}
+  - {id: g19-13, type: gap, prompt: De vill ___ ett hus i Sverige., sentence: De vill ha ett hus i Sverige., accept: [ha], errors: [{answer: har, tag: present}]}
+  - {id: g19-14, type: translate, prompt: "Wer möchte Eis?", accept: ["Vem vill ha glass?"], errors: [{answer: Vem vill glass, tag: no_ha}]}
+  - {id: g19-15, type: translate, prompt: Ich möchte keinen Zucker., accept: [Jag vill inte ha socker.], errors: [{answer: Jag vill inte socker, tag: no_ha}], holdout: true}
+  - {id: g19-16, type: order, prompt: Die Kinder möchten ein Eis., accept: [Barnen vill ha en glass.], holdout: true}

@@ -3,108 +3,547 @@
 # Lesson 1
 - {id: hej, lesson: 1, text: hej, pos: other, meanings: [hallo], accept_meanings: [hi, guten Tag]}
 - {id: jag, lesson: 1, text: jag, pos: other, meanings: [ich]}
-- {id: heta, lesson: 1, text: heter, pos: verb, meanings: [heißen], accept_meanings: [heißt, heiße]}
-- {id: vara, lesson: 1, text: är, pos: verb, meanings: [sein], accept_meanings: [ist, bin, bist, sind, seid]}
+- {id: heta, lesson: 1, text: heter, pos: verb, meanings: [heißen], accept_meanings: [heißt, heiße], forms: [heta, hette, hetat]}
+- {id: vara, lesson: 1, text: är, pos: verb, meanings: [sein], accept_meanings: [ist, bin, bist, sind, seid], forms: [vara, varit]}
 - {id: du, lesson: 1, text: du, pos: other, meanings: [du]}
-- {id: bo, lesson: 1, text: bor, pos: verb, meanings: [wohnen], accept_meanings: [wohnt, wohne, wohnst, leben]}
+- {id: bo, lesson: 1, text: bor, pos: verb, meanings: [wohnen], accept_meanings: [wohnt, wohne, wohnst, leben], forms: [bo, bodde, bott]}
 - {id: här, lesson: 1, text: här, pos: other, meanings: [hier], accept_meanings: [da]}
 - {id: i, lesson: 1, text: i, pos: other, meanings: [in], accept_meanings: [im]}
 - {id: Tyskland, lesson: 1, text: Tyskland, pos: other, meanings: [Deutschland]}
 - {id: vi, lesson: 1, text: vi, pos: other, meanings: [wir]}
-- {id: komma, lesson: 1, text: kommer, pos: verb, meanings: [kommen], accept_meanings: [kommt, komme, kommst]}
+- {id: komma, lesson: 1, text: kommer, pos: verb, meanings: [kommen], accept_meanings: [kommt, komme, kommst], forms: [komma, kom, kommit]}
 - {id: från, lesson: 1, text: från, pos: other, meanings: [aus, von]}
 - {id: Sverige, lesson: 1, text: Sverige, pos: other, meanings: [Schweden]}
-- {id: ha, lesson: 1, text: har, pos: verb, meanings: [haben], accept_meanings: [hat, habe, hast, habt]}
-- {id: hus, lesson: 1, text: hus, pos: noun, article: ett, meanings: [Haus], accept_meanings: [Häuser], forms: [huset]}
+- {id: ha, lesson: 1, text: har, pos: verb, meanings: [haben], accept_meanings: [hat, habe, hast, habt], forms: [ha, hade, haft]}
+- {id: hus, lesson: 1, text: hus, pos: noun, article: ett, meanings: [Haus], accept_meanings: [Häuser], forms: [huset, husen]}
 - {id: ni, lesson: 1, text: ni, pos: other, meanings: [ihr], accept_meanings: [Sie]}
 - {id: "ja", lesson: 1, text: "ja", pos: other, meanings: ["ja"]}
 - {id: "nej", lesson: 1, text: "nej", pos: other, meanings: ["nein"], accept_meanings: [nee]}
 - {id: och, lesson: 1, text: och, pos: other, meanings: [und]}
-- {id: granne, lesson: 1, text: granne, pos: noun, article: en, meanings: [Nachbar], accept_meanings: [Nachbarin], forms: [grannen, grannar]}
+- {id: granne, lesson: 1, text: granne, pos: noun, article: en, meanings: [Nachbar], accept_meanings: [Nachbarin], forms: [grannen, grannar, grannarna]}
 - {id: där, lesson: 1, text: där, pos: other, meanings: [dort], accept_meanings: [da]}
 - {id: tack, lesson: 1, text: tack, pos: other, meanings: [danke], accept_meanings: [bitte]}
 - {id: också, lesson: 1, text: också, pos: other, meanings: [auch]}
-- {id: namn, lesson: 1, text: namn, pos: noun, article: ett, meanings: [Name], accept_meanings: [Namen], forms: [namnet]}
-- {id: trevlig, lesson: 1, text: trevlig, pos: adjective, meanings: [nett], accept_meanings: [freundlich, angenehm, sympathisch]}
+- {id: namn, lesson: 1, text: namn, pos: noun, article: ett, meanings: [Name], accept_meanings: [Namen], forms: [namnet, namnen]}
+- {id: trevlig, lesson: 1, text: trevlig, pos: adjective, meanings: [nett], accept_meanings: [freundlich, angenehm, sympathisch], forms: [trevligt, trevligare, trevligast, trevliga, trevligaste]}
 - {id: notruf, lesson: 1, text: Hjälp! Ring 112!, spoken: Hjälp! Ring ett ett två!, pos: other, meanings: [Hilfe! Ruf 112 an!], accept_meanings: [Hilfe! Wähle 112!, Hilfe! Rufen Sie 112 an!], forms: [ring 112]}
 
 # Lesson 2
-- {id: köpa, lesson: 2, text: köper, pos: verb, meanings: [kaufen], accept_meanings: [kauft, kaufe, kaufst]}
-- {id: bröd, lesson: 2, text: bröd, pos: noun, article: ett, meanings: [Brot], accept_meanings: [Brote], forms: [brödet]}
-- {id: ost, lesson: 2, text: ost, pos: noun, article: en, meanings: [Käse], forms: [osten, ostar]}
-- {id: kniv, lesson: 2, text: kniv, pos: noun, article: en, meanings: [Messer], forms: [kniven, knivar]}
-- {id: äpple, lesson: 2, text: äpple, pos: noun, article: ett, meanings: [Apfel], forms: [äpplet, äpplen]}
-- {id: ta, lesson: 2, text: tar, pos: verb, meanings: [nehmen], accept_meanings: [nimmt, nehme, nimmst, nehmt]}
-- {id: påse, lesson: 2, text: påse, pos: noun, article: en, meanings: [Tüte], accept_meanings: [Beutel], forms: [påsen, påsar]}
+- {id: köpa, lesson: 2, text: köper, pos: verb, meanings: [kaufen], accept_meanings: [kauft, kaufe, kaufst], forms: [köpa, köpte, köpt, köp]}
+- {id: bröd, lesson: 2, text: bröd, pos: noun, article: ett, meanings: [Brot], accept_meanings: [Brote], forms: [brödet, bröden]}
+- {id: ost, lesson: 2, text: ost, pos: noun, article: en, meanings: [Käse], forms: [osten, ostar, ostarna]}
+- {id: kniv, lesson: 2, text: kniv, pos: noun, article: en, meanings: [Messer], forms: [kniven, knivar, knivarna]}
+- {id: äpple, lesson: 2, text: äpple, pos: noun, article: ett, meanings: [Apfel], forms: [äpplet, äpplen, äpplena]}
+- {id: ta, lesson: 2, text: tar, pos: verb, meanings: [nehmen], accept_meanings: [nimmt, nehme, nimmst, nehmt], forms: [ta, tog, tagit]}
+- {id: påse, lesson: 2, text: påse, pos: noun, article: en, meanings: [Tüte], accept_meanings: [Beutel], forms: [påsen, påsar, påsarna]}
 - {id: det, lesson: 2, text: det, pos: other, meanings: [das, "es (für ett-Wörter)"], accept_meanings: [es, dies]}
-- {id: behöva, lesson: 2, text: behöver, pos: verb, meanings: [brauchen], accept_meanings: [braucht, brauche, brauchst, benötigen]}
-- {id: kvitto, lesson: 2, text: kvitto, pos: noun, article: ett, meanings: [Quittung], accept_meanings: [Kassenbon, Beleg, Kassenzettel, Bon], forms: [kvittot, kvitton]}
-- {id: affär, lesson: 2, text: affär, pos: noun, article: en, meanings: [Geschäft], accept_meanings: [Laden], forms: [affären, affärer]}
-- {id: kosta, lesson: 2, text: kostar, pos: verb, meanings: [kosten], accept_meanings: [kostet]}
-- {id: krona, lesson: 2, text: krona, pos: noun, article: en, meanings: [Krone], accept_meanings: [Kronen], forms: [kronan, kronor]}
-- {id: dyr, lesson: 2, text: dyr, pos: adjective, meanings: [teuer]}
-- {id: bra, lesson: 2, text: bra, pos: adjective, meanings: [gut]}
+- {id: behöva, lesson: 2, text: behöver, pos: verb, meanings: [brauchen], accept_meanings: [braucht, brauche, brauchst, benötigen], forms: [behöva, behövde, behövt, behöv]}
+- {id: kvitto, lesson: 2, text: kvitto, pos: noun, article: ett, meanings: [Quittung], accept_meanings: [Kassenbon, Beleg, Kassenzettel, Bon], forms: [kvittot, kvitton, kvittona]}
+- {id: affär, lesson: 2, text: affär, pos: noun, article: en, meanings: [Geschäft], accept_meanings: [Laden], forms: [affären, affärer, affärerna]}
+- {id: kosta, lesson: 2, text: kostar, pos: verb, meanings: [kosten], accept_meanings: [kostet], forms: [kosta, kostade, kostat]}
+- {id: krona, lesson: 2, text: krona, pos: noun, article: en, meanings: [Krone], accept_meanings: [Kronen], forms: [kronan, kronor, kronorna]}
+- {id: dyr, lesson: 2, text: dyr, pos: adjective, meanings: [teuer], forms: [dyrt, dyrare, dyrast, dyra, dyraste]}
+- {id: bra, lesson: 2, text: bra, pos: adjective, meanings: [gut], forms: [bättre, bäst]}
 - {id: kaffe, lesson: 2, text: kaffe, pos: noun, article: ett, meanings: [Kaffee], forms: [kaffet]}
 - {id: mjölk, lesson: 2, text: mjölk, pos: noun, article: en, meanings: [Milch], forms: [mjölken]}
-- {id: dricka, lesson: 2, text: dricker, pos: verb, meanings: [trinken], accept_meanings: [trinkt, trinke, trinkst]}
+- {id: dricka, lesson: 2, text: dricker, pos: verb, meanings: [trinken], accept_meanings: [trinkt, trinke, trinkst], forms: [dricka, drack, druckit, drick]}
 - {id: med, lesson: 2, text: med, pos: other, meanings: [mit]}
-- {id: äta, lesson: 2, text: äter, pos: verb, meanings: [essen], accept_meanings: [isst, esse, esst]}
-- {id: bok, lesson: 2, text: bok, pos: noun, article: en, meanings: [Buch], accept_meanings: [Bücher], forms: [boken, böcker]}
+- {id: äta, lesson: 2, text: äter, pos: verb, meanings: [essen], accept_meanings: [isst, esse, esst], forms: [äta, åt, ätit, ät]}
+- {id: bok, lesson: 2, text: bok, pos: noun, article: en, meanings: [Buch], accept_meanings: [Bücher], forms: [boken, böcker, böckerna]}
 - {id: men, lesson: 2, text: men, pos: other, meanings: [aber]}
 - {id: den, lesson: 2, text: den, pos: other, meanings: ["es (für en-Wörter)"], accept_meanings: [es, er, sie, ihn, den, die, das]}
 - {id: eller, lesson: 2, text: eller, pos: other, meanings: [oder]}
-- {id: betala, lesson: 2, text: betalar, pos: verb, meanings: [bezahlen], accept_meanings: [bezahlt, bezahle, bezahlst, zahlen, zahlt, zahle]}
+- {id: betala, lesson: 2, text: betalar, pos: verb, meanings: [bezahlen], accept_meanings: [bezahlt, bezahle, bezahlst, zahlen, zahlt, zahle], forms: [betala, betalade, betalat]}
 
 # Lesson 3
-- {id: skruv, lesson: 3, text: skruv, pos: noun, article: en, meanings: [Schraube], accept_meanings: [Schrauben], forms: [skruven, skruvar]}
+- {id: skruv, lesson: 3, text: skruv, pos: noun, article: en, meanings: [Schraube], accept_meanings: [Schrauben], forms: [skruven, skruvar, skruvarna]}
 - {id: två, lesson: 3, text: två, pos: other, meanings: [zwei], accept_meanings: ["2"]}
-- {id: lampa, lesson: 3, text: lampa, pos: noun, article: en, meanings: [Lampe], accept_meanings: [Lampen], forms: [lampan, lampor]}
-- {id: fönster, lesson: 3, text: fönster, pos: noun, article: ett, meanings: [Fenster], forms: [fönstret]}
+- {id: lampa, lesson: 3, text: lampa, pos: noun, article: en, meanings: [Lampe], accept_meanings: [Lampen], forms: [lampan, lampor, lamporna]}
+- {id: fönster, lesson: 3, text: fönster, pos: noun, article: ett, meanings: [Fenster], forms: [fönstret, fönstren]}
 - {id: fem, lesson: 3, text: fem, pos: other, meanings: [fünf], accept_meanings: ["5"]}
-- {id: dörr, lesson: 3, text: dörr, pos: noun, article: en, meanings: [Tür], accept_meanings: [Türen], forms: [dörren, dörrar]}
-- {id: färg, lesson: 3, text: färg, pos: noun, article: en, meanings: [Farbe], accept_meanings: [Farben], forms: [färgen, färger]}
+- {id: dörr, lesson: 3, text: dörr, pos: noun, article: en, meanings: [Tür], accept_meanings: [Türen], forms: [dörren, dörrar, dörrarna]}
+- {id: färg, lesson: 3, text: färg, pos: noun, article: en, meanings: [Farbe], accept_meanings: [Farben], forms: [färgen, färger, färgerna]}
 - {id: tre, lesson: 3, text: tre, pos: other, meanings: [drei], accept_meanings: ["3"]}
 - {id: fyra, lesson: 3, text: fyra, pos: other, meanings: [vier], accept_meanings: ["4"]}
 - {id: sju, lesson: 3, text: sju, pos: other, meanings: [sieben], accept_meanings: ["7"]}
 - {id: var, lesson: 3, text: var, pos: other, meanings: [wo]}
-- {id: finnas, lesson: 3, text: finns, pos: verb, meanings: [es gibt], accept_meanings: [gibt es, gibt, sich befinden, ist]}
+- {id: finnas, lesson: 3, text: finns, pos: verb, meanings: [es gibt], accept_meanings: [gibt es, gibt, sich befinden, ist], forms: [finnas, fanns, funnits]}
 - {id: vad, lesson: 3, text: vad, pos: other, meanings: [was]}
 - {id: vem, lesson: 3, text: vem, pos: other, meanings: [wer], accept_meanings: [wen, wem]}
-- {id: nyckel, lesson: 3, text: nyckel, pos: noun, article: en, meanings: [Schlüssel], forms: [nyckeln, nycklar]}
+- {id: nyckel, lesson: 3, text: nyckel, pos: noun, article: en, meanings: [Schlüssel], forms: [nyckeln, nycklar, nycklarna]}
 - {id: hur, lesson: 3, text: hur, pos: other, meanings: [wie]}
-- {id: många, lesson: 3, text: många, pos: other, meanings: [viele]}
-- {id: spik, lesson: 3, text: spik, pos: noun, article: en, meanings: [Nagel], accept_meanings: [Nägel], forms: [spiken, spikar]}
-- {id: hammare, lesson: 3, text: hammare, pos: noun, article: en, meanings: [Hammer], forms: [hammaren]}
-- {id: söka, lesson: 3, text: söker, pos: verb, meanings: [suchen], accept_meanings: [sucht, suche, suchst]}
-- {id: hitta, lesson: 3, text: hittar, pos: verb, meanings: [finden], accept_meanings: [findet, finde, findest]}
-- {id: göra, lesson: 3, text: gör, pos: verb, meanings: [machen], accept_meanings: [tun, macht, mache, machst, tut]}
-- {id: sälja, lesson: 3, text: säljer, pos: verb, meanings: [verkaufen], accept_meanings: [verkauft, verkaufe, verkaufst]}
-- {id: bräda, lesson: 3, text: bräda, pos: noun, article: en, meanings: [Brett], accept_meanings: [Bretter], forms: [brädan, brädor]}
-- {id: tak, lesson: 3, text: tak, pos: noun, article: ett, meanings: [Dach], accept_meanings: [Dächer, Decke], forms: [taket]}
+- {id: många, lesson: 3, text: många, pos: other, meanings: [viele], forms: [fler, flest]}
+- {id: spik, lesson: 3, text: spik, pos: noun, article: en, meanings: [Nagel], accept_meanings: [Nägel], forms: [spiken, spikar, spikarna]}
+- {id: hammare, lesson: 3, text: hammare, pos: noun, article: en, meanings: [Hammer], forms: [hammaren, hammarna]}
+- {id: söka, lesson: 3, text: söker, pos: verb, meanings: [suchen], accept_meanings: [sucht, suche, suchst], forms: [söka, sökte, sökt, sök]}
+- {id: hitta, lesson: 3, text: hittar, pos: verb, meanings: [finden], accept_meanings: [findet, finde, findest], forms: [hitta, hittade, hittat]}
+- {id: göra, lesson: 3, text: gör, pos: verb, meanings: [machen], accept_meanings: [tun, macht, mache, machst, tut], forms: [göra, gjorde, gjort]}
+- {id: sälja, lesson: 3, text: säljer, pos: verb, meanings: [verkaufen], accept_meanings: [verkauft, verkaufe, verkaufst], forms: [sälja, sålde, sålt, sälj]}
+- {id: bräda, lesson: 3, text: bräda, pos: noun, article: en, meanings: [Brett], accept_meanings: [Bretter], forms: [brädan, brädor, brädorna]}
+- {id: tak, lesson: 3, text: tak, pos: noun, article: ett, meanings: [Dach], accept_meanings: [Dächer, Decke], forms: [taket, taken]}
 
 # Lesson 4
 - {id: i-dag, lesson: 4, text: i dag, pos: other, meanings: [heute], accept: [idag]}
 - {id: i-morgon, lesson: 4, text: i morgon, pos: other, meanings: [morgen], accept: [imorgon]}
 - {id: inte, lesson: 4, text: inte, pos: other, meanings: [nicht], accept_meanings: [kein]}
 - {id: nu, lesson: 4, text: nu, pos: other, meanings: [jetzt], accept_meanings: [nun]}
-- {id: hantverkare, lesson: 4, text: hantverkare, pos: noun, article: en, meanings: [Handwerker], forms: [hantverkaren]}
-- {id: arbeta, lesson: 4, text: arbetar, pos: verb, meanings: [arbeiten], accept_meanings: [arbeitet, arbeite, arbeitest]}
+- {id: hantverkare, lesson: 4, text: hantverkare, pos: noun, article: en, meanings: [Handwerker], forms: [hantverkaren, hantverkarna]}
+- {id: arbeta, lesson: 4, text: arbetar, pos: verb, meanings: [arbeiten], accept_meanings: [arbeitet, arbeite, arbeitest], forms: [arbeta, arbetade, arbetat]}
 - {id: hemma, lesson: 4, text: hemma, pos: other, meanings: [zu Hause], accept_meanings: [zuhause, daheim]}
-- {id: börja, lesson: 4, text: börjar, pos: verb, meanings: [anfangen], accept_meanings: [beginnen, fängt an, fange an, beginnt, beginne]}
+- {id: börja, lesson: 4, text: börjar, pos: verb, meanings: [anfangen], accept_meanings: [beginnen, fängt an, fange an, beginnt, beginne], forms: [börja, började, börjat]}
 - {id: på, lesson: 4, text: på, pos: other, meanings: [auf], accept_meanings: [am, an]}
 - {id: måndag, lesson: 4, text: måndag, pos: other, meanings: [Montag]}
 - {id: fredag, lesson: 4, text: fredag, pos: other, meanings: [Freitag]}
-- {id: tid, lesson: 4, text: tid, pos: noun, article: en, meanings: [Termin, Zeit], accept_meanings: [Zeiten, Termine], forms: [tiden, tider]}
-- {id: passa, lesson: 4, text: passar, pos: verb, meanings: [passen], accept_meanings: [passt, passe]}
+- {id: tid, lesson: 4, text: tid, pos: noun, article: en, meanings: [Termin, Zeit], accept_meanings: [Zeiten, Termine], forms: [tiden, tider, tiderna]}
+- {id: passa, lesson: 4, text: passar, pos: verb, meanings: [passen], accept_meanings: [passt, passe], forms: [passa, passade, passat]}
 - {id: när, lesson: 4, text: när, pos: other, meanings: [wann], accept_meanings: [wenn]}
-- {id: ringa, lesson: 4, text: ringer, pos: verb, meanings: [anrufen], accept_meanings: [ruft an, rufe an, rufst an, telefonieren]}
+- {id: ringa, lesson: 4, text: ringer, pos: verb, meanings: [anrufen], accept_meanings: [ruft an, rufe an, rufst an, telefonieren], forms: [ringa, ringde, ringt, ring]}
 - {id: snart, lesson: 4, text: snart, pos: other, meanings: [bald]}
 - {id: onsdag, lesson: 4, text: onsdag, pos: other, meanings: [Mittwoch]}
-- {id: vänta, lesson: 4, text: väntar, pos: verb, meanings: [warten], accept_meanings: [wartet, warte, wartest]}
-- {id: timme, lesson: 4, text: timme, pos: noun, article: en, meanings: [Stunde], accept_meanings: [Stunden], forms: [timmen, timmar]}
-- {id: klocka, lesson: 4, text: klocka, pos: noun, article: en, meanings: [Uhr], accept_meanings: [Uhren], forms: [klockan, klockor]}
-- {id: dag, lesson: 4, text: dag, pos: noun, article: en, meanings: [Tag], accept_meanings: [Tage], forms: [dagen, dagar]}
-- {id: vecka, lesson: 4, text: vecka, pos: noun, article: en, meanings: [Woche], accept_meanings: [Wochen], forms: [veckan, veckor]}
+- {id: vänta, lesson: 4, text: väntar, pos: verb, meanings: [warten], accept_meanings: [wartet, warte, wartest], forms: [vänta, väntade, väntat]}
+- {id: timme, lesson: 4, text: timme, pos: noun, article: en, meanings: [Stunde], accept_meanings: [Stunden], forms: [timmen, timmar, timmarna]}
+- {id: klocka, lesson: 4, text: klocka, pos: noun, article: en, meanings: [Uhr], accept_meanings: [Uhren], forms: [klockan, klockor, klockorna]}
+- {id: dag, lesson: 4, text: dag, pos: noun, article: en, meanings: [Tag], accept_meanings: [Tage], forms: [dagen, dagar, dagarna]}
+- {id: vecka, lesson: 4, text: vecka, pos: noun, article: en, meanings: [Woche], accept_meanings: [Wochen], forms: [veckan, veckor, veckorna]}
 - {id: ofta, lesson: 4, text: ofta, pos: other, meanings: [oft], accept_meanings: [häufig]}
-- {id: bord, lesson: 4, text: bord, pos: noun, article: ett, meanings: [Tisch], accept_meanings: [Tische], forms: [bordet]}
+- {id: bord, lesson: 4, text: bord, pos: noun, article: ett, meanings: [Tisch], accept_meanings: [Tische], forms: [bordet, borden]}
 - {id: tjugo, lesson: 4, text: tjugo, pos: other, meanings: [zwanzig], accept_meanings: ["20"]}
+
+# Lesson 5
+- {id: familj, lesson: 5, text: familj, pos: noun, article: en, meanings: [Familie], accept_meanings: [Familien], forms: [familjen, familjer, familjerna]}
+- {id: mamma, lesson: 5, text: mamma, pos: noun, article: en, meanings: [Mama], accept_meanings: [Mutter, Mutti, Mami], forms: [mamman, mammor, mammorna]}
+- {id: pappa, lesson: 5, text: pappa, pos: noun, article: en, meanings: [Papa], accept_meanings: [Vater, Vati, Papi], forms: [pappan, pappor, papporna]}
+- {id: barn, lesson: 5, text: barn, pos: noun, article: ett, meanings: [Kind], accept_meanings: [Kinder], forms: [barnet, barnen]}
+- {id: han, lesson: 5, text: han, pos: other, meanings: [er]}
+- {id: hon, lesson: 5, text: hon, pos: other, meanings: ["sie (eine Frau)"], accept_meanings: [sie]}
+- {id: son, lesson: 5, text: son, pos: noun, article: en, meanings: [Sohn], accept_meanings: [Söhne], forms: [sonen, söner, sönerna]}
+- {id: dotter, lesson: 5, text: dotter, pos: noun, article: en, meanings: [Tochter], accept_meanings: [Töchter], forms: [dottern, döttrar, döttrarna]}
+- {id: min, lesson: 5, text: min, pos: other, meanings: [mein], accept_meanings: [meine, meiner, meinen], forms: [mitt, mina]}
+- {id: din, lesson: 5, text: din, pos: other, meanings: [dein], accept_meanings: [deine, deiner, deinen], forms: [ditt, dina]}
+- {id: bror, lesson: 5, text: bror, pos: noun, article: en, meanings: [Bruder], accept_meanings: [Brüder], forms: [brodern, bröder, bröderna]}
+- {id: syster, lesson: 5, text: syster, pos: noun, article: en, meanings: [Schwester], accept_meanings: [Schwestern], forms: [systern, systrar, systrarna]}
+- {id: år, lesson: 5, text: år, pos: noun, article: ett, meanings: [Jahr], accept_meanings: [Jahre], forms: [året, åren]}
+- {id: gammal, lesson: 5, text: gammal, pos: adjective, meanings: [alt], accept_meanings: [alte, alter, altes], forms: [gammalt, gamla, äldre, äldst]}
+- {id: ung, lesson: 5, text: ung, pos: adjective, meanings: [jung], accept_meanings: [junge, junger, junges], forms: [ungt, unga, yngre, yngst]}
+- {id: man, lesson: 5, text: man, pos: noun, article: en, meanings: [Mann], accept_meanings: [Ehemann, Männer], forms: [mannen, män, männen]}
+- {id: fru, lesson: 5, text: fru, pos: noun, article: en, meanings: [Frau], accept_meanings: [Ehefrau, Gattin], forms: [frun, fruar, fruarna]}
+- {id: de, lesson: 5, text: de, pos: other, meanings: ["sie (mehrere)"], accept_meanings: [sie, die], forms: [dem]}
+- {id: vän, lesson: 5, text: vän, pos: noun, article: en, meanings: [Freund], accept_meanings: [Freundin, Freunde, Freundinnen], forms: [vännen, vänner, vännerna]}
+- {id: hund, lesson: 5, text: hund, pos: noun, article: en, meanings: [Hund], accept_meanings: [Hunde], forms: [hunden, hundar, hundarna]}
+- {id: katt, lesson: 5, text: katt, pos: noun, article: en, meanings: [Katze], accept_meanings: [Katzen, Kater], forms: [katten, katter, katterna]}
+- {id: liten, lesson: 5, text: liten, pos: adjective, meanings: [klein], accept_meanings: [kleine, kleiner, kleines], forms: [litet, små, lilla, mindre, minst]}
+- {id: leka, lesson: 5, text: leker, pos: verb, meanings: ["spielen (Kinder)"], accept_meanings: [spielen, spielt, spiele, spielst], forms: [leka, lekte, lekt, lek]}
+- {id: tillsammans, lesson: 5, text: tillsammans, pos: other, meanings: [zusammen], accept_meanings: [gemeinsam, miteinander]}
+- {id: älska, lesson: 5, text: älskar, pos: verb, meanings: [lieben], accept_meanings: [liebt, liebe, liebst], forms: [älska, älskade, älskat]}
+
+# Lesson 6
+- {id: prata, lesson: 6, text: pratar, pos: verb, meanings: [sprechen, reden], accept_meanings: [spricht, spreche, sprichst, sprecht, redet, rede], forms: [prata, pratade, pratat]}
+- {id: svenska, lesson: 6, text: svenska, pos: noun, article: en, meanings: [Schwedisch], forms: [svenskan]}
+- {id: tyska, lesson: 6, text: tyska, pos: noun, article: en, meanings: [Deutsch], forms: [tyskan]}
+- {id: lite, lesson: 6, text: lite, pos: other, meanings: [ein bisschen], accept_meanings: [ein wenig, wenig, etwas]}
+- {id: kunna, lesson: 6, text: kan, pos: verb, meanings: [können], accept_meanings: [kann, kannst, könnt], forms: [kunna, kunde, kunnat]}
+- {id: förstå, lesson: 6, text: förstår, pos: verb, meanings: [verstehen], accept_meanings: [verstehe, versteht, verstehst], forms: [förstå, förstod, förstått]}
+- {id: förlåt, lesson: 6, text: förlåt, pos: other, meanings: [Entschuldigung], accept_meanings: [Verzeihung, entschuldige, entschuldigen Sie]}
+- {id: säga, lesson: 6, text: säger, pos: verb, meanings: [sagen], accept_meanings: [sagt, sage, sagst], forms: [säga, sa, sade, sagt, säg]}
+- {id: igen, lesson: 6, text: igen, pos: other, meanings: [noch einmal], accept_meanings: [wieder, nochmal, noch mal]}
+- {id: långsamt, lesson: 6, text: långsamt, pos: other, meanings: [langsam]}
+- {id: betyda, lesson: 6, text: betyder, pos: verb, meanings: [bedeuten], accept_meanings: [bedeutet, heißen], forms: [betyda, betydde, betytt, betyd]}
+- {id: vilja, lesson: 6, text: vill, pos: verb, meanings: [wollen], accept_meanings: [will, willst, wollt, möchte, möchten], forms: [vilja, ville, velat]}
+- {id: språk, lesson: 6, text: språk, pos: noun, article: ett, meanings: [Sprache], accept_meanings: [Sprachen], forms: [språket, språken]}
+- {id: engelska, lesson: 6, text: engelska, pos: noun, article: en, meanings: [Englisch], forms: [engelskan]}
+- {id: läsa, lesson: 6, text: läser, pos: verb, meanings: [lesen], accept_meanings: [liest, lese, lest], forms: [läsa, läste, läst, läs]}
+- {id: skriva, lesson: 6, text: skriver, pos: verb, meanings: [schreiben], accept_meanings: [schreibt, schreibe, schreibst], forms: [skriva, skrev, skrivit, skriv]}
+- {id: måste, lesson: 6, text: måste, pos: verb, meanings: [müssen], accept_meanings: [muss, musst, müsst], forms: [måst]}
+- {id: fråga, lesson: 6, text: frågar, pos: verb, meanings: [fragen], accept_meanings: [fragt, frage, fragst], forms: [fråga, frågade, frågat]}
+- {id: land, lesson: 6, text: land, pos: noun, article: ett, meanings: [Land], accept_meanings: [Länder], forms: [landet, länder, länderna, landen]}
+- {id: stad, lesson: 6, text: stad, pos: noun, article: en, meanings: [Stadt], accept_meanings: [Städte], forms: [staden, städer, städerna]}
+- {id: skola, lesson: 6, text: skola, pos: noun, article: en, meanings: [Schule], accept_meanings: [Schulen], forms: [skolan, skolor, skolorna]}
+- {id: elev, lesson: 6, text: elev, pos: noun, article: en, meanings: [Schüler], accept_meanings: [Schülerin, Schülerinnen], forms: [eleven, elever, eleverna]}
+- {id: lärare, lesson: 6, text: lärare, pos: noun, article: en, meanings: [Lehrer], accept_meanings: [Lehrerin, Lehrerinnen, Lehrkraft], forms: [läraren, lärarna]}
+- {id: som, lesson: 6, text: som, pos: other, meanings: [als], accept_meanings: [wie, der, die, das]}
+- {id: läkare, lesson: 6, text: läkare, pos: noun, article: en, meanings: [Arzt], accept_meanings: [Ärztin, Ärzte], forms: [läkaren, läkarna]}
+
+# Lesson 7
+- {id: sex, lesson: 7, text: sex, pos: other, meanings: [sechs]}
+- {id: åtta, lesson: 7, text: åtta, pos: other, meanings: [acht]}
+- {id: nio, lesson: 7, text: nio, pos: other, meanings: [neun]}
+- {id: tio, lesson: 7, text: tio, pos: other, meanings: [zehn]}
+- {id: elva, lesson: 7, text: elva, pos: other, meanings: [elf]}
+- {id: tolv, lesson: 7, text: tolv, pos: other, meanings: [zwölf]}
+- {id: halv, lesson: 7, text: halv, pos: other, meanings: [halb], accept_meanings: [halbe, halber], forms: [halvt, halva]}
+- {id: kvart, lesson: 7, text: kvart, pos: noun, article: en, meanings: [Viertelstunde], accept_meanings: [Viertel], forms: [kvarten, kvartar]}
+- {id: över, lesson: 7, text: över, pos: other, meanings: [über], accept_meanings: [nach, mehr als]}
+- {id: minut, lesson: 7, text: minut, pos: noun, article: en, meanings: [Minute], accept_meanings: [Minuten], forms: [minuten, minuter, minuterna]}
+- {id: öppna, lesson: 7, text: öppnar, pos: verb, meanings: [öffnen], accept_meanings: [öffnet, öffne, aufmachen, macht auf], forms: [öppna, öppnade, öppnat]}
+- {id: stänga, lesson: 7, text: stänger, pos: verb, meanings: [schließen], accept_meanings: [schließt, schließe, zumachen, macht zu], forms: [stänga, stängde, stängt, stäng]}
+- {id: sluta, lesson: 7, text: slutar, pos: verb, meanings: [aufhören, enden], accept_meanings: [hört auf, höre auf, endet], forms: [sluta, sluter, slutade, slöt, slutat, slutit, slut]}
+- {id: tidigt, lesson: 7, text: tidigt, pos: other, meanings: [früh], accept_meanings: [zeitig]}
+- {id: sent, lesson: 7, text: sent, pos: other, meanings: [spät]}
+- {id: morgon, lesson: 7, text: morgon, pos: noun, article: en, meanings: [Morgen], accept_meanings: [Vormittag], forms: [morgonen, morgnar, morgnarna]}
+- {id: kväll, lesson: 7, text: kväll, pos: noun, article: en, meanings: [Abend], accept_meanings: [Abende], forms: [kvällen, kvällar, kvällarna]}
+- {id: natt, lesson: 7, text: natt, pos: noun, article: en, meanings: [Nacht], accept_meanings: [Nächte], forms: [natten, nätter, nätterna]}
+- {id: titta, lesson: 7, text: tittar, pos: verb, meanings: [schauen], accept_meanings: [gucken, ansehen, schaut, guckt, schau], forms: [titta, tittade, tittat]}
+- {id: tisdag, lesson: 7, text: tisdag, pos: noun, article: en, meanings: [Dienstag], forms: [tisdagen, tisdagar, tisdagarna]}
+- {id: torsdag, lesson: 7, text: torsdag, pos: noun, article: en, meanings: [Donnerstag], forms: [torsdagen, torsdagar, torsdagarna]}
+- {id: lördag, lesson: 7, text: lördag, pos: noun, article: en, meanings: [Samstag], accept_meanings: [Sonnabend], forms: [lördagen, lördagar, lördagarna]}
+- {id: söndag, lesson: 7, text: söndag, pos: noun, article: en, meanings: [Sonntag], forms: [söndagen, söndagar, söndagarna]}
+- {id: mellan, lesson: 7, text: mellan, pos: other, meanings: [zwischen]}
+- {id: hundra, lesson: 7, text: hundra, pos: other, meanings: [hundert], accept_meanings: [einhundert, "100"]}
+
+# Lesson 8
+- {id: vakna, lesson: 8, text: vaknar, pos: verb, meanings: [aufwachen], accept_meanings: [wacht auf, wache auf, wachst auf], forms: [vakna, vaknade, vaknat]}
+- {id: gå, lesson: 8, text: går, pos: verb, meanings: [gehen], accept_meanings: [geht, gehe, gehst], forms: [gå, gick, gått]}
+- {id: till, lesson: 8, text: till, pos: other, meanings: [zu, nach], accept_meanings: [zum, zur, bis, für]}
+- {id: upp, lesson: 8, text: upp, pos: other, meanings: [hinauf], accept_meanings: [auf, hoch, rauf]}
+- {id: frukost, lesson: 8, text: frukost, pos: noun, article: en, meanings: [Frühstück], forms: [frukosten, frukostar, frukostarna]}
+- {id: lunch, lesson: 8, text: lunch, pos: noun, article: en, meanings: [Mittagessen], accept_meanings: [Mittag], forms: [lunchen, luncher, luncherna]}
+- {id: middag, lesson: 8, text: middag, pos: noun, article: en, meanings: [Abendessen], forms: [middagen, middagar, middagarna]}
+- {id: duscha, lesson: 8, text: duschar, pos: verb, meanings: [duschen], accept_meanings: [duscht, dusche, duschst], forms: [duscha, duschade, duschat]}
+- {id: åka, lesson: 8, text: åker, pos: verb, meanings: [fahren], accept_meanings: [fährt, fahre, fährst], forms: [åka, åkte, åkt, åk]}
+- {id: cykel, lesson: 8, text: cykel, pos: noun, article: en, meanings: [Fahrrad], accept_meanings: [Rad, Fahrräder], forms: [cykeln, cyklar, cyklarna]}
+- {id: buss, lesson: 8, text: buss, pos: noun, article: en, meanings: [Bus], accept_meanings: [Busse], forms: [bussen, bussar, bussarna]}
+- {id: bil, lesson: 8, text: bil, pos: noun, article: en, meanings: [Auto], accept_meanings: [Autos, Wagen], forms: [bilen, bilar, bilarna]}
+- {id: alltid, lesson: 8, text: alltid, pos: other, meanings: [immer], accept_meanings: [stets]}
+- {id: ibland, lesson: 8, text: ibland, pos: other, meanings: [manchmal], accept_meanings: [ab und zu]}
+- {id: aldrig, lesson: 8, text: aldrig, pos: other, meanings: [nie], accept_meanings: [niemals]}
+- {id: först, lesson: 8, text: först, pos: other, meanings: [zuerst], accept_meanings: [erst, zunächst]}
+- {id: sedan, lesson: 8, text: sedan, pos: other, meanings: [dann], accept_meanings: [danach, seit]}
+- {id: trött, lesson: 8, text: trött, pos: adjective, meanings: [müde], forms: [trötta, tröttare]}
+- {id: sova, lesson: 8, text: sover, pos: verb, meanings: [schlafen], accept_meanings: [schläft, schlafe, schläfst], forms: [sova, sov, sovit]}
+- {id: laga, lesson: 8, text: lagar, pos: verb, meanings: [kochen, reparieren], accept_meanings: [kocht, koche, repariert, zubereiten], forms: [laga, lagade, lagat]}
+- {id: mat, lesson: 8, text: mat, pos: noun, article: en, meanings: [Essen], forms: [maten]}
+- {id: tvätta, lesson: 8, text: tvättar, pos: verb, meanings: [waschen], accept_meanings: [wäscht, wasche, wäschst], forms: [tvätta, tvättade, tvättat]}
+- {id: hem, lesson: 8, text: hem, pos: other, meanings: [nach Hause], accept_meanings: [heim]}
+- {id: varje, lesson: 8, text: varje, pos: other, meanings: [jeder], accept_meanings: [jede, jedes, jeden]}
+- {id: efter, lesson: 8, text: efter, pos: other, meanings: [nach]}
+- {id: före, lesson: 8, text: före, pos: other, meanings: [vor]}
+
+# Lesson 9
+- {id: vatten, lesson: 9, text: vatten, pos: noun, article: ett, meanings: [Wasser], forms: [vattnet, vattnen]}
+- {id: te, lesson: 9, text: te, pos: noun, article: ett, meanings: [Tee], forms: [teet]}
+- {id: juice, lesson: 9, text: juice, pos: noun, article: en, meanings: [Saft], accept_meanings: [Fruchtsaft], forms: [juicen]}
+- {id: smör, lesson: 9, text: smör, pos: noun, article: ett, meanings: [Butter], forms: [smöret]}
+- {id: ägg, lesson: 9, text: ägg, pos: noun, article: ett, meanings: [Ei], accept_meanings: [Eier], forms: [ägget, äggen]}
+- {id: fisk, lesson: 9, text: fisk, pos: noun, article: en, meanings: [Fisch], accept_meanings: [Fische], forms: [fisken, fiskar, fiskarna]}
+- {id: kött, lesson: 9, text: kött, pos: noun, article: ett, meanings: [Fleisch], forms: [köttet]}
+- {id: potatis, lesson: 9, text: potatis, pos: noun, article: en, meanings: [Kartoffel], accept_meanings: [Kartoffeln], forms: [potatisen, potatisar, potatisarna]}
+- {id: sallad, lesson: 9, text: sallad, pos: noun, article: en, meanings: [Salat], forms: [salladen, sallader, salladerna]}
+- {id: soppa, lesson: 9, text: soppa, pos: noun, article: en, meanings: [Suppe], accept_meanings: [Suppen], forms: [soppan, soppor, sopporna]}
+- {id: frukt, lesson: 9, text: frukt, pos: noun, article: en, meanings: [Obst], accept_meanings: [Frucht, Früchte], forms: [frukten, frukter, frukterna]}
+- {id: glas, lesson: 9, text: glas, pos: noun, article: ett, meanings: [Glas], accept_meanings: [Gläser], forms: [glaset, glasen]}
+- {id: kopp, lesson: 9, text: kopp, pos: noun, article: en, meanings: [Tasse], accept_meanings: [Tassen], forms: [koppen, koppar, kopparna]}
+- {id: tallrik, lesson: 9, text: tallrik, pos: noun, article: en, meanings: [Teller], forms: [tallriken, tallrikar, tallrikarna]}
+- {id: hungrig, lesson: 9, text: hungrig, pos: adjective, meanings: [hungrig], forms: [hungriga]}
+- {id: törstig, lesson: 9, text: törstig, pos: adjective, meanings: [durstig], forms: [törstiga]}
+- {id: god, lesson: 9, text: god, pos: adjective, meanings: [lecker], accept_meanings: [gut, schmeckt gut], forms: [gott, goda, godare, godast]}
+- {id: mycket, lesson: 9, text: mycket, pos: other, meanings: [viel, sehr]}
+- {id: gilla, lesson: 9, text: gillar, pos: verb, meanings: [mögen], accept_meanings: [mag, magst, mögt, gern haben], forms: [gilla, gillade, gillat]}
+- {id: gärna, lesson: 9, text: gärna, pos: other, meanings: [gern], accept_meanings: [gerne]}
+- {id: mig, lesson: 9, text: mig, pos: other, meanings: [mich, mir]}
+- {id: dig, lesson: 9, text: dig, pos: other, meanings: [dich, dir]}
+- {id: honom, lesson: 9, text: honom, pos: other, meanings: [ihn, ihm]}
+- {id: henne, lesson: 9, text: henne, pos: other, meanings: ["sie (eine Frau), ihr"], accept_meanings: [sie, ihr]}
+- {id: oss, lesson: 9, text: oss, pos: other, meanings: [uns]}
+- {id: vår, lesson: 9, text: vår, pos: other, meanings: [unser], accept_meanings: [unsere, unseren, unserem], forms: [vårt, våra]}
+- {id: er, lesson: 9, text: er, pos: other, meanings: [euch, euer], accept_meanings: [eure, euren, eurem, Ihr, Ihre, Ihnen], forms: [ert, era]}
+- {id: hjälpa, lesson: 9, text: hjälper, pos: verb, meanings: [helfen], accept_meanings: [hilft, helfe, hilfst, helft], forms: [hjälpa, hjälpte, halp, hjälpt, hulpit, hjälp]}
+
+# Lesson 10
+- {id: restaurang, lesson: 10, text: restaurang, pos: noun, article: en, meanings: [Restaurant], accept_meanings: [Gaststätte], forms: [restaurangen, restauranger, restaurangerna]}
+- {id: meny, lesson: 10, text: meny, pos: noun, article: en, meanings: [Speisekarte], accept_meanings: [Karte, Menü], forms: [menyn, menyer, menyerna]}
+- {id: beställa, lesson: 10, text: beställer, pos: verb, meanings: [bestellen], accept_meanings: [bestellt, bestelle, bestellst], forms: [beställa, beställde, beställt, beställ]}
+- {id: boka, lesson: 10, text: bokar, pos: verb, meanings: [buchen, reservieren], accept_meanings: [bucht, buche, reserviert, reserviere], forms: [boka, bokade, bokat]}
+- {id: ledig, lesson: 10, text: ledig, pos: adjective, meanings: [frei], forms: [ledigt, lediga]}
+- {id: få, lesson: 10, text: får, pos: verb, meanings: [bekommen, dürfen], accept_meanings: [bekommt, bekomme, darf, darfst, kriegen], forms: [få, fick, fått]}
+- {id: någon, lesson: 10, text: någon, pos: other, meanings: [jemand, irgendein], accept_meanings: [etwas, einige], forms: [något, några]}
+- {id: bulle, lesson: 10, text: bulle, pos: noun, article: en, meanings: [süßes Brötchen], accept_meanings: [Brötchen, Zimtschnecke], forms: [bullen, bullar, bullarna]}
+- {id: kaka, lesson: 10, text: kaka, pos: noun, article: en, meanings: [Keks, Kuchen], accept_meanings: [Plätzchen, Kekse], forms: [kakan, kakor, kakorna]}
+- {id: glass, lesson: 10, text: glass, pos: noun, article: en, meanings: [Eis], accept_meanings: [Speiseeis], forms: [glassen, glassar, glassarna]}
+- {id: socker, lesson: 10, text: socker, pos: noun, article: ett, meanings: [Zucker], forms: [sockret]}
+- {id: utan, lesson: 10, text: utan, pos: other, meanings: [ohne]}
+- {id: bara, lesson: 10, text: bara, pos: other, meanings: [nur], accept_meanings: [bloß]}
+- {id: smaka, lesson: 10, text: smakar, pos: verb, meanings: [schmecken, probieren], accept_meanings: [schmeckt, probiert, probiere], forms: [smaka, smakade, smakat]}
+- {id: tycka, lesson: 10, text: tycker, pos: verb, meanings: [meinen, finden], accept_meanings: [meint, findet, finde, findest], forms: [tycka, tyckte, tyckt]}
+- {id: om, lesson: 10, text: om, pos: other, meanings: [um, über, wenn], accept_meanings: [ob, in]}
+- {id: vegetarisk, lesson: 10, text: vegetarisk, pos: adjective, meanings: [vegetarisch], accept_meanings: [vegetarische, vegetarisches], forms: [vegetariskt, vegetariska]}
+- {id: nota, lesson: 10, text: nota, pos: noun, article: en, meanings: [Rechnung], forms: [notan, notor, notorna]}
+- {id: kort, lesson: 10, text: kort, pos: noun, article: ett, meanings: [Karte], accept_meanings: [Karten], forms: [kortet, korten]}
+- {id: kontant, lesson: 10, text: kontant, pos: other, meanings: [bar], accept_meanings: [in bar]}
+- {id: trettio, lesson: 10, text: trettio, pos: other, meanings: [dreißig]}
+- {id: fyrtio, lesson: 10, text: fyrtio, pos: other, meanings: [vierzig]}
+- {id: femtio, lesson: 10, text: femtio, pos: other, meanings: [fünfzig]}
+- {id: tusen, lesson: 10, text: tusen, pos: other, meanings: [tausend], accept_meanings: [eintausend]}
+- {id: ursäkta, lesson: 10, text: ursäkta, pos: other, meanings: [Entschuldigen Sie], accept_meanings: [Entschuldigung, entschuldige, Verzeihung]}
+
+# Lesson 11
+- {id: lägenhet, lesson: 11, text: lägenhet, pos: noun, article: en, meanings: [Wohnung], accept_meanings: [Wohnungen], forms: [lägenheten, lägenheter, lägenheterna]}
+- {id: rum, lesson: 11, text: rum, pos: noun, article: ett, meanings: [Zimmer], accept_meanings: [Raum], forms: [rummet, rummen]}
+- {id: kök, lesson: 11, text: kök, pos: noun, article: ett, meanings: [Küche], accept_meanings: [Küchen], forms: [köket, köken]}
+- {id: badrum, lesson: 11, text: badrum, pos: noun, article: ett, meanings: [Badezimmer], accept_meanings: [Bad], forms: [badrummet, badrummen]}
+- {id: sovrum, lesson: 11, text: sovrum, pos: noun, article: ett, meanings: [Schlafzimmer], forms: [sovrummet, sovrummen]}
+- {id: säng, lesson: 11, text: säng, pos: noun, article: en, meanings: [Bett], accept_meanings: [Betten], forms: [sängen, sängar, sängarna]}
+- {id: stol, lesson: 11, text: stol, pos: noun, article: en, meanings: [Stuhl], accept_meanings: [Stühle], forms: [stolen, stolar, stolarna]}
+- {id: soffa, lesson: 11, text: soffa, pos: noun, article: en, meanings: [Sofa], accept_meanings: [Couch], forms: [soffan, soffor, sofforna]}
+- {id: skåp, lesson: 11, text: skåp, pos: noun, article: ett, meanings: [Schrank], accept_meanings: [Schränke], forms: [skåpet, skåpen]}
+- {id: matta, lesson: 11, text: matta, pos: noun, article: en, meanings: [Teppich], accept_meanings: [Teppiche], forms: [mattan, mattor, mattorna]}
+- {id: vägg, lesson: 11, text: vägg, pos: noun, article: en, meanings: [Wand], accept_meanings: [Wände], forms: [väggen, väggar, väggarna]}
+- {id: golv, lesson: 11, text: golv, pos: noun, article: ett, meanings: [Fußboden], accept_meanings: [Boden], forms: [golvet, golven]}
+- {id: trappa, lesson: 11, text: trappa, pos: noun, article: en, meanings: [Treppe], accept_meanings: [Treppen], forms: [trappan, trappor, trapporna]}
+- {id: stor, lesson: 11, text: stor, pos: adjective, meanings: [groß], accept_meanings: [große, großer, großes], forms: [stort, stora, större, störst]}
+- {id: ny, lesson: 11, text: ny, pos: adjective, meanings: [neu], accept_meanings: [neue, neuer, neues], forms: [nytt, nya, nyare, nyast]}
+- {id: fin, lesson: 11, text: fin, pos: adjective, meanings: [schön], accept_meanings: [schöne, schöner, fein, hübsch], forms: [fint, fina, finare, finast]}
+- {id: ligga, lesson: 11, text: ligger, pos: verb, meanings: [liegen], accept_meanings: [liegt, liege, liegst], forms: [ligga, låg, legat, ligg]}
+- {id: stå, lesson: 11, text: står, pos: verb, meanings: [stehen], accept_meanings: [steht, stehe, stehst], forms: [stå, stod, stått, ståndit, statt]}
+- {id: sitta, lesson: 11, text: sitter, pos: verb, meanings: [sitzen], accept_meanings: [sitzt, sitze], forms: [sitta, satt, suttit, sätit, sitt]}
+- {id: hänga, lesson: 11, text: hänger, pos: verb, meanings: [hängen], accept_meanings: [hängt, hänge], forms: [hänga, hängde, hängt, häng]}
+- {id: bygga, lesson: 11, text: bygger, pos: verb, meanings: [bauen], accept_meanings: [baut, baue, baust], forms: [bygga, byggde, byggt, bygg]}
+- {id: under, lesson: 11, text: under, pos: other, meanings: [unter], accept_meanings: [während]}
+- {id: bredvid, lesson: 11, text: bredvid, pos: other, meanings: [neben]}
+- {id: bakom, lesson: 11, text: bakom, pos: other, meanings: [hinter]}
+- {id: framför, lesson: 11, text: framför, pos: other, meanings: ["vor (räumlich)"], accept_meanings: [vor]}
+
+# Lesson 12
+- {id: väder, lesson: 12, text: väder, pos: noun, article: ett, meanings: [Wetter], forms: [vädret]}
+- {id: sol, lesson: 12, text: sol, pos: noun, article: en, meanings: [Sonne], forms: [solen, solar, solarna]}
+- {id: skina, lesson: 12, text: skiner, pos: verb, meanings: [scheinen], accept_meanings: [scheint], forms: [skina, sken, skinit, skin]}
+- {id: regn, lesson: 12, text: regn, pos: noun, article: ett, meanings: [Regen], forms: [regnet]}
+- {id: regna, lesson: 12, text: regnar, pos: verb, meanings: [regnen], accept_meanings: [regnet], forms: [regna, regnade, regnat]}
+- {id: snö, lesson: 12, text: snö, pos: noun, article: en, meanings: [Schnee], forms: [snön]}
+- {id: snöa, lesson: 12, text: snöar, pos: verb, meanings: [schneien], accept_meanings: [schneit], forms: [snöa, snöade, snöat]}
+- {id: blåsa, lesson: 12, text: blåser, pos: verb, meanings: [wehen, windig sein], accept_meanings: [weht, windig, es ist windig, bläst], forms: [blåsa, blåste, blåst, blås]}
+- {id: ute, lesson: 12, text: ute, pos: other, meanings: [draußen], accept_meanings: [außen]}
+- {id: kall, lesson: 12, text: kall, pos: adjective, meanings: [kalt], accept_meanings: [kalte, kalter, kaltes], forms: [kallt, kalla, kallare, kallast]}
+- {id: varm, lesson: 12, text: varm, pos: adjective, meanings: [warm], accept_meanings: [warme, warmer, warmes], forms: [varmt, varma, varmare, varmast]}
+- {id: grad, lesson: 12, text: grad, pos: noun, article: en, meanings: [Grad], forms: [graden, grader, graderna]}
+- {id: sommar, lesson: 12, text: sommar, pos: noun, article: en, meanings: [Sommer], forms: [sommaren, somrar, somrarna]}
+- {id: höst, lesson: 12, text: höst, pos: noun, article: en, meanings: [Herbst], forms: [hösten, höstar]}
+- {id: vinter, lesson: 12, text: vinter, pos: noun, article: en, meanings: [Winter], forms: [vintern, vintrar, vintrarna]}
+- {id: våren, lesson: 12, text: vår, pos: noun, article: en, meanings: [Frühling], accept_meanings: [Frühjahr], forms: [våren, vårar]}
+- {id: månad, lesson: 12, text: månad, pos: noun, article: en, meanings: [Monat], accept_meanings: [Monate], forms: [månaden, månader, månaderna]}
+- {id: ljus, lesson: 12, text: ljus, pos: adjective, meanings: [hell], accept_meanings: [helle, heller, licht], forms: [ljust, ljusa, ljusare]}
+- {id: mörk, lesson: 12, text: mörk, pos: adjective, meanings: [dunkel], accept_meanings: [dunkle, dunkler], forms: [mörkt, mörka, mörkare]}
+- {id: sjö, lesson: 12, text: sjö, pos: noun, article: en, meanings: [See], accept_meanings: [der See], forms: [sjön, sjöar, sjöarna]}
+- {id: skog, lesson: 12, text: skog, pos: noun, article: en, meanings: [Wald], accept_meanings: [Wälder], forms: [skogen, skogar, skogarna]}
+- {id: träd, lesson: 12, text: träd, pos: noun, article: ett, meanings: [Baum], accept_meanings: [Bäume], forms: [trädet, träden]}
+- {id: blomma, lesson: 12, text: blomma, pos: noun, article: en, meanings: [Blume], accept_meanings: [Blumen], forms: [blomman, blommor, blommorna]}
+- {id: se, lesson: 12, text: ser, pos: verb, meanings: [sehen], accept_meanings: [sieht, sehe, siehst], forms: [se, såg, sett]}
+- {id: vacker, lesson: 12, text: vacker, pos: adjective, meanings: [schön], accept_meanings: [hübsch, schöne], forms: [vackert, vackra, vackrare, vackrast]}
+
+# Lesson 13
+- {id: kläder, lesson: 13, text: kläder, pos: other, meanings: [Kleidung], accept_meanings: [Kleider, Klamotten, Sachen], forms: [kläderna]}
+- {id: tröja, lesson: 13, text: tröja, pos: noun, article: en, meanings: [Pullover], accept_meanings: [Shirt], forms: [tröjan, tröjor, tröjorna]}
+- {id: byxor, lesson: 13, text: byxor, pos: other, meanings: [Hose], accept_meanings: [Hosen], forms: [byxorna]}
+- {id: jacka, lesson: 13, text: jacka, pos: noun, article: en, meanings: [Jacke], accept_meanings: [Jacken], forms: [jackan, jackor, jackorna]}
+- {id: skjorta, lesson: 13, text: skjorta, pos: noun, article: en, meanings: [Hemd], accept_meanings: [Hemden], forms: [skjortan, skjortor, skjortorna]}
+- {id: klänning, lesson: 13, text: klänning, pos: noun, article: en, meanings: [Kleid], accept_meanings: [Kleider], forms: [klänningen, klänningar, klänningarna]}
+- {id: sko, lesson: 13, text: sko, pos: noun, article: en, meanings: [Schuh], accept_meanings: [Schuhe], forms: [skon, skor, skorna]}
+- {id: strumpa, lesson: 13, text: strumpa, pos: noun, article: en, meanings: [Socke, Strumpf], accept_meanings: [Socken, Strümpfe], forms: [strumpan, strumpor, strumporna]}
+- {id: mössa, lesson: 13, text: mössa, pos: noun, article: en, meanings: [Mütze], accept_meanings: [Mützen], forms: [mössan, mössor, mössorna]}
+- {id: röd, lesson: 13, text: röd, pos: adjective, meanings: [rot], accept_meanings: [rote, roter, rotes], forms: [rött, röda]}
+- {id: blå, lesson: 13, text: blå, pos: adjective, meanings: [blau], accept_meanings: [blaue, blauer, blaues], forms: [blått, blåa]}
+- {id: grön, lesson: 13, text: grön, pos: adjective, meanings: [grün], accept_meanings: [grüne, grüner, grünes], forms: [grönt, gröna]}
+- {id: gul, lesson: 13, text: gul, pos: adjective, meanings: [gelb], accept_meanings: [gelbe, gelber, gelbes], forms: [gult, gula]}
+- {id: vit, lesson: 13, text: vit, pos: adjective, meanings: [weiß], accept_meanings: [weiße, weißer, weißes], forms: [vitt, vita]}
+- {id: svart, lesson: 13, text: svart, pos: adjective, meanings: [schwarz], accept_meanings: [schwarze, schwarzer, schwarzes], forms: [svarta]}
+- {id: brun, lesson: 13, text: brun, pos: adjective, meanings: [braun], accept_meanings: [braune, brauner, braunes], forms: [brunt, bruna]}
+- {id: grå, lesson: 13, text: grå, pos: adjective, meanings: [grau], accept_meanings: [graue, grauer, graues], forms: [grått, gråa]}
+- {id: vilken, lesson: 13, text: vilken, pos: other, meanings: [welcher, was für ein], accept_meanings: [welche, welches, welchen], forms: [vilket, vilka]}
+- {id: storlek, lesson: 13, text: storlek, pos: noun, article: en, meanings: [Größe], accept_meanings: [Größen], forms: [storleken, storlekar]}
+- {id: prova, lesson: 13, text: provar, pos: verb, meanings: [anprobieren, probieren], accept_meanings: [probiert, probiere, probiert an, probiere an], forms: [prova, provade, provat]}
+- {id: handla, lesson: 13, text: handlar, pos: verb, meanings: [einkaufen], accept_meanings: [kauft ein, kaufe ein, kaufst ein], forms: [handla, handlade, handlat]}
+- {id: för, lesson: 13, text: för, pos: other, meanings: ["für, zu (sehr)"], accept_meanings: [zu, vor]}
+- {id: billig, lesson: 13, text: billig, pos: adjective, meanings: [billig], accept_meanings: [günstig, billige, preiswert], forms: [billigt, billiga, billigare, billigast]}
+- {id: lång, lesson: 13, text: lång, pos: adjective, meanings: ["lang, groß (Person)"], accept_meanings: [lange, langer, groß], forms: [långt, långa, längre, längst]}
+- {id: annan, lesson: 13, text: annan, pos: other, meanings: [anderer], accept_meanings: [andere, anderes, anderen], forms: [annat, andra]}
+
+# Lesson 14
+- {id: väg, lesson: 14, text: väg, pos: noun, article: en, meanings: [Weg, Straße], accept_meanings: [Wege], forms: [vägen, vägar, vägarna]}
+- {id: gata, lesson: 14, text: gata, pos: noun, article: en, meanings: [Straße], accept_meanings: [Straßen], forms: [gatan, gator, gatorna]}
+- {id: tåg, lesson: 14, text: tåg, pos: noun, article: ett, meanings: [Zug], accept_meanings: [Züge], forms: [tåget, tågen]}
+- {id: station, lesson: 14, text: station, pos: noun, article: en, meanings: [Bahnhof, Station], forms: [stationen, stationer, stationerna]}
+- {id: hållplats, lesson: 14, text: hållplats, pos: noun, article: en, meanings: [Haltestelle], accept_meanings: [Bushaltestelle], forms: [hållplatsen, hållplatser, hållplatserna]}
+- {id: biljett, lesson: 14, text: biljett, pos: noun, article: en, meanings: [Fahrkarte, Ticket], accept_meanings: [Karte, Eintrittskarte, Fahrschein], forms: [biljetten, biljetter, biljetterna]}
+- {id: höger, lesson: 14, text: höger, pos: other, meanings: [rechts], accept_meanings: [rechte]}
+- {id: vänster, lesson: 14, text: vänster, pos: other, meanings: [links], accept_meanings: [linke]}
+- {id: rakt, lesson: 14, text: rakt, pos: other, meanings: ["geradeaus (rakt fram), gerade"], accept_meanings: [geradeaus, gerade]}
+- {id: fram, lesson: 14, text: fram, pos: other, meanings: [vor, nach vorn], accept_meanings: [vorwärts, geradeaus]}
+- {id: nära, lesson: 14, text: nära, pos: other, meanings: [nah], accept_meanings: [nahe, in der Nähe]}
+- {id: centrum, lesson: 14, text: centrum, pos: noun, article: ett, meanings: [Zentrum], accept_meanings: [Stadtmitte, Innenstadt], forms: [centrumet]}
+- {id: hit, lesson: 14, text: hit, pos: other, meanings: [hierher], accept_meanings: [her]}
+- {id: dit, lesson: 14, text: dit, pos: other, meanings: [dorthin], accept_meanings: [hin, dahin]}
+- {id: apotek, lesson: 14, text: apotek, pos: noun, article: ett, meanings: [Apotheke], forms: [apoteket, apoteken]}
+- {id: bank, lesson: 14, text: bank, pos: noun, article: en, meanings: [Bank], accept_meanings: [Banken], forms: [banken, banker, bankerna]}
+- {id: bibliotek, lesson: 14, text: bibliotek, pos: noun, article: ett, meanings: [Bibliothek], accept_meanings: [Bücherei], forms: [biblioteket, biblioteken]}
+- {id: torg, lesson: 14, text: torg, pos: noun, article: ett, meanings: [Marktplatz], accept_meanings: [Platz, Markt], forms: [torget, torgen]}
+- {id: kyrka, lesson: 14, text: kyrka, pos: noun, article: en, meanings: [Kirche], accept_meanings: [Kirchen], forms: [kyrkan, kyrkor, kyrkorna]}
+- {id: bro, lesson: 14, text: bro, pos: noun, article: en, meanings: [Brücke], accept_meanings: [Brücken], forms: [bron, broar, broarna]}
+- {id: vid, lesson: 14, text: vid, pos: other, meanings: [an, bei], accept_meanings: [am]}
+- {id: hos, lesson: 14, text: hos, pos: other, meanings: ["bei (Personen)"], accept_meanings: [bei]}
+- {id: genom, lesson: 14, text: genom, pos: other, meanings: [durch]}
+- {id: plats, lesson: 14, text: plats, pos: noun, article: en, meanings: [Platz, Ort], accept_meanings: [Stelle], forms: [platsen, platser, platserna]}
+- {id: resa, lesson: 14, text: reser, pos: verb, meanings: [reisen], accept_meanings: [reist, reise, fahren], forms: [resa, reste, rest, res]}
+
+# Lesson 15
+- {id: fritid, lesson: 15, text: fritid, pos: noun, article: en, meanings: [Freizeit], forms: [fritiden]}
+- {id: helg, lesson: 15, text: helg, pos: noun, article: en, meanings: [Wochenende], accept_meanings: [Wochenenden], forms: [helgen, helger, helgerna]}
+- {id: spela, lesson: 15, text: spelar, pos: verb, meanings: ["spielen (Sport, Musik)"], accept_meanings: [spielen, spielt, spiele, spielst], forms: [spela, spelade, spelat]}
+- {id: fotboll, lesson: 15, text: fotboll, pos: noun, article: en, meanings: [Fußball], forms: [fotbollen, fotbollar, fotbollarna]}
+- {id: handboll, lesson: 15, text: handboll, pos: noun, article: en, meanings: [Handball], forms: [handbollen, handbollar, handbollarna]}
+- {id: golf, lesson: 15, text: golf, pos: noun, article: en, meanings: [Golf], forms: [golfen]}
+- {id: match, lesson: 15, text: match, pos: noun, article: en, meanings: [Spiel], accept_meanings: [Match], forms: [matchen, matcher, matcherna]}
+- {id: träna, lesson: 15, text: tränar, pos: verb, meanings: [trainieren], accept_meanings: [trainiert, trainiere, üben], forms: [träna, tränade, tränat]}
+- {id: simma, lesson: 15, text: simmar, pos: verb, meanings: [schwimmen], accept_meanings: [schwimmt, schwimme], forms: [simma, simmade, simmat]}
+- {id: bada, lesson: 15, text: badar, pos: verb, meanings: [baden], accept_meanings: [badet, bade], forms: [bada, badade, badat]}
+- {id: springa, lesson: 15, text: springer, pos: verb, meanings: [laufen, rennen], accept_meanings: [läuft, laufe, rennt], forms: [springa, sprang, sprungit, spring]}
+- {id: dansa, lesson: 15, text: dansar, pos: verb, meanings: [tanzen], accept_meanings: [tanzt, tanze], forms: [dansa, dansade, dansat]}
+- {id: sjunga, lesson: 15, text: sjunger, pos: verb, meanings: [singen], accept_meanings: [singt, singe], forms: [sjunga, sjöng, sjungit, sjung]}
+- {id: musik, lesson: 15, text: musik, pos: noun, article: en, meanings: [Musik], forms: [musiken]}
+- {id: lyssna, lesson: 15, text: lyssnar, pos: verb, meanings: [zuhören], accept_meanings: [hört zu, höre zu, hören, hört], forms: [lyssna, lyssnade, lyssnat]}
+- {id: film, lesson: 15, text: film, pos: noun, article: en, meanings: [Film], accept_meanings: [Filme], forms: [filmen, filmer, filmerna]}
+- {id: spel, lesson: 15, text: spel, pos: noun, article: ett, meanings: [Spiel], accept_meanings: [Spiele], forms: [spelet, spelen]}
+- {id: måla, lesson: 15, text: målar, pos: verb, meanings: [malen, streichen], accept_meanings: [malt, male, streicht], forms: [måla, målade, målat]}
+- {id: rolig, lesson: 15, text: rolig, pos: adjective, meanings: [lustig, schön], accept_meanings: [witzig, toll, spaßig], forms: [roligt, roligare, roligast, roliga, roligaste]}
+- {id: tråkig, lesson: 15, text: tråkig, pos: adjective, meanings: [langweilig], accept_meanings: [blöd, schade], forms: [tråkigt, tråkigare, tråkigast, tråkiga, tråkigaste]}
+- {id: träffa, lesson: 15, text: träffar, pos: verb, meanings: [treffen], accept_meanings: [trifft, treffe, triffst], forms: [träffa, träffade, träffat]}
+- {id: att, lesson: 15, text: att, pos: other, meanings: [dass, zu]}
+- {id: så, lesson: 15, text: så, pos: other, meanings: [so, also], accept_meanings: [damit]}
+- {id: kul, lesson: 15, text: kul, pos: other, meanings: [toll, lustig], accept_meanings: [Spaß, macht Spaß, schön]}
+- {id: tv, lesson: 15, text: tv, pos: noun, article: en, meanings: [Fernseher], accept_meanings: [Fernsehen], forms: ["tv:n"]}
+
+# Lesson 16
+- {id: kropp, lesson: 16, text: kropp, pos: noun, article: en, meanings: [Körper], forms: [kroppen, kroppar, kropparna]}
+- {id: huvud, lesson: 16, text: huvud, pos: noun, article: ett, meanings: [Kopf], accept_meanings: [Köpfe, Haupt], forms: [huvudet, huvuden]}
+- {id: mage, lesson: 16, text: mage, pos: noun, article: en, meanings: [Bauch], accept_meanings: [Magen], forms: [magen, magar]}
+- {id: hand, lesson: 16, text: hand, pos: noun, article: en, meanings: [Hand], accept_meanings: [Hände], forms: [handen, händer, händerna]}
+- {id: fot, lesson: 16, text: fot, pos: noun, article: en, meanings: [Fuß], accept_meanings: [Füße], forms: [foten, fötter, fötterna]}
+- {id: arm, lesson: 16, text: arm, pos: noun, article: en, meanings: [Arm], accept_meanings: [Arme], forms: [armen, armar, armarna]}
+- {id: ben, lesson: 16, text: ben, pos: noun, article: ett, meanings: [Bein], accept_meanings: [Beine, Knochen], forms: [benet, benen]}
+- {id: rygg, lesson: 16, text: rygg, pos: noun, article: en, meanings: [Rücken], forms: [ryggen, ryggar, ryggarna]}
+- {id: hals, lesson: 16, text: hals, pos: noun, article: en, meanings: [Hals], forms: [halsen, halsar]}
+- {id: öga, lesson: 16, text: öga, pos: noun, article: ett, meanings: [Auge], accept_meanings: [Augen], forms: [ögat, ögon, ögonen]}
+- {id: öra, lesson: 16, text: öra, pos: noun, article: ett, meanings: [Ohr], accept_meanings: [Ohren], forms: [örat, öron, öronen]}
+- {id: tand, lesson: 16, text: tand, pos: noun, article: en, meanings: [Zahn], accept_meanings: [Zähne], forms: [tanden, tänder, tänderna]}
+- {id: ont, lesson: 16, text: ont, pos: other, meanings: [weh, Schmerzen], accept_meanings: [schmerzt]}
+- {id: sjuk, lesson: 16, text: sjuk, pos: adjective, meanings: [krank], accept_meanings: [kranke, kranker], forms: [sjukt, sjuka]}
+- {id: frisk, lesson: 16, text: frisk, pos: adjective, meanings: [gesund], accept_meanings: [gesunde, gesunder], forms: [friskt, friska]}
+- {id: feber, lesson: 16, text: feber, pos: noun, article: en, meanings: [Fieber], forms: [febern]}
+- {id: medicin, lesson: 16, text: medicin, pos: noun, article: en, meanings: [Medikament], accept_meanings: [Medizin, Medikamente, Arznei], forms: [medicinen, mediciner]}
+- {id: sjukhus, lesson: 16, text: sjukhus, pos: noun, article: ett, meanings: [Krankenhaus], accept_meanings: [Klinik], forms: [sjukhuset, sjukhusen]}
+- {id: må, lesson: 16, text: mår, pos: verb, meanings: [sich fühlen], accept_meanings: [fühlt sich, gehen], forms: [må, mådde, mått]}
+- {id: känna, lesson: 16, text: känner, pos: verb, meanings: [fühlen, kennen], accept_meanings: [fühlt, kennt, kenne, fühle], forms: [känna, kände, känt, känn]}
+- {id: vila, lesson: 16, text: vilar, pos: verb, meanings: [ausruhen], accept_meanings: [ruht aus, ruhe aus, sich ausruhen], forms: [vila, vilade, vilat]}
+- {id: sätta, lesson: 16, text: sätter, pos: verb, meanings: [setzen], accept_meanings: [setzt, stellen], forms: [sätta, satte, satt, sätt]}
+- {id: böra, lesson: 16, text: bör, pos: verb, meanings: [sollte], accept_meanings: [sollten, sollst], forms: [borde]}
+- {id: varför, lesson: 16, text: varför, pos: other, meanings: [warum], accept_meanings: [wieso, weshalb]}
+- {id: därför, lesson: 16, text: därför, pos: other, meanings: [deshalb], accept_meanings: [darum, deswegen]}
+
+# Lesson 17
+- {id: i-går, lesson: 17, text: i går, pos: other, meanings: [gestern]}
+- {id: i-måndags, lesson: 17, text: i måndags, pos: other, meanings: [am letzten Montag], accept_meanings: [letzten Montag, vergangenen Montag]}
+- {id: alla, lesson: 17, text: alla, pos: other, meanings: [alle], accept_meanings: [allen, jeder], forms: [allt, all]}
+- {id: redan, lesson: 17, text: redan, pos: other, meanings: [schon], accept_meanings: [bereits]}
+- {id: förra, lesson: 17, text: förra, pos: other, meanings: [letzter, voriger], accept_meanings: [letzte, letztes, letzten, vorige]}
+- {id: städa, lesson: 17, text: städar, pos: verb, meanings: [aufräumen, putzen], accept_meanings: [räumt auf, putzt, putze], forms: [städa, städade, städat]}
+- {id: packa, lesson: 17, text: packar, pos: verb, meanings: [packen], accept_meanings: [packt, packe], forms: [packa, packade, packat]}
+- {id: hämta, lesson: 17, text: hämtar, pos: verb, meanings: [holen, abholen], accept_meanings: [holt, hole, holt ab], forms: [hämta, hämtade, hämtat]}
+- {id: lämna, lesson: 17, text: lämnar, pos: verb, meanings: [abgeben, verlassen], accept_meanings: [gibt ab, verlässt, lassen, abliefern], forms: [lämna, lämnade, lämnat]}
+- {id: glömma, lesson: 17, text: glömmer, pos: verb, meanings: [vergessen], accept_meanings: [vergisst, vergesse], forms: [glömma, glömde, glömt, glöm]}
+- {id: tänka, lesson: 17, text: tänker, pos: verb, meanings: [denken], accept_meanings: [denkt, denke], forms: [tänka, tänkte, tänkt]}
+- {id: tro, lesson: 17, text: tror, pos: verb, meanings: [glauben], accept_meanings: [glaubt, glaube], forms: [tro, trodde, trott]}
+- {id: stanna, lesson: 17, text: stannar, pos: verb, meanings: [bleiben, anhalten], accept_meanings: [bleibt, bleibe, hält an], forms: [stanna, stannade, stannat]}
+- {id: sak, lesson: 17, text: sak, pos: noun, article: en, meanings: [Sache, Ding], accept_meanings: [Sachen, Dinge], forms: [saken, saker, sakerna]}
+- {id: telefon, lesson: 17, text: telefon, pos: noun, article: en, meanings: [Telefon], accept_meanings: [Handy], forms: [telefonen, telefoner]}
+- {id: brev, lesson: 17, text: brev, pos: noun, article: ett, meanings: [Brief], accept_meanings: [Briefe], forms: [brevet, breven]}
+- {id: mormor, lesson: 17, text: mormor, pos: noun, article: en, meanings: ["Oma (Mutter der Mutter)"], accept_meanings: [Oma, Großmutter], forms: [mormodern, mormödrar]}
+- {id: farfar, lesson: 17, text: farfar, pos: noun, article: en, meanings: ["Opa (Vater des Vaters)"], accept_meanings: [Opa, Großvater], forms: [farfadern, farfäder]}
+- {id: fika, lesson: 17, text: fikar, pos: verb, meanings: [Kaffeepause machen], accept_meanings: [Kaffee trinken], forms: [fika, fikade, fikat]}
+- {id: berätta, lesson: 17, text: berättar, pos: verb, meanings: [erzählen], accept_meanings: [erzählt, erzähle], forms: [berätta, berättade, berättat]}
+- {id: leta, lesson: 17, text: letar, pos: verb, meanings: [suchen], accept_meanings: [sucht, suche], forms: [leta, letade, letat]}
+- {id: visa, lesson: 17, text: visar, pos: verb, meanings: [zeigen], accept_meanings: [zeigt, zeige], forms: [visa, visade, visat]}
+- {id: ge, lesson: 17, text: ger, pos: verb, meanings: [geben], accept_meanings: [gibt, gebe, gib], forms: [ge, gav, gett, gav]}
+- {id: glad, lesson: 17, text: glad, pos: adjective, meanings: [froh], accept_meanings: [fröhlich, glücklich, frohe], forms: [glatt, glada, gladare]}
+- {id: hela, lesson: 17, text: hela, pos: other, meanings: [ganze], accept_meanings: [ganzer, ganzes, ganzen], forms: [hel, helt]}
+
+# Lesson 18
+- {id: semester, lesson: 18, text: semester, pos: noun, article: en, meanings: [Urlaub], accept_meanings: [Ferien], forms: [semestern, semestrar]}
+- {id: resa-noun, lesson: 18, text: resa, pos: noun, article: en, meanings: [Reise], accept_meanings: [Reisen], forms: [resan, resor, resorna]}
+- {id: hotell, lesson: 18, text: hotell, pos: noun, article: ett, meanings: [Hotel], accept_meanings: [Hotels], forms: [hotellet, hotellen]}
+- {id: stuga, lesson: 18, text: stuga, pos: noun, article: en, meanings: [Hütte, Ferienhaus], accept_meanings: [Häuschen], forms: [stugan, stugor, stugorna]}
+- {id: tält, lesson: 18, text: tält, pos: noun, article: ett, meanings: [Zelt], accept_meanings: [Zelte], forms: [tältet, tälten]}
+- {id: strand, lesson: 18, text: strand, pos: noun, article: en, meanings: [Strand], accept_meanings: [Strände], forms: [stranden, stränder, stränderna]}
+- {id: hav, lesson: 18, text: hav, pos: noun, article: ett, meanings: [Meer], forms: [havet, haven]}
+- {id: ö, lesson: 18, text: ö, pos: noun, article: en, meanings: [Insel], accept_meanings: [Inseln], forms: [ön, öar, öarna]}
+- {id: båt, lesson: 18, text: båt, pos: noun, article: en, meanings: [Boot], accept_meanings: [Schiff, Boote], forms: [båten, båtar, båtarna]}
+- {id: fiska, lesson: 18, text: fiskar, pos: verb, meanings: [angeln], accept_meanings: [angelt, angle, fischen], forms: [fiska, fiskade, fiskat]}
+- {id: väska, lesson: 18, text: väska, pos: noun, article: en, meanings: [Tasche, Koffer], accept_meanings: [Taschen], forms: [väskan, väskor, väskorna]}
+- {id: karta, lesson: 18, text: karta, pos: noun, article: en, meanings: ["Karte (Landkarte)"], accept_meanings: [Karte, Landkarte, Stadtplan], forms: [kartan, kartor, kartorna]}
+- {id: bild, lesson: 18, text: bild, pos: noun, article: en, meanings: [Bild], accept_meanings: [Foto, Bilder], forms: [bilden, bilder, bilderna]}
+- {id: älg, lesson: 18, text: älg, pos: noun, article: en, meanings: [Elch], accept_meanings: [Elche], forms: [älgen, älgar, älgarna]}
+- {id: djur, lesson: 18, text: djur, pos: noun, article: ett, meanings: [Tier], accept_meanings: [Tiere], forms: [djuret, djuren]}
+- {id: fågel, lesson: 18, text: fågel, pos: noun, article: en, meanings: [Vogel], accept_meanings: [Vögel], forms: [fågeln, fåglar, fåglarna]}
+- {id: fjäll, lesson: 18, text: fjäll, pos: noun, article: ett, meanings: [Gebirge, Berg], accept_meanings: [Berge], forms: [fjället, fjällen]}
+- {id: vandra, lesson: 18, text: vandrar, pos: verb, meanings: [wandern], accept_meanings: [wandert, wandere], forms: [vandra, vandrade, vandrat]}
+- {id: flyga, lesson: 18, text: flyger, pos: verb, meanings: [fliegen], accept_meanings: [fliegt, fliege], forms: [flyga, flög, flugit, flyg]}
+- {id: hyra, lesson: 18, text: hyr, pos: verb, meanings: [mieten], accept_meanings: [mietet, miete], forms: [hyra, hyrde, hyrt, hyr]}
+- {id: ryggsäck, lesson: 18, text: ryggsäck, pos: noun, article: en, meanings: [Rucksack], accept_meanings: [Rucksäcke], forms: [ryggsäcken, ryggsäckar, ryggsäckarna]}
+- {id: eld, lesson: 18, text: eld, pos: noun, article: en, meanings: [Feuer], forms: [elden, eldar]}
+- {id: gång, lesson: 18, text: gång, pos: noun, article: en, meanings: [Mal], accept_meanings: [Gang], forms: [gången, gånger, gångerna]}
+- {id: kompis, lesson: 18, text: kompis, pos: noun, article: en, meanings: [Freund, Kumpel], accept_meanings: [Freundin, Freunde], forms: [kompisen, kompisar, kompisarna]}
+- {id: minnas, lesson: 18, text: minns, pos: verb, meanings: [sich erinnern], accept_meanings: [erinnert sich, erinnere mich], forms: [minnas, mindes]}
+
+# Lesson 19
+- {id: än, lesson: 19, text: än, pos: other, meanings: ["als (beim Vergleich)"], accept_meanings: [als, noch]}
+- {id: mer, lesson: 19, text: mer, pos: other, meanings: [mehr]}
+- {id: mest, lesson: 19, text: mest, pos: other, meanings: [am meisten], accept_meanings: [meist, meistens]}
+- {id: lika, lesson: 19, text: lika, pos: other, meanings: [gleich, genauso], accept_meanings: [ebenso, so]}
+- {id: samma, lesson: 19, text: samma, pos: other, meanings: [derselbe, gleiche], accept_meanings: [dasselbe, dieselbe, gleich, selbe]}
+- {id: snabb, lesson: 19, text: snabb, pos: adjective, meanings: [schnell], accept_meanings: [schnelle, schneller], forms: [snabbt, snabba, snabbare, snabbast]}
+- {id: lätt, lesson: 19, text: lätt, pos: adjective, meanings: [leicht, einfach], accept_meanings: [leichte], forms: [lätta, lättare, lättast]}
+- {id: svår, lesson: 19, text: svår, pos: adjective, meanings: [schwer, schwierig], accept_meanings: [schwere], forms: [svårt, svåra, svårare, svårast]}
+- {id: hög, lesson: 19, text: hög, pos: adjective, meanings: [hoch], accept_meanings: [hohe, hoher, laut], forms: [högt, höga, högre, högst]}
+- {id: låg, lesson: 19, text: låg, pos: adjective, meanings: [niedrig], accept_meanings: [tief, niedrige], forms: [lågt, låga, lägre, lägst]}
+- {id: stark, lesson: 19, text: stark, pos: adjective, meanings: [stark], accept_meanings: [starke, kräftig], forms: [starkt, starka, starkare, starkast]}
+- {id: tung, lesson: 19, text: tung, pos: adjective, meanings: ["schwer (Gewicht)"], accept_meanings: [schwer], forms: [tungt, tunga, tyngre, tyngst]}
+- {id: djup, lesson: 19, text: djup, pos: adjective, meanings: [tief], accept_meanings: [tiefe], forms: [djupt, djupa, djupare, djupast]}
+- {id: lugn, lesson: 19, text: lugn, pos: adjective, meanings: [ruhig], accept_meanings: [ruhige, still], forms: [lugnt, lugna, lugnare, lugnast]}
+- {id: viktig, lesson: 19, text: viktig, pos: adjective, meanings: [wichtig], accept_meanings: [wichtige], forms: [viktigt, viktiga, viktigare, viktigast]}
+- {id: söt, lesson: 19, text: söt, pos: adjective, meanings: [süß], accept_meanings: [süße, niedlich], forms: [sött, söta, sötare, sötast]}
+- {id: människa, lesson: 19, text: människa, pos: noun, article: en, meanings: [Mensch], accept_meanings: [Menschen], forms: [människan, människor, människorna]}
+- {id: kilo, lesson: 19, text: kilo, pos: noun, article: ett, meanings: [Kilo], accept_meanings: [Kilogramm], forms: [kilot, kilon]}
+- {id: kilometer, lesson: 19, text: kilometer, pos: noun, article: en, meanings: [Kilometer], forms: [kilometern]}
+- {id: berg, lesson: 19, text: berg, pos: noun, article: ett, meanings: [Berg], accept_meanings: [Berge], forms: [berget, bergen]}
+- {id: norr, lesson: 19, text: norr, pos: other, meanings: [Norden], accept_meanings: [nördlich]}
+- {id: söder, lesson: 19, text: söder, pos: other, meanings: [Süden], accept_meanings: [südlich]}
+- {id: pris, lesson: 19, text: pris, pos: noun, article: ett, meanings: [Preis], accept_meanings: [Preise], forms: [priset, priser, priserna]}
+- {id: skillnad, lesson: 19, text: skillnad, pos: noun, article: en, meanings: [Unterschied], accept_meanings: [Unterschiede], forms: [skillnaden, skillnader, skillnaderna]}
+- {id: ännu, lesson: 19, text: ännu, pos: other, meanings: [noch], accept_meanings: [noch immer]}
+
+# Lesson 20
+- {id: födelsedag, lesson: 20, text: födelsedag, pos: noun, article: en, meanings: [Geburtstag], accept_meanings: [Geburtstage], forms: [födelsedagen, födelsedagar, födelsedagarna]}
+- {id: fylla, lesson: 20, text: fyller, pos: verb, meanings: ["werden (Alter), füllen"], accept_meanings: [wird, werde, wirst], forms: [fylla, fyllde, fyllt]}
+- {id: grattis, lesson: 20, text: grattis, pos: other, meanings: [Glückwunsch], accept_meanings: [herzlichen Glückwunsch, Glückwünsche]}
+- {id: fest, lesson: 20, text: fest, pos: noun, article: en, meanings: [Fest, Party], accept_meanings: [Feier], forms: [festen, fester, festerna]}
+- {id: fira, lesson: 20, text: firar, pos: verb, meanings: [feiern], accept_meanings: [feiert, feiere], forms: [fira, firade, firat]}
+- {id: present, lesson: 20, text: present, pos: noun, article: en, meanings: [Geschenk], accept_meanings: [Geschenke], forms: [presenten, presenter, presenterna]}
+- {id: tårta, lesson: 20, text: tårta, pos: noun, article: en, meanings: [Torte], accept_meanings: [Kuchen], forms: [tårtan, tårtor, tårtorna]}
+- {id: gäst, lesson: 20, text: gäst, pos: noun, article: en, meanings: [Gast], accept_meanings: [Gäste], forms: [gästen, gäster, gästerna]}
+- {id: bjuda, lesson: 20, text: bjuder, pos: verb, meanings: [einladen], accept_meanings: [lädt ein, lade ein, anbieten], forms: [bjuda, bjöd, bjudit, bjud]}
+- {id: ska, lesson: 20, text: ska, pos: other, meanings: [wird, soll], accept_meanings: [werde, wirst, werden, sollen, will], forms: [skulle]}
+- {id: hoppas, lesson: 20, text: hoppas, pos: verb, meanings: [hoffen], accept_meanings: [hofft, hoffe], forms: [hoppades, hoppats]}
+- {id: önska, lesson: 20, text: önskar, pos: verb, meanings: [wünschen], accept_meanings: [wünscht, wünsche], forms: [önska, önskade, önskat]}
+- {id: nästa, lesson: 20, text: nästa, pos: other, meanings: [nächster], accept_meanings: [nächste, nächstes, nächsten]}
+- {id: jul, lesson: 20, text: jul, pos: noun, article: en, meanings: [Weihnachten], forms: [julen, jular]}
+- {id: nyår, lesson: 20, text: nyår, pos: noun, article: ett, meanings: [Silvester, Neujahr], accept_meanings: [Neues Jahr], forms: [nyåret]}
+- {id: midsommar, lesson: 20, text: midsommar, pos: noun, article: en, meanings: [Mittsommer], forms: [midsommaren]}
+- {id: januari, lesson: 20, text: januari, pos: other, meanings: [Januar]}
+- {id: maj, lesson: 20, text: maj, pos: other, meanings: [Mai]}
+- {id: juni, lesson: 20, text: juni, pos: other, meanings: [Juni]}
+- {id: juli, lesson: 20, text: juli, pos: other, meanings: [Juli]}
+- {id: augusti, lesson: 20, text: augusti, pos: other, meanings: [August]}
+- {id: december, lesson: 20, text: december, pos: other, meanings: [Dezember]}
+- {id: första, lesson: 20, text: första, pos: other, meanings: [erster], accept_meanings: [erste, erstes, ersten], forms: [förste]}
+- {id: tredje, lesson: 20, text: tredje, pos: other, meanings: [dritter], accept_meanings: [dritte, drittes, dritten]}
+- {id: fjärde, lesson: 20, text: fjärde, pos: other, meanings: [vierter], accept_meanings: [vierte, viertes, vierten]}
+- {id: femte, lesson: 20, text: femte, pos: other, meanings: [fünfter], accept_meanings: [fünfte, fünftes, fünften]}
+- {id: sjätte, lesson: 20, text: sjätte, pos: other, meanings: [sechster], accept_meanings: [sechste, sechstes, sechsten]}
+- {id: tionde, lesson: 20, text: tionde, pos: other, meanings: [zehnter], accept_meanings: [zehnte, zehntes, zehnten]}

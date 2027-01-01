@@ -1,0 +1,34 @@
+id: g27
+lesson: 14
+title: Hier oder hierher
+rule: |-
+  Bist du an einem Ort, heißt es här, där, hemma.
+  Bewegst du dich dorthin, heißt es hit, dit, hem.
+  hemma ist „zu Hause“, hem ist „nach Hause“.
+  Frag dich: Wo? Dann här. Wohin? Dann hit.
+contrast: "Deutsch: Ich bin dort. Ich fahre dorthin. Schwedisch: Jag är där. Jag åker dit."
+examples:
+  - {text: "Kom hit!", translation: "Komm her!"}
+  - {text: Jag är hemma., translation: Ich bin zu Hause.}
+  - {text: Vi går hem., translation: Wir gehen nach Hause.}
+tags:
+  direction: "Hier bewegt sich jemand: hit, dit, hem."
+  location: "Hier ist jemand an einem Ort: här, där, hemma."
+  other: Das ist ein anderer Ort.
+exercises:
+  - {id: g27-01, type: choice, prompt: "Vi åker ___ nu. (nach Hause)", sentence: Vi åker hem nu., accept: [hem], choices: [hem, hemma, här], errors: [{answer: hemma, tag: direction}, {answer: här, tag: direction}]}
+  - {id: g27-02, type: gap, prompt: "Är du ___? (zu Hause)", sentence: "Är du hemma?", accept: [hemma], errors: [{answer: hem, tag: location}]}
+  - {id: g27-03, type: translate, prompt: "Komm her!", accept: ["Kom hit!"], errors: [{answer: Kom här, tag: direction}, {answer: Kom dit, tag: other}]}
+  - {id: g27-04, type: gap, prompt: "Jag bor ___. (hier)", sentence: Jag bor här., accept: [här], errors: [{answer: hit, tag: location}]}
+  - {id: g27-05, type: translate, prompt: Ich fahre morgen dorthin., accept: [Jag åker dit i morgon., I morgon åker jag dit.], errors: [{answer: Jag åker där i morgon, tag: direction}, {answer: Jag åker hit i morgon, tag: other}]}
+  - {id: g27-06, type: gap, prompt: "Barnen leker ___. (dort)", sentence: Barnen leker där., accept: [där], errors: [{answer: dit, tag: location}]}
+  - {id: g27-07, type: order, prompt: "Wann kommst du nach Hause?", accept: ["När kommer du hem?"]}
+  - {id: g27-08, type: translate, prompt: Die Kinder sind nicht zu Hause., accept: [Barnen är inte hemma.], errors: [{answer: Barnen är inte hem, tag: location}]}
+  - {id: g27-09, type: gap, prompt: "Kan ni komma ___ på lördag? (hierher)", sentence: "Kan ni komma hit på lördag?", accept: [hit], errors: [{answer: här, tag: direction}]}
+  - {id: g27-10, type: translate, prompt: Ich muss nach Hause gehen., accept: [Jag måste gå hem.], errors: [{answer: Jag måste gå hemma, tag: direction}]}
+  - {id: g27-11, type: gap, prompt: "Vi äter ___ i kväll. (zu Hause)", sentence: Vi äter hemma i kväll., accept: [hemma], errors: [{answer: hem, tag: location}]}
+  - {id: g27-12, type: order, prompt: "Wie kommen wir dorthin?", accept: ["Hur kommer vi dit?"]}
+  - {id: g27-13, type: transform, prompt: "Jag är där. (Sag, dass du dorthin fährst)", accept: [Jag åker dit.], errors: [{answer: Jag åker där, tag: direction}]}
+  - {id: g27-14, type: gap, prompt: "Bussen går ___ klockan två. (dorthin)", sentence: Bussen går dit klockan två., accept: [dit], errors: [{answer: där, tag: direction}, {answer: hit, tag: other}]}
+  - {id: g27-15, type: translate, prompt: Mein Bruder wohnt dort., accept: [Min bror bor där.], errors: [{answer: Min bror bor dit, tag: location}], holdout: true}
+  - {id: g27-16, type: translate, prompt: Wir fahren jetzt nach Hause., accept: [Vi åker hem nu., Nu åker vi hem.], errors: [{answer: Vi åker hemma nu, tag: direction}], holdout: true}

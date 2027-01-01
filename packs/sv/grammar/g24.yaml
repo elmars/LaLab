@@ -1,0 +1,34 @@
+id: g24
+lesson: 12
+title: Viel oder viele
+rule: |-
+  mycket heißt „viel“ und steht bei Dingen, die du nicht zählst: mycket snö.
+  många heißt „viele“ und steht bei allem, was du zählst: många träd.
+  Bei einem Verb oder Adjektiv steht mycket: Det regnar mycket.
+  Das Gegenteil ist lite oder några.
+contrast: "Deutsch: viel Wasser, viele Bäume. Schwedisch: mycket vatten, många träd."
+examples:
+  - {text: Vi har mycket tid., translation: Wir haben viel Zeit.}
+  - {text: "Hur många barn har du?", translation: "Wie viele Kinder hast du?"}
+  - {text: Fisken är mycket god., translation: Der Fisch ist sehr lecker.}
+tags:
+  count: "Was du zählen kannst, steht mit många."
+  mass: "Was du nicht zählst, steht mit mycket."
+  very: "„Sehr“ heißt mycket, nicht många."
+exercises:
+  - {id: g24-01, type: choice, prompt: ___ snö, sentence: mycket snö snö, accept: [mycket snö], choices: [mycket snö, många snö], errors: [{answer: många snö, tag: mass}]}
+  - {id: g24-02, type: gap, prompt: "Det finns ___ träd i skogen. (viele)", sentence: Det finns många träd i skogen., accept: [många], errors: [{answer: mycket, tag: count}]}
+  - {id: g24-03, type: translate, prompt: Wir haben viel Zeit., accept: [Vi har mycket tid.], errors: [{answer: Vi har många tid, tag: mass}]}
+  - {id: g24-04, type: gap, prompt: "Jag dricker ___ kaffe. (viel)", sentence: Jag dricker mycket kaffe., accept: [mycket], errors: [{answer: många, tag: mass}]}
+  - {id: g24-05, type: translate, prompt: "Wie viele Zimmer habt ihr?", accept: ["Hur många rum har ni?"], errors: [{answer: Hur mycket rum har ni, tag: count}]}
+  - {id: g24-06, type: gap, prompt: "Sjön är ___ vacker. (sehr)", sentence: Sjön är mycket vacker., accept: [mycket], errors: [{answer: många, tag: very}]}
+  - {id: g24-07, type: order, prompt: Im Sommer kommen viele Freunde aus Deutschland., accept: [På sommaren kommer många vänner från Tyskland.]}
+  - {id: g24-08, type: translate, prompt: Viele Kinder spielen draußen., accept: [Många barn leker ute.], errors: [{answer: Mycket barn leker ute, tag: count}]}
+  - {id: g24-09, type: gap, prompt: "Hur ___ kostar det? (viel)", sentence: "Hur mycket kostar det?", accept: [mycket], errors: [{answer: många, tag: mass}]}
+  - {id: g24-10, type: translate, prompt: Es regnet viel im Herbst., accept: [Det regnar mycket på hösten., På hösten regnar det mycket.], errors: [{answer: Det regnar många på hösten, tag: very}]}
+  - {id: g24-11, type: gap, prompt: "Har du ___ böcker? (viele)", sentence: "Har du många böcker?", accept: [många], errors: [{answer: mycket, tag: count}]}
+  - {id: g24-12, type: translate, prompt: Ich esse viel Obst., accept: [Jag äter mycket frukt.], errors: [{answer: Jag äter många frukt, tag: mass}]}
+  - {id: g24-13, type: order, prompt: Wir sehen viele Blumen., accept: [Vi ser många blommor.]}
+  - {id: g24-14, type: gap, prompt: "{neighbour} arbetar ___. (viel)", sentence: "{neighbour} arbetar mycket.", accept: [mycket], errors: [{answer: många, tag: very}]}
+  - {id: g24-15, type: translate, prompt: Viele Nachbarn haben einen Hund., accept: [Många grannar har en hund.], errors: [{answer: Mycket grannar har en hund, tag: count}], holdout: true}
+  - {id: g24-16, type: gap, prompt: "Vi har ___ mat hemma. (viel)", sentence: Vi har mycket mat hemma., accept: [mycket], errors: [{answer: många, tag: mass}], holdout: true}

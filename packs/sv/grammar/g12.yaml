@@ -1,0 +1,33 @@
+id: g12
+lesson: 6
+title: Annas Hund
+rule: |-
+  Wem etwas gehört, bekommt ein -s: {relative}s hund, grannens hus. Ein Apostroph kommt nie dazu.
+  Das Nomen danach bleibt ohne „der, die, das“-Endung.
+  Auch wo wir „von“ sagen, steht das -s.
+contrast: "Deutsch: die Tür des Hauses. Schwedisch: husets dörr."
+examples:
+  - {text: "{relative}s hund är liten.", translation: "Der Hund von {relative} ist klein."}
+  - {text: "Var är grannens katt?", translation: "Wo ist die Katze des Nachbarn?"}
+  - {text: Husets dörr är gammal., translation: Die Tür des Hauses ist alt.}
+tags:
+  no_s: Hier fehlt das -s beim Besitzer.
+  ending: "Nach dem Besitzer steht das Nomen ohne „der, die, das“-Endung."
+  from: "„Von“ heißt hier nicht från. Häng ein -s an den Besitzer."
+exercises:
+  - {id: g12-01, type: choice, prompt: "der Hund von {relative}", sentence: "{relative}s hund", accept: ["{relative}s hund"], choices: ["{relative}s hund", "{relative}s hunden", "hunden från {relative}"], errors: [{answer: "{relative}s hunden", tag: ending}, {answer: "hunden från {relative}", tag: from}]}
+  - {id: g12-02, type: gap, prompt: "Det är ___ hus. (Nachbar: grannen)", sentence: Det är grannens hus., accept: [grannens], errors: [{answer: grannen, tag: no_s}]}
+  - {id: g12-03, type: translate, prompt: "Das Haus von {neighbour} ist hier.", accept: ["{neighbour}s hus är här."], errors: [{answer: "{neighbour}s huset är här", tag: ending}, {answer: "Huset från {neighbour} är här", tag: from}]}
+  - {id: g12-04, type: gap, prompt: "Är det ___ bok? ({relative})", sentence: "Är det {relative}s bok?", accept: ["{relative}s"], errors: [{answer: "{relative}", tag: no_s}]}
+  - {id: g12-05, type: order, prompt: Die Katze des Nachbarn ist hier., accept: [Grannens katt är här.]}
+  - {id: g12-06, type: translate, prompt: "Wo ist das Messer von {person}?", accept: ["Var är {person}s kniv?"], errors: [{answer: "Var är {person}s kniven", tag: ending}, {answer: "Var är {person} kniv", tag: no_s}, {answer: "Var är kniven från {person}", tag: from}]}
+  - {id: g12-07, type: gap, prompt: "___ namn är Lisa. (min syster)", sentence: Min systers namn är Lisa., accept: [Min systers], errors: [{answer: Min syster, tag: no_s}]}
+  - {id: g12-08, type: translate, prompt: "Der Bruder von {neighbour} spricht Deutsch.", accept: ["{neighbour}s bror pratar tyska."], errors: [{answer: "{neighbour}s brodern pratar tyska", tag: ending}, {answer: "{neighbour} bror pratar tyska", tag: no_s}]}
+  - {id: g12-09, type: transform, prompt: "Min pappa har en hund. (Wessen Hund? Antworte mit drei Wörtern)", accept: [min pappas hund], errors: [{answer: min pappa hund, tag: no_s}, {answer: min pappas hunden, tag: ending}]}
+  - {id: g12-10, type: gap, prompt: "___ elever är trevliga. (die Schule: skolan)", sentence: Skolans elever är trevliga., accept: [Skolans], errors: [{answer: Skolan, tag: no_s}]}
+  - {id: g12-11, type: order, prompt: "Ich suche den Schlüssel von {relative}.", accept: ["Jag söker {relative}s nyckel."]}
+  - {id: g12-12, type: translate, prompt: Die Tür des Hauses ist teuer., accept: [Husets dörr är dyr.], errors: [{answer: Husets dörren är dyr, tag: ending}, {answer: Dörren från huset är dyr, tag: from}, {answer: Huset dörr är dyr, tag: no_s}]}
+  - {id: g12-13, type: gap, prompt: "Var är ___ kaffe? ({neighbour})", sentence: "Var är {neighbour}s kaffe?", accept: ["{neighbour}s"], errors: [{answer: "{neighbour}", tag: no_s}]}
+  - {id: g12-14, type: transform, prompt: "Min son har en bok. (Wessen Buch? Antworte mit drei Wörtern)", accept: [min sons bok], errors: [{answer: min son bok, tag: no_s}, {answer: min sons boken, tag: ending}]}
+  - {id: g12-15, type: translate, prompt: "Die Schwester von {person} wohnt hier.", accept: ["{person}s syster bor här."], errors: [{answer: "{person}s systern bor här", tag: ending}, {answer: "{person} syster bor här", tag: no_s}], holdout: true}
+  - {id: g12-16, type: gap, prompt: "Det är ___ fönster. (das Haus: huset)", sentence: Det är husets fönster., accept: [husets], errors: [{answer: huset, tag: no_s}], holdout: true}

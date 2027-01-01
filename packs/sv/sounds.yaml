@@ -16,8 +16,8 @@ features:
     title: Scharfes s
     tip: Sprich das s scharf wie in „Wasser“, nicht summend wie in „Sonne“.
   sp:
-    title: sp am Wortanfang
-    tip: Beginne mit einem scharfen s wie in „Wespe“, nicht mit „sch“.
+    title: sp und st am Wortanfang
+    tip: Beginne mit einem scharfen s wie in „Wespe“ und „Liste“, nicht mit „sch“.
   tj:
     title: Der tj-Laut
     tip: Sprich ihn fast wie das ch in „ich“, ohne ein t oder k davor.
@@ -27,6 +27,12 @@ features:
   soft_g:
     title: Weiches g
     tip: Das g klingt hier wie ein deutsches j.
+  silent_before_j:
+    title: Stummer Buchstabe vor j
+    tip: In hj, lj, gj und dj hörst du nur das j. Der Buchstabe davor bleibt stumm.
+  gn:
+    title: g vor n
+    tip: Das g klingt hier wie das „ng“ in „singen“.
   long_u:
     title: Das schwedische u
     tip: Schieb die Lippen eng nach vorn und halte die Zunge fast wie bei „ü“. Es klingt zwischen „u“ und „ü“.
@@ -144,3 +150,412 @@ words:
   ofta: o f t a
   bord: [b o=o_as_u rd=merged_r, b o=o_as_u r d]
   tjugo: tj=tj u=long_u g o=o_as_u
+
+  # from lesson 5, derived from the Braxen dictionary
+  familj: f a m i l j
+  mamma: m a mm a
+  pappa: p a pp a
+  barn: [b a rn=merged_r, b a r n]
+  han: h a n
+  hon: h o=o_as_u n
+  son: s=s o n
+  dotter: d o tt e r=r_end
+  min: m i n
+  din: d i n
+  bror: b r=r o=o_as_u r=r_end
+  syster: s=s y s t e r=r_end
+  år: å=å r=r_end
+  gammal: g a mm a l
+  ung: u ng
+  man: m a n
+  fru: f r=r u=long_u
+  de: de
+  vän: v=v ä n
+  hund: h u n d=voiced_end
+  katt: k a tt
+  liten: l i t e n
+  leka: l e k e r=r_end
+  tillsammans: [t ill s=s a mm a n s, t i l l s=s a mm a n s]
+  älska: ä l s k a r=r_end
+  prata: p r=r a t a r=r_end
+  svenska: s=s v=v e n s k a
+  tyska: t y s k a
+  lite: l i t e
+  kunna: k a n
+  förstå: [f ö rs=merged_r t å=å r=r_end, f ö r=r s t å=å r=r_end]
+  förlåt: f ö r=r l å=å t
+  säga: s=s ä g=soft_g e r=r_end
+  igen: i g=soft_g e n
+  långsamt: l å=å ng s=s a m t
+  betyda: b e t y d e r=r_end
+  vilja: v=v i ll
+  språk: s=sp p r=r å=å k
+  engelska: e ng e l s k a
+  läsa: l ä s=s e r=r_end
+  skriva: s k r=r i v=v e r=r_end
+  måste: m å=å s t e
+  fråga: f r=r å=å g a r=r_end
+  land: l a n d=voiced_end
+  stad: s=sp t a d=voiced_end
+  skola: s k o=o_as_u l a
+  elev: e l e v=voiced_end
+  lärare: l ä r=r a r=r e
+  som: s=s o m
+  läkare: l ä k a r=r e
+  sex: s=s e x
+  åtta: å=å tt a
+  nio: n i o=o_as_u
+  tio: t i o=o_as_u
+  elva: e l v=v a
+  tolv: t o l v=voiced_end
+  halv: h a l v=voiced_end
+  kvart: [k v=v a rt=merged_r, k v=v a r t]
+  över: ö v=v e r=r_end
+  minut: m i n u=long_u t
+  öppna: ö pp n a r=r_end
+  stänga: s=sp t ä ng e r=r_end
+  sluta: s l u=long_u t a r=r_end
+  tidigt: [t i d ig t, t i d i g t]
+  sent: s=s e n t
+  morgon: [m o rg o n, m o r=r g o n]
+  kväll: k v=v ä ll
+  natt: n a tt
+  titta: t i tt a r=r_end
+  tisdag: [t i s d ag, t i s d a g]
+  torsdag: [t o rs=merged_r d ag, t o r=r s d a g]
+  lördag: [l ö rd=merged_r ag, l ö r d a g]
+  söndag: [s=s ö n d ag, s=s ö n d a g]
+  mellan: m e ll a n
+  hundra: h u n d r=r a
+  vakna: v=v a k n a r=r_end
+  gå: g å=å r=r_end
+  till: t i ll
+  upp: u pp
+  frukost: f r=r u k o s t
+  lunch: l u n ch=sj
+  middag: [m i dd ag, m i dd a g]
+  duscha: d u sch a r=r_end
+  åka: å=å k e r=r_end
+  cykel: c y k e l
+  buss: b u ss
+  bil: b i l
+  alltid: a ll t i d=voiced_end
+  ibland: i b l a n d=voiced_end
+  aldrig: [a l d r=r ig, a l d r=r i g]
+  först: [f ö rs=merged_r t, f ö r=r s t]
+  sedan: s=s e d a n
+  trött: t r=r ö tt
+  sova: s=s o v=v e r=r_end
+  laga: l a g a r=r_end
+  mat: m a t
+  tvätta: t v=v ä tt a r=r_end
+  hem: h e m
+  varje: v=v a r=r j e
+  efter: e f t e r=r_end
+  före: f ö r=r e
+  vatten: v=v a tt e n
+  te: t e
+  juice: j ui ce
+  smör: s m ö r=r_end
+  ägg: ä gg
+  fisk: f i s k
+  kött: k=tj ö tt
+  potatis: p o=o_as_u t a t i s
+  sallad: s=s a ll a d=voiced_end
+  soppa: s=s o pp a
+  frukt: f r=r u k t
+  glas: g l a s
+  kopp: k o pp
+  tallrik: t a ll r=r i k
+  hungrig: [h u ng r=r i g, h u ng r=r ig]
+  törstig: [t ö rs=merged_r t i g, t ö rs=merged_r t ig]
+  god: g o=o_as_u d=voiced_end
+  mycket: [m y ck et, m y ck e t]
+  gilla: g=soft_g i ll a r=r_end
+  gärna: [g=soft_g ä rn=merged_r a, g=soft_g ä r n a]
+  mig: [m ig, m i g]
+  dig: [d ig, d i g]
+  honom: h o n o m
+  henne: h e nn e
+  oss: o ss
+  vår: v=v å=å r=r_end
+  er: e r=r_end
+  hjälpa: hj=silent_before_j ä l p e r=r_end
+  restaurang: [r=r e s ta u r=r a ng, r=r e s t a u r=r a ng]
+  meny: m e n y
+  beställa: b e s t ä ll e r=r_end
+  boka: b o=o_as_u k a r=r_end
+  ledig: [l e d i g, l e d ig]
+  få: f å=å r=r_end
+  någon: n å=å g o n
+  bulle: b u ll e
+  kaka: k a k a
+  glass: g l a ss
+  socker: s=s o ck e r=r_end
+  utan: u=long_u t a n
+  bara: b a r=r a
+  smaka: s m a k a r=r_end
+  tycka: t y ck e r=r_end
+  om: o m
+  vegetarisk: v=v e g e t a r=r i s k
+  nota: n o=o_as_u t a
+  kort: [k o=o_as_u rt=merged_r, k o=o_as_u r t]
+  kontant: k o n t a n t
+  trettio: t r=r e tt i o=o_as_u
+  fyrtio: [f y rt=merged_r i o=o_as_u, f y r t i o=o_as_u]
+  femtio: f e m t i o=o_as_u
+  tusen: t u=long_u s=s e n
+  ursäkta: [u=long_u rs=merged_r ä k t a, u=long_u r s ä k t a]
+  lägenhet: l ä g e n h e t
+  rum: r=r u m
+  kök: k=tj ö k
+  badrum: b a d r=r u m
+  sovrum: s=s o v=v r=r u m
+  säng: s=s ä ng
+  stol: s=sp t o=o_as_u l
+  soffa: s=s o ff a
+  skåp: s k å=å p
+  matta: m a tt a
+  vägg: v=v ä gg
+  golv: g o l v=voiced_end
+  trappa: t r=r a pp a
+  stor: s=sp t o=o_as_u r=r_end
+  ny: n y
+  fin: f i n
+  ligga: l i gg e r=r_end
+  stå: s=sp t å=å r=r_end
+  sitta: s=s i tt e r=r_end
+  hänga: h ä n g=soft_g e r=r_end
+  bygga: b y gg e r=r_end
+  under: u n d e r=r_end
+  bredvid: [b r=r ed v=v i d=voiced_end, b r=r e d v=v i d=voiced_end]
+  bakom: b a k o m
+  framför: f r=r a m f ö r=r_end
+  väder: v=v ä d e r=r_end
+  sol: s=s o l
+  skina: sk=sj i n e r=r_end
+  regn: r=r e g=gn n
+  regna: r=r e g=gn n a r=r_end
+  snö: s n ö
+  snöa: s n ö a r=r_end
+  blåsa: b l å=å s=s e r=r_end
+  ute: u=long_u t e
+  kall: k a ll
+  varm: v=v a r=r m
+  grad: g r=r a d=voiced_end
+  sommar: s=s o mm a r=r_end
+  höst: h ö s t
+  vinter: v=v i n t e r=r_end
+  våren: v=v å=å r=r_end
+  månad: m å=å n a d=voiced_end
+  ljus: lj=silent_before_j u=long_u s
+  mörk: m ö r=r k
+  sjö: sj=sj ö
+  skog: s k o=o_as_u g=voiced_end
+  träd: t r=r ä d=voiced_end
+  blomma: b l o=o_as_u mm a
+  se: s=s e r=r_end
+  vacker: v=v a ck e r=r_end
+  kläder: k l ä d e r=r_end
+  tröja: t r=r ö j a
+  byxor: b y x o=o_as_u r=r_end
+  jacka: j a ck a
+  skjorta: [skj=sj o=o_as_u rt=merged_r a, skj=sj o=o_as_u r t a]
+  klänning: k l ä nn i ng
+  sko: s k o=o_as_u
+  strumpa: s=sp t r=r u m p a
+  mössa: m ö ss a
+  röd: r=r ö d=voiced_end
+  blå: b l å=å
+  grön: g r=r ö n
+  gul: g u=long_u l
+  vit: v=v i t
+  svart: [s=s v=v a rt=merged_r, s=s v=v a r t]
+  brun: b r=r u=long_u n
+  grå: g r=r å=å
+  vilken: v=v i l k e n
+  storlek: [s=sp t o=o_as_u rl=merged_r e k, s=sp t o=o_as_u r l e k]
+  prova: p r=r o=o_as_u v=v a r=r_end
+  handla: h a n d l a r=r_end
+  för: f ö r=r_end
+  billig: [b i ll i g, b i ll ig]
+  lång: l å=å ng
+  annan: a nn a n
+  väg: v=v ä g=voiced_end
+  gata: g a t a
+  tåg: t å=å g=voiced_end
+  station: s=sp t a ti=sj o=o_as_u n
+  hållplats: h å=å ll p l a t s
+  biljett: b i l j e tt
+  höger: h ö g e r=r_end
+  vänster: v=v ä n s t e r=r_end
+  rakt: r=r a k t
+  fram: f r=r a m
+  nära: n ä r=r a
+  centrum: c e n t r=r u m
+  hit: h i t
+  dit: d i t
+  apotek: a p o t e k
+  bank: b a n k
+  bibliotek: b i b l i o t e k
+  torg: t o r=r g=soft_g
+  kyrka: k=tj y r=r k a
+  bro: b r=r o=o_as_u
+  vid: v=v i d=voiced_end
+  hos: h o=o_as_u s
+  genom: g=soft_g e n o m
+  plats: p l a t s
+  resa: r=r e s=s e r=r_end
+  fritid: f r=r i t i d=voiced_end
+  helg: h e l g=soft_g
+  spela: s=sp p e l a r=r_end
+  fotboll: f o=o_as_u t b o ll
+  handboll: h a n d b o ll
+  golf: g o l f
+  match: m a t ch
+  träna: t r=r ä n a r=r_end
+  simma: s=s i mm a r=r_end
+  bada: b a d a r=r_end
+  springa: s=sp p r=r i ng e r=r_end
+  dansa: d a n s=s a r=r_end
+  sjunga: sj=sj u ng e r=r_end
+  musik: m u s=s i k
+  lyssna: l y ss n a r=r_end
+  film: f i l m
+  spel: s=sp p e l
+  måla: m å=å l a r=r_end
+  rolig: [r=r o=o_as_u l i g, r=r o=o_as_u l ig]
+  tråkig: [t r=r å=å k i g, t r=r å=å k ig]
+  träffa: t r=r ä ff a r=r_end
+  att: a tt
+  så: s=s å=å
+  kul: k u=long_u l
+  tv: t v=v
+  kropp: k r=r o pp
+  huvud: h u=long_u v=v u d=voiced_end
+  mage: m a g e
+  hand: h a n d=voiced_end
+  fot: f o=o_as_u t
+  arm: a r=r m
+  ben: b e n
+  rygg: r=r y gg
+  hals: h a l s
+  öga: ö g a
+  öra: ö r=r a
+  tand: t a n d=voiced_end
+  ont: o=o_as_u n t
+  sjuk: sj=sj u=long_u k
+  frisk: f r=r i s k
+  feber: f e b e r=r_end
+  medicin: m e d i c i n
+  sjukhus: sj=sj u=long_u k h u=long_u s
+  må: m å=å r=r_end
+  känna: k=tj ä nn e r=r_end
+  vila: v=v i l a r=r_end
+  sätta: s=s ä tt e r=r_end
+  böra: b ö r=r_end
+  varför: v=v a r=r f ö r=r_end
+  därför: d ä r=r f ö r=r_end
+  i-går: i | g å=å r=r_end
+  i-måndags: [i | m å=å n d ag s, i | m å=å n d a g s]
+  alla: a ll a
+  redan: r=r e d a n
+  förra: f ö rr=r a
+  städa: s=sp t ä d a r=r_end
+  packa: p a ck a r=r_end
+  hämta: h ä m t a r=r_end
+  lämna: l ä m n a r=r_end
+  glömma: g l ö mm e r=r_end
+  tänka: t ä n k e r=r_end
+  tro: t r=r o=o_as_u r=r_end
+  stanna: s=sp t a nn a r=r_end
+  sak: s=s a k
+  telefon: t e l e f o n
+  brev: b r=r e v=voiced_end
+  mormor: m o=o_as_u r=r m o=o_as_u r=r_end
+  farfar: f a r=r f a r=r_end
+  fika: f i k a r=r_end
+  berätta: b e r=r ä tt a r=r_end
+  leta: l e t a r=r_end
+  visa: v=v i s=s a r=r_end
+  ge: g=soft_g e r=r_end
+  glad: g l a d=voiced_end
+  hela: h e l a
+  semester: s=s e m e s t e r=r_end
+  resa-noun: r=r e s=s a
+  hotell: h o t e ll
+  stuga: s=sp t u=long_u g a
+  tält: t ä l t
+  strand: s=sp t r=r a n d=voiced_end
+  hav: h a v=voiced_end
+  ö: ö
+  båt: b å=å t
+  fiska: f i s k a r=r_end
+  väska: v=v ä s k a
+  karta: [k a rt=merged_r a, k a r t a]
+  bild: b i l d=voiced_end
+  älg: ä l g=soft_g
+  djur: dj=silent_before_j u=long_u r=r_end
+  fågel: f å=å g e l
+  fjäll: f j ä ll
+  vandra: v=v a n d r=r a r=r_end
+  flyga: f l y g e r=r_end
+  hyra: h y r=r_end
+  ryggsäck: r=r y gg s=s ä ck
+  eld: e l d=voiced_end
+  gång: g å=å ng
+  kompis: k o m p i s
+  minnas: m i nn s
+  än: ä n
+  mer: m e r=r_end
+  mest: m e s t
+  lika: l i k a
+  samma: s=s a mm a
+  snabb: s n a bb
+  lätt: l ä tt
+  svår: s=s v=v å=å r=r_end
+  hög: h ö g=voiced_end
+  låg: l å=å g=voiced_end
+  stark: s=sp t a r=r k
+  tung: t u ng
+  djup: dj=silent_before_j u=long_u p
+  lugn: l u g=gn n
+  viktig: [v=v i k t i g, v=v i k t ig]
+  söt: s=s ö t
+  människa: m ä nn i sk=sj a
+  kilo: k=tj i l o=o_as_u
+  kilometer: k=tj i l o m e t e r=r_end
+  berg: b e r=r g=soft_g
+  norr: n o rr=r_end
+  söder: s=s ö d e r=r_end
+  pris: p r=r i s
+  skillnad: sk=sj i ll n a d=voiced_end
+  ännu: ä nn u=long_u
+  födelsedag: [f ö d e l s=s e d a g, f ö d e l s=s e d ag]
+  fylla: f y ll e r=r_end
+  grattis: g r=r a tt i s
+  fest: f e s t
+  fira: f i r=r a r=r_end
+  present: p r=r e s=s e n t
+  tårta: [t å=å rt=merged_r a, t å=å r t a]
+  gäst: g=soft_g ä s t
+  bjuda: b j u=long_u d e r=r_end
+  ska: s k a
+  hoppas: h o pp a s
+  önska: ö n s k a r=r_end
+  nästa: n ä s t a
+  jul: j u=long_u l
+  nyår: n y å=å r=r_end
+  midsommar: [m id s=s o mm a r=r_end, m i d s=s o mm a r=r_end]
+  januari: j a n u a r=r i
+  maj: m a j
+  juni: j u=long_u n i
+  juli: j u=long_u l i
+  augusti: au g u s t i
+  december: d e c e m b e r=r_end
+  första: [f ö rs=merged_r t a, f ö r=r s t a]
+  tredje: t r=r e d j e
+  fjärde: [f j ä rd=merged_r e, f j ä r d e]
+  femte: f e m t e
+  sjätte: sj=sj ä tt e
+  tionde: t i o n d e

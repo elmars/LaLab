@@ -1,0 +1,31 @@
+id: g17
+lesson: 9
+title: "Mich, dich, ihn"
+rule: |-
+  Nach dem Verb oder nach Wörtern wie med und på ändern sich die Wörter: jag – mig, du – dig, han – honom, hon – henne, vi – oss, ni – er, de – dem.
+  „Mir“ und „mich“ sind dasselbe: mig.
+contrast: "mig und dig werden „mej“ und „dej“ gesprochen, dem heißt „dom“."
+examples:
+  - {text: "Kan du ringa mig?", translation: "Kannst du mich anrufen?"}
+  - {text: Jag äter med honom., translation: Ich esse mit ihm.}
+  - {text: De väntar på oss., translation: Sie warten auf uns.}
+tags:
+  subject: "Hier braucht es die zweite Form: mig, dig, honom, henne, oss, er, dem."
+  person: Das ist eine andere Person.
+exercises:
+  - {id: g17-01, type: choice, prompt: "Jag älskar ___. (dich)", sentence: Jag älskar dig., accept: [dig], choices: [du, dig, din], errors: [{answer: du, tag: subject}]}
+  - {id: g17-02, type: gap, prompt: "Kan du hjälpa ___? (mir)", sentence: "Kan du hjälpa mig?", accept: [mig], errors: [{answer: jag, tag: subject}, {answer: dig, tag: person}]}
+  - {id: g17-03, type: translate, prompt: Ich warte auf ihn., accept: [Jag väntar på honom.], errors: [{answer: Jag väntar på han, tag: subject}, {answer: Jag väntar på henne, tag: person}]}
+  - {id: g17-04, type: gap, prompt: "Hon gillar ___. (uns)", sentence: Hon gillar oss., accept: [oss], errors: [{answer: vi, tag: subject}]}
+  - {id: g17-05, type: translate, prompt: "Ich suche sie. (eine Frau)", accept: [Jag söker henne.], errors: [{answer: Jag söker hon, tag: subject}, {answer: Jag söker honom, tag: person}]}
+  - {id: g17-06, type: order, prompt: "Kannst du mich morgen anrufen?", accept: ["Kan du ringa mig i morgon?"]}
+  - {id: g17-07, type: gap, prompt: "Vi äter med ___ på lördag. (ihnen)", sentence: Vi äter med dem på lördag., accept: [dem], errors: [{answer: de, tag: subject}, {answer: er, tag: person}]}
+  - {id: g17-08, type: transform, prompt: "Jag väntar på min bror. (Ersetze „min bror“)", accept: [Jag väntar på honom.], errors: [{answer: Jag väntar på han, tag: subject}, {answer: Jag väntar på henne, tag: person}]}
+  - {id: g17-09, type: translate, prompt: "Verstehst du mich?", accept: ["Förstår du mig?"], errors: [{answer: Förstår du jag, tag: subject}, {answer: Förstår du dig, tag: person}]}
+  - {id: g17-10, type: gap, prompt: "Jag kommer med ___. (euch)", sentence: Jag kommer med er., accept: [er], errors: [{answer: ni, tag: subject}, {answer: oss, tag: person}]}
+  - {id: g17-11, type: transform, prompt: "Hon ringer min mamma. (Ersetze „min mamma“)", accept: [Hon ringer henne.], errors: [{answer: Hon ringer hon, tag: subject}, {answer: Hon ringer honom, tag: person}]}
+  - {id: g17-12, type: translate, prompt: Die Kinder spielen mit ihm., accept: [Barnen leker med honom.], errors: [{answer: Barnen leker med han, tag: subject}, {answer: Barnen leker med henne, tag: person}]}
+  - {id: g17-13, type: order, prompt: Ich verstehe dich nicht., accept: [Jag förstår dig inte., Jag förstår inte dig.]}
+  - {id: g17-14, type: gap, prompt: "Mannen frågar ___. (sie, eine Frau)", sentence: Mannen frågar henne., accept: [henne], errors: [{answer: hon, tag: subject}, {answer: honom, tag: person}]}
+  - {id: g17-15, type: translate, prompt: "Willst du mit uns essen?", accept: ["Vill du äta med oss?"], errors: [{answer: Vill du äta med vi, tag: subject}], holdout: true}
+  - {id: g17-16, type: gap, prompt: "Vill du komma med ___? (mir)", sentence: "Vill du komma med mig?", accept: [mig], errors: [{answer: jag, tag: subject}, {answer: dig, tag: person}], holdout: true}

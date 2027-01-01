@@ -10,7 +10,7 @@ from typing import Any, Literal, Self
 
 from .exercises import Exercise, ItemKey
 from .pack import GrammarExercise, GrammarPattern, LanguagePack, Word
-from .scheduling import Memory
+from .scheduling import COVERED_BY_PRODUCTION, RECOGNITION, Memory
 
 NEW_WORDS_PER_DAY = 5
 MAX_REVIEWS = 60
@@ -83,6 +83,9 @@ def compose_session(
     learner = _Learner(memory, pack, now, hidden, speech, extra=extra)
     due = [s.item for s in memory.due(now) if learner.is_teachable(s.item)]
     words = [i for i in due if i.kind == "word"]
+    produced = {i.id for i in words if i.skill not in RECOGNITION}
+    words = [i for i in words if i.skill != COVERED_BY_PRODUCTION or i.id not in produced]
+    due = [*words, *(i for i in due if i.kind == "grammar")]
     settled = [i.id for i in due if i.kind == "grammar" and i.id not in learner.consolidating]
 
     new: list[Step] = []

@@ -1,0 +1,36 @@
+id: g10
+lesson: 5
+title: Mein und dein
+rule: |-
+  „Mein“ richtet sich nach dem Nomen:
+  en-Wörter: min (min hund)
+  ett-Wörter: mitt (mitt hus)
+  mehrere: mina (mina barn)
+  „Dein“ geht genauso: din, ditt, dina. Das Nomen bleibt dabei ohne Endung.
+contrast: "Deutsch: mein Hund, meine Katze. Schwedisch: min hund, min katt."
+examples:
+  - {text: Min familj är liten., translation: Meine Familie ist klein.}
+  - {text: "Var är ditt kvitto?", translation: "Wo ist deine Quittung?"}
+  - {text: Mina barn leker., translation: Meine Kinder spielen.}
+tags:
+  wrong_gender: "min und din gehören zu en-Wörtern, mitt und ditt zu ett-Wörtern."
+  plural: Bei mehreren heißt es mina und dina.
+  ending: "Nach min und din steht das Nomen ohne „der, die, das“-Endung."
+  mixed: "min heißt „mein“, din heißt „dein“."
+exercises:
+  - {id: g10-01, type: choice, prompt: ___ hus, sentence: mitt hus hus, accept: [mitt hus], choices: [min hus, mitt hus, mina hus]}
+  - {id: g10-02, type: gap, prompt: "___ hund är liten. (mein)", sentence: Min hund är liten., accept: [Min], errors: [{answer: mitt, tag: wrong_gender}, {answer: mina, tag: plural}, {answer: din, tag: mixed}]}
+  - {id: g10-03, type: gap, prompt: "Var är ___ barn? Hon är fem år. (dein)", sentence: "Var är ditt barn? Hon är fem år.", accept: [ditt], errors: [{answer: din, tag: wrong_gender}, {answer: dina, tag: plural}, {answer: mitt, tag: mixed}]}
+  - {id: g10-04, type: translate, prompt: Meine Schwester ist nett., accept: [Min syster är trevlig.], errors: [{answer: Mitt syster är trevlig, tag: wrong_gender}, {answer: Min systern är trevlig, tag: ending}]}
+  - {id: g10-05, type: gap, prompt: "___ katter är hemma. (meine)", sentence: Mina katter är hemma., accept: [Mina], errors: [{answer: min, tag: plural}, {answer: mitt, tag: plural}, {answer: dina, tag: mixed}]}
+  - {id: g10-06, type: translate, prompt: "Wo ist dein Haus?", accept: ["Var är ditt hus?"], errors: [{answer: Var är din hus, tag: wrong_gender}, {answer: Var är ditt huset, tag: ending}]}
+  - {id: g10-07, type: order, prompt: Deine Familie ist nett., accept: [Din familj är trevlig.]}
+  - {id: g10-08, type: gap, prompt: "Är det ___ bok? (dein)", sentence: "Är det din bok?", accept: [din], errors: [{answer: ditt, tag: wrong_gender}, {answer: min, tag: mixed}]}
+  - {id: g10-09, type: translate, prompt: Mein Sohn ist klein., accept: [Min son är liten.], errors: [{answer: Mitt son är liten, tag: wrong_gender}, {answer: Min sonen är liten, tag: ending}, {answer: Din son är liten, tag: mixed}]}
+  - {id: g10-10, type: gap, prompt: "___ äpple är här. (mein)", sentence: Mitt äpple är här., accept: [Mitt], errors: [{answer: min, tag: wrong_gender}, {answer: mina, tag: plural}]}
+  - {id: g10-11, type: transform, prompt: "min bror (Mach daraus mehrere)", accept: [mina bröder], errors: [{answer: min bröder, tag: plural}, {answer: mina brodern, tag: ending}]}
+  - {id: g10-12, type: translate, prompt: Deine Kinder spielen zu Hause., accept: [Dina barn leker hemma.], errors: [{answer: Ditt barn leker hemma, tag: plural}, {answer: Din barn leker hemma, tag: wrong_gender}]}
+  - {id: g10-13, type: gap, prompt: "Jag söker ___ nyckel. (mein)", sentence: Jag söker min nyckel., accept: [min], errors: [{answer: mitt, tag: wrong_gender}, {answer: mina, tag: plural}]}
+  - {id: g10-14, type: order, prompt: "Wo sind meine Messer?", accept: ["Var är mina knivar?"]}
+  - {id: g10-15, type: translate, prompt: "Ist das dein Hund?", accept: ["Är det din hund?"], errors: [{answer: Är det ditt hund, tag: wrong_gender}, {answer: Är det din hunden, tag: ending}], holdout: true}
+  - {id: g10-16, type: gap, prompt: "___ kaffe är bra. (dein)", sentence: Ditt kaffe är bra., accept: [Ditt], errors: [{answer: din, tag: wrong_gender}, {answer: mitt, tag: mixed}], holdout: true}

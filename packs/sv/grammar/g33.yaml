@@ -1,0 +1,37 @@
+id: g33
+lesson: 17
+title: "Gestern: arbetade, köpte"
+rule: |-
+  Für alles, was vorbei ist, reicht eine Form:
+  -ar wird zu -ade: arbetade, städade
+  -er wird zu -de: ringde
+  Nach k, p, s, t heißt es -te: köpte, åkte
+  Die Form ist für alle Personen gleich.
+contrast: "Deutsch: Ich habe gestern gearbeitet. Schwedisch: Jag arbetade i går."
+examples:
+  - {text: I går städade vi., translation: Gestern haben wir geputzt.}
+  - {text: Hon ringde mig., translation: Sie hat mich angerufen.}
+  - {text: Jag köpte ett hus., translation: Ich habe ein Haus gekauft.}
+tags:
+  present: "Gestern ist vorbei: Das Verb braucht -ade, -de oder -te."
+  ade: Verben auf -ar bekommen -ade.
+  te: "Nach k, p, s und t heißt die Endung -te."
+  de: Dieses Verb bekommt -de.
+  have: Hier brauchst du kein har. Eine Form reicht.
+exercises:
+  - {id: g33-01, type: choice, prompt: "I går ___ jag hemma. (arbeiten)", sentence: I går arbetade jag hemma., accept: [arbetade], choices: [arbetar, arbetade, arbette], errors: [{answer: arbetar, tag: present}, {answer: arbette, tag: ade}]}
+  - {id: g33-02, type: gap, prompt: "Vi ___ köket i går. (städa)", sentence: Vi städade köket i går., accept: [städade], errors: [{answer: städar, tag: present}, {answer: städde, tag: ade}]}
+  - {id: g33-03, type: translate, prompt: Ich habe gestern ein Buch gekauft., accept: [Jag köpte en bok i går., I går köpte jag en bok.], errors: [{answer: Jag köper en bok i går, tag: present}, {answer: Jag köpde en bok i går, tag: te}, {answer: Jag har köpte en bok i går, tag: have}]}
+  - {id: g33-04, type: gap, prompt: "Min mamma ___ i går. (ringa)", sentence: Min mamma ringde i går., accept: [ringde], errors: [{answer: ringer, tag: present}, {answer: ringade, tag: de}, {answer: ringte, tag: de}]}
+  - {id: g33-05, type: order, prompt: Gestern hat es geregnet., accept: [I går regnade det., Det regnade i går.]}
+  - {id: g33-06, type: gap, prompt: "Vi ___ buss till {city}. (åka, gestern)", sentence: "Vi åkte buss till {city}.", accept: [åkte], errors: [{answer: åker, tag: present}, {answer: åkade, tag: te}, {answer: åkde, tag: te}]}
+  - {id: g33-07, type: translate, prompt: Die Kinder haben draußen gespielt., accept: [Barnen lekte ute.], errors: [{answer: Barnen leker ute, tag: present}, {answer: Barnen lekade ute, tag: te}, {answer: Barnen har lekte ute, tag: have}]}
+  - {id: g33-08, type: transform, prompt: "Jag väntar på bussen. (Sag, dass es gestern war)", accept: [Jag väntade på bussen., Jag väntade på bussen i går.], errors: [{answer: Jag väntde på bussen, tag: ade}]}
+  - {id: g33-09, type: gap, prompt: "Hon ___ telefonen. (glömma, gestern)", sentence: Hon glömde telefonen., accept: [glömde], errors: [{answer: glömmer, tag: present}, {answer: glömmade, tag: de}, {answer: glömte, tag: de}]}
+  - {id: g33-10, type: translate, prompt: Ich habe die Jacke vergessen., accept: [Jag glömde jackan.], errors: [{answer: Jag glömmer jackan, tag: present}, {answer: Jag har glömde jackan, tag: have}]}
+  - {id: g33-11, type: order, prompt: Er hat uns das Haus gezeigt., accept: [Han visade oss huset.]}
+  - {id: g33-12, type: gap, prompt: "Vi ___ ute i går. (fika)", sentence: Vi fikade ute i går., accept: [fikade], errors: [{answer: fikar, tag: present}, {answer: fikte, tag: ade}]}
+  - {id: g33-13, type: transform, prompt: "De spelar fotboll. (Sag, dass es gestern war)", accept: [De spelade fotboll., De spelade fotboll i går.], errors: [{answer: De spelte fotboll, tag: ade}]}
+  - {id: g33-14, type: translate, prompt: Wir sind zu Hause geblieben., accept: [Vi stannade hemma.], errors: [{answer: Vi stannar hemma, tag: present}, {answer: Vi är stannade hemma, tag: have}]}
+  - {id: g33-15, type: translate, prompt: Ich habe die Tür geöffnet., accept: [Jag öppnade dörren.], errors: [{answer: Jag öppnar dörren, tag: present}, {answer: Jag har öppnade dörren, tag: have}], holdout: true}
+  - {id: g33-16, type: gap, prompt: "Jag ___ kaffe på torget. (köpa, gestern)", sentence: Jag köpte kaffe på torget., accept: [köpte], errors: [{answer: köper, tag: present}, {answer: köpade, tag: te}, {answer: köpde, tag: te}], holdout: true}

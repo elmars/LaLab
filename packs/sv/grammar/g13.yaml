@@ -1,0 +1,34 @@
+id: g13
+lesson: 7
+title: "Wie spät ist es?"
+rule: |-
+  Schwedisch sagt: Klockan är … (Die Uhr ist …).
+  halv åtta ist 7:30, wie bei uns „halb acht“.
+  „Nach“ heißt über: kvart över sju (7:15).
+  „Vor“ heißt i: kvart i åtta (7:45).
+contrast: "Deutsch: Es ist Viertel vor acht. Schwedisch: Klockan är kvart i åtta."
+examples:
+  - {text: Klockan är tio över nio., translation: Es ist zehn nach neun.}
+  - {text: Klockan är fem i två., translation: Es ist fünf vor zwei.}
+  - {text: Vi börjar klockan halv fyra., translation: Wir fangen um halb vier an.}
+tags:
+  before_after: "i heißt „vor“, över heißt „nach“."
+  half: "halv åtta ist eine halbe Stunde vor acht, genau wie „halb acht“."
+  clock: "Mit der Uhrzeit beginnt der Satz mit Klockan, nicht mit Det."
+exercises:
+  - {id: g13-01, type: choice, prompt: "7:30", sentence: halv åtta, accept: [halv åtta], choices: [halv sju, halv åtta, åtta halv], errors: [{answer: halv sju, tag: half}]}
+  - {id: g13-02, type: gap, prompt: "Klockan är kvart ___ tio. (9:45)", sentence: Klockan är kvart i tio., accept: [i], errors: [{answer: över, tag: before_after}]}
+  - {id: g13-03, type: gap, prompt: "Klockan är fem ___ två. (2:05)", sentence: Klockan är fem över två., accept: [över], errors: [{answer: i, tag: before_after}]}
+  - {id: g13-04, type: translate, prompt: Es ist sechs Uhr., accept: [Klockan är sex.], errors: [{answer: Det är sex, tag: clock}]}
+  - {id: g13-05, type: gap, prompt: "Klockan är ___ tre. (2:30)", sentence: Klockan är halv tre., accept: [halv], errors: [{answer: kvart, tag: half}]}
+  - {id: g13-06, type: translate, prompt: Es ist Viertel vor acht., accept: [Klockan är kvart i åtta.], errors: [{answer: Klockan är kvart över åtta, tag: before_after}, {answer: Det är kvart i åtta, tag: clock}]}
+  - {id: g13-07, type: order, prompt: Es ist zehn nach elf., accept: [Klockan är tio över elva.]}
+  - {id: g13-08, type: gap, prompt: "Klockan är ___ över fyra. (4:15)", sentence: Klockan är kvart över fyra., accept: [kvart], errors: [{answer: halv, tag: half}]}
+  - {id: g13-09, type: translate, prompt: Es ist halb zehn., accept: [Klockan är halv tio.], errors: [{answer: Det är halv tio, tag: clock}, {answer: Klockan är halv nio, tag: half}]}
+  - {id: g13-10, type: choice, prompt: "11:50", sentence: tio i tolv, accept: [tio i tolv], choices: [tio i tolv, tio över tolv, tolv i tio], errors: [{answer: tio över tolv, tag: before_after}]}
+  - {id: g13-11, type: gap, prompt: "Affären stänger ___ sju. (um)", sentence: Affären stänger klockan sju., accept: [klockan]}
+  - {id: g13-12, type: translate, prompt: Wir essen um halb sieben., accept: [Vi äter klockan halv sju., Vi äter halv sju.], errors: [{answer: Vi äter klockan halv sex, tag: half}]}
+  - {id: g13-13, type: order, prompt: Ich komme um Viertel nach fünf., accept: [Jag kommer klockan kvart över fem.]}
+  - {id: g13-14, type: gap, prompt: "Klockan är fem ___ tolv. (11:55)", sentence: Klockan är fem i tolv., accept: [i], errors: [{answer: över, tag: before_after}]}
+  - {id: g13-15, type: translate, prompt: Es ist Viertel nach neun., accept: [Klockan är kvart över nio.], errors: [{answer: Klockan är kvart i nio, tag: before_after}, {answer: Det är kvart över nio, tag: clock}], holdout: true}
+  - {id: g13-16, type: gap, prompt: "Klockan är ___ elva. (10:30)", sentence: Klockan är halv elva., accept: [halv], errors: [{answer: kvart, tag: half}], holdout: true}

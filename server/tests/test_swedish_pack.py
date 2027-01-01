@@ -2,6 +2,7 @@
 
 import random
 import uuid
+from collections import Counter
 from datetime import timedelta
 from pathlib import Path
 
@@ -12,31 +13,61 @@ from lalab.clock import Clock
 from lalab.db import Database
 from lalab.grading import grade_text
 from lalab.pack import load_pack, validate_pack
+from lalab.personal import Value
 from lalab.scheduling import Memory
 from lalab.session import SILENT, Speech, compose_session, grammar_exercise, pattern_status, word_exercise
+from lalab.text import tokens
 
 PACK = load_pack(Path(__file__).parents[2] / "packs" / "sv")
+LAST = 20  # lessons of level A1
 
 
 def test_content_has_no_known_mistakes():
     assert validate_pack(PACK) == []
 
 
-def test_size_of_the_first_version():
-    lessons = [w.lesson for w in PACK.words.values()]
-    assert [lessons.count(n) for n in (1, 2, 3, 4)] == [26, 25, 25, 25]
-    assert len(PACK.sentences) == 200
-    assert [p.lesson for p in PACK.grammar.values()] == [1, 1, 2, 2, 3, 3, 4, 4]
+def test_every_lesson_is_complete():
+    words = Counter(w.lesson for w in PACK.words.values())
+    sentences = Counter(s.lesson for s in PACK.sentences.values())
+    assert list(words) == list(range(1, LAST + 1)), "no lesson is missing, and they come in order"
+    for lesson in range(1, LAST + 1):
+        assert 25 <= words[lesson] <= 30
+        assert sentences[lesson] >= 45
+        assert [p.lesson for p in PACK.grammar.values()].count(lesson) == 2
+
+
+def test_the_past_comes_only_once_it_has_been_explained():
+    """A dictionary knows all forms of a verb from the start, the learner does not."""
+    past = {"köpte", "bodde", "hette", "hade", "arbetade", "gick", "åt", "såg", "drack", "ringde", "gjorde"}
+    for sentence in PACK.sentences.values():
+        assert sentence.lesson >= 17 or not past.intersection(tokens(sentence.text)), sentence.id
+
+
+def test_sentences_stay_right_for_anybody():
+    """Somebody with long names, and somebody whose people have other pronouns than the defaults."""
+    swapped = {"han": "hon", "hon": "hen"}
+    other = PACK.personal({
+        key: Value("Ann-Marie Östergren", swapped.get(q.default_pronoun or ""))
+        for key, q in PACK.about.items()
+    })  # fmt: skip
+    assert validate_pack(other) == []
 
 
 ALOUD = Speech(lambda word, _: word.id, can_speak=True)
 
 
 @pytest.mark.parametrize(
-    ("right", "days", "speech"),
-    [(1.0, 40, SILENT), (0.85, 45, SILENT), (0.7, 90, SILENT), (1.0, 40, ALOUD), (0.85, 50, ALOUD)],
+    ("right", "days", "speech", "lesson"),
+    [
+        (1.0, 40, SILENT, 4),
+        (0.85, 45, SILENT, 4),
+        (0.7, 90, SILENT, 4),
+        (1.0, 40, ALOUD, 4),
+        (0.85, 50, ALOUD, 4),
+        (1.0, 150, SILENT, LAST),
+    ],
 )
-def test_everything_is_reached_in_reasonable_time(database_url, right, days, speech):
+def test_lessons_are_reached_in_reasonable_time(database_url, right, days, speech, lesson):
     rng = random.Random(3)
     met: set[str] = set()
     with Database(database_url) as db:
@@ -57,11 +88,11 @@ def test_everything_is_reached_in_reasonable_time(database_url, right, days, spe
                         outcome = "correct" if rng.random() < right else "wrong"
                         memory.record_answer(exercise.item, outcome, uuid.uuid4(), now, exercise.id)
             status = pattern_status(memory, PACK, NOW + timedelta(days=days))
-    assert met == PACK.words.keys()
-    assert "open" not in status.values()
+    assert met >= {w.id for w in PACK.words.values() if w.lesson <= lesson}
+    assert "open" not in {status[g.id] for g in PACK.grammar.values() if g.lesson <= lesson}
 
 
-def test_somebody_in_a_hurry_can_take_it_all_in_one_weekend(database_url):
+def test_somebody_in_a_hurry_can_take_four_lessons_in_one_weekend(database_url):
     with Database(database_url) as db:
         db.migrate()
         with db.transaction() as conn:
@@ -79,7 +110,7 @@ def test_somebody_in_a_hurry_can_take_it_all_in_one_weekend(database_url):
                         memory.record_answer(
                             step.exercise.item, "correct", uuid.uuid4(), now, step.exercise.id
                         )
-    assert met == PACK.words.keys()
+    assert met >= {w.id for w in PACK.words.values() if w.lesson <= 4}
 
 
 def test_every_answer_in_the_pack_is_graded_as_intended():
@@ -101,7 +132,7 @@ def test_every_answer_in_the_pack_is_graded_as_intended():
         ("hus", "write", "en hus", "known_error"),
         ("hus", "write", "hus", "known_error"),
         ("bo", "read", "wohnt", "correct"),
-        ("bo", "write", "bo", "wrong"),
+        ("bo", "write", "bo", "known_error"),
         ("heta", "read", "heissen", "correct"),
         ("i-dag", "write", "idag", "correct"),
         ("från", "read", "von", "correct"),

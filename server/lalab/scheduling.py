@@ -16,6 +16,9 @@ from .exercises import ItemKey
 Outcome = Literal["correct", "corrected", "wrong"]
 RATINGS = {"correct": Rating.Good, "corrected": Rating.Hard, "wrong": Rating.Again}
 RECOGNITION = ("hear", "read")
+# Whoever produces a word for its meaning also knows what it means. Asking that as well on the same day
+# would only take time from something else. Understanding it by ear is another matter.
+COVERED_BY_PRODUCTION = "read"
 # No learning steps: they would bring an item back within minutes, but a session repeats
 # mistakes itself. The scheduler only decides on which day something returns.
 SCHEDULER = Scheduler(desired_retention=0.9, learning_steps=(), relearning_steps=())
@@ -92,7 +95,26 @@ class Memory:
             )
             if item.kind == "word" and item.skill in RECOGNITION:
                 self._unlock_production(item.id, now)
+        if outcome == "correct" and item.kind == "word" and item.skill not in RECOGNITION:
+            self._count_as_recognised(item.id, now, day)
         return ReviewResult(counted=True, due=due)
+
+    def _count_as_recognised(self, word_id: str, now: datetime, day: date) -> None:
+        """Moves on the easier skill if it was due as well. As it was not asked, this is no answer."""
+        key = (self.user_id, self.pack_id, "word", word_id, COVERED_BY_PRODUCTION)
+        row = self.conn.execute(
+            """SELECT card, due FROM item_state
+               WHERE (user_id, pack, kind, item_id, skill) = (%s, %s, %s, %s, %s) FOR UPDATE""",
+            key,
+        ).fetchone()
+        if row is None or self.clock.learning_day(row["due"]) > day:
+            return
+        card, _ = SCHEDULER.review_card(_load(row["card"]), Rating.Good, now)
+        self.conn.execute(
+            """UPDATE item_state SET card = %s, due = %s, last_scheduled_on = %s, ever_correct = true
+               WHERE (user_id, pack, kind, item_id, skill) = (%s, %s, %s, %s, %s)""",
+            (_dump(card), card.due, day, *key),
+        )
 
     def _unlock_production(self, word_id: str, now: datetime) -> None:
         row = self.conn.execute(

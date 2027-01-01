@@ -111,8 +111,8 @@ class Challenge(BaseModel):
 def challenge(pair_id: UUID, body: Challenge, person: SignedIn) -> dict[str, Any]:
     conn, pack, speech = person.conn, person.pack, person.speech
     pair = _pair(person, pair_id, lock=True)
-    if body.kind == "voice" and not speech.can_speak:
-        raise HTTPException(409, "nobody is listening")
+    if body.kind == "voice" and not (speech.can_speak and pair.partner_speaks):
+        raise HTTPException(409, "not both can be heard")
     hidden = reported_exercises(conn, pack.meta.id)
     sounds = QUIET if body.quiet else speech
     return show_duel(duels.start(conn, pair, person.id, body.kind, pack, hidden, sounds, person.now), person)

@@ -6,6 +6,7 @@ from it whom the other one is connected with besides.
 
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 from uuid import UUID, uuid4
 
 from fastapi import HTTPException
@@ -14,7 +15,7 @@ from ..db import Connection
 from .rules import MAX_CONNECTIONS
 
 PEOPLE_SHOWN = 100
-_PAIRS = """SELECT p.id, u.id AS partner, u.username FROM pairs p
+_PAIRS = """SELECT p.id, u.id AS partner, u.username, u.recordable FROM pairs p
             JOIN users u ON u.id = CASE p.inviter WHEN %(me)s THEN p.invitee ELSE p.inviter END
             WHERE p.pack = %(pack)s AND %(me)s IN (p.inviter, p.invitee)"""
 
@@ -24,11 +25,12 @@ class Pair:
     id: UUID
     partner: int
     partner_name: str
+    partner_speaks: bool
 
 
 def pairs_of(conn: Connection, person: int, pack: str) -> list[Pair]:
     rows = conn.execute(_PAIRS + " ORDER BY p.connected_at, p.id", {"me": person, "pack": pack})
-    return [Pair(r["id"], r["partner"], r["username"]) for r in rows]
+    return [_pair(r) for r in rows]
 
 
 def find_pair(conn: Connection, person: int, pack: str, pair_id: UUID, *, lock: bool = False) -> Pair:
@@ -39,7 +41,7 @@ def find_pair(conn: Connection, person: int, pack: str, pair_id: UUID, *, lock: 
     ).fetchone()
     if row is None:
         raise HTTPException(404, "no such connection")
-    return Pair(row["id"], row["partner"], row["username"])
+    return _pair(row)
 
 
 def invite(conn: Connection, person: int, pack: str, username: str, now: datetime) -> None:
@@ -124,6 +126,17 @@ def people_to_invite(conn: Connection, person: int, pack: str) -> list[str]:
         {"me": person, "pack": pack, "most": MAX_CONNECTIONS, "limit": PEOPLE_SHOWN},
     )
     return [r["username"] for r in rows]
+
+
+def remember_recordable(conn: Connection, person: int, recordable: bool) -> None:
+    conn.execute(
+        "UPDATE users SET recordable = %s WHERE id = %s AND recordable <> %s",
+        (recordable, person, recordable),
+    )
+
+
+def _pair(row: dict[str, Any]) -> Pair:
+    return Pair(row["id"], row["partner"], row["username"], row["recordable"])
 
 
 def _person(conn: Connection, username: str) -> int:

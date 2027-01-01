@@ -3,8 +3,9 @@
   import { createStopwatch } from './lib/stopwatch'
   import { isQuiet, rememberQuiet } from './lib/quiet'
   import { texts } from './lib/texts'
-  import type { Arena, DuelKind, Me, PairPage, People, Practice, Progress, Session } from './lib/types'
+  import type { Arena, DuelKind, Known, Me, PairPage, People, Practice, Progress, Session } from './lib/types'
   import Failure from './parts/Failure.svelte'
+  import AboutView from './views/AboutView.svelte'
   import DuelView from './views/DuelView.svelte'
   import Home from './views/Home.svelte'
   import PairView from './views/PairView.svelte'
@@ -24,6 +25,7 @@
     | { name: 'people'; people: People }
     | { name: 'pair'; page: PairPage }
     | { name: 'duel'; duel: Arena }
+    | { name: 'about'; known: Known[] }
 
   // Views change without changing the address, because iOS then asks for the microphone again.
   let view = $state.raw<View>({ name: 'home' })
@@ -85,6 +87,10 @@
   const showProgress = () =>
     attempt(async () => {
       view = { name: 'progress', progress: await api.progress() }
+    })
+  const showAbout = () =>
+    attempt(async () => {
+      view = { name: 'about', known: await api.about() }
     })
   /** Whoever was faster, or ended the connection: what is needed then is what holds now. */
   const orElse = <T,>(action: () => Promise<T>, instead: () => Promise<T>) =>
@@ -182,7 +188,9 @@
   {:else if view.name === 'practice'}
     <PracticeView practice={view.practice} {me} {api} {learned} onback={goHome} />
   {:else if view.name === 'progress'}
-    <ProgressView progress={view.progress} onback={goHome} />
+    <ProgressView progress={view.progress} onabout={showAbout} onback={goHome} />
+  {:else if view.name === 'about'}
+    <AboutView known={view.known} {me} {api} onback={showProgress} />
   {:else if view.name === 'people'}
     <PeopleView
       people={view.people}

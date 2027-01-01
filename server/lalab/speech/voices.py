@@ -9,7 +9,7 @@ from typing import NamedTuple, Protocol
 import psycopg
 from psycopg_pool import PoolTimeout
 
-from ..db import Database
+from ..db import Connection, Database
 from ..pack import LanguagePack
 from .base import SpeechUnavailable
 
@@ -60,9 +60,9 @@ class VoiceLibrary:
         key = self._key(take)
         return self.enabled and key is not None and key in self._ready
 
-    def get(self, take: Take) -> bytes | None:
+    def get(self, take: Take, pack: LanguagePack | None = None) -> bytes | None:
         """The recording, asked for now if it is not there yet. None if there is no such item."""
-        key, text = self._key(take), self._pack.spoken_text(take.kind, take.item_id)
+        key, text = self._key(take, pack), (pack or self._pack).spoken_text(take.kind, take.item_id)
         if self._voice is None or key is None or text is None:
             return None
         with self._db.transaction() as conn:
@@ -79,8 +79,22 @@ class VoiceLibrary:
         self._ready.add(key)
         return audio
 
-    def _key(self, take: Take) -> str | None:
-        text = self._pack.spoken_text(take.kind, take.item_id)
+    def forget(self, conn: Connection, before: LanguagePack, after: LanguagePack) -> None:
+        """Removes what was said with somebody's old answers. Others get theirs again when they need it."""
+        now = after.personal_texts()
+        takes = [
+            Take(*item, voice, slow)
+            for item, text in before.personal_texts().items()
+            if now.get(item) != text
+            for voice in range(len(self._pack.meta.voices))
+            for slow in (False, True)
+        ]
+        keys = [key for take in takes if (key := self._key(take, before))]
+        conn.execute("DELETE FROM voice_cache WHERE key = ANY(%s)", (keys,))
+        self._ready -= set(keys)
+
+    def _key(self, take: Take, pack: LanguagePack | None = None) -> str | None:
+        text = (pack or self._pack).spoken_text(take.kind, take.item_id)
         if text is None or not 0 <= take.voice < len(self._pack.meta.voices):
             return None
         parts = (VERSION, self._pack.meta.voices[take.voice], "slow" if take.slow else "normal", text)

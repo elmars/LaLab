@@ -22,11 +22,22 @@ LaLab trusts its reverse proxy to know who somebody is.
 - Put your own domains and names into `.privacy-denylist`. It is git-ignored.
 - If a secret does get pushed, **revoke it first**. Removing it from the history does not make it safe again.
 
+## What people tell about themselves
+
+Lessons ask for a first name, a town and the like, so that sentences are about the learner.
+
+- The answers are in the table `about`. Everybody sees, changes and deletes only their own.
+- A sentence that is read aloud or checked goes to the speech service as it is, with these names in it. The
+  user name from the proxy is never sent, and nothing tells the service whose sentence it is.
+- Only names and places are accepted: letters, spaces, hyphens and apostrophes, at most 30 characters.
+- Deleting an answer also deletes the stored readings of its sentences.
+
 ## Who sees what of whom
 
 Everybody who signs in learns for themselves. Nobody sees the answers, progress or learning time of anybody else.
 Learning together adds the following, and nothing more:
 
+- People appear here with their user names. What they have told about themselves stays with them.
 - Everybody who has opened LaLab can see the **user names** of the others who have, in order to invite them. Somebody
   who already has ten connections is left out of that list. Do not give access to people who should not see these names.
 - Before an invitation is accepted, the other person sees that there is one and who sent it.
@@ -34,6 +45,7 @@ Learning together adds the following, and nothing more:
   and how many words stuck (at most twenty). This includes the days of this week before they connected.
 - They see whether the other one has finished an open duel, but not how far somebody is or how well it went. Once both
   have finished, they see both scores. Single answers, mistakes and recordings are never shown to the other one.
+- If somebody is never recorded, see below, the other one is not offered a pronunciation duel and could guess why.
 - The number of words missing for a duel says a little about what the other one knows.
 - They see each other's proposals for the stake.
 - Each connection stands for itself. Nobody is told who else somebody is connected with.
@@ -48,5 +60,8 @@ Voice recordings are personal data. They are never part of this repository.
   Only the verdict is kept: word, score, weakest sound.
   For a try in a pronunciation duel, the marked letters and the tip are kept as well, until the connection ends.
 - If a speech key is set, each recording goes to Azure in the region you chose, together with the expected
-  text. User names are never sent. Without a key, nothing leaves the server.
+  text. Without a key, nothing leaves the server.
+- Members of the group in `LALAB_NO_RECORDING_GROUP` are never recorded, for example children. They can
+  still listen and write. LaLab reads the groups from the header in `LALAB_GROUPS_HEADER`, which the proxy
+  must overwrite like the user name. If that header does not arrive, nobody counts as a member.
 - `LALAB_SPEECH_MONTHLY_SECONDS` limits how much is sent, so that no mistake can become expensive.

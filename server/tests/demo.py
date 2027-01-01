@@ -19,6 +19,7 @@ import uvicorn
 from conftest import DATABASE_URL, PROXY_SECRET
 from packs import write_pack
 
+from lalab.about import remember
 from lalab.app import create_app
 from lalab.clock import Clock
 from lalab.config import Settings
@@ -47,7 +48,7 @@ EXERCISES = [
      "accept": ["köper"]},
     {"type": "order", "prompt": "Ich kaufe das Haus nicht.", "accept": ["Jag köper inte huset."],
      "errors": [{"answer": "Jag köper huset inte", "tag": "place"}]},
-    {"type": "translate", "prompt": "Ich kaufe nicht.", "accept": ["Jag köper inte."]},
+    {"type": "translate", "prompt": "{person} kauft nicht.", "accept": ["{person} köper inte."]},
 ]  # fmt: skip
 
 
@@ -88,7 +89,18 @@ class Mouth:
 def demo_pack(root: Path) -> Path:
     path = write_pack(root / "pack", {
         "meta": {"id": "sv", "name": "Schwedisch", "locale": "sv-SE", "base_language": "de",
-                 "distinct_letters": "åäö", "voices": ["one", "two"]},
+                 "distinct_letters": "åäö", "voices": ["one", "two"],
+                 "feminine": "hon", "pronouns": {"hon": "sie", "han": "er"}},
+        "about": [
+            {"id": "name", "after": ["jag", "hus"], "label": "Dein Name", "question": "Vad heter du?",
+             "translation": "Wie heißt du?", "frame": "Jag heter ___.",
+             "frame_translation": "Ich heiße ___.", "default": "Anna", "declinable": False},
+            {"id": "person", "after": ["inte", "stor"], "label": "Ein Mensch, der dir wichtig ist",
+             "question": "Vem är viktig för dig?", "translation": "Wer ist dir wichtig?",
+             "hint": "Diese Person kommt künftig in deinen Sätzen vor.",
+             "frames": {"hon": "Hon heter ___.", "han": "Han heter ___."},
+             "frame_translation": "Sie oder er heißt ___.", "default": "Erik", "default_pronoun": "han"},
+        ],
         "sounds": {
             "features": {"long_u": {"title": "Das schwedische u", "tip": "Schieb die Lippen eng nach vorn."}},
             "words": {"jag": "j a g", "köpa": "k ö p a", "hus": "h u=long_u s", "inte": "i n t e",
@@ -120,7 +132,7 @@ def demo_pack(root: Path) -> Path:
 ALL_WORDS = [w for w, *_ in WORDS]
 # Ben and Bea are ready for the first rule. The others learn together.
 PEOPLE = {
-    "ben": ALL_WORDS, "bea": ALL_WORDS,
+    "ben": ALL_WORDS, "bea": ALL_WORDS, "frida": ALL_WORDS,
     "greta": ALL_WORDS, "hugo": ALL_WORDS,
     "ines": ["hus"], "jonas": ["hus"],
     "kira": ALL_WORDS, "leo": ALL_WORDS,
@@ -132,11 +144,16 @@ PEOPLE = {
 }  # fmt: skip
 
 
-def knows(db: Database, clock: Clock, name: str, words: list[str]) -> None:
-    """Somebody who learnt these words yesterday."""
+def knows(db: Database, clock: Clock, name: str, words: list[str], *, asked: bool) -> None:
+    """Somebody who learnt these words yesterday.
+
+    Without `asked`, the questions about the learner are still to come.
+    """
     yesterday = datetime.now(UTC) - timedelta(days=1)
     with db.transaction() as conn:
         user = conn.execute("INSERT INTO users (username) VALUES (%s) RETURNING id", (name,)).fetchone()["id"]
+        for question in ("name", "person") if asked else ():
+            remember(conn, user, "sv", question, None, yesterday)
         memory = Memory(conn, user, "sv", clock)
         for word in words:
             for skill in ("hear", "read"):
@@ -163,8 +180,9 @@ def main(port: int, *, speaking: bool = False) -> None:
             )
             with Database(url) as db:
                 db.migrate()
+                clock = Clock(settings.timezone, settings.day_start_hour)
                 for name, words in PEOPLE.items():
-                    knows(db, Clock(settings.timezone, settings.day_start_hour), name, words)
+                    knows(db, clock, name, words, asked=name != "frida")
             app = create_app(settings)
             if speaking:
                 app.state.assessor = Ear()

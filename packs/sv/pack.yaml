@@ -5,4 +5,6 @@ base_language: de
 distinct_letters: åäö
 base_articles: [der, die, das, den, dem, ein, eine, einen, einem, einer]
 names: [Anna, Erik, Johan, Lisa]
+feminine: hon
+pronouns: {hon: sie, han: er, hen: weder noch}
 voices: [sv-SE-SofieNeural, sv-SE-MattiasNeural]

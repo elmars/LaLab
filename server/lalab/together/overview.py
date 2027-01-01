@@ -93,7 +93,10 @@ def overview(
         "id": str(pair.id),
         "partner": pair.partner_name,
         "goal": week.goal(conn, person, pair, pack_id, monday),
-        "duels": {"words": offer("words"), "voice": offer("voice") if speech.can_speak else None},
+        "duels": {
+            "words": offer("words"),
+            "voice": offer("voice") if speech.can_speak and pair.partner_speaks else None,
+        },
         "week": {
             "mine": points["mine"],
             "theirs": points["theirs"],

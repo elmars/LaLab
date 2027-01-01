@@ -26,7 +26,7 @@ exercises:
   - {id: g03-10, type: order, prompt: Wir brauchen ein Messer und einen Apfel., accept: [Vi behöver en kniv och ett äpple., Vi behöver ett äpple och en kniv.], errors: [{answer: Vi behöver ett kniv och en äpple, tag: needs_en}]}
   - {id: g03-11, type: translate, prompt: Ich kaufe ein Buch., accept: [Jag köper en bok.], errors: [{answer: Jag köper ett bok, tag: needs_en}]}
   - {id: g03-12, type: choice, prompt: ___ affär, sentence: en affär, accept: [en], choices: [en, ett]}
-  - {id: g03-13, type: gap, prompt: Erik är ___ granne., sentence: Erik är en granne., accept: [en], errors: [{answer: ett, tag: needs_en}]}
+  - {id: g03-13, type: gap, prompt: "{neighbour} är ___ granne.", sentence: "{neighbour} är en granne.", accept: [en], errors: [{answer: ett, tag: needs_en}]}
   - {id: g03-14, type: translate, prompt: Das ist ein Name aus Schweden., accept: [Det är ett namn från Sverige.], errors: [{answer: Det är en namn från Sverige, tag: needs_ett}]}
   - {id: g03-15, type: gap, prompt: Vi köper ___ bröd., sentence: Vi köper ett bröd., accept: [ett], errors: [{answer: en, tag: needs_ett}], holdout: true}
   - {id: g03-16, type: translate, prompt: Wir haben ein Geschäft., accept: [Vi har en affär.], errors: [{answer: Vi har ett affär, tag: needs_en}], holdout: true}

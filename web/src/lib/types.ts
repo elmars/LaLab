@@ -39,7 +39,31 @@ export interface RuleCard {
   examples: Pair[]
 }
 
+/** Something that LaLab would like to know, to talk about the learner instead of somebody else. */
+export interface Question {
+  key: string
+  label: string
+  question: string
+  translation: string
+  hint: string | null
+  /** A sentence with ___ for the answer, or one for each pronoun. */
+  frame: string | null
+  frames: Record<string, string>
+  pronouns: Record<string, string>
+  frame_translation: string
+  declinable: boolean
+}
+
+export type Known = Question & { value: string; pronoun: string | null; sentence: string }
+
+export interface Told {
+  steps: Step[] | null
+  sentence: string | null
+  audio: string | null
+}
+
 export type Step =
+  | { type: 'about'; new: boolean; question: Question }
   | { type: 'intro'; new: boolean; word: WordCard }
   | { type: 'rule'; new: boolean; rule: RuleCard }
   | { type: 'exercise'; new: boolean; exercise: Exercise }
@@ -101,11 +125,15 @@ export interface Today {
 
 export interface Me {
   username: string
+  /** What they said they are called. Until then, the user name. */
+  name: string
   language: string
   locale: string
   distinct_letters: string
   /** Whether there is a service that listens. */
   speaking: boolean
+  /** Whether words can be heard. */
+  listening: boolean
   today: Today
   /** Everything for today is done. Going on is always possible. */
   done: boolean

@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { Api } from '../lib/api'
-  import { advance, createRun, current, EXTRA_ROUNDS, share, summary } from '../lib/run'
+  import { advance, createRun, current, EXTRA_ROUNDS, share, summary, withSteps } from '../lib/run'
   import { texts } from '../lib/texts'
   import type { Me, Session } from '../lib/types'
   import Intro from '../parts/Intro.svelte'
   import PlayHeader from '../parts/PlayHeader.svelte'
   import Rule from '../parts/Rule.svelte'
+  import AboutStep from './AboutStep.svelte'
   import Exercise from './Exercise.svelte'
   import SayExercise from './SayExercise.svelte'
 
@@ -66,6 +67,16 @@
         {me}
         {api}
         onfinish={(outcome) => (run = advance(run, outcome))}
+      />
+    {:else if turn.step.type === 'about'}
+      <AboutStep
+        question={turn.step.question}
+        sessionId={run.sessionId}
+        {me}
+        {api}
+        {quiet}
+        onsteps={(steps) => (run = withSteps(run, steps))}
+        onfinish={() => (run = advance(run))}
       />
     {:else}
       {#if turn.step.type === 'intro'}

@@ -25,6 +25,10 @@ CREATE TABLE invitations (
 );
 CREATE INDEX invitations_recipient ON invitations (pack, recipient);
 
+-- Whether the voice of this person may be recorded, as the proxy said when they last opened
+-- LaLab. The other one in a pair needs to know, or a pronunciation duel could never be finished.
+ALTER TABLE users ADD COLUMN recordable boolean NOT NULL DEFAULT true;
+
 CREATE TABLE duels (
     id uuid PRIMARY KEY,
     pair_id uuid NOT NULL REFERENCES pairs ON DELETE CASCADE,

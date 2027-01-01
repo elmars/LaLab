@@ -3,6 +3,7 @@
 import type {
   Arena,
   DuelKind,
+  Known,
   Me,
   PairPage,
   People,
@@ -12,6 +13,7 @@ import type {
   Reply,
   Session,
   Spoken,
+  Told,
 } from './types'
 
 const TIMEOUT_MS = 15_000
@@ -44,21 +46,34 @@ export interface SpokenAnswer {
 
 export type Answer = Given & SpokenAnswer
 
+/** Nothing at all means that the question does not apply. */
+export interface AboutAnswer {
+  value?: string
+  pronoun?: string | null
+  later?: boolean
+  sessionId?: string
+}
+
 export type Api = ReturnType<typeof createApi>
 
 export function createApi(base: string, fetcher: typeof fetch = (...args) => fetch(...args)) {
-  async function request<T>(path: string, body?: unknown, keepalive = false): Promise<T> {
+  interface Options {
+    method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+    keepalive?: boolean
+  }
+
+  async function request<T>(path: string, body?: unknown, options: Options = {}): Promise<T> {
     const recording = body instanceof Blob
     let response: Response
     try {
       response = await fetcher(`${base}/api${path}`, {
-        method: body === undefined ? 'GET' : 'POST',
+        method: options.method ?? (body === undefined ? 'GET' : 'POST'),
         body: body === undefined ? undefined : recording ? body : JSON.stringify(body),
         headers:
           body === undefined
             ? {}
             : { 'content-type': recording ? 'application/octet-stream' : 'application/json' },
-        keepalive,
+        keepalive: options.keepalive ?? false,
         credentials: 'include',
         // The proxy answers with a redirect to its login page once somebody is signed out.
         redirect: 'manual',
@@ -99,12 +114,21 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
         })}`,
         recording,
       ),
-    tryOut: (item: Pick<PracticeItem, 'kind' | 'id'>, recording: Blob) =>
+    tryOut: (item: { kind: PracticeItem['kind'] | 'about'; id: string }, recording: Blob) =>
       request<Spoken>(`/speech/${item.kind}/${encodeURIComponent(item.id)}`, recording),
     practice: () => request<Practice>('/practice'),
     dispute: (resultId: string) => request<void>(`/speech-results/${resultId}/dispute`, {}),
     /** The running total of one visit, so that a report may be sent twice. */
-    time: (visit: string, seconds: number) => request<{ today: number }>('/time', { visit, seconds }, true),
+    time: (visit: string, seconds: number) => request<{ today: number }>('/time', { visit, seconds }, { keepalive: true }),
+    about: () => request<Known[]>('/about'),
+    tell: (key: string, { sessionId, ...answer }: AboutAnswer) =>
+      request<Told>(
+        `/about/${encodeURIComponent(key)}`,
+        { ...answer, session_id: sessionId ?? null },
+        { method: 'PUT' },
+      ),
+    forget: (key: string) =>
+      request<void>(`/about/${encodeURIComponent(key)}`, undefined, { method: 'DELETE' }),
     progress: () => request<Progress>('/progress'),
     people: () => request<People>('/together'),
     invite: (username: string) => request<People>('/together/invite', { username }),

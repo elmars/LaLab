@@ -876,6 +876,22 @@ def test_without_a_service_it_is_not_offered(app, ready, ear):
     assert anna.try_to_challenge("voice").status_code == 409
 
 
+def test_who_is_never_recorded_has_no_spoken_duels(app, ready, ear):
+    anna, ben = ready
+    duel = anna.challenge("voice")
+    ben.headers = ben.headers | {"X-authentik-groups": "family|lalab-ohne-aufnahme"}
+    assert ben.waiting() is None
+    assert ben.say(duel).status_code == 403
+    assert ear.references == []
+    for person in ready:
+        assert person.page()["duels"]["voice"] is None, "the other one could never finish it"
+        assert person.try_to_challenge("voice").status_code == 409
+        assert person.page()["duels"]["words"]["missing_words"] == 0
+    del ben.headers["X-authentik-groups"]
+    ben.waiting()
+    assert anna.page()["duels"]["voice"]["open"]["id"] == duel
+
+
 def test_the_best_of_three_tries_counts(anna, ben, ear, voice):
     ear.script = [WEAK_U, points(95), points(80), points(85)]
     first = anna.say(voice).json()

@@ -59,6 +59,17 @@ describe('requests', () => {
     ])
   })
 
+  test('what somebody tells is replaced and deleted under its own address', async () => {
+    const { api: a, calls } = api(json({ sentence: 'x' }), new Response(null, { status: 204 }))
+    await a.tell('home', { value: 'Ystad', pronoun: null, sessionId: 's' })
+    await a.forget('home')
+    expect(calls.map(({ url, init }) => [init.method, url])).toEqual([
+      ['PUT', 'https://lab.example/api/about/home'],
+      ['DELETE', 'https://lab.example/api/about/home'],
+    ])
+    expect(JSON.parse(String(calls[0]?.init.body))).toEqual({ value: 'Ystad', pronoun: null, session_id: 's' })
+  })
+
   test('a reply without content is fine', async () => {
     const { api: a } = api(new Response(null, { status: 204 }))
     await expect(a.report('g08-01')).resolves.toBeUndefined()

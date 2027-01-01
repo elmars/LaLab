@@ -57,7 +57,7 @@ const microphones = (page: Page) =>
   page.evaluate(() => (window as unknown as { microphone: { count: number } }).microphone.count)
 
 async function speak(page: Page) {
-  await page.getByRole('button', { name: /^(Tippen und|Noch einmal) sprechen$/ }).click()
+  await page.getByRole('button', { name: /^(Jetzt|Noch einmal) sprechen$/ }).click()
   await page.getByRole('button', { name: /^Fertig/ }).click()
 }
 
@@ -112,7 +112,7 @@ test('without permission there is an explanation and a way on', async ({ page })
   await pretendToSpeak(page, 'denied')
   await open(page, 'sven', SPEAKING)
   await page.getByRole('button', { name: /Aussprache üben/ }).click()
-  await page.getByRole('button', { name: 'Tippen und sprechen' }).click()
+  await page.getByRole('button', { name: 'Jetzt sprechen' }).click()
   await expect(page.getByRole('alert')).toContainText('darf das Mikrofon nicht nutzen')
   await expect(button(page, 'Nächstes')).toBeEnabled()
 })
@@ -170,7 +170,7 @@ test('who cannot speak right now types instead', async ({ page }) => {
     await button(page, 'Weiter').click()
     await expect(page.getByRole('status')).toBeHidden()
   }
-  await button(page, 'Lieber tippen').click()
+  await button(page, 'Lieber schreiben').click()
   await expect(page.getByText('Schreib das Wort', { exact: false })).toBeVisible()
   await expect(answer(page)).toBeVisible()
   await button(page, 'Weiß ich nicht').click()

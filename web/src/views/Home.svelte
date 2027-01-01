@@ -67,7 +67,7 @@
 
 <style>
   h1 {
-    margin-top: 12dvh;
+    margin-top: 5dvh;
     padding-bottom: 0.4rem;
     border-bottom: 2px solid var(--ink);
     font-size: clamp(2rem, 10vw, 2.75rem);

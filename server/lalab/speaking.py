@@ -12,7 +12,8 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from psycopg.types.json import Jsonb
 
-from .access import Username, trusted_username, user_id
+from .about import personal_pack
+from .access import Username, may_record, trusted_username, user_id
 from .db import Connection
 from .pack import LanguagePack, Word
 from .scheduling import Memory, Outcome
@@ -30,11 +31,13 @@ PRACTICE_ITEMS = 20
 STARTER_ITEMS = 10  # for somebody who has not learnt anything yet
 SOLVED = ("pass", "unsure")
 
-Kind = Literal["word", "sentence"]
+Kind = Literal["word", "sentence", "about"]
 router = APIRouter(prefix="/api", dependencies=[Depends(trusted_username)])
 
 
 async def recording(request: Request) -> bytes:
+    if not may_record(request):
+        raise HTTPException(403, "no recordings of this person")
     # Sign-in and the size have been checked before anything is read.
     return await request.body()
 
@@ -64,11 +67,17 @@ def voice(
     request: Request,
     kind: Kind,
     item_id: str,
+    username: Username,
     voice: Annotated[int, Query(ge=0, le=9)] = 0,
     slow: bool = False,
 ) -> Response:
+    state = request.app.state
+    pack = None
+    if kind != "word":
+        with state.db.transaction() as conn:
+            pack = personal_pack(conn, user_id(conn, username), state.pack)
     try:
-        audio = request.app.state.voices.get(Take(kind, item_id, voice, slow))
+        audio = state.voices.get(Take(kind, item_id, voice, slow), pack)
     except SpeechUnavailable:
         raise HTTPException(503, "the voice is not available right now") from None
     if audio is None:
@@ -82,11 +91,12 @@ def try_pronunciation(
 ) -> dict[str, Any]:
     """Free practice: as often as somebody likes, without any effect on what comes back when."""
     state = request.app.state
-    if state.pack.spoken_text(kind, item_id) is None:
-        raise HTTPException(404, "no such item")
     with state.db.transaction() as conn:
         person = user_id(conn, username)
-    feedback = _listen(state, kind, item_id, audio)
+        pack = personal_pack(conn, person, state.pack)
+    if pack.spoken_text(kind, item_id) is None:
+        raise HTTPException(404, "no such item")
+    feedback = _listen(state, kind, item_id, audio, pack)
     with state.db.transaction() as conn:
         result = _remember(conn, state, person, kind, item_id, feedback)
     return _public(state.pack, feedback, result)
@@ -180,8 +190,10 @@ def _finish(
     return response
 
 
-def _listen(state: Any, kind: str, item_id: str, audio: bytes) -> Feedback:
-    pack: LanguagePack = state.pack
+def _listen(
+    state: Any, kind: str, item_id: str, audio: bytes, personal: LanguagePack | None = None
+) -> Feedback:
+    pack: LanguagePack = personal or state.pack
     text = pack.spoken_text(kind, item_id) or ""
     word = pack.words.get(item_id) if kind == "word" else None
     article = word.article if word else None
@@ -267,9 +279,9 @@ def dispute(request: Request, result_id: UUID, username: Username) -> None:
 def practice(request: Request, username: Username) -> dict[str, Any]:
     """What can be practised aloud: words met so far and their sentences, the weakest first."""
     state = request.app.state
-    pack: LanguagePack = state.pack
     with state.db.transaction() as conn:
         person = user_id(conn, username)
+        pack = personal_pack(conn, person, state.pack)
         memory = Memory(conn, person, pack.meta.id, state.clock)
         known = {s.item.id for s in memory.states() if s.item.kind == "word"}
         last = {

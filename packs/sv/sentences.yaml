@@ -1,51 +1,51 @@
 # Lesson 1
-- {id: s1-01, lesson: 1, text: "Hej, jag heter Anna.", translation: "Hallo, ich heiße Anna.", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-02, lesson: 1, text: "Hej! Är du Erik?", translation: "Hallo! Bist du Erik?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-03, lesson: 1, text: Jag bor i Tyskland., translation: Ich wohne in Deutschland., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-01, lesson: 1, text: "Hej, jag heter {name}.", translation: "Hallo, ich heiße {name}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-02, lesson: 1, text: "Hej! Är du {person}?", translation: "Hallo! Bist du {person}?", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-03, lesson: 1, text: "Jag bor i {home}.", translation: "Ich wohne in {home}.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-04, lesson: 1, text: "Bor du här?", translation: "Wohnst du hier?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-05, lesson: 1, text: "Ja, jag bor här.", translation: "Ja, ich wohne hier.", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-06, lesson: 1, text: "Nej, jag bor i Tyskland.", translation: "Nein, ich wohne in Deutschland.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-06, lesson: 1, text: "Nej, jag bor i {home}.", translation: "Nein, ich wohne in {home}.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-07, lesson: 1, text: Vi kommer från Tyskland., translation: Wir kommen aus Deutschland., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-08, lesson: 1, text: "Kommer ni från Sverige?", translation: "Kommt ihr aus Schweden?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-09, lesson: 1, text: Vi har ett hus i Sverige., translation: Wir haben ein Haus in Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-09, lesson: 1, text: "Vi har ett hus i {cottage}.", translation: "Wir haben ein Haus in {cottage}.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-10, lesson: 1, text: "Har du en granne här?", translation: "Hast du hier einen Nachbarn?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-11, lesson: 1, text: Erik är en trevlig granne., translation: Erik ist ein netter Nachbar., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-11, lesson: 1, text: "{neighbour} är en trevlig granne.", translation: "{neighbour} ist {neighbour:ein netter Nachbar|eine nette Nachbarin}.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-12, lesson: 1, text: Du är trevlig., translation: Du bist nett., source: ai, checked_by: dictionary-and-parser}
-- {id: s1-13, lesson: 1, text: "Är Lisa trevlig?", translation: "Ist Lisa nett?", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-13, lesson: 1, text: "Är {neighbour} trevlig?", translation: "Ist {neighbour} nett?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-14, lesson: 1, text: Vi bor där., translation: Wir wohnen dort., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-15, lesson: 1, text: "Har ni ett hus där?", translation: "Habt ihr dort ein Haus?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-16, lesson: 1, text: Jag heter också Anna., translation: Ich heiße auch Anna., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-16, lesson: 1, text: "Heter du också {name}?", translation: "Heißt du auch {name}?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-17, lesson: 1, text: "Bor ni också här?", translation: "Wohnt ihr auch hier?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-18, lesson: 1, text: Anna och Erik bor här., translation: Anna und Erik wohnen hier., source: ai, checked_by: dictionary-and-parser}
-- {id: s1-19, lesson: 1, text: Lisa är från Sverige., translation: Lisa ist aus Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-18, lesson: 1, text: "{name} och {person} bor här.", translation: "{name} und {person} wohnen hier.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-19, lesson: 1, text: "{neighbour} är från Sverige.", translation: "{neighbour} ist aus Schweden.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-20, lesson: 1, text: "Är ni från Tyskland?", translation: "Seid ihr aus Deutschland?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-21, lesson: 1, text: "Ja, tack!", translation: "Ja, bitte!", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-22, lesson: 1, text: "Nej, tack!", translation: "Nein, danke!", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-23, lesson: 1, text: "Tack, du är trevlig.", translation: "Danke, du bist nett.", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-24, lesson: 1, text: Johan är ett namn., translation: Johan ist ein Name., source: ai, checked_by: dictionary-and-parser}
-- {id: s1-25, lesson: 1, text: Anna är ett namn i Sverige och i Tyskland., translation: Anna ist ein Name in Schweden und in Deutschland., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-24, lesson: 1, text: "{person} är ett namn.", translation: "{person} ist ein Name.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-25, lesson: 1, text: "{name} är ett namn i Sverige och i Tyskland.", translation: "{name} ist ein Name in Schweden und in Deutschland.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-26, lesson: 1, text: Hjälp! Ring 112!, translation: Hilfe! Ruf 112 an!, source: ai, checked_by: dictionary-and-parser}
 - {id: s1-27, lesson: 1, text: Ring 112!, translation: Ruf 112 an!, source: ai, checked_by: dictionary-and-parser}
 - {id: s1-28, lesson: 1, text: Du och jag bor här., translation: Du und ich wohnen hier., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-29, lesson: 1, text: Vi är här., translation: Wir sind hier., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-30, lesson: 1, text: "Är du där?", translation: "Bist du da?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-31, lesson: 1, text: Erik och Lisa har ett hus., translation: Erik und Lisa haben ein Haus., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-31, lesson: 1, text: "{name} och {person} har ett hus.", translation: "{name} und {person} haben ein Haus.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-32, lesson: 1, text: "Kommer du också?", translation: "Kommst du auch?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-33, lesson: 1, text: "Ja, vi kommer.", translation: "Ja, wir kommen.", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-34, lesson: 1, text: "Nej, jag heter Johan.", translation: "Nein, ich heiße Johan.", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-35, lesson: 1, text: "Heter du Lisa?", translation: "Heißt du Lisa?", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-34, lesson: 1, text: "Nej, jag heter {name}.", translation: "Nein, ich heiße {name}.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-35, lesson: 1, text: "Heter du {person}?", translation: "Heißt du {person}?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-36, lesson: 1, text: Jag har en granne i Tyskland., translation: Ich habe einen Nachbarn in Deutschland., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-37, lesson: 1, text: "Har ni en trevlig granne?", translation: "Habt ihr einen netten Nachbarn?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-38, lesson: 1, text: Johan kommer från Sverige., translation: Johan kommt aus Schweden., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-38, lesson: 1, text: "{neighbour} kommer från Sverige.", translation: "{neighbour} kommt aus Schweden.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-39, lesson: 1, text: "Hej, är ni här?", translation: "Hallo, seid ihr hier?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-40, lesson: 1, text: Vi bor i ett hus., translation: Wir wohnen in einem Haus., source: ai, checked_by: dictionary-and-parser}
-- {id: s1-41, lesson: 1, text: "Bor Johan också där?", translation: "Wohnt Johan auch dort?", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-41, lesson: 1, text: "Bor {neighbour} också där?", translation: "Wohnt {neighbour} auch dort?", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-42, lesson: 1, text: Jag är från Tyskland och du är från Sverige., translation: Ich bin aus Deutschland und du bist aus Schweden., source: ai, checked_by: dictionary-and-parser}
 - {id: s1-43, lesson: 1, text: "Tack, jag kommer.", translation: "Danke, ich komme.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-44, lesson: 1, text: "Har du också ett hus här?", translation: "Hast du auch ein Haus hier?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-45, lesson: 1, text: "Är Erik från Tyskland?", translation: "Ist Erik aus Deutschland?", source: ai, checked_by: dictionary-and-parser}
-- {id: s1-46, lesson: 1, text: Lisa bor i Sverige., translation: Lisa wohnt in Schweden., source: ai, checked_by: dictionary-and-parser}
-- {id: s1-47, lesson: 1, text: Vi heter Anna och Johan., translation: Wir heißen Anna und Johan., source: ai, checked_by: dictionary-and-parser}
+- {id: s1-45, lesson: 1, text: "Är {person} från Tyskland?", translation: "Ist {person} aus Deutschland?", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-46, lesson: 1, text: "{neighbour} bor i Sverige.", translation: "{neighbour} wohnt in Schweden.", source: ai, checked_by: dictionary-and-parser}
+- {id: s1-47, lesson: 1, text: "Vi heter {name} och {person}.", translation: "Wir heißen {name} und {person}.", source: ai, checked_by: dictionary-and-parser}
 - {id: s1-48, lesson: 1, text: "Ja, jag har ett hus där.", translation: "Ja, ich habe dort ein Haus.", source: ai, checked_by: dictionary-and-parser}
 
 # Lesson 2
@@ -82,16 +82,16 @@
 - {id: s2-31, lesson: 2, text: "Huset är bra, och vi tar det.", translation: "Das Haus ist gut, und wir nehmen es.", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-32, lesson: 2, text: "Är det en kniv?", translation: "Ist das ein Messer?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-33, lesson: 2, text: Det är ett äpple., translation: Das ist ein Apfel., source: ai, checked_by: dictionary-and-parser}
-- {id: s2-34, lesson: 2, text: "Betalar Erik?", translation: "Bezahlt Erik?", source: ai, checked_by: dictionary-and-parser}
+- {id: s2-34, lesson: 2, text: "Betalar {person}?", translation: "Bezahlt {person}?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-35, lesson: 2, text: "Jag betalar, tack.", translation: "Ich bezahle, bitte.", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-36, lesson: 2, text: Vi betalar 200 kronor., translation: Wir bezahlen 200 Kronen., source: ai, checked_by: dictionary-and-parser}
-- {id: s2-37, lesson: 2, text: Erik köper mjölk och kaffe., translation: Erik kauft Milch und Kaffee., source: ai, checked_by: dictionary-and-parser}
+- {id: s2-37, lesson: 2, text: "{person} köper mjölk och kaffe.", translation: "{person} kauft Milch und Kaffee.", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-38, lesson: 2, text: "Dricker ni kaffe eller mjölk?", translation: "Trinkt ihr Kaffee oder Milch?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-39, lesson: 2, text: Grannen har en affär., translation: Der Nachbar hat ein Geschäft., source: ai, checked_by: dictionary-and-parser}
 - {id: s2-40, lesson: 2, text: "Är grannen trevlig?", translation: "Ist der Nachbar nett?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-41, lesson: 2, text: Grannen kommer med en bok., translation: Der Nachbar kommt mit einem Buch., source: ai, checked_by: dictionary-and-parser}
 - {id: s2-42, lesson: 2, text: "Vi bor här, men affären är där.", translation: "Wir wohnen hier, aber das Geschäft ist dort.", source: ai, checked_by: dictionary-and-parser}
-- {id: s2-43, lesson: 2, text: "Lisa äter ost, men jag äter bröd.", translation: "Lisa isst Käse, aber ich esse Brot.", source: ai, checked_by: dictionary-and-parser}
+- {id: s2-43, lesson: 2, text: "{person} äter ost, men jag äter bröd.", translation: "{person} isst Käse, aber ich esse Brot.", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-44, lesson: 2, text: "Köper ni också osten?", translation: "Kauft ihr auch den Käse?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-45, lesson: 2, text: "Är äpplet från Sverige?", translation: "Ist der Apfel aus Schweden?", source: ai, checked_by: dictionary-and-parser}
 - {id: s2-46, lesson: 2, text: Jag har en krona., translation: Ich habe eine Krone., source: ai, checked_by: dictionary-and-parser}
@@ -139,7 +139,7 @@
 - {id: s3-37, lesson: 3, text: "Var hittar jag hammaren?", translation: "Wo finde ich den Hammer?", source: ai, checked_by: dictionary-and-parser}
 - {id: s3-38, lesson: 3, text: "Vem säljer huset?", translation: "Wer verkauft das Haus?", source: ai, checked_by: dictionary-and-parser}
 - {id: s3-39, lesson: 3, text: Vi säljer huset., translation: Wir verkaufen das Haus., source: ai, checked_by: dictionary-and-parser}
-- {id: s3-40, lesson: 3, text: Erik köper två hammare och fem brädor., translation: Erik kauft zwei Hämmer und fünf Bretter., source: ai, checked_by: dictionary-and-parser}
+- {id: s3-40, lesson: 3, text: "{neighbour} köper två hammare och fem brädor.", translation: "{neighbour} kauft zwei Hämmer und fünf Bretter.", source: ai, checked_by: dictionary-and-parser}
 - {id: s3-41, lesson: 3, text: "Hur gör du det?", translation: "Wie machst du das?", source: ai, checked_by: dictionary-and-parser}
 - {id: s3-42, lesson: 3, text: Det finns tre affärer här., translation: Es gibt hier drei Geschäfte., source: ai, checked_by: dictionary-and-parser}
 - {id: s3-43, lesson: 3, text: "Säljer affären knivar?", translation: "Verkauft das Geschäft Messer?", source: ai, checked_by: dictionary-and-parser}
@@ -149,7 +149,7 @@
 - {id: s3-47, lesson: 3, text: Färgen kostar 300 kronor., translation: Die Farbe kostet 300 Kronen., source: ai, checked_by: dictionary-and-parser}
 - {id: s3-48, lesson: 3, text: Skruven är här., translation: Die Schraube ist hier., source: ai, checked_by: dictionary-and-parser}
 - {id: s3-49, lesson: 3, text: "Har du en spik?", translation: "Hast du einen Nagel?", source: ai, checked_by: dictionary-and-parser}
-- {id: s3-50, lesson: 3, text: "Vad gör Anna här?", translation: "Was macht Anna hier?", source: ai, checked_by: dictionary-and-parser}
+- {id: s3-50, lesson: 3, text: "Vad gör {neighbour} här?", translation: "Was macht {neighbour} hier?", source: ai, checked_by: dictionary-and-parser}
 - {id: s3-51, lesson: 3, text: Fem skruvar kostar sju kronor., translation: Fünf Schrauben kosten sieben Kronen., source: ai, checked_by: dictionary-and-parser}
 - {id: s3-52, lesson: 3, text: Jag har tre kvitton., translation: Ich habe drei Quittungen., source: ai, checked_by: dictionary-and-parser}
 
@@ -169,7 +169,7 @@
 - {id: s4-13, lesson: 4, text: "Passar det på fredag?", translation: "Passt es am Freitag?", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-14, lesson: 4, text: Jag ringer i morgon., translation: Ich rufe morgen an., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-15, lesson: 4, text: "När ringer du?", translation: "Wann rufst du an?", source: ai, checked_by: dictionary-and-parser}
-- {id: s4-16, lesson: 4, text: Erik ringer ofta., translation: Erik ruft oft an., source: ai, checked_by: dictionary-and-parser}
+- {id: s4-16, lesson: 4, text: "{neighbour} ringer ofta.", translation: "{neighbour} ruft oft an.", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-17, lesson: 4, text: Ofta väntar vi en timme., translation: Oft warten wir eine Stunde., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-18, lesson: 4, text: Vi väntar på hantverkaren., translation: Wir warten auf den Handwerker., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-19, lesson: 4, text: Jag väntar inte., translation: Ich warte nicht., source: ai, checked_by: dictionary-and-parser}
@@ -190,7 +190,7 @@
 - {id: s4-34, lesson: 4, text: "Har du tid i morgon?", translation: "Hast du morgen Zeit?", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-35, lesson: 4, text: Jag har inte nyckeln., translation: Ich habe den Schlüssel nicht., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-36, lesson: 4, text: Vi dricker inte kaffe., translation: Wir trinken keinen Kaffee., source: ai, checked_by: dictionary-and-parser}
-- {id: s4-37, lesson: 4, text: Lisa bor inte här., translation: Lisa wohnt nicht hier., source: ai, checked_by: dictionary-and-parser}
+- {id: s4-37, lesson: 4, text: "{neighbour} bor inte här.", translation: "{neighbour} wohnt nicht hier.", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-38, lesson: 4, text: I dag kommer grannen med en hammare., translation: Heute kommt der Nachbar mit einem Hammer., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-39, lesson: 4, text: Onsdag är en bra dag., translation: Mittwoch ist ein guter Tag., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-40, lesson: 4, text: Tiden på fredag passar bra., translation: Der Termin am Freitag passt gut., source: ai, checked_by: dictionary-and-parser}
@@ -201,7 +201,7 @@
 - {id: s4-45, lesson: 4, text: Jag är ofta här., translation: Ich bin oft hier., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-46, lesson: 4, text: Vi väntar en dag., translation: Wir warten einen Tag., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-47, lesson: 4, text: En timme kostar 500 kronor., translation: Eine Stunde kostet 500 Kronen., source: ai, checked_by: dictionary-and-parser}
-- {id: s4-48, lesson: 4, text: Nu ringer Johan., translation: Jetzt ruft Johan an., source: ai, checked_by: dictionary-and-parser}
+- {id: s4-48, lesson: 4, text: "Nu ringer {person}.", translation: "Jetzt ruft {person} an.", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-49, lesson: 4, text: "Har hantverkaren en tid på onsdag?", translation: "Hat der Handwerker am Mittwoch einen Termin?", source: ai, checked_by: dictionary-and-parser}
 - {id: s4-50, lesson: 4, text: Vi kommer i morgon klockan tre., translation: Wir kommen morgen um drei Uhr., source: ai, checked_by: dictionary-and-parser}
 - {id: s4-51, lesson: 4, text: Lampan kostar tjugo kronor., translation: Die Lampe kostet zwanzig Kronen., source: ai, checked_by: dictionary-and-parser}

@@ -23,7 +23,7 @@
   } = $props()
 </script>
 
-<h1 class="writing">{texts.greeting(me.username)}</h1>
+<h1 class="writing">{texts.greeting(me.name)}</h1>
 <p class="today" data-testid="today">
   {#if me.done}<strong>{texts.doneToday}</strong>{/if}
   {texts.learnedToday(learned)}
@@ -51,7 +51,7 @@
     </button>
   {/if}
 </div>
-{#if me.speaking}
+{#if me.speaking || me.listening}
   <label class="silent">
     <input
       type="checkbox"

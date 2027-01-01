@@ -6,7 +6,7 @@ python -m lalab.pack packs/sv
 import argparse
 import re
 import sys
-from collections import Counter
+from collections import Counter, OrderedDict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal, NamedTuple
@@ -14,6 +14,7 @@ from typing import Any, Literal, NamedTuple
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
+from .personal import TEMPLATE, Value, fill, is_plain
 from .text import normalise, tokens
 
 MIN_SENTENCES_PER_WORD = 2
@@ -126,6 +127,32 @@ class Fallback(_Model):
     after_lesson: int = Field(ge=1)
 
 
+class AboutQuestion(_Model):
+    """A question to the learner. The answer appears in sentences from then on."""
+
+    id: str = Field(pattern=r"^[a-z_]+$")
+    after: tuple[str, ...] = ()  # words somebody has to know to understand it
+    label: str
+    question: str
+    translation: str
+    hint: str | None = None
+    # The answer with a gap. With pronouns, one for each, because the sentence depends on it.
+    frame: str | None = None
+    frames: dict[str, str] = {}
+    frame_translation: str
+    default: str
+    default_pronoun: str | None = None
+    declinable: bool = True  # whether somebody may have nothing to answer
+
+    @property
+    def standard(self) -> Value:
+        return Value(self.default, self.default_pronoun)
+
+    def sentence(self, value: Value) -> str:
+        frame = self.frames.get(value.pronoun or "") or self.frame or next(iter(self.frames.values()))
+        return frame.replace("___", value.text)
+
+
 class GrammarPattern(_Model):
     id: str
     lesson: int = Field(ge=1)
@@ -147,6 +174,10 @@ class PackMeta(_Model):
     # Articles of the base language, accepted in front of the meaning of a noun.
     base_articles: tuple[str, ...] = ()
     names: tuple[str, ...] = ()
+    # The pronoun that asks for the second form in templates like "{friend:ein Freund|eine Freundin}".
+    feminine: str = ""
+    # What the pronouns mean, for the choice when somebody tells about a person.
+    pronouns: dict[str, str] = {}
     # Synthetic voices, the one for new words first.
     voices: tuple[str, ...] = ()
 
@@ -161,8 +192,14 @@ class LanguagePack:
         path: Path | None = None,
         features: Mapping[str, SoundFeature] | None = None,
         sounds: Mapping[str, Sequence[Sounds]] | None = None,
+        about: Iterable[AboutQuestion] = (),
+        values: Mapping[str, Value] | None = None,
+        source: "_Source | None" = None,
     ) -> None:
         self.meta = meta
+        self.about = {q.id: q for q in about}
+        self.values = dict(values or {})
+        self._source = source
         self.features = dict(features or {})
         # Every way to say a word. Services and dictionaries differ in whether a silent letter counts.
         self.sounds = {word_id: tuple(ways) for word_id, ways in (sounds or {}).items()}
@@ -200,10 +237,23 @@ class LanguagePack:
             return word.spoken or word.shown
         if kind == "sentence" and (sentence := self.sentences.get(item_id)):
             return sentence.text
+        if kind == "about" and item_id in self.about and (value := self.values.get(item_id)):
+            return self.about[item_id].sentence(value)
         return None
 
+    def personal(self, values: Mapping[str, Value]) -> "LanguagePack":
+        """The same pack with somebody's own people and places in its sentences."""
+        values = {key: value for key, value in values.items() if key in self.about}
+        return self._source.fill(values) if self._source and values else self
+
+    def personal_texts(self) -> dict[tuple[str, str], str]:
+        """Everything that may contain something personal and can be said aloud."""
+        sentences = {("sentence", s.id): s.text for s in self.sentences.values()}
+        answers = {("about", key): self.about[key].sentence(value) for key, value in self.values.items()}
+        return sentences | answers
+
     def _collect_forms(self) -> tuple[dict[str, set[str]], dict[tuple[str, ...], str]]:
-        forms: dict[str, set[str]] = {normalise(name): set() for name in self.meta.names}
+        forms: dict[str, set[str]] = {token: set() for name in self.meta.names for token in tokens(name)}
         expressions = {}
         for word in self._all_words:
             if word.article:
@@ -257,22 +307,55 @@ def parse_sounds(ways: str | list[str]) -> tuple[Sounds, ...]:
     )
 
 
+class _Source:
+    """The files of a pack, with templates still in place."""
+
+    KEEP = 32
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        sounds, about = path / "sounds.yaml", path / "about.yaml"
+        self.speech = _read(sounds) if sounds.is_file() else {"features": {}, "words": {}}
+        self.about = [AboutQuestion.model_validate(q) for q in (_read(about) if about.is_file() else [])]
+        self.meta = PackMeta.model_validate(_read(path / "pack.yaml"))
+        self.words = [Word.model_validate(w) for w in _read(path / "words.yaml") or []]
+        self.sentences = _read(path / "sentences.yaml") or []
+        self.grammar = [_read(f) for f in sorted((path / "grammar").glob("*.yaml"))]
+        self._filled: OrderedDict[frozenset[tuple[str, Value]], LanguagePack] = OrderedDict()
+
+    def fill(self, values: Mapping[str, Value]) -> LanguagePack:
+        key = frozenset(values.items())
+        if key in self._filled:
+            self._filled.move_to_end(key)
+            return self._filled[key]
+        everything = {q.id: q.standard for q in self.about} | dict(values)
+        names = dict.fromkeys(
+            (*self.meta.names, *(part for v in everything.values() for part in v.text.split()))
+        )
+        pack = LanguagePack(
+            self.meta.model_copy(update={"names": tuple(names)}),
+            self.words,
+            [Sentence.model_validate(s) for s in fill(self.sentences, everything, self.meta.feminine)],
+            [GrammarPattern.model_validate(g) for g in fill(self.grammar, everything, self.meta.feminine)],
+            self.path,
+            {name: SoundFeature.model_validate(f) for name, f in self.speech["features"].items()},
+            {word_id: parse_sounds(ways) for word_id, ways in self.speech["words"].items()},
+            self.about,
+            values,
+            self,
+        )
+        self._filled[key] = pack
+        while len(self._filled) > self.KEEP:
+            self._filled.popitem(last=False)
+        return pack
+
+
 def load_pack(path: Path) -> LanguagePack:
-    file = path / "sounds.yaml"
-    speech = _read(file) if file.is_file() else {"features": {}, "words": {}}
-    return LanguagePack(
-        PackMeta.model_validate(_read(path / "pack.yaml")),
-        [Word.model_validate(w) for w in _read(path / "words.yaml") or []],
-        [Sentence.model_validate(s) for s in _read(path / "sentences.yaml") or []],
-        [GrammarPattern.model_validate(_read(f)) for f in sorted((path / "grammar").glob("*.yaml"))],
-        path,
-        {name: SoundFeature.model_validate(f) for name, f in speech["features"].items()},
-        {word_id: parse_sounds(ways) for word_id, ways in speech["words"].items()},
-    )
+    return _Source(path).fill({})
 
 
 def validate_pack(pack: LanguagePack) -> list[PackError]:
-    errors = [*_check_words(pack), *_check_sentences(pack), *_check_sounds(pack)]
+    errors = [*_check_words(pack), *_check_sentences(pack), *_check_sounds(pack), *_check_about(pack)]
     for pattern in pack._all_grammar:
         errors.extend(PackError(f"grammar/{pattern.id}.yaml", *e) for e in _check_grammar(pack, pattern))
     return errors
@@ -313,6 +396,29 @@ def _check_sounds(pack: LanguagePack) -> Iterator[PackError]:
             used = {s.feature for part in way for s in part if s.feature}
             for feature in sorted(used - pack.features.keys()):
                 yield PackError(file, word.id, f"unknown_feature: {feature}")
+
+
+def _check_about(pack: LanguagePack) -> Iterator[PackError]:
+    file = "about.yaml"
+    for question in pack.about.values():
+        for word_id in question.after:
+            if word_id not in pack.words:
+                yield PackError(file, question.id, f"unknown_word: {word_id}")
+        frames = [*question.frames.values(), *([question.frame] if question.frame else [])]
+        if not frames or any("___" not in f for f in (*frames, question.frame_translation)):
+            yield PackError(file, question.id, "frame_without_gap")
+        if not is_plain(question.default):
+            yield PackError(file, question.id, "default_not_plain")
+        if question.frames and question.default_pronoun not in question.frames:
+            yield PackError(file, question.id, "default_without_pronoun")
+        for pronoun in question.frames:
+            if pronoun not in pack.meta.pronouns:
+                yield PackError(file, question.id, f"pronoun_not_explained: {pronoun}")
+    texts = [(s.id, s.text + s.translation) for s in pack.sentences.values()]
+    texts += [(g.id, g.model_dump_json()) for g in pack.grammar.values()]
+    for item_id, text in texts:
+        for match in TEMPLATE.finditer(text):
+            yield PackError("templates", item_id, f"unknown_name: {match.group(1)}")
 
 
 def _check_sentences(pack: LanguagePack) -> Iterator[PackError]:

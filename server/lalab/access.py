@@ -22,6 +22,13 @@ def trusted_username(request: Request) -> str:
     return username
 
 
+def may_record(request: Request) -> bool:
+    """Whoever runs the server can keep the voices of some people at home, for example of children."""
+    settings = request.app.state.settings
+    groups = request.headers.get(settings.groups_header, "").split("|")
+    return settings.no_recording_group not in (g.strip() for g in groups)
+
+
 Username = Annotated[str, Depends(trusted_username)]
 
 

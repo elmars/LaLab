@@ -21,13 +21,13 @@ exercises:
   - {id: g08-03, type: transform, prompt: Jag bor här. (Verneine den Satz), accept: [Jag bor inte här.], errors: [{answer: Jag bor här inte, tag: too_late}, {answer: Jag bor här, tag: missing}]}
   - {id: g08-04, type: translate, prompt: Wir sind nicht zu Hause., accept: [Vi är inte hemma.], errors: [{answer: Vi är hemma inte, tag: too_late}]}
   - {id: g08-05, type: transform, prompt: Vi köper bordet. (Verneine den Satz), accept: [Vi köper inte bordet.], errors: [{answer: Vi köper bordet inte, tag: too_late}, {answer: Vi köper bordet, tag: missing}]}
-  - {id: g08-06, type: order, prompt: Erik hat den Hammer nicht., accept: [Erik har inte hammaren.], errors: [{answer: Erik har hammaren inte, tag: too_late}]}
+  - {id: g08-06, type: order, prompt: "{neighbour} hat den Hammer nicht.", accept: ["{neighbour} har inte hammaren."], errors: [{answer: "{neighbour} har hammaren inte", tag: too_late}]}
   - {id: g08-07, type: translate, prompt: Ich arbeite heute nicht., accept: [Jag arbetar inte i dag., Jag arbetar inte idag., I dag arbetar jag inte., Idag arbetar jag inte.], errors: [{answer: Jag arbetar i dag inte, tag: too_late}]}
   - {id: g08-08, type: translate, prompt: Morgen komme ich nicht., accept: [I morgon kommer jag inte., Imorgon kommer jag inte., Jag kommer inte i morgon.], errors: [{answer: I morgon jag kommer inte, tag: verb_third}, {answer: I morgon kommer inte jag, tag: stressed}]}
   - {id: g08-09, type: transform, prompt: Fredag passar. (Verneine den Satz), accept: [Fredag passar inte.], errors: [{answer: Fredag passar, tag: missing}]}
   - {id: g08-10, type: order, prompt: Der Handwerker kommt nicht am Mittwoch., accept: [Hantverkaren kommer inte på onsdag., På onsdag kommer hantverkaren inte., På onsdag kommer inte hantverkaren.], errors: [{answer: Hantverkaren kommer på onsdag inte, tag: too_late}]}
   - {id: g08-11, type: translate, prompt: Ich trinke keinen Kaffee., accept: [Jag dricker inte kaffe., Jag dricker inget kaffe.], errors: [{answer: Jag dricker kaffe inte, tag: too_late}]}
-  - {id: g08-12, type: transform, prompt: Lisa äter ost. (Verneine den Satz), accept: [Lisa äter inte ost., Lisa äter ingen ost.], errors: [{answer: Lisa äter ost inte, tag: too_late}, {answer: Lisa äter ost, tag: missing}]}
+  - {id: g08-12, type: transform, prompt: "{person} äter ost. (Verneine den Satz)", accept: ["{person} äter inte ost.", "{person} äter ingen ost."], errors: [{answer: "{person} äter ost inte", tag: too_late}, {answer: "{person} äter ost", tag: missing}]}
   - {id: g08-13, type: translate, prompt: "Wohnst du nicht hier?", accept: ["Bor du inte här?", "Bor inte du här?"], errors: [{answer: Bor du här inte, tag: too_late}]}
   - {id: g08-14, type: order, prompt: Jetzt haben wir keine Zeit., accept: [Nu har vi inte tid., Vi har inte tid nu.], errors: [{answer: Nu har vi tid inte, tag: too_late}, {answer: Nu vi har inte tid, tag: verb_third}]}
   - {id: g08-15, type: translate, prompt: Ich finde den Schlüssel nicht., accept: [Jag hittar inte nyckeln.], errors: [{answer: Jag hittar nyckeln inte, tag: too_late}], holdout: true}

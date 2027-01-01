@@ -22,6 +22,16 @@ LaLab trusts its reverse proxy to know who somebody is.
 - Put your own domains and names into `.privacy-denylist`. It is git-ignored.
 - If a secret does get pushed, **revoke it first**. Removing it from the history does not make it safe again.
 
+## What people tell about themselves
+
+Lessons ask for a first name, a town and the like, so that sentences are about the learner.
+
+- The answers are in the table `about`. Everybody sees, changes and deletes only their own.
+- A sentence that is read aloud or checked goes to the speech service as it is, with these names in it. The
+  user name from the proxy is never sent, and nothing tells the service whose sentence it is.
+- Only names and places are accepted: letters, spaces, hyphens and apostrophes, at most 30 characters.
+- Deleting an answer also deletes the stored readings of its sentences.
+
 ## Recordings
 
 Voice recordings are personal data. They are never part of this repository.
@@ -30,5 +40,8 @@ Voice recordings are personal data. They are never part of this repository.
 - LaLab does not store recordings. They pass through memory and a temporary file that is deleted at once.
   Only the verdict is kept: word, score, weakest sound.
 - If a speech key is set, each recording goes to Azure in the region you chose, together with the expected
-  text. User names are never sent. Without a key, nothing leaves the server.
+  text. Without a key, nothing leaves the server.
+- Members of the group in `LALAB_NO_RECORDING_GROUP` are never recorded, for example children. They can
+  still listen and write. LaLab reads the groups from the header in `LALAB_GROUPS_HEADER`, which the proxy
+  must overwrite like the user name. If that header does not arrive, nobody counts as a member.
 - `LALAB_SPEECH_MONTHLY_SECONDS` limits how much is sent, so that no mistake can become expensive.

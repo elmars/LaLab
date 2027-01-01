@@ -3,8 +3,9 @@
   import { createStopwatch } from './lib/stopwatch'
   import { isQuiet, rememberQuiet } from './lib/quiet'
   import { texts } from './lib/texts'
-  import type { Me, Practice, Progress, Session } from './lib/types'
+  import type { Known, Me, Practice, Progress, Session } from './lib/types'
   import Failure from './parts/Failure.svelte'
+  import AboutView from './views/AboutView.svelte'
   import Home from './views/Home.svelte'
   import PracticeView from './views/PracticeView.svelte'
   import ProgressView from './views/ProgressView.svelte'
@@ -18,6 +19,7 @@
     | { name: 'session'; session: Session }
     | { name: 'practice'; practice: Practice }
     | { name: 'progress'; progress: Progress }
+    | { name: 'about'; known: Known[] }
 
   // Views change without changing the address, because iOS then asks for the microphone again.
   let view = $state.raw<View>({ name: 'home' })
@@ -78,6 +80,10 @@
     attempt(async () => {
       view = { name: 'progress', progress: await api.progress() }
     })
+  const showAbout = () =>
+    attempt(async () => {
+      view = { name: 'about', known: await api.about() }
+    })
   const refresh = () =>
     attempt(async () => {
       me = await api.me(quiet)
@@ -107,7 +113,9 @@
   {:else if view.name === 'practice'}
     <PracticeView practice={view.practice} {me} {api} {learned} onback={goHome} />
   {:else if view.name === 'progress'}
-    <ProgressView progress={view.progress} onback={goHome} />
+    <ProgressView progress={view.progress} onabout={showAbout} onback={goHome} />
+  {:else if view.name === 'about'}
+    <AboutView known={view.known} {me} {api} onback={showProgress} />
   {:else}
     {#key view.session.id}
       <SessionView session={view.session} {me} {api} {learned} {quiet} onleave={goHome} onmore={more} />

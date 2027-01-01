@@ -4,7 +4,7 @@ import random
 import re
 from collections.abc import Callable, Sequence
 from collections.abc import Set as AbstractSet
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Any, Literal, Self
 
@@ -21,7 +21,7 @@ WINDOW = 10
 MASTERED = 8  # right at the first try, out of the last WINDOW
 DAYS_BETWEEN_PATTERNS = 2
 CHOICES = 4
-SECONDS = {"intro": 10, "rule": 45, "word": 8, "say": 15, "grammar": 18}
+SECONDS = {"intro": 10, "rule": 45, "word": 8, "say": 15, "grammar": 18, "about": 30}
 FREE_PRACTICE = 10  # words practised ahead of time, for those who want to go on
 
 
@@ -76,6 +76,7 @@ def compose_session(
     rng: random.Random | None = None,
     speech: Speech = SILENT,
     extra: bool = False,
+    questions: Sequence[str] = (),
 ) -> list[Step]:
     """`extra` is for going on after the day's portion: new words again, and practice ahead of time."""
     rng = rng or random.Random()  # noqa: S311 - shuffling, not security
@@ -89,7 +90,8 @@ def compose_session(
         pattern_id = learner.unlocked()
         new = learner.new_pattern(pack.grammar[pattern_id]) if pattern_id else learner.new_words(rng)
 
-    budget = minutes * 60 - sum(s.seconds for s in new)
+    asked = [Step("about", SECONDS["about"], card_id=q) for q in questions if minutes >= MIN_MINUTES_FOR_NEW]
+    budget = minutes * 60 - sum(s.seconds for s in (*asked, *new))
     grammar: list[list[Exercise]] = []
     for pattern_id, count in [(i, MIXED_PER_SESSION) for i in learner.consolidating] + [
         (i, 1) for i in settled
@@ -108,7 +110,7 @@ def compose_session(
         exercise = word_exercise(pack, pack.words[item.id], item.skill, rng, speech)
         reviews.append(Step("exercise", seconds, exercise=exercise, practice=practice))
     patterns = [[Step("exercise", SECONDS["grammar"], exercise=e) for e in chosen] for chosen in grammar]
-    return mix(reviews, patterns, rng) + new
+    return asked + mix(reviews, patterns, rng) + new
 
 
 def current_lesson(memory: Memory, pack: LanguagePack) -> tuple[int, int, int]:
@@ -288,6 +290,15 @@ def grammar_exercise(pack: LanguagePack, pattern: GrammarPattern, source: Gramma
         tag_messages=dict(pattern.tags),
         distinct_letters=pack.meta.distinct_letters,
     )
+
+
+def renewed(step: Step, pack: LanguagePack) -> Step:
+    """The same step with the sentences of this pack. Exercises for words contain no names."""
+    if step.exercise is None or step.exercise.kind != "grammar":
+        return step
+    pattern = pack.grammar[step.exercise.item_id]
+    source = next(e for e in pattern.exercises if e.id == step.exercise.id)
+    return replace(step, exercise=grammar_exercise(pack, pattern, source))
 
 
 def _choices(pack: LanguagePack, source: GrammarExercise) -> tuple[str, ...]:

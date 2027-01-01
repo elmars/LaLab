@@ -3,7 +3,7 @@
   import { texts } from '../lib/texts'
   import type { Progress, Skill } from '../lib/types'
 
-  let { progress, onback }: { progress: Progress; onback: () => void } = $props()
+  let { progress, onabout, onback }: { progress: Progress; onabout: () => void; onback: () => void } = $props()
 
   const order: Skill[] = ['hear', 'read', 'write', 'say']
   const skills = $derived(order.map((name) => ({ name, ...progress.words[name] })))
@@ -65,6 +65,8 @@
     {/each}
   </dl>
 </section>
+
+<button class="quiet" type="button" onclick={onabout}>{texts.aboutYou}</button>
 
 <style>
   h1 {

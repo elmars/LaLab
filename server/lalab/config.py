@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     web_path: Path | None = None  # folder with the built page
     timezone: str = "Europe/Berlin"
     day_start_hour: int = 4
+    groups_header: str = "X-authentik-groups"
+    # Members can hear and write everything, but nothing they say ever leaves the server.
+    no_recording_group: str = "lalab-ohne-aufnahme"
     # Speech stays off without both of them. Everything else works all the same.
     speech_key: SecretStr | None = None
     speech_region: str | None = None

@@ -67,6 +67,7 @@ def step_of(session, exercise_id):
 API = [("GET", "/api/me"), ("GET", "/api/progress"), ("POST", "/api/session"), ("POST", "/api/answers"),
        ("POST", "/api/reports"), ("GET", "/api/audio/{name}"), ("POST", "/api/time"),
        ("GET", "/api/practice"), ("GET", "/api/voice/{kind}/{item_id}"),
+       ("GET", "/api/about"), ("PUT", "/api/about/{key}"), ("DELETE", "/api/about/{key}"),
        ("POST", "/api/speech/{kind}/{item_id}"), ("POST", "/api/answers/spoken"),
        ("POST", "/api/speech-results/{result_id}/dispute")]  # fmt: skip
 BAD_HEADERS = [
@@ -99,7 +100,7 @@ def test_requests_from_other_sites_are_refused(http):
 def test_me(anna):
     assert anna.get("/api/me").json() == {
         "username": "anna", "language": "Schwedisch", "locale": "sv-SE", "distinct_letters": "åäö",
-        "speaking": False, "done": False,
+        "speaking": False, "listening": False, "done": False, "name": "anna",
         "today": {"seconds": 0, "answers": 0, "solved": 0, "new_words": 0},
     }  # fmt: skip
 

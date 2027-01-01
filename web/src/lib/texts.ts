@@ -28,6 +28,24 @@ export const texts = {
   nothingDue: 'Gerade ist nichts fällig',
   nothingDueHint: 'Du hast alles wiederholt. Mit „Weiterlernen“ gibt es trotzdem mehr.',
 
+  aQuestionForYou: 'Eine Frage an dich',
+  whichPronoun: 'Wie sprichst du von dieser Person?',
+  onlyNames: 'Bitte nur einen Namen oder Ort, ohne Ziffern und Sonderzeichen.',
+  save: 'Antworten',
+  cancel: 'Abbrechen',
+  notForMe: 'Trifft auf mich nicht zu',
+  askLater: 'Frag mich später',
+  nowPersonal: 'Ab jetzt kommt das in deinen Sätzen vor.',
+  whereItGoes: 'Andere sehen deine Antwort in der App nicht. Ändern oder löschen kannst du sie unter „Fortschritt“.',
+  whereItGoesWithVoice:
+    'Andere sehen deine Antwort in der App nicht. Zum Vorlesen und Prüfen geht der Satz an den Sprachdienst. ' +
+    'Ändern oder löschen kannst du sie unter „Fortschritt“.',
+  aboutYou: 'Was LaLab über dich weiß',
+  aboutYouHint: 'Diese Antworten stecken in deinen Sätzen. Andere sehen sie in der App nicht.',
+  nothingKnown: 'Noch nichts. LaLab fragt dich in den Lektionen danach.',
+  change: 'Ändern',
+  forget: 'Löschen',
+
   newWord: 'Neues Wort',
   newRule: 'Neue Regel',
   writtenByAi: 'Beispielsatz von einer KI',

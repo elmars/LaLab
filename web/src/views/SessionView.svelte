@@ -14,6 +14,7 @@
     me,
     api,
     learned,
+    quiet,
     onleave,
     onmore,
   }: {
@@ -22,6 +23,7 @@
     api: Api
     /** Seconds spent learning today. */
     learned: number
+    quiet: boolean
     onleave: () => void
     onmore: () => void
   } = $props()
@@ -30,6 +32,8 @@
   let run = $state.raw(createRun(session))
   const turn = $derived(current(run))
   const result = $derived(summary(run))
+  // Who cannot speak now cannot do so for the next word either.
+  let typing = $state(false)
 
   const focus = (node: HTMLButtonElement) => node.focus({ preventScroll: true })
 
@@ -48,7 +52,7 @@
     </button>
   </header>
   {#key run.position}
-    {#if turn.step.type === 'exercise' && turn.step.exercise.type === 'say_word'}
+    {#if turn.step.type === 'exercise' && turn.step.exercise.type === 'say_word' && !typing}
       <SayExercise
         exercise={turn.step.exercise}
         sessionId={run.sessionId}
@@ -56,6 +60,7 @@
         round={turn.round}
         {me}
         {api}
+        ontype={() => (typing = true)}
         onfinish={(outcome) => (run = advance(run, outcome))}
       />
     {:else if turn.step.type === 'exercise'}
@@ -71,7 +76,7 @@
       />
     {:else}
       {#if turn.step.type === 'intro'}
-        <Intro word={turn.step.word} locale={me.locale} soundUrl={api.soundUrl} />
+        <Intro word={turn.step.word} locale={me.locale} soundUrl={api.soundUrl} auto={!quiet && !typing} />
       {:else}
         <Rule rule={turn.step.rule} locale={me.locale} />
       {/if}

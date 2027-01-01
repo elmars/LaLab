@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ApiError, createApi, type FailureKind } from './lib/api'
   import { createStopwatch } from './lib/stopwatch'
+  import { isQuiet, rememberQuiet } from './lib/quiet'
   import { texts } from './lib/texts'
   import type { Me, Practice, Progress, Session } from './lib/types'
   import Failure from './parts/Failure.svelte'
@@ -23,6 +24,7 @@
   let me = $state.raw<Me | null>(null)
   let busy = $state(false)
   let learned = $state(0)
+  let quiet = $state(isQuiet())
   let failure = $state<{ kind: FailureKind; retry: () => void } | null>(null)
 
   async function attempt(action: () => Promise<void>) {
@@ -50,7 +52,7 @@
 
   const start = (minutes: number, extra = false) =>
     attempt(async () => {
-      const session = await api.startSession(minutes, extra)
+      const session = await api.startSession(minutes, extra, quiet)
       await stopwatch.stop()
       view = { name: 'session', session }
       stopwatch.start(learned)
@@ -58,9 +60,15 @@
   /** Goes on right away: with what is left of today, or with new words once that is done. */
   const more = () =>
     attempt(async () => {
-      me = await api.me()
+      me = await api.me(quiet)
       await start(20, me.done)
     })
+  function beQuiet(wanted: boolean) {
+    quiet = wanted
+    rememberQuiet(wanted)
+    // What is left to do today depends on it.
+    void refresh()
+  }
   const practise = () =>
     attempt(async () => {
       view = { name: 'practice', practice: await api.practice() }
@@ -72,7 +80,7 @@
     })
   const refresh = () =>
     attempt(async () => {
-      me = await api.me()
+      me = await api.me(quiet)
       learned = me.today.seconds
     })
   async function goHome() {
@@ -95,14 +103,14 @@
   {#if !me}
     {#if busy}<p>{texts.loading}</p>{/if}
   {:else if view.name === 'home'}
-    <Home {me} {busy} {learned} onstart={start} onpractise={practise} onprogress={showProgress} />
+    <Home {me} {busy} {learned} {quiet} onquiet={beQuiet} onstart={start} onpractise={practise} onprogress={showProgress} />
   {:else if view.name === 'practice'}
     <PracticeView practice={view.practice} {me} {api} {learned} onback={goHome} />
   {:else if view.name === 'progress'}
     <ProgressView progress={view.progress} onback={goHome} />
   {:else}
     {#key view.session.id}
-      <SessionView session={view.session} {me} {api} {learned} onleave={goHome} onmore={more} />
+      <SessionView session={view.session} {me} {api} {learned} {quiet} onleave={goHome} onmore={more} />
     {/key}
   {/if}
 </main>

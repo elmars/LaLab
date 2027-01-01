@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from . import study
 from .access import Username, user_id
 from .db import Connection
-from .exercises import ItemKey
+from .exercises import Exercise, ItemKey
 from .grading import MAX_ANSWER_LENGTH, grade_text
 from .pack import LanguagePack
 from .scheduling import Memory, Outcome
@@ -27,6 +27,7 @@ TRIES = 2
 SINGLE_TRY = ("hear_meaning", "choice")
 # A word counts as secure once it is expected to last this long.
 SECURE_DAYS = 21
+QUIET = Speech(sound=lambda _word, _rng: None)
 
 
 @dataclass(slots=True)
@@ -62,7 +63,7 @@ SignedIn = Annotated[Person, _signed_in]
 
 
 @router.get("/me")
-def me(person: SignedIn) -> dict[str, Any]:
+def me(person: SignedIn, *, quiet: bool = False) -> dict[str, Any]:
     meta = person.pack.meta
     today = study.summary(person.conn, person.id, meta.id, person.today)
     return {
@@ -73,7 +74,7 @@ def me(person: SignedIn) -> dict[str, Any]:
         "speaking": person.speech.can_speak,
         "today": today,
         # Everything for today is done. Going on is always possible.
-        "done": today["answers"] > 0 and not _compose(person, SessionRequest()),
+        "done": today["answers"] > 0 and not _compose(person, SessionRequest(quiet=quiet)),
     }
 
 
@@ -91,6 +92,8 @@ def report_time(body: TimeReport, person: SignedIn) -> dict[str, int]:
 class SessionRequest(BaseModel):
     minutes: int = Field(default=20, ge=3, le=20)
     extra: bool = False
+    # Somebody is asleep, or on a train: nothing to say and nothing that has to be heard.
+    quiet: bool = False
 
 
 def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
@@ -105,7 +108,13 @@ def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
         )
     }
     return compose_session(
-        person.memory, pack, person.now, wanted.minutes, hidden=hidden, speech=speech, extra=wanted.extra
+        person.memory,
+        pack,
+        person.now,
+        wanted.minutes,
+        hidden=hidden,
+        speech=QUIET if wanted.quiet else speech,
+        extra=wanted.extra,
     )
 
 
@@ -166,6 +175,8 @@ class AnswerRequest(BaseModel):
     round: int = Field(default=0, ge=0, le=20)
     answer: str = Field(max_length=MAX_ANSWER_LENGTH)
     give_up: bool = False
+    # Written although the exercise asks to say it.
+    typed: bool = False
 
 
 @router.post("/answers")
@@ -187,10 +198,10 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
     exercise = step.exercise
     if exercise is None:
         raise HTTPException(422, "nothing to answer here")
-    if exercise.type == "say_word" and not body.give_up:
+    if exercise.type == "say_word" and not (body.give_up or body.typed):
         raise HTTPException(422, "this one has to be said")
     earlier = conn.execute(
-        "SELECT final FROM attempts WHERE (session_id, step, round) = (%s, %s, %s)",
+        "SELECT final, response FROM attempts WHERE (session_id, step, round) = (%s, %s, %s)",
         (body.session_id, body.step, body.round),
     ).fetchall()
     if any(a["final"] for a in earlier):
@@ -219,10 +230,26 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
     if final and body.round == 0 and not step.practice:
         if step.new:
             person.memory.introduce(exercise.item, person.now)
+        item = _what_was_practised(person, exercise, [a["response"] for a in earlier], typed=body.typed)
         first_try = grade.result == "correct" and not earlier
         outcome: Outcome = "correct" if first_try else "corrected" if solved else "wrong"
-        person.memory.record_answer(exercise.item, outcome, body.answer_id, person.now, exercise.id)
+        if item:
+            exercise_id = exercise.id if item == exercise.item else ":".join(item)
+            person.memory.record_answer(item, outcome, body.answer_id, person.now, exercise_id)
     return response
+
+
+def _what_was_practised(
+    person: Person, exercise: Exercise, earlier: list[dict[str, Any]], *, typed: bool
+) -> ItemKey | None:
+    """Writing a word instead of saying it is writing. Saying it stays due for another day."""
+    if exercise.type != "say_word" or not typed:
+        return exercise.item
+    # Once it was said aloud, the page has shown the word. Copying it proves nothing.
+    if any("verdict" in response for response in earlier):
+        return None
+    writing = ItemKey("word", exercise.item_id, "write")
+    return writing if any(s.item == writing for s in person.memory.states()) else None
 
 
 @router.get("/audio/{name}")

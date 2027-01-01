@@ -225,6 +225,56 @@ def test_giving_up_works_without_a_microphone(app, anna, speaking):
     assert outcomes(app) == ["wrong"]
 
 
+def test_a_word_can_be_written_instead(app, anna, speaking):
+    session, step = speaking
+    due = say_state(app)
+    written = len(outcomes(app, "write"))
+    reply = anna.answer(session, step, "falsch", typed=True).json()
+    assert (reply["final"], reply["solution"]) == (False, None)
+    reply = anna.answer(session, step, "ett hus", typed=True).json()
+    assert (reply["result"], reply["final"]) == ("correct", True)
+    assert (outcomes(app), say_state(app)) == ([], due), "saying it stays due"
+    assert outcomes(app, "write")[written:] == ["corrected"]
+    assert anna.answer(session, step, "ett hus", typed=True).status_code == 409
+
+
+def test_copying_the_word_after_saying_it_proves_nothing(app, anna, ear, speaking):
+    ear.script = [WEAK_U]
+    written = outcomes(app, "write")
+    say(anna, *speaking)
+    assert anna.answer(*speaking, "ett hus", typed=True).json()["final"]
+    assert (outcomes(app), outcomes(app, "write")) == ([], written)
+
+
+def test_quiet_sessions_need_no_voice_and_no_ear(app, anna, speaking):
+    def skills(**how):
+        return {s["exercise"]["skill"] for s in anna.session(**how)["steps"] if "exercise" in s}
+
+    assert "say" in skills()
+    quiet = anna.session(quiet=True, extra=True)
+    exercises = [s["exercise"] for s in quiet["steps"] if "exercise" in s]
+    assert exercises
+    assert {e["skill"] for e in exercises} <= {"read", "write", "use"}
+    assert all(e["audio"] is None for e in exercises)
+
+
+def test_a_quiet_day_can_be_done(anna, speaking):
+    play(anna, speaking[0])
+    while (session := anna.session(quiet=True))["steps"]:
+        play(anna, session)
+    assert anna.get("/api/me?quiet=true").json()["done"] is True
+    assert anna.get("/api/me").json()["done"] is False, "there is still something to say"
+
+
+def test_new_words_met_in_silence_are_heard_later(app, http):
+    clara = Person(http, "clara")
+    session = clara.session(quiet=True)
+    assert {s["exercise"]["skill"] for s in session["steps"] if "exercise" in s} == {"read"}
+    play(clara, session)
+    later = {s["exercise"]["skill"] for s in clara.session()["steps"] if "exercise" in s}
+    assert {"hear", "say"} <= later
+
+
 def test_nobody_answers_for_somebody_else(http, ear, speaking):
     ear.script = [PERFECT]
     assert say(Person(http, "ben"), *speaking).status_code == 404

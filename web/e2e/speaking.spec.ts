@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { SPEAKING } from '../playwright.config'
-import { button, open } from './people'
+import { answer, button, open } from './people'
 
 /** One second of sound instead of a microphone: not every browser can pretend to have one. */
 async function pretendToSpeak(page: Page, permission: 'granted' | 'denied' = 'granted') {
@@ -161,6 +161,36 @@ test('words are said within a session, and the day can go on', async ({ page }) 
   expect(problems).toEqual([])
 })
 
+test('who cannot speak right now types instead', async ({ page }) => {
+  await pretendToSpeak(page)
+  await open(page, 'bea', SPEAKING)
+  await page.getByRole('button', { name: /Heute lernen/ }).click()
+  while (!(await page.getByText('Sprich das Wort').isVisible())) {
+    await button(page, 'Weiß ich nicht').click()
+    await button(page, 'Weiter').click()
+    await expect(page.getByRole('status')).toBeHidden()
+  }
+  await button(page, 'Lieber tippen').click()
+  await expect(page.getByText('Schreib das Wort', { exact: false })).toBeVisible()
+  await expect(answer(page)).toBeVisible()
+  await button(page, 'Weiß ich nicht').click()
+  await button(page, 'Weiter').click()
+  await expect(page.getByText('Sprich das Wort'), 'it stays that way for this session').toBeHidden()
+})
+
+test('learning quietly is remembered', async ({ page }) => {
+  await open(page, 'bea', SPEAKING)
+  const quiet = page.getByRole('switch', { name: /Leise lernen/ })
+  await expect(quiet).not.toBeChecked()
+  await quiet.click()
+  await page.reload()
+  await expect(quiet).toBeChecked()
+  const request = page.waitForRequest('**/api/session')
+  await page.getByRole('button', { name: /lernen/ }).first().click()
+  expect((await request).postDataJSON()).toMatchObject({ quiet: true })
+  await expect(page.getByText('Sprich das Wort')).toBeHidden()
+})
+
 test('the clock runs while learning and is still there afterwards', async ({ page }) => {
   await page.clock.install()
   await open(page, 'klara', SPEAKING)
@@ -197,7 +227,7 @@ test('after the daily portion, going on is one tap away', async ({ page }) => {
   await expect(page.getByTestId('today')).toContainText('Dein Tagespensum ist geschafft.')
   const request = page.waitForRequest('**/api/session')
   await page.getByRole('button', { name: /Weiterlernen/ }).click()
-  expect((await request).postDataJSON()).toEqual({ minutes: 20, extra: true })
+  expect((await request).postDataJSON()).toEqual({ minutes: 20, extra: true, quiet: false })
   await expect(page.getByText('Neues Wort')).toBeVisible()
   await button(page, 'Einheit beenden').click()
   await button(page, 'Fortschritt').click()

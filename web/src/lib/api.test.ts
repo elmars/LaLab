@@ -44,6 +44,7 @@ describe('requests', () => {
       round: 1,
       answer: 'hus',
       give_up: false,
+      typed: false,
     })
   })
 

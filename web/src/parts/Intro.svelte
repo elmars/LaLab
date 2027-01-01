@@ -3,8 +3,12 @@
   import type { WordCard } from '../lib/types'
   import Listen from './Listen.svelte'
 
-  let { word, locale, soundUrl }: { word: WordCard; locale: string; soundUrl: (path: string) => string } =
-    $props()
+  let {
+    word,
+    locale,
+    soundUrl,
+    auto = true,
+  }: { word: WordCard; locale: string; soundUrl: (path: string) => string; auto?: boolean } = $props()
 </script>
 
 <p class="kind">{texts.newWord}</p>
@@ -13,7 +17,7 @@
   <p>{word.meanings.join(', ')}</p>
 </div>
 {#if word.audio}
-  <Listen url={soundUrl(word.audio.path)} synthetic={word.audio.synthetic} auto />
+  <Listen url={soundUrl(word.audio.path)} synthetic={word.audio.synthetic} {auto} />
 {/if}
 {#if word.example}
   <div class="example">

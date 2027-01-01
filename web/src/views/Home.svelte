@@ -6,6 +6,8 @@
     me,
     busy,
     learned,
+    quiet,
+    onquiet,
     onstart,
     onpractise,
     onprogress,
@@ -13,6 +15,8 @@
     me: Me
     busy: boolean
     learned: number
+    quiet: boolean
+    onquiet: (wanted: boolean) => void
     onstart: (minutes: number, extra?: boolean) => void
     onpractise: () => void
     onprogress: () => void
@@ -47,6 +51,18 @@
     </button>
   {/if}
 </div>
+{#if me.speaking}
+  <label class="silent">
+    <input
+      type="checkbox"
+      role="switch"
+      checked={quiet}
+      disabled={busy}
+      onchange={(event) => onquiet(event.currentTarget.checked)}
+    />
+    <span><strong>{texts.quiet}</strong>{texts.quietHint}</span>
+  </label>
+{/if}
 <button class="quiet" type="button" onclick={onprogress}>{texts.progress}</button>
 
 <style>
@@ -89,6 +105,44 @@
   strong {
     font-size: 1.25rem;
     font-weight: 700;
+  }
+  .silent {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    color: var(--faded);
+    line-height: 1.35;
+  }
+  .silent strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+  .silent input {
+    flex: none;
+    position: relative;
+    width: 3.25rem;
+    height: 2rem;
+    margin: 0;
+    border: 2px solid var(--ink);
+    border-radius: 1rem;
+    appearance: none;
+  }
+  .silent input::before {
+    content: '';
+    position: absolute;
+    inset: 0.25rem auto 0.25rem 0.25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .silent input:checked {
+    background: var(--ink);
+  }
+  .silent input:checked::before {
+    inset: 0.25rem 0.25rem 0.25rem auto;
+    background: var(--paper);
   }
   .ways button:disabled {
     opacity: 0.6;

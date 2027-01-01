@@ -42,6 +42,8 @@
   let failure = $state<{ kind: FailureKind; retry: () => void } | null>(null)
   let report = $state<'offered' | 'asking' | 'sent'>('offered')
 
+  // Somebody who cannot speak right now writes the word instead.
+  const typed = $derived(exercise.type === 'say_word')
   const asksForMeaning = $derived(exercise.type === 'hear_meaning' || exercise.type === 'read_meaning')
   const answerLang = $derived(asksForMeaning ? BASE_LANGUAGE : me.locale)
   const promptLang = $derived(
@@ -56,7 +58,7 @@
   async function send(text: string, giveUp = false) {
     if (locked || (!giveUp && !text.trim())) return
     answer = text
-    pending = { answerId: crypto.randomUUID(), sessionId, step, round, answer: text, giveUp }
+    pending = { answerId: crypto.randomUUID(), sessionId, step, round, answer: text, giveUp, typed }
     await deliver()
   }
 
@@ -92,8 +94,8 @@
 </script>
 
 <div class="task">
-  <h1>{texts.instructions[exercise.type]}</h1>
-  {#if exercise.audio}
+  <h1>{texts.instructions[typed ? 'write_word' : exercise.type]}</h1>
+  {#if exercise.audio && !typed}
     <Listen url={api.soundUrl(exercise.audio)} auto={exercise.type === 'hear_meaning'} />
   {/if}
   {#if exercise.prompt}

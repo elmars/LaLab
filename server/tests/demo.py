@@ -148,7 +148,8 @@ def main(port: int, *, speaking: bool = False) -> None:
             )
             with Database(url) as db:
                 db.migrate()
-                knows_all_words(db, Clock(settings.timezone, settings.day_start_hour), "ben")
+                for name in ("ben", "bea"):
+                    knows_all_words(db, Clock(settings.timezone, settings.day_start_hour), name)
             app = create_app(settings)
             if speaking:
                 app.state.assessor = Ear()

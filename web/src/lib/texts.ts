@@ -13,6 +13,8 @@ export const texts = {
   moreHint: 'Neue Wörter und freie Übung, so lange du magst',
   practise: 'Aussprache üben',
   practiseHint: 'Wörter und Sätze sprechen und prüfen lassen',
+  quiet: 'Leise lernen',
+  quietHint: 'Ohne Sprechen und Zuhören. Beides kommt ein anderes Mal dran.',
   doneToday: 'Dein Tagespensum ist geschafft.',
   learnedToday: (seconds: number) =>
     seconds < 60 ? 'Heute noch keine Minute gelernt' : `Heute ${minutes(seconds)} gelernt`,
@@ -89,6 +91,7 @@ export const texts = {
   compare: 'Vorbild und deine Aufnahme',
   dispute: 'Das stimmt nicht',
   disputed: 'Notiert. Häufen sich solche Meldungen, bewertet die App diesen Laut nicht mehr.',
+  typeInstead: 'Lieber tippen',
   withoutSpeaking: 'Ohne Sprechen weiter',
   microphone: {
     denied: 'Die App darf das Mikrofon nicht nutzen. Erlaube es in den Einstellungen des Browsers.',

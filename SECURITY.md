@@ -25,3 +25,10 @@ LaLab trusts its reverse proxy to know who somebody is.
 ## Recordings
 
 Voice recordings are personal data. They are never part of this repository.
+
+- The microphone is open only between two taps, and for at most twelve seconds.
+- LaLab does not store recordings. They pass through memory and a temporary file that is deleted at once.
+  Only the verdict is kept: word, score, weakest sound.
+- If a speech key is set, each recording goes to Azure in the region you chose, together with the expected
+  text. User names are never sent. Without a key, nothing leaves the server.
+- `LALAB_SPEECH_MONTHLY_SECONDS` limits how much is sent, so that no mistake can become expensive.

@@ -1,9 +1,8 @@
 """The HTTP interface. Every route needs a signed-in person."""
 
-import secrets
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
@@ -12,16 +11,17 @@ from fastapi.responses import FileResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
+from . import study
+from .access import Username, user_id
 from .db import Connection
 from .exercises import ItemKey
 from .grading import MAX_ANSWER_LENGTH, grade_text
 from .pack import LanguagePack
 from .scheduling import Memory, Outcome
-from .session import WINDOW, Step, compose_session, pattern_status
+from .session import WINDOW, Speech, Step, compose_session, current_lesson, pattern_status
+from .speaking import speech_for
 from .text import normalise
 
-PROXY_SECRET_HEADER = "X-LaLab-Proxy-Secret"  # noqa: S105 - the name, not the value
-MAX_USERNAME = 150
 TRIES = 2
 # With only a few options, a second try would be a guess.
 SINGLE_TRY = ("hear_meaning", "choice")
@@ -37,26 +37,21 @@ class Person:
     memory: Memory
     pack: LanguagePack
     now: datetime
+    speech: Speech
+
+    @property
+    def today(self) -> date:
+        return self.memory.clock.learning_day(self.now)
 
 
-def signed_in(request: Request) -> Iterator[Person]:
+def signed_in(request: Request, username: Username) -> Iterator[Person]:
     state = request.app.state
-    expected = state.settings.proxy_secret.get_secret_value()
-    given = request.headers.get(PROXY_SECRET_HEADER, "")
-    username = request.headers.get(state.settings.user_header, "").strip()
-    trusted = secrets.compare_digest(given.encode(), expected.encode())
-    if not trusted or not 0 < len(username) <= MAX_USERNAME:
-        raise HTTPException(401, "not signed in")
+    can_speak = state.assessor is not None
     with state.db.transaction() as conn:
-        row = conn.execute(
-            """INSERT INTO users (username) VALUES (%s)
-               ON CONFLICT (username) DO UPDATE SET username = excluded.username RETURNING id""",
-            (username,),
-        ).fetchone()
-        memory = Memory(
-            conn, row["id"], state.pack.meta.id, state.clock, speech_enabled=state.settings.speech_enabled
-        )
-        yield Person(row["id"], username, conn, memory, state.pack, state.now())
+        person = user_id(conn, username)
+        memory = Memory(conn, person, state.pack.meta.id, state.clock, speech_enabled=can_speak)
+        speech = speech_for(state.voices, state.pack, can_speak=can_speak)
+        yield Person(person, username, conn, memory, state.pack, state.now(), speech)
 
 
 # Sign-in comes first, so that a stranger learns nothing from validation errors.
@@ -67,30 +62,56 @@ SignedIn = Annotated[Person, _signed_in]
 
 
 @router.get("/me")
-def me(person: SignedIn) -> dict[str, str]:
+def me(person: SignedIn) -> dict[str, Any]:
     meta = person.pack.meta
+    today = study.summary(person.conn, person.id, meta.id, person.today)
     return {
         "username": person.username,
         "language": meta.name,
         "locale": meta.locale,
         "distinct_letters": meta.distinct_letters,
+        "speaking": person.speech.can_speak,
+        "today": today,
+        # Everything for today is done. Going on is always possible.
+        "done": today["answers"] > 0 and not _compose(person, SessionRequest()),
     }
+
+
+class TimeReport(BaseModel):
+    visit: UUID
+    seconds: int = Field(ge=0, le=study.MAX_VISIT)
+
+
+@router.post("/time")
+def report_time(body: TimeReport, person: SignedIn) -> dict[str, int]:
+    study.record_time(person.conn, person.id, body.visit, person.today, body.seconds)
+    return {"today": study.seconds_on(person.conn, person.id, person.today)}
 
 
 class SessionRequest(BaseModel):
     minutes: int = Field(default=20, ge=3, le=20)
+    extra: bool = False
+
+
+def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
+    pack, speech = person.pack, person.speech
+    person.memory.catch_up("hear", (i for i, w in pack.words.items() if speech.sound(w, None)), person.now)
+    if speech.can_speak:
+        person.memory.catch_up("say", pack.words, person.now)
+    hidden = {
+        r["exercise_id"]
+        for r in person.conn.execute(
+            "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'", (pack.meta.id,)
+        )
+    }
+    return compose_session(
+        person.memory, pack, person.now, wanted.minutes, hidden=hidden, speech=speech, extra=wanted.extra
+    )
 
 
 @router.post("/session")
 def start_session(body: SessionRequest, person: SignedIn) -> dict[str, Any]:
-    hidden = {
-        r["exercise_id"]
-        for r in person.conn.execute(
-            "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'",
-            (person.pack.meta.id,),
-        )
-    }
-    steps = compose_session(person.memory, person.pack, person.now, body.minutes, hidden=hidden)
+    steps = _compose(person, body)
     session_id = uuid4()
     person.conn.execute(
         """INSERT INTO sessions (id, user_id, pack, learning_day, created_at, steps)
@@ -99,15 +120,16 @@ def start_session(body: SessionRequest, person: SignedIn) -> dict[str, Any]:
             session_id,
             person.id,
             person.pack.meta.id,
-            person.memory.clock.learning_day(person.now),
+            person.today,
             person.now,
             Jsonb([s.to_dict() for s in steps]),
         ),
     )
-    return {"id": str(session_id), "steps": [_public_step(person.pack, s) for s in steps]}
+    return {"id": str(session_id), "steps": [_public_step(person, s) for s in steps]}
 
 
-def _public_step(pack: LanguagePack, step: Step) -> dict[str, Any]:
+def _public_step(person: Person, step: Step) -> dict[str, Any]:
+    pack = person.pack
     if step.exercise:
         return {"type": step.type, "new": step.new, "exercise": step.exercise.public()}
     if step.type == "rule":
@@ -119,6 +141,7 @@ def _public_step(pack: LanguagePack, step: Step) -> dict[str, Any]:
         }
     word = pack.words[step.card_id or ""]
     itself = normalise(word.text)
+    sound = person.speech.sound(word, None)
     example = next(
         (s for s in pack.sentences.values() if word.id in s.uses and normalise(s.text) != itself), None
     )
@@ -126,9 +149,9 @@ def _public_step(pack: LanguagePack, step: Step) -> dict[str, Any]:
         "type": step.type,
         "new": step.new,
         "word": {
-            "text": f"{word.article} {word.text}" if word.article else word.text,
+            "text": word.shown,
             "meanings": word.meanings,
-            "audio": word.audio and word.audio.model_dump(include={"file", "synthetic"}),
+            "audio": sound and {"path": sound, "synthetic": word.audio is None or word.audio.synthetic},
             "example": example
             and {"text": example.text, "translation": example.translation, "ai": example.source == "ai"},
         },
@@ -164,6 +187,8 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
     exercise = step.exercise
     if exercise is None:
         raise HTTPException(422, "nothing to answer here")
+    if exercise.type == "say_word" and not body.give_up:
+        raise HTTPException(422, "this one has to be said")
     earlier = conn.execute(
         "SELECT final FROM attempts WHERE (session_id, step, round) = (%s, %s, %s)",
         (body.session_id, body.step, body.round),
@@ -191,7 +216,7 @@ def submit_answer(body: AnswerRequest, person: SignedIn) -> dict[str, Any]:
            VALUES (%s, %s, %s, %s, %s, %s)""",
         (body.answer_id, body.session_id, body.step, body.round, final, Jsonb(response)),
     )
-    if final and body.round == 0:
+    if final and body.round == 0 and not step.practice:
         if step.new:
             person.memory.introduce(exercise.item, person.now)
         first_try = grade.result == "correct" and not earlier
@@ -211,6 +236,11 @@ def audio(name: str, person: SignedIn) -> FileResponse:
 
 @router.get("/progress")
 def progress(person: SignedIn) -> dict[str, Any]:
+    lesson, met, size = current_lesson(person.memory, person.pack)
+    days = person.conn.execute(
+        "SELECT count(DISTINCT learning_day) AS n FROM answers WHERE user_id = %s AND pack = %s",
+        (person.id, person.pack.meta.id),
+    ).fetchone()
     words = {skill: {"met": 0, "secure": 0} for skill in ("hear", "read", "write", "say")}
     for row in person.conn.execute(
         """SELECT skill, count(*) AS met,
@@ -233,7 +263,13 @@ def progress(person: SignedIn) -> dict[str, Any]:
                 "of": len(last),
             }
         )
-    return {"words": words, "grammar": grammar}
+    return {
+        "today": study.summary(person.conn, person.id, person.pack.meta.id, person.today),
+        "days": days["n"] if days else 0,
+        "lesson": {"number": lesson, "met": met, "size": size},
+        "words": words,
+        "grammar": grammar,
+    }
 
 
 class Report(BaseModel):

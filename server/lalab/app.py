@@ -16,10 +16,15 @@ from .clock import Clock
 from .config import Settings
 from .db import Database
 from .pack import load_pack
+from .speaking import router as speaking_router
+from .speech.azure import AzureAssessor, AzureVoice, region_url, voice_url
+from .speech.voices import VoiceLibrary
 
 log = logging.getLogger("lalab")
 
 MAX_BODY_BYTES = 64 * 1024
+MAX_RECORDING_BYTES = 4 * 1024 * 1024
+RECORDINGS = ("/api/speech/", "/api/answers/spoken")
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; "
@@ -42,7 +47,9 @@ def create_app(settings: Settings) -> FastAPI:
         except (psycopg.Error, PoolTimeout):
             # /health reports the failure, which gets the container restarted.
             log.exception("database not reachable at start-up")
+        app.state.voices.start()
         yield
+        app.state.voices.stop()
         db.close()
 
     app = FastAPI(title="LaLab", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -51,7 +58,10 @@ def create_app(settings: Settings) -> FastAPI:
     app.state.pack = load_pack(settings.pack_path)
     app.state.clock = Clock(settings.timezone, settings.day_start_hour)
     app.state.now = lambda: datetime.now(UTC)
+    app.state.assessor, voice = _speech(settings)
+    app.state.voices = VoiceLibrary(db, app.state.pack, voice)
     app.include_router(router)
+    app.include_router(speaking_router)
 
     @app.middleware("http")
     async def add_security_headers(
@@ -70,6 +80,17 @@ def create_app(settings: Settings) -> FastAPI:
     if settings.web_path:
         app.mount("/", StaticFiles(directory=settings.web_path, html=True))
     return app
+
+
+def _speech(settings: Settings) -> tuple[AzureAssessor | None, AzureVoice | None]:
+    if not settings.speech_key or not settings.speech_region:
+        log.info("no key for the speech service: nothing to hear or to say")
+        return None, None
+    key = settings.speech_key.get_secret_value()
+    return (
+        AzureAssessor(key, region_url(settings.speech_region)),
+        AzureVoice(key, voice_url(settings.speech_region)),
+    )
 
 
 def _caching(path: str, status: int) -> str:
@@ -91,7 +112,8 @@ def _refuse(request: Request) -> Response | None:
         length = request.headers.get("content-length", "")
         if not length.isdigit():
             return JSONResponse({"detail": "length required"}, status_code=411)
-        if int(length) > MAX_BODY_BYTES:
+        recording = request.url.path.startswith(RECORDINGS)
+        if int(length) > (MAX_RECORDING_BYTES if recording else MAX_BODY_BYTES):
             return JSONResponse({"detail": "too large"}, status_code=413)
     return None
 

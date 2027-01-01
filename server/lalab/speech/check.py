@@ -9,36 +9,15 @@ the same sounds as the pack. It uses less than a minute of the monthly allowance
 
 import os
 import sys
-import urllib.error
-import urllib.request
 from collections.abc import Callable, Sequence
-from xml.sax.saxutils import escape, quoteattr
 
-from .azure import AzureAssessor, region_url
+from .azure import AzureAssessor, AzureVoice, region_url, voice_url
 from .base import Assessment, SpeechUnavailable
 
 LOCALE, VOICE = "sv-SE", "sv-SE-SofieNeural"
+WAV = "riff-16khz-16bit-mono-pcm"
 # Words with the number of sounds that the dictionary gives them.
 WORDS = [("hus", 3), ("sol", 3), ("bok", 3), ("hund", 4), ("köpa", 4), ("sju", 2), ("tjugo", 4), ("bord", 3)]
-
-
-def synthesise(key: str, url: str, text: str, locale: str, voice: str) -> bytes:
-    ssml = (
-        f"<speak version='1.0' xml:lang={quoteattr(locale)}><voice name={quoteattr(voice)}>"
-        f"{escape(text)}</voice></speak>"
-    )
-    request = urllib.request.Request(  # noqa: S310 - the address comes from our own settings
-        f"{url}/cognitiveservices/v1",
-        data=ssml.encode(),
-        headers={
-            "Ocp-Apim-Subscription-Key": key,
-            "Content-Type": "application/ssml+xml",
-            "X-Microsoft-OutputFormat": "riff-16khz-16bit-mono-pcm",
-            "User-Agent": "lalab",
-        },
-    )
-    with urllib.request.urlopen(request, timeout=15) as response:  # noqa: S310
-        return response.read()
 
 
 def report(
@@ -65,19 +44,16 @@ def main() -> int:
         print("Set LALAB_SPEECH_KEY and LALAB_SPEECH_REGION first.", file=sys.stderr)
         return 2
     assessor = AzureAssessor(key, region_url(region))
-    voice_url = f"https://{region}.tts.speech.microsoft.com"
+    voice = AzureVoice(key, voice_url(region))
 
     def assess(word: str, reference: str) -> Assessment:
-        return assessor.assess(synthesise(key, voice_url, word, LOCALE, VOICE), reference, LOCALE)
+        return assessor.assess(voice.say(word, LOCALE, VOICE, audio_format=WAV), reference, LOCALE)
 
     try:
         lines, usable = report(WORDS, assess)
         print("\n".join(lines))
         mistaken = assess("sol", "hus")
-    except urllib.error.HTTPError as error:
-        print(f"The synthetic voice answered with status {error.code}.", file=sys.stderr)
-        return 1
-    except (OSError, SpeechUnavailable) as error:
+    except SpeechUnavailable as error:
         print(f"The service did not answer: {error}", file=sys.stderr)
         return 1
     accuracy = mistaken.words[0].accuracy if mistaken.words else 0

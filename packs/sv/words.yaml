@@ -26,7 +26,7 @@
 - {id: också, lesson: 1, text: också, pos: other, meanings: [auch]}
 - {id: namn, lesson: 1, text: namn, pos: noun, article: ett, meanings: [Name], accept_meanings: [Namen], forms: [namnet]}
 - {id: trevlig, lesson: 1, text: trevlig, pos: adjective, meanings: [nett], accept_meanings: [freundlich, angenehm, sympathisch]}
-- {id: notruf, lesson: 1, text: Hjälp! Ring 112!, pos: other, meanings: [Hilfe! Ruf 112 an!], accept_meanings: [Hilfe! Wähle 112!, Hilfe! Rufen Sie 112 an!], forms: [ring 112]}
+- {id: notruf, lesson: 1, text: Hjälp! Ring 112!, spoken: Hjälp! Ring ett ett två!, pos: other, meanings: [Hilfe! Ruf 112 an!], accept_meanings: [Hilfe! Wähle 112!, Hilfe! Rufen Sie 112 an!], forms: [ring 112]}
 
 # Lesson 2
 - {id: köpa, lesson: 2, text: köper, pos: verb, meanings: [kaufen], accept_meanings: [kauft, kaufe, kaufst]}

@@ -1,5 +1,6 @@
 """Memory states: what somebody has met, and when it should come back."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Literal
@@ -102,6 +103,17 @@ class Memory:
         if row and row["ready"]:
             for skill in self._productive:
                 self.introduce(ItemKey("word", word_id, skill), now)
+
+    def catch_up(self, skill: str, word_ids: Iterable[str], now: datetime) -> None:
+        """Adds a skill that could not be practised when these words were learnt."""
+        self.conn.execute(
+            """INSERT INTO item_state (user_id, pack, kind, item_id, skill, card, due, introduced_on)
+               SELECT user_id, pack, kind, item_id, %s, %s, %s, min(introduced_on) FROM item_state
+               WHERE user_id = %s AND pack = %s AND kind = 'word' AND item_id = ANY(%s)
+               GROUP BY user_id, pack, kind, item_id HAVING bool_or(ever_correct)
+               ON CONFLICT DO NOTHING""",
+            (skill, _dump(Card(due=now)), now, self.user_id, self.pack_id, list(word_ids)),
+        )
 
     def states(self) -> list[ItemState]:
         rows = self.conn.execute(

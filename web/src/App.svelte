@@ -1,9 +1,11 @@
 <script lang="ts">
   import { ApiError, createApi, type FailureKind } from './lib/api'
+  import { createStopwatch } from './lib/stopwatch'
   import { texts } from './lib/texts'
-  import type { Me, Progress, Session } from './lib/types'
+  import type { Me, Practice, Progress, Session } from './lib/types'
   import Failure from './parts/Failure.svelte'
   import Home from './views/Home.svelte'
+  import PracticeView from './views/PracticeView.svelte'
   import ProgressView from './views/ProgressView.svelte'
   import SessionView from './views/SessionView.svelte'
 
@@ -11,12 +13,16 @@
   const api = createApi(import.meta.env.VITE_API_BASE ?? '')
 
   type View =
-    { name: 'home' } | { name: 'session'; session: Session } | { name: 'progress'; progress: Progress }
+    | { name: 'home' }
+    | { name: 'session'; session: Session }
+    | { name: 'practice'; practice: Practice }
+    | { name: 'progress'; progress: Progress }
 
   // Views change without changing the address, because iOS then asks for the microphone again.
   let view = $state.raw<View>({ name: 'home' })
   let me = $state.raw<Me | null>(null)
   let busy = $state(false)
+  let learned = $state(0)
   let failure = $state<{ kind: FailureKind; retry: () => void } | null>(null)
 
   async function attempt(action: () => Promise<void>) {
@@ -32,20 +38,55 @@
     }
   }
 
-  const start = (minutes: number) =>
+  const stopwatch = createStopwatch({
+    report: async (visit, seconds) => (await api.time(visit, seconds)).today,
+    onchange: (seconds) => (learned = seconds),
+  })
+
+  $effect(() => {
+    const ticking = setInterval(stopwatch.tick, 1000)
+    return () => clearInterval(ticking)
+  })
+
+  const start = (minutes: number, extra = false) =>
     attempt(async () => {
-      view = { name: 'session', session: await api.startSession(minutes) }
+      const session = await api.startSession(minutes, extra)
+      await stopwatch.stop()
+      view = { name: 'session', session }
+      stopwatch.start(learned)
+    })
+  /** Goes on right away: with what is left of today, or with new words once that is done. */
+  const more = () =>
+    attempt(async () => {
+      me = await api.me()
+      await start(20, me.done)
+    })
+  const practise = () =>
+    attempt(async () => {
+      view = { name: 'practice', practice: await api.practice() }
+      stopwatch.start(learned)
     })
   const showProgress = () =>
     attempt(async () => {
       view = { name: 'progress', progress: await api.progress() }
     })
-  const goHome = () => (view = { name: 'home' })
+  const refresh = () =>
+    attempt(async () => {
+      me = await api.me()
+      learned = me.today.seconds
+    })
+  async function goHome() {
+    view = { name: 'home' }
+    await stopwatch.stop()
+    await refresh()
+  }
 
-  void attempt(async () => {
-    me = await api.me()
-  })
+  void refresh()
 </script>
+
+<!-- iOS may close the page without another word once it is hidden. -->
+<svelte:document onvisibilitychange={() => void stopwatch.flush()} />
+<svelte:window onpointerdown={stopwatch.touch} onkeydown={stopwatch.touch} />
 
 <main>
   {#if failure}
@@ -54,10 +95,14 @@
   {#if !me}
     {#if busy}<p>{texts.loading}</p>{/if}
   {:else if view.name === 'home'}
-    <Home {me} {busy} onstart={start} onprogress={showProgress} />
+    <Home {me} {busy} {learned} onstart={start} onpractise={practise} onprogress={showProgress} />
+  {:else if view.name === 'practice'}
+    <PracticeView practice={view.practice} {me} {api} {learned} onback={goHome} />
   {:else if view.name === 'progress'}
     <ProgressView progress={view.progress} onback={goHome} />
   {:else}
-    <SessionView session={view.session} {me} {api} onleave={goHome} />
+    {#key view.session.id}
+      <SessionView session={view.session} {me} {api} {learned} onleave={goHome} onmore={more} />
+    {/key}
   {/if}
 </main>

@@ -53,6 +53,8 @@ def write_pack(root: Path, data) -> Path:
     (root / "grammar").mkdir(parents=True, exist_ok=True)
     dump = {"pack.yaml": data["meta"], "words.yaml": data["words"], "sentences.yaml": data["sentences"]}
     dump |= {f"grammar/{g['id']}.yaml": g for g in data["grammar"]}
+    if "sounds" in data:
+        dump["sounds.yaml"] = data["sounds"]
     for name, content in dump.items():
         (root / name).write_text(yaml.safe_dump(content, allow_unicode=True), encoding="utf-8")
     return root

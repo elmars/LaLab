@@ -13,7 +13,7 @@ from lalab.db import Database
 from lalab.grading import grade_text
 from lalab.pack import load_pack, validate_pack
 from lalab.scheduling import Memory
-from lalab.session import compose_session, grammar_exercise, pattern_status, word_exercise
+from lalab.session import SILENT, Speech, compose_session, grammar_exercise, pattern_status, word_exercise
 
 PACK = load_pack(Path(__file__).parents[2] / "packs" / "sv")
 
@@ -29,18 +29,24 @@ def test_size_of_the_first_version():
     assert [p.lesson for p in PACK.grammar.values()] == [1, 1, 2, 2, 3, 3, 4, 4]
 
 
-@pytest.mark.parametrize(("right", "days"), [(1.0, 40), (0.85, 45), (0.7, 90)])
-def test_everything_is_reached_in_reasonable_time(database_url, right, days):
+ALOUD = Speech(lambda word, _: word.id, can_speak=True)
+
+
+@pytest.mark.parametrize(
+    ("right", "days", "speech"),
+    [(1.0, 40, SILENT), (0.85, 45, SILENT), (0.7, 90, SILENT), (1.0, 40, ALOUD), (0.85, 50, ALOUD)],
+)
+def test_everything_is_reached_in_reasonable_time(database_url, right, days, speech):
     rng = random.Random(3)
     met: set[str] = set()
     with Database(database_url) as db:
         db.migrate()
         with db.transaction() as conn:
             user = conn.execute("INSERT INTO users (username) VALUES ('a') RETURNING id").fetchone()["id"]
-            memory = Memory(conn, user, "sv", Clock("Europe/Berlin", 4))
+            memory = Memory(conn, user, "sv", Clock("Europe/Berlin", 4), speech_enabled=speech.can_speak)
             for day in range(days):
                 now = NOW + timedelta(days=day)
-                steps = compose_session(memory, PACK, now, 20, rng=rng)
+                steps = compose_session(memory, PACK, now, 20, rng=rng, speech=speech)
                 assert sum(s.seconds for s in steps) <= 20 * 60
                 assert steps or len(met) == len(PACK.words), f"nothing to do on day {day}"
                 for step in steps:
@@ -53,6 +59,27 @@ def test_everything_is_reached_in_reasonable_time(database_url, right, days):
             status = pattern_status(memory, PACK, NOW + timedelta(days=days))
     assert met == PACK.words.keys()
     assert "open" not in status.values()
+
+
+def test_somebody_in_a_hurry_can_take_it_all_in_one_weekend(database_url):
+    with Database(database_url) as db:
+        db.migrate()
+        with db.transaction() as conn:
+            user = conn.execute("INSERT INTO users (username) VALUES ('a') RETURNING id").fetchone()["id"]
+            memory, met = Memory(conn, user, "sv", Clock("Europe/Berlin", 4)), set()
+            for number in range(70):
+                now = NOW + timedelta(days=number // 35, minutes=number % 35)
+                steps = compose_session(memory, PACK, now, 20, rng=random.Random(number), extra=True)
+                assert steps, f"session {number} is empty"
+                for step in steps:
+                    met |= {step.card_id} if step.type == "intro" else set()
+                    if step.exercise and not step.practice:
+                        if step.new:
+                            memory.introduce(step.exercise.item, now)
+                        memory.record_answer(
+                            step.exercise.item, "correct", uuid.uuid4(), now, step.exercise.id
+                        )
+    assert met == PACK.words.keys()
 
 
 def test_every_answer_in_the_pack_is_graded_as_intended():

@@ -5,9 +5,26 @@
   import type { Me, Session } from '../lib/types'
   import Intro from '../parts/Intro.svelte'
   import Rule from '../parts/Rule.svelte'
+  import Clock from '../parts/Clock.svelte'
   import Exercise from './Exercise.svelte'
+  import SayExercise from './SayExercise.svelte'
 
-  let { session, me, api, onleave }: { session: Session; me: Me; api: Api; onleave: () => void } = $props()
+  let {
+    session,
+    me,
+    api,
+    learned,
+    onleave,
+    onmore,
+  }: {
+    session: Session
+    me: Me
+    api: Api
+    /** Seconds spent learning today. */
+    learned: number
+    onleave: () => void
+    onmore: () => void
+  } = $props()
 
   // svelte-ignore state_referenced_locally
   let run = $state.raw(createRun(session))
@@ -25,12 +42,23 @@
 {#if turn}
   <header>
     <progress max="1" value={share(run)} aria-label={texts.progress}></progress>
+    <Clock seconds={learned} />
     <button type="button" aria-label={texts.leave} onclick={onleave}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
     </button>
   </header>
   {#key run.position}
-    {#if turn.step.type === 'exercise'}
+    {#if turn.step.type === 'exercise' && turn.step.exercise.type === 'say_word'}
+      <SayExercise
+        exercise={turn.step.exercise}
+        sessionId={run.sessionId}
+        step={turn.index}
+        round={turn.round}
+        {me}
+        {api}
+        onfinish={(outcome) => (run = advance(run, outcome))}
+      />
+    {:else if turn.step.type === 'exercise'}
       <Exercise
         exercise={turn.step.exercise}
         sessionId={run.sessionId}
@@ -43,7 +71,7 @@
       />
     {:else}
       {#if turn.step.type === 'intro'}
-        <Intro word={turn.step.word} locale={me.locale} audioUrl={api.audioUrl} />
+        <Intro word={turn.step.word} locale={me.locale} soundUrl={api.soundUrl} />
       {:else}
         <Rule rule={turn.step.rule} locale={me.locale} />
       {/if}
@@ -55,6 +83,7 @@
 {:else}
   <h1>{session.steps.length ? texts.done : texts.nothingDue}</h1>
   <p>{session.steps.length ? texts.doneCount(result.firstTry, result.exercises) : texts.nothingDueHint}</p>
+  {#if learned >= 60}<p>{texts.doneTime(learned)}</p>{/if}
   {#if result.missed.length}
     <section>
       <h2>{texts.missed}</h2>
@@ -68,7 +97,8 @@
       </ul>
     </section>
   {/if}
-  <button class="primary" type="button" onclick={onleave}>{texts.home}</button>
+  <button class="primary" type="button" onclick={onmore}>{texts.more}</button>
+  <button class="quiet" type="button" onclick={onleave}>{texts.home}</button>
 {/if}
 
 <style>

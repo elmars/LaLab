@@ -94,7 +94,7 @@
 <div class="task">
   <h1>{texts.instructions[exercise.type]}</h1>
   {#if exercise.audio}
-    <Listen url={api.audioUrl(exercise.audio)} auto={exercise.type === 'hear_meaning'} />
+    <Listen url={api.soundUrl(exercise.audio)} auto={exercise.type === 'hear_meaning'} />
   {/if}
   {#if exercise.prompt}
     <p class={['prompt writing', { short: exercise.kind === 'word' }]} lang={promptLang} data-testid="prompt">

@@ -21,7 +21,28 @@ class Settings(BaseSettings):
     web_path: Path | None = None  # folder with the built page
     timezone: str = "Europe/Berlin"
     day_start_hour: int = 4
-    speech_enabled: bool = False
+    # Speech stays off without both of them. Everything else works all the same.
+    speech_key: SecretStr | None = None
+    speech_region: str | None = None
+    # A little less than the free five hours a month.
+    speech_monthly_seconds: int = 16_200
+
+    @property
+    def speech_enabled(self) -> bool:
+        return bool(self.speech_key and self.speech_region)
+
+    @field_validator("speech_key", "speech_region", mode="before")
+    @classmethod
+    def _empty_means_unset(cls, value: object) -> object:
+        return value or None
+
+    @field_validator("speech_region")
+    @classmethod
+    def _plain_region(cls, value: str | None) -> str | None:
+        # It becomes part of an address that receives the key.
+        if value and not (value.isascii() and value.isalnum()):
+            raise ValueError("letters and digits only, for example germanywestcentral")
+        return value
 
     @field_validator("proxy_secret")
     @classmethod

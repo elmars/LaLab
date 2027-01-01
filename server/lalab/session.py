@@ -2,10 +2,10 @@
 
 import random
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Literal, Self
 
 from .exercises import Exercise, ItemKey
@@ -21,7 +21,8 @@ WINDOW = 10
 MASTERED = 8  # right at the first try, out of the last WINDOW
 DAYS_BETWEEN_PATTERNS = 2
 CHOICES = 4
-SECONDS = {"intro": 10, "rule": 45, "word": 8, "grammar": 18}
+SECONDS = {"intro": 10, "rule": 45, "word": 8, "say": 15, "grammar": 18}
+FREE_PRACTICE = 10  # words practised ahead of time, for those who want to go on
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,6 +32,7 @@ class Step:
     new: bool = False
     exercise: Exercise | None = None
     card_id: str | None = None  # word of an intro, pattern of a rule
+    practice: bool = False  # not due yet, so the answer says nothing about memory
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -39,12 +41,29 @@ class Step:
             "new": self.new,
             "exercise": self.exercise and self.exercise.to_dict(),
             "card_id": self.card_id,
+            "practice": self.practice,
         }
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Self:
         exercise = data["exercise"] and Exercise.from_dict(data["exercise"])
         return cls(**data | {"exercise": exercise})
+
+
+def _own_recording(word: Word, _: random.Random | None) -> str | None:
+    return f"audio/{word.audio.file}" if word.audio else None
+
+
+@dataclass(frozen=True, slots=True)
+class Speech:
+    """What can be heard and said right now."""
+
+    # Where to find the sound of a word. With a random generator, any of several voices.
+    sound: Callable[[Word, random.Random | None], str | None] = _own_recording
+    can_speak: bool = False
+
+
+SILENT = Speech()
 
 
 def compose_session(
@@ -55,9 +74,12 @@ def compose_session(
     *,
     hidden: AbstractSet[str] = frozenset(),
     rng: random.Random | None = None,
+    speech: Speech = SILENT,
+    extra: bool = False,
 ) -> list[Step]:
+    """`extra` is for going on after the day's portion: new words again, and practice ahead of time."""
     rng = rng or random.Random()  # noqa: S311 - shuffling, not security
-    learner = _Learner(memory, pack, now, hidden)
+    learner = _Learner(memory, pack, now, hidden, speech, extra=extra)
     due = [s.item for s in memory.due(now) if learner.is_teachable(s.item)]
     words = [i for i in due if i.kind == "word"]
     settled = [i.id for i in due if i.kind == "grammar" and i.id not in learner.consolidating]
@@ -75,10 +97,29 @@ def compose_session(
         chosen = learner.pick(pack.grammar[pattern_id], count)[: budget // SECONDS["grammar"]]
         budget -= len(chosen) * SECONDS["grammar"]
         grammar.append(chosen)
-    room = min(MAX_REVIEWS - sum(map(len, grammar)), budget // SECONDS["word"])
-    reviews = [word_exercise(pack, pack.words[i.id], i.skill, rng) for i in words[: max(0, room)]]
-    mixed = mix(reviews, grammar, rng)
-    return [Step("exercise", SECONDS[e.kind], exercise=e) for e in mixed] + new
+    room = MAX_REVIEWS - sum(map(len, grammar))
+    reviews: list[Step] = []
+    ahead = learner.ahead()[:FREE_PRACTICE] if extra else []
+    for item, practice in [(i, False) for i in words] + [(i, True) for i in ahead]:
+        seconds = SECONDS["say" if item.skill == "say" else "word"]
+        if len(reviews) >= room or seconds > budget:
+            break
+        budget -= seconds
+        exercise = word_exercise(pack, pack.words[item.id], item.skill, rng, speech)
+        reviews.append(Step("exercise", seconds, exercise=exercise, practice=practice))
+    patterns = [[Step("exercise", SECONDS["grammar"], exercise=e) for e in chosen] for chosen in grammar]
+    return mix(reviews, patterns, rng) + new
+
+
+def current_lesson(memory: Memory, pack: LanguagePack) -> tuple[int, int, int]:
+    """The lesson somebody is in, how many of its words they have met, and how many it has."""
+    met = {s.item.id for s in memory.states() if s.item.kind == "word"}
+    lessons = sorted({w.lesson for w in pack.words.values()})
+    for lesson in lessons:
+        words = [w.id for w in pack.words.values() if w.lesson == lesson]
+        if not met.issuperset(words) or lesson == lessons[-1]:
+            return lesson, len(met.intersection(words)), len(words)
+    return 1, 0, 0
 
 
 def grammar_unlocked(memory: Memory, pack: LanguagePack, now: datetime) -> str | None:
@@ -103,14 +144,26 @@ def pattern_status(memory: Memory, pack: LanguagePack, now: datetime) -> dict[st
 class _Learner:
     """What follows from the memory states for choosing exercises."""
 
-    def __init__(self, memory: Memory, pack: LanguagePack, now: datetime, hidden: AbstractSet[str]) -> None:
+    def __init__(
+        self,
+        memory: Memory,
+        pack: LanguagePack,
+        now: datetime,
+        hidden: AbstractSet[str],
+        speech: Speech = SILENT,
+        *,
+        extra: bool = False,
+    ) -> None:
         self.memory, self.pack, self.hidden = memory, pack, hidden
+        self.speech, self.extra = speech, extra
         self.today = memory.clock.learning_day(now)
         states = memory.states()
         self.known_words = {s.item.id for s in states if s.item.kind == "word"} & pack.words.keys()
-        self.new_today = {
-            s.item.id for s in states if s.item.kind == "word" and s.introduced_on == self.today
-        }
+        first_met: dict[str, date] = {}
+        for s in states:
+            if s.item.kind == "word":
+                first_met[s.item.id] = min(s.introduced_on, first_met.get(s.item.id, s.introduced_on))
+        self.new_today = {word_id for word_id, day in first_met.items() if day == self.today}
         self.lesson = max((pack.words[w].lesson for w in self.known_words), default=1)
         self.patterns = {
             s.item.id: s for s in states if s.item.kind == "grammar" and s.item.id in pack.grammar
@@ -133,7 +186,20 @@ class _Learner:
     def is_teachable(self, item: ItemKey) -> bool:
         if item.kind == "grammar":
             return item.id in self.pack.grammar and item.id not in self.parked
-        return item.id in self.pack.words and f"word:{item.id}:{item.skill}" not in self.hidden
+        if item.id not in self.pack.words or f"word:{item.id}:{item.skill}" in self.hidden:
+            return False
+        if item.skill == "hear":
+            return self.speech.sound(self.pack.words[item.id], None) is not None
+        return item.skill != "say" or self.speech.can_speak
+
+    def ahead(self) -> list[ItemKey]:
+        """Words that are not due yet, the soonest first, each with one skill."""
+        items: dict[str, ItemKey] = {}
+        for state in self.memory.states():
+            later = self.memory.clock.learning_day(state.due) > self.today
+            if state.item.kind == "word" and later and self.is_teachable(state.item):
+                items.setdefault(state.item.id, state.item)
+        return list(items.values())
 
     def _usable(self, pattern: GrammarPattern) -> list[GrammarExercise]:
         return [
@@ -154,7 +220,7 @@ class _Learner:
         if following is None or following.lesson > self.lesson or self.consolidating:
             return None
         latest = max((s.introduced_on for s in self.patterns.values()), default=None)
-        if latest and self.today - latest < timedelta(days=DAYS_BETWEEN_PATTERNS):
+        if not self.extra and latest and self.today - latest < timedelta(days=DAYS_BETWEEN_PATTERNS):
             return None
         return following.id if len(self._usable(following)) >= FIRST_BLOCK else None
 
@@ -176,11 +242,16 @@ class _Learner:
             and (last_lesson is None or w.lesson <= last_lesson)
             and self.is_teachable(ItemKey("word", w.id, "read"))
         ]
-        chosen = candidates[: max(0, NEW_WORDS_PER_DAY - len(self.new_today))]
+        already = 0 if self.extra else len(self.new_today)
+        chosen = candidates[: max(0, NEW_WORDS_PER_DAY - already)]
         intros = [Step("intro", SECONDS["intro"], new=True, card_id=w.id) for w in chosen]
         exercises = []
         for skill in ("hear", "read"):
-            group = [word_exercise(self.pack, w, skill, rng) for w in chosen if skill == "read" or w.audio]
+            group = [
+                word_exercise(self.pack, w, skill, rng, self.speech)
+                for w in chosen
+                if self.is_teachable(ItemKey("word", w.id, skill))
+            ]
             rng.shuffle(group)
             exercises += [Step("exercise", SECONDS["word"], new=True, exercise=e) for e in group]
         return intros + exercises
@@ -240,7 +311,9 @@ def _tiles(pack: LanguagePack, source: GrammarExercise) -> tuple[str, ...]:
     return tuple(mixed if mixed != words else reversed(mixed))
 
 
-def word_exercise(pack: LanguagePack, word: Word, skill: str, rng: random.Random) -> Exercise:
+def word_exercise(
+    pack: LanguagePack, word: Word, skill: str, rng: random.Random, speech: Speech = SILENT
+) -> Exercise:
     meaning = word.meanings[0]
     base: dict[str, Any] = {
         "id": f"word:{word.id}:{skill}",
@@ -248,7 +321,7 @@ def word_exercise(pack: LanguagePack, word: Word, skill: str, rng: random.Random
         "item_id": word.id,
         "skill": skill,
     }
-    audio = word.audio.file if word.audio else None
+    audio = speech.sound(word, rng)
     if skill == "hear":
         same_kind_first = sorted(pack.words.values(), key=lambda w: (w.pos != word.pos, rng.random()))
         others = dict.fromkeys(

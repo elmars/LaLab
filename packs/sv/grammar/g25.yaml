@@ -1,0 +1,34 @@
+id: g25
+lesson: 13
+title: Dieser hier
+rule: |-
+  „Dieser, diese, dieses“ heißt den här, det här oder de här.
+  Das Nomen danach behält seine Endung: den här jackan, det här huset, de här skorna.
+  Zeigst du auf etwas weiter weg, nimmst du där statt här.
+contrast: "Deutsch: diese Jacke. Schwedisch: den här jackan."
+examples:
+  - {text: Det här rummet är stort., translation: Dieses Zimmer ist groß.}
+  - {text: De här skorna är för små., translation: Diese Schuhe sind zu klein.}
+  - {text: Den där bilen är dyr., translation: Das Auto da ist teuer.}
+tags:
+  ending: "Nach den här, det här und de här behält das Nomen seine Endung."
+  gender: "den här gehört zu en-Wörtern, det här zu ett-Wörtern."
+  plural: Bei mehreren heißt es de här.
+  here_there: "här ist nah, där ist weiter weg."
+exercises:
+  - {id: g25-01, type: choice, prompt: diese Jacke, sentence: den här jackan, accept: [den här jackan], choices: [den här jackan, den här jacka, det här jackan], errors: [{answer: den här jacka, tag: ending}, {answer: det här jackan, tag: gender}]}
+  - {id: g25-02, type: gap, prompt: ___ här huset är rött., sentence: Det här huset är rött., accept: [Det], errors: [{answer: Den, tag: gender}, {answer: De, tag: plural}]}
+  - {id: g25-03, type: translate, prompt: Dieser Pullover ist zu groß., accept: [Den här tröjan är för stor.], errors: [{answer: Den här tröja är för stor, tag: ending}, {answer: Det här tröjan är för stor, tag: gender}]}
+  - {id: g25-04, type: gap, prompt: "De här ___ är billiga. (Schuhe)", sentence: De här skorna är billiga., accept: [skorna], errors: [{answer: skor, tag: ending}]}
+  - {id: g25-05, type: translate, prompt: Ich nehme dieses Kleid., accept: [Jag tar den här klänningen.], errors: [{answer: Jag tar den här klänning, tag: ending}, {answer: Jag tar det här klänningen, tag: gender}]}
+  - {id: g25-06, type: order, prompt: Diese Blumen sind schön., accept: [De här blommorna är vackra.]}
+  - {id: g25-07, type: gap, prompt: ___ här kakorna smakar bra., sentence: De här kakorna smakar bra., accept: [De], errors: [{answer: Den, tag: plural}, {answer: Det, tag: plural}]}
+  - {id: g25-08, type: translate, prompt: Dieses Zimmer ist klein., accept: [Det här rummet är litet.], errors: [{answer: Det här rum är litet, tag: ending}, {answer: Den här rummet är litet, tag: gender}]}
+  - {id: g25-09, type: choice, prompt: das Auto dort drüben, sentence: den där bilen, accept: [den där bilen], choices: [den där bilen, den här bilen, den där bil], errors: [{answer: den här bilen, tag: here_there}, {answer: den där bil, tag: ending}]}
+  - {id: g25-10, type: gap, prompt: "Vad kostar den här ___? (Mütze)", sentence: "Vad kostar den här mössan?", accept: [mössan], errors: [{answer: mössa, tag: ending}]}
+  - {id: g25-11, type: translate, prompt: Das Haus dort ist alt., accept: [Det där huset är gammalt.], errors: [{answer: Det här huset är gammalt, tag: here_there}, {answer: Det där hus är gammalt, tag: ending}]}
+  - {id: g25-12, type: order, prompt: "Darf ich diese Jacke anprobieren?", accept: ["Får jag prova den här jackan?"]}
+  - {id: g25-13, type: gap, prompt: Jag vill ha ___ här äpplet., sentence: Jag vill ha det här äpplet., accept: [det], errors: [{answer: den, tag: gender}, {answer: de, tag: plural}]}
+  - {id: g25-14, type: transform, prompt: "den här boken (Mach daraus mehrere)", accept: [de här böckerna], errors: [{answer: den här böckerna, tag: plural}, {answer: de här böcker, tag: ending}]}
+  - {id: g25-15, type: translate, prompt: Diese Schuhe sind teuer., accept: [De här skorna är dyra.], errors: [{answer: De här skor är dyra, tag: ending}, {answer: Den här skorna är dyra, tag: plural}], holdout: true}
+  - {id: g25-16, type: gap, prompt: ___ här köket är nytt., sentence: Det här köket är nytt., accept: [Det], errors: [{answer: Den, tag: gender}, {answer: De, tag: plural}], holdout: true}

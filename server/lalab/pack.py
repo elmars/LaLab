@@ -174,6 +174,8 @@ class PackMeta(_Model):
     # Articles of the base language, accepted in front of the meaning of a noun.
     base_articles: tuple[str, ...] = ()
     names: tuple[str, ...] = ()
+    # An ending for the owner of something, which any noun or name can take.
+    genitive: str = ""
     # The pronoun that asks for the second form in templates like "{friend:ein Freund|eine Freundin}".
     feminine: str = ""
     # What the pronouns mean, for the choice when somebody tells about a person.
@@ -280,6 +282,9 @@ class LanguagePack:
             token = rest.pop(0)
             if token.isdigit():
                 continue
+            owner = token.removesuffix(self.meta.genitive)
+            if token not in self._forms and owner in self._forms:
+                token = owner
             if token not in self._forms:
                 unknown.append(token)
             elif candidates := self._forms[token]:

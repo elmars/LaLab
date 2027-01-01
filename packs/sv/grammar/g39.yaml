@@ -1,0 +1,36 @@
+id: g39
+lesson: 20
+title: Was du vorhast
+rule: |-
+  Für die Zukunft gibt es drei Wege:
+  Gegenwart mit Zeit: Jag kommer i morgon.
+  ska + Grundform für Pläne: Vi ska resa.
+  tänker + Grundform für „ich habe vor“: Jag tänker sluta.
+  vill heißt „wollen“, nicht „werden“.
+contrast: "Deutsch: Wir werden nach Schweden reisen. Schwedisch: Vi ska resa till Sverige."
+examples:
+  - {text: Jag ska arbeta i morgon., translation: Ich werde morgen arbeiten.}
+  - {text: "Vad tänker du göra?", translation: "Was hast du vor?"}
+  - {text: Vi åker på fredag., translation: Wir fahren am Freitag.}
+tags:
+  present: Nach ska und tänker steht die Grundform.
+  with_att: Nach ska und tänker steht kein att.
+  want: "vill heißt „wollen“. Ein Plan heißt ska."
+  verb_last: "Das zweite Verb steht gleich nach dem ersten, nicht am Ende."
+exercises:
+  - {id: g39-01, type: choice, prompt: "Vi ___ resa i juli. (werden)", sentence: Vi ska resa i juli., accept: [ska], choices: [ska, vill, är], errors: [{answer: vill, tag: want}]}
+  - {id: g39-02, type: translate, prompt: Ich werde morgen arbeiten., accept: [Jag ska arbeta i morgon., Jag arbetar i morgon., I morgon ska jag arbeta., I morgon arbetar jag.], errors: [{answer: Jag vill arbeta i morgon, tag: want}, {answer: Jag ska arbetar i morgon, tag: present}, {answer: Jag ska i morgon arbeta, tag: verb_last}]}
+  - {id: g39-03, type: gap, prompt: "Vad ska du ___ på lördag? (machen: göra)", sentence: "Vad ska du göra på lördag?", accept: [göra], errors: [{answer: gör, tag: present}, {answer: att göra, tag: with_att}]}
+  - {id: g39-04, type: order, prompt: Wir werden ein Haus kaufen., accept: [Vi ska köpa ett hus.], errors: [{answer: Vi ska ett hus köpa, tag: verb_last}]}
+  - {id: g39-05, type: gap, prompt: "Jag tänker ___ hemma. (bleiben: stanna)", sentence: Jag tänker stanna hemma., accept: [stanna], errors: [{answer: stannar, tag: present}, {answer: att stanna, tag: with_att}]}
+  - {id: g39-06, type: translate, prompt: "Was wirst du diesen Sommer machen?", accept: ["Vad ska du göra i sommar?", "Vad gör du i sommar?"], errors: [{answer: Vad vill du göra i sommar, tag: want}, {answer: Vad ska du gör i sommar, tag: present}]}
+  - {id: g39-07, type: transform, prompt: "Vi firar jul hemma. (Sag es mit ska)", accept: [Vi ska fira jul hemma.], errors: [{answer: Vi ska firar jul hemma, tag: present}, {answer: Vi ska jul hemma fira, tag: verb_last}]}
+  - {id: g39-08, type: translate, prompt: "Ich habe vor, das Auto zu verkaufen.", accept: [Jag tänker sälja bilen.], errors: [{answer: Jag tänker att sälja bilen, tag: with_att}, {answer: Jag tänker bilen sälja, tag: verb_last}]}
+  - {id: g39-09, type: gap, prompt: "___ ni åka till {trip}? (Werdet)", sentence: "Ska ni åka till {trip}?", accept: [Ska], errors: [{answer: Vill, tag: want}]}
+  - {id: g39-10, type: order, prompt: Nächste Woche werde ich die Küche streichen., accept: [Nästa vecka ska jag måla köket., Jag ska måla köket nästa vecka.], errors: [{answer: Nästa vecka ska jag köket måla, tag: verb_last}]}
+  - {id: g39-11, type: translate, prompt: Wir fahren morgen nach Hause., accept: [Vi åker hem i morgon., I morgon åker vi hem., Vi ska åka hem i morgon., I morgon ska vi åka hem.]}
+  - {id: g39-12, type: gap, prompt: "Min syster ___ resa till {city}. (wird)", sentence: "Min syster ska resa till {city}.", accept: [ska], errors: [{answer: vill, tag: want}]}
+  - {id: g39-13, type: transform, prompt: "Jag köper en present. (Sag es mit tänker)", accept: [Jag tänker köpa en present.], errors: [{answer: Jag tänker köper en present, tag: present}, {answer: Jag tänker att köpa en present, tag: with_att}]}
+  - {id: g39-14, type: translate, prompt: "Wirst du {guest} einladen?", accept: ["Ska du bjuda {guest}?"], errors: [{answer: "Vill du bjuda {guest}", tag: want}, {answer: "Ska du bjuder {guest}", tag: present}, {answer: "Ska du {guest} bjuda", tag: verb_last}]}
+  - {id: g39-15, type: translate, prompt: Die Kinder werden im See baden., accept: [Barnen ska bada i sjön.], errors: [{answer: Barnen vill bada i sjön, tag: want}, {answer: Barnen ska i sjön bada, tag: verb_last}], holdout: true}
+  - {id: g39-16, type: gap, prompt: "Vi ska ___ tåget till {city}. (nehmen: ta)", sentence: "Vi ska ta tåget till {city}.", accept: [ta], errors: [{answer: tar, tag: present}, {answer: att ta, tag: with_att}], holdout: true}

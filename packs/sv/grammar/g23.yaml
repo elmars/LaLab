@@ -1,0 +1,34 @@
+id: g23
+lesson: 12
+title: "Es regnet, es ist kalt"
+rule: |-
+  Wetter und Wärme beginnen mit det, auch wenn nichts Bestimmtes gemeint ist: Det regnar.
+  Das Adjektiv bekommt dann immer ein -t: Det är kallt.
+  Auch etwas Neues führst du so ein: Det står ett träd där.
+contrast: "Deutsch: Da steht ein Baum. Schwedisch: Det står ett träd där."
+examples:
+  - {text: "Det snöar i {home}.", translation: "In {home} schneit es."}
+  - {text: Det är varmt ute., translation: Draußen ist es warm.}
+  - {text: Det ligger en bok på bordet., translation: Auf dem Tisch liegt ein Buch.}
+tags:
+  den: "Beim Wetter und bei „es ist kalt“ steht immer det."
+  needs_t: Nach det är bekommt das Adjektiv ein -t.
+  no_det: Hier fehlt det.
+  verb_third: Nach dem ersten Satzteil kommt gleich das Verb.
+exercises:
+  - {id: g23-01, type: choice, prompt: ___ regnar ute., sentence: Det regnar ute., accept: [Det], choices: [Det, Den, Där], errors: [{answer: Den, tag: den}, {answer: Där, tag: no_det}]}
+  - {id: g23-02, type: translate, prompt: Es ist kalt., accept: [Det är kallt.], errors: [{answer: Det är kall, tag: needs_t}, {answer: Den är kall, tag: den}]}
+  - {id: g23-03, type: gap, prompt: "Det är ___ ute. (warm)", sentence: Det är varmt ute., accept: [varmt], errors: [{answer: varm, tag: needs_t}, {answer: varma, tag: needs_t}]}
+  - {id: g23-04, type: translate, prompt: Es schneit heute., accept: [Det snöar i dag., I dag snöar det.], errors: [{answer: Den snöar i dag, tag: den}, {answer: I dag det snöar, tag: verb_third}]}
+  - {id: g23-05, type: order, prompt: "Regnet es in Schweden?", accept: ["Regnar det i Sverige?"]}
+  - {id: g23-06, type: gap, prompt: "På vintern är det ___. (dunkel)", sentence: På vintern är det mörkt., accept: [mörkt], errors: [{answer: mörk, tag: needs_t}, {answer: mörka, tag: needs_t}]}
+  - {id: g23-07, type: translate, prompt: Im Sommer ist es hell., accept: [På sommaren är det ljust., Det är ljust på sommaren.], errors: [{answer: På sommaren det är ljust, tag: verb_third}, {answer: På sommaren är det ljus, tag: needs_t}]}
+  - {id: g23-08, type: gap, prompt: ___ blåser mycket på sjön., sentence: Det blåser mycket på sjön., accept: [Det], errors: [{answer: Den, tag: den}]}
+  - {id: g23-09, type: order, prompt: Auf dem Tisch liegt ein Messer., accept: [Det ligger en kniv på bordet., På bordet ligger det en kniv.], errors: [{answer: På bordet det ligger en kniv, tag: verb_third}]}
+  - {id: g23-10, type: translate, prompt: "Ist es kalt draußen?", accept: ["Är det kallt ute?"], errors: [{answer: Är det kall ute, tag: needs_t}, {answer: Är den kall ute, tag: den}]}
+  - {id: g23-11, type: gap, prompt: "I dag är det tio ___. (Grad)", sentence: I dag är det tio grader., accept: [grader]}
+  - {id: g23-12, type: transform, prompt: "Det är varmt. (Verneine den Satz)", accept: [Det är inte varmt.], errors: [{answer: Det är inte varm, tag: needs_t}]}
+  - {id: g23-13, type: translate, prompt: Vor dem Haus steht ein Auto., accept: [Det står en bil framför huset., Framför huset står det en bil., Framför huset står en bil.], errors: [{answer: Där står en bil framför huset, tag: no_det}]}
+  - {id: g23-14, type: gap, prompt: "Det är ___ här i skogen. (schön)", sentence: Det är vackert här i skogen., accept: [vackert], errors: [{answer: vacker, tag: needs_t}, {answer: vackra, tag: needs_t}]}
+  - {id: g23-15, type: translate, prompt: Morgen regnet es., accept: [I morgon regnar det., Det regnar i morgon.], errors: [{answer: I morgon det regnar, tag: verb_third}, {answer: I morgon regnar den, tag: den}], holdout: true}
+  - {id: g23-16, type: gap, prompt: "Det är ___ i köket. (dunkel)", sentence: Det är mörkt i köket., accept: [mörkt], errors: [{answer: mörk, tag: needs_t}, {answer: mörka, tag: needs_t}], holdout: true}

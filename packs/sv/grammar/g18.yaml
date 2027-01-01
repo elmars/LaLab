@@ -1,0 +1,32 @@
+id: g18
+lesson: 9
+title: Mögen und gern tun
+rule: |-
+  Ein Ding oder einen Menschen magst du mit gillar: Jag gillar fisk.
+  Etwas tust du gern mit gärna. Es steht wie ofta direkt nach dem Verb: Jag äter gärna fisk.
+  Beides zusammen geht nicht.
+contrast: "Deutsch: Ich esse Fisch gern. Schwedisch: Jag äter gärna fisk."
+examples:
+  - {text: "Gillar du te?", translation: "Magst du Tee?"}
+  - {text: Vi åker gärna buss., translation: Wir fahren gern Bus.}
+tags:
+  place: gärna steht direkt nach dem Verb.
+  noun_verb: "gillar steht bei Dingen und Menschen, gärna bei einer Tätigkeit."
+  both: gillar und gärna stehen nicht zusammen.
+exercises:
+  - {id: g18-01, type: choice, prompt: "Jag ___ fisk. (esse gern)", sentence: Jag äter gärna fisk., accept: [äter gärna], choices: [äter gärna, gärna äter, gillar gärna], errors: [{answer: gärna äter, tag: place}, {answer: gillar gärna, tag: both}]}
+  - {id: g18-02, type: translate, prompt: Ich mag Kaffee., accept: [Jag gillar kaffe.], errors: [{answer: Jag gärna kaffe, tag: noun_verb}, {answer: Jag gillar gärna kaffe, tag: both}]}
+  - {id: g18-03, type: translate, prompt: Ich trinke gern Kaffee., accept: [Jag dricker gärna kaffe.], errors: [{answer: Jag dricker kaffe gärna, tag: place}, {answer: Jag gärna dricker kaffe, tag: place}]}
+  - {id: g18-04, type: gap, prompt: "___ du min soppa? (Magst)", sentence: "Gillar du min soppa?", accept: [Gillar]}
+  - {id: g18-05, type: order, prompt: Wir essen gern zu Hause., accept: [Vi äter gärna hemma.], errors: [{answer: Vi gärna äter hemma, tag: place}, {answer: Vi äter hemma gärna, tag: place}]}
+  - {id: g18-06, type: transform, prompt: "Hon läser på kvällen. (Füge „gern“ ein)", accept: [Hon läser gärna på kvällen.], errors: [{answer: Hon gärna läser på kvällen, tag: place}, {answer: Hon läser på kvällen gärna, tag: place}]}
+  - {id: g18-07, type: translate, prompt: "Magst du Hunde?", accept: ["Gillar du hundar?"], errors: [{answer: Gillar du gärna hundar, tag: both}]}
+  - {id: g18-08, type: gap, prompt: "Han lagar ___ mat. (gern)", sentence: Han lagar gärna mat., accept: [gärna]}
+  - {id: g18-09, type: translate, prompt: Meine Mutter liest gern., accept: [Min mamma läser gärna.], errors: [{answer: Min mamma gärna läser, tag: place}, {answer: Min mamma gillar läser, tag: noun_verb}]}
+  - {id: g18-10, type: order, prompt: Die Kinder trinken gern Saft., accept: [Barnen dricker gärna juice.], errors: [{answer: Barnen dricker juice gärna, tag: place}]}
+  - {id: g18-11, type: gap, prompt: "Min son ___ inte ägg. (mag)", sentence: Min son gillar inte ägg., accept: [gillar]}
+  - {id: g18-12, type: translate, prompt: "Sie mag ihn. (eine Frau)", accept: [Hon gillar honom.], errors: [{answer: Hon gärna honom, tag: noun_verb}]}
+  - {id: g18-13, type: transform, prompt: "Jag åker buss. (Füge „gern“ ein)", accept: [Jag åker gärna buss.], errors: [{answer: Jag gärna åker buss, tag: place}, {answer: Jag åker buss gärna, tag: place}]}
+  - {id: g18-14, type: order, prompt: Ich komme gern am Freitag., accept: [Jag kommer gärna på fredag.], errors: [{answer: Jag kommer på fredag gärna, tag: place}]}
+  - {id: g18-15, type: translate, prompt: Er isst gern Salat., accept: [Han äter gärna sallad.], errors: [{answer: Han äter sallad gärna, tag: place}, {answer: Han gärna äter sallad, tag: place}], holdout: true}
+  - {id: g18-16, type: translate, prompt: Wir mögen Schweden., accept: [Vi gillar Sverige.], errors: [{answer: Vi gärna Sverige, tag: noun_verb}, {answer: Vi gillar gärna Sverige, tag: both}], holdout: true}

@@ -1,0 +1,33 @@
+id: g29
+lesson: 15
+title: Ich kann nicht kommen
+rule: |-
+  Stehen zwei Verben im Satz, kommt inte direkt nach dem ersten: Jag kan inte komma.
+  Genauso alltid, ofta, aldrig und gärna.
+  In einer Frage steht erst die Person: Kan du inte komma?
+contrast: "Deutsch: Ich will heute nicht schwimmen. Schwedisch: Jag vill inte simma i dag."
+examples:
+  - {text: Jag kan inte simma., translation: Ich kann nicht schwimmen.}
+  - {text: Vi vill gärna träffa er., translation: Wir möchten euch gern treffen.}
+  - {text: "Kan du inte sova?", translation: "Kannst du nicht schlafen?"}
+tags:
+  after_second: "inte steht nach dem ersten Verb, nicht nach dem zweiten."
+  before_first: "inte steht nach dem ersten Verb, nicht davor."
+  end: inte steht nicht am Satzende.
+exercises:
+  - {id: g29-01, type: choice, prompt: "Jag ___ i dag. (kann nicht kommen)", sentence: Jag kan inte komma i dag., accept: [kan inte komma], choices: [kan inte komma, kan komma inte, inte kan komma], errors: [{answer: kan komma inte, tag: after_second}, {answer: inte kan komma, tag: before_first}]}
+  - {id: g29-02, type: order, prompt: Wir wollen nicht baden., accept: [Vi vill inte bada.], errors: [{answer: Vi vill bada inte, tag: after_second}, {answer: Vi inte vill bada, tag: before_first}]}
+  - {id: g29-03, type: translate, prompt: Ich kann nicht tanzen., accept: [Jag kan inte dansa.], errors: [{answer: Jag kan dansa inte, tag: after_second}, {answer: Jag inte kan dansa, tag: before_first}]}
+  - {id: g29-04, type: transform, prompt: "Hon måste arbeta. (Verneine den Satz)", accept: [Hon måste inte arbeta.], errors: [{answer: Hon måste arbeta inte, tag: after_second}, {answer: Hon inte måste arbeta, tag: before_first}]}
+  - {id: g29-05, type: translate, prompt: Er will heute nicht trainieren., accept: [Han vill inte träna i dag., I dag vill han inte träna.], errors: [{answer: Han vill träna inte i dag, tag: after_second}, {answer: Han vill i dag inte träna, tag: end}]}
+  - {id: g29-06, type: order, prompt: Sie können nie schlafen., accept: [De kan aldrig sova.], errors: [{answer: De aldrig kan sova, tag: before_first}, {answer: De kan sova aldrig, tag: after_second}]}
+  - {id: g29-07, type: transform, prompt: "Kan du komma? (Verneine die Frage)", accept: ["Kan du inte komma?", "Kan inte du komma?"], errors: [{answer: Kan du komma inte, tag: end}]}
+  - {id: g29-08, type: translate, prompt: Ich möchte gern singen., accept: [Jag vill gärna sjunga.], errors: [{answer: Jag vill sjunga gärna, tag: end}, {answer: Jag gärna vill sjunga, tag: before_first}]}
+  - {id: g29-09, type: gap, prompt: "Vi ___ se filmen. (wollen nicht)", sentence: Vi vill inte se filmen., accept: [vill inte], errors: [{answer: inte vill, tag: before_first}]}
+  - {id: g29-10, type: order, prompt: Ich kann das Haus nicht sehen., accept: [Jag kan inte se huset.], errors: [{answer: Jag kan se huset inte, tag: end}, {answer: Jag kan se inte huset, tag: after_second}]}
+  - {id: g29-11, type: translate, prompt: Du darfst hier nicht baden., accept: [Du får inte bada här., Här får du inte bada.], errors: [{answer: Du får bada inte här, tag: after_second}, {answer: Du får här inte bada, tag: end}]}
+  - {id: g29-12, type: transform, prompt: "Barnen vill sova. (Verneine den Satz)", accept: [Barnen vill inte sova.], errors: [{answer: Barnen vill sova inte, tag: after_second}]}
+  - {id: g29-13, type: translate, prompt: "Kannst du nicht warten?", accept: ["Kan du inte vänta?", "Kan inte du vänta?"], errors: [{answer: Kan du vänta inte, tag: end}]}
+  - {id: g29-14, type: order, prompt: Ich muss immer arbeiten., accept: [Jag måste alltid arbeta.], errors: [{answer: Jag alltid måste arbeta, tag: before_first}, {answer: Jag måste arbeta alltid, tag: end}]}
+  - {id: g29-15, type: translate, prompt: Wir können am Samstag nicht spielen., accept: [Vi kan inte spela på lördag., På lördag kan vi inte spela.], errors: [{answer: Vi kan spela inte på lördag, tag: after_second}, {answer: Vi kan på lördag inte spela, tag: end}], holdout: true}
+  - {id: g29-16, type: transform, prompt: "Jag vill springa. (Verneine den Satz)", accept: [Jag vill inte springa.], errors: [{answer: Jag vill springa inte, tag: after_second}, {answer: Jag inte vill springa, tag: before_first}], holdout: true}

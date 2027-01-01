@@ -1304,3 +1304,27 @@ def test_the_learning_day_decides_for_spoken_duels_too(app, anna, ben, ear, voic
     assert anna.page()["week"]["mine"] == 1
     at(app, datetime(2027, 1, 18, 9, 0, tzinfo=UTC))
     assert (anna.page()["week"]["mine"], anna.page()["last_week"]["mine"]) == (0, 1)
+
+
+def tell_name(app, username, key, value):
+    with app.state.db.transaction() as conn:
+        conn.execute(
+            """INSERT INTO about (user_id, pack, key, value, answered_at)
+               SELECT id, 'sv', %s, %s, %s FROM users WHERE username = %s""",
+            (key, value, NOW, username),
+        )
+
+
+def test_connected_people_see_the_name_and_nothing_else(app, http):
+    anna, ben, clara = (Player(http, name) for name in ("anna", "ben", "clara"))
+    tell_name(app, "ben", "name", "Benjamin")
+    tell_name(app, "ben", "home", "Ystad")
+    assert anna.people()["people"] == ["ben", "clara"], "not before both have agreed"
+    anna.post("/api/together/invite", username="ben")
+    assert anna.people()["invited"] == ["ben"]
+    ben.post("/api/together/accept", username="anna")
+    assert anna.partners() == ["Benjamin"]
+    assert ben.partners() == ["anna"], "without an answer, the user name has to do"
+    assert anna.page()["partner"] == "Benjamin"
+    assert "Ystad" not in json.dumps([anna.people(), anna.page()])
+    assert "Benjamin" not in json.dumps(clara.people())

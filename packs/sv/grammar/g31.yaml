@@ -1,0 +1,33 @@
+id: g31
+lesson: 16
+title: Mir tut der Kopf weh
+rule: |-
+  „Mir tut … weh“ heißt: Jag har ont i …
+  Danach steht das Körperteil mit Endung: i huvudet, i magen.
+  „Mein, dein“ sagst du bei Körperteilen meist nicht, die Endung reicht: Jag tvättar händerna.
+contrast: "Deutsch: Mein Bauch tut weh. Schwedisch: Jag har ont i magen."
+examples:
+  - {text: "Har du ont i halsen?", translation: "Tut dir der Hals weh?"}
+  - {text: Hon har ont i ryggen., translation: Ihr tut der Rücken weh.}
+  - {text: "Tvätta händerna!", translation: "Wasch dir die Hände!"}
+tags:
+  ending: "Das Körperteil steht mit Endung: i magen, i huvudet."
+  possessive: "„Mein“ oder „dein“ brauchst du hier nicht, die Endung reicht."
+  have: "Auf Schwedisch „hast“ du weh: Jag har ont."
+exercises:
+  - {id: g31-01, type: choice, prompt: "Jag har ont i ___. (Kopf)", sentence: Jag har ont i huvudet., accept: [huvudet], choices: [huvudet, huvud, mitt huvud], errors: [{answer: huvud, tag: ending}, {answer: mitt huvud, tag: possessive}]}
+  - {id: g31-02, type: gap, prompt: "Hon har ont i ___. (Bauch)", sentence: Hon har ont i magen., accept: [magen], errors: [{answer: mage, tag: ending}, {answer: sin mage, tag: possessive}]}
+  - {id: g31-03, type: translate, prompt: Mir tut der Rücken weh., accept: [Jag har ont i ryggen.], errors: [{answer: Jag har ont i rygg, tag: ending}, {answer: Jag har ont i min rygg, tag: possessive}, {answer: Jag är ont i ryggen, tag: have}]}
+  - {id: g31-04, type: gap, prompt: "___ du ont i halsen?", sentence: "Har du ont i halsen?", accept: [Har], errors: [{answer: Är, tag: have}]}
+  - {id: g31-05, type: order, prompt: Ihm tut der Fuß weh., accept: [Han har ont i foten.]}
+  - {id: g31-06, type: translate, prompt: "Wasch dir die Hände!", accept: ["Tvätta händerna!"], errors: [{answer: Tvätta händer, tag: ending}, {answer: Tvätta dina händer, tag: possessive}]}
+  - {id: g31-07, type: gap, prompt: "Min son har ont i ___. (Ohr)", sentence: Min son har ont i örat., accept: [örat], errors: [{answer: öra, tag: ending}, {answer: sitt öra, tag: possessive}]}
+  - {id: g31-08, type: translate, prompt: "Tut dir der Bauch weh?", accept: ["Har du ont i magen?"], errors: [{answer: Har du ont i mage, tag: ending}, {answer: Har du ont i din mage, tag: possessive}, {answer: Är du ont i magen, tag: have}]}
+  - {id: g31-09, type: gap, prompt: "Öppna ___! (die Augen)", sentence: "Öppna ögonen!", accept: [ögonen], errors: [{answer: ögon, tag: ending}, {answer: dina ögon, tag: possessive}]}
+  - {id: g31-10, type: order, prompt: Meiner Tochter tut das Bein weh., accept: [Min dotter har ont i benet.]}
+  - {id: g31-11, type: translate, prompt: Ich habe Halsschmerzen., accept: [Jag har ont i halsen.], errors: [{answer: Jag har ont i hals, tag: ending}, {answer: Jag har ont i min hals, tag: possessive}]}
+  - {id: g31-12, type: gap, prompt: "Jag tvättar ___ varje kväll. (die Füße)", sentence: Jag tvättar fötterna varje kväll., accept: [fötterna], errors: [{answer: fötter, tag: ending}, {answer: mina fötter, tag: possessive}]}
+  - {id: g31-13, type: transform, prompt: "Jag har ont i armen. (Frag jemanden, ob es ihm so geht)", accept: ["Har du ont i armen?"], errors: [{answer: Har du ont i din arm, tag: possessive}, {answer: Har du ont i arm, tag: ending}]}
+  - {id: g31-14, type: gap, prompt: "Barnet har ont i ___. (ein Zahn)", sentence: Barnet har ont i tanden., accept: [tanden], errors: [{answer: tand, tag: ending}]}
+  - {id: g31-15, type: translate, prompt: Mir tut der Kopf weh., accept: [Jag har ont i huvudet.], errors: [{answer: Jag har ont i huvud, tag: ending}, {answer: Jag har ont i mitt huvud, tag: possessive}, {answer: Jag är ont i huvudet, tag: have}], holdout: true}
+  - {id: g31-16, type: gap, prompt: "Han har ont i ___. (Hand)", sentence: Han har ont i handen., accept: [handen], errors: [{answer: hand, tag: ending}, {answer: sin hand, tag: possessive}], holdout: true}

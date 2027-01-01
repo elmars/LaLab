@@ -1,0 +1,33 @@
+id: g26
+lesson: 13
+title: "Welcher, welche, welches"
+rule: |-
+  vilken gehört zu en-Wörtern, vilket zu ett-Wörtern und vilka zu mehreren.
+  Das Nomen danach steht ohne Endung: Vilken bil? Vilket hus? Vilka skor?
+  Als Ausruf heißt es „was für ein“: Vilken fin bil!
+contrast: "Deutsch: Welches Auto? Schwedisch: Vilken bil?"
+examples:
+  - {text: "Vilken buss tar du?", translation: "Welchen Bus nimmst du?"}
+  - {text: "Vilket rum är ditt?", translation: "Welches Zimmer ist deins?"}
+  - {text: "Vilka böcker läser du?", translation: "Welche Bücher liest du?"}
+tags:
+  gender: "vilken gehört zu en-Wörtern, vilket zu ett-Wörtern."
+  plural: Bei mehreren heißt es vilka.
+  ending: Nach vilken steht das Nomen ohne Endung.
+exercises:
+  - {id: g26-01, type: choice, prompt: "___ färg gillar du?", sentence: "Vilken färg gillar du?", accept: [Vilken], choices: [Vilken, Vilket, Vilka], errors: [{answer: Vilket, tag: gender}, {answer: Vilka, tag: plural}]}
+  - {id: g26-02, type: gap, prompt: "___ hus är ditt?", sentence: "Vilket hus är ditt?", accept: [Vilket], errors: [{answer: Vilken, tag: gender}, {answer: Vilka, tag: plural}]}
+  - {id: g26-03, type: translate, prompt: "Welche Größe hast du?", accept: ["Vilken storlek har du?"], errors: [{answer: Vilket storlek har du, tag: gender}, {answer: Vilken storleken har du, tag: ending}]}
+  - {id: g26-04, type: gap, prompt: "___ skor vill du prova?", sentence: "Vilka skor vill du prova?", accept: [Vilka], errors: [{answer: Vilken, tag: plural}, {answer: Vilket, tag: plural}]}
+  - {id: g26-05, type: translate, prompt: "An welchem Tag kommst du?", accept: ["Vilken dag kommer du?"], errors: [{answer: Vilket dag kommer du, tag: gender}, {answer: Vilken dagen kommer du, tag: ending}]}
+  - {id: g26-06, type: order, prompt: "Welchen Bus nehmen wir?", accept: ["Vilken buss tar vi?"]}
+  - {id: g26-07, type: gap, prompt: "___ språk pratar du? (mehrere)", sentence: "Vilka språk pratar du?", accept: [Vilka], errors: [{answer: Vilken, tag: plural}]}
+  - {id: g26-08, type: translate, prompt: "Welche Jacke ist deine?", accept: ["Vilken jacka är din?"], errors: [{answer: Vilket jacka är din, tag: gender}, {answer: Vilken jackan är din, tag: ending}]}
+  - {id: g26-09, type: gap, prompt: "___ vackert hus!", sentence: "Vilket vackert hus!", accept: [Vilket], errors: [{answer: Vilken, tag: gender}, {answer: Vilka, tag: plural}]}
+  - {id: g26-10, type: translate, prompt: "Welches Zimmer möchtest du?", accept: ["Vilket rum vill du ha?"], errors: [{answer: Vilken rum vill du ha, tag: gender}, {answer: Vilket rummet vill du ha, tag: ending}]}
+  - {id: g26-11, type: order, prompt: "Welche Bücher kaufst du?", accept: ["Vilka böcker köper du?"]}
+  - {id: g26-12, type: gap, prompt: "I ___ stad bor du?", sentence: "I vilken stad bor du?", accept: [vilken], errors: [{answer: vilket, tag: gender}, {answer: vilka, tag: plural}]}
+  - {id: g26-13, type: translate, prompt: "Welche Kinder spielen draußen?", accept: ["Vilka barn leker ute?"], errors: [{answer: Vilket barn leker ute, tag: plural}, {answer: Vilka barnen leker ute, tag: ending}]}
+  - {id: g26-14, type: transform, prompt: "Jag tar den här bussen. (Frag mit „welchen Bus“ und „du“)", accept: ["Vilken buss tar du?"], errors: [{answer: Vilket buss tar du, tag: gender}, {answer: Vilken bussen tar du, tag: ending}]}
+  - {id: g26-15, type: translate, prompt: "Welches Messer ist gut?", accept: ["Vilken kniv är bra?"], errors: [{answer: Vilket kniv är bra, tag: gender}, {answer: Vilken kniven är bra, tag: ending}], holdout: true}
+  - {id: g26-16, type: gap, prompt: "___ äpplen vill du ha?", sentence: "Vilka äpplen vill du ha?", accept: [Vilka], errors: [{answer: Vilket, tag: plural}, {answer: Vilken, tag: plural}], holdout: true}

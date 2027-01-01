@@ -1,0 +1,34 @@
+id: g37
+lesson: 19
+title: "Größer als, schneller als"
+rule: |-
+  Beim Vergleich hängst du -are an, „als“ heißt än: snabbare än.
+  Die Form ist immer gleich, egal bei welchem Nomen.
+  Eigene Formen: stor – större, liten – mindre, gammal – äldre, ung – yngre, bra – bättre, hög – högre, lång – längre.
+contrast: "Deutsch: Der Zug ist schneller als der Bus. Schwedisch: Tåget är snabbare än bussen."
+examples:
+  - {text: Det är varmare i dag., translation: Heute ist es wärmer.}
+  - {text: Hon är äldre än jag., translation: Sie ist älter als ich.}
+  - {text: Mitt rum är mindre än ditt., translation: Mein Zimmer ist kleiner als deins.}
+tags:
+  than: "„Als“ heißt beim Vergleich än."
+  ending: Hier kommt -are an das Adjektiv.
+  own_form: Dieses Adjektiv hat eine eigene Form.
+  with_more: "Kurze Adjektive steigern mit -are, nicht mit mer."
+exercises:
+  - {id: g37-01, type: choice, prompt: Tåget är snabbare ___ bussen., sentence: Tåget är snabbare än bussen., accept: [än], choices: [än, som, från], errors: [{answer: som, tag: than}, {answer: från, tag: than}]}
+  - {id: g37-02, type: gap, prompt: "Det är ___ i dag än i går. (kall)", sentence: Det är kallare i dag än i går., accept: [kallare], errors: [{answer: kallt, tag: ending}, {answer: mer kallt, tag: with_more}]}
+  - {id: g37-03, type: translate, prompt: "Mein Bruder ist größer als ich. (lång)", accept: [Min bror är längre än jag., Min bror är längre än mig.], errors: [{answer: Min bror är långare än jag, tag: own_form}, {answer: Min bror är längre som jag, tag: than}]}
+  - {id: g37-04, type: gap, prompt: "Huset är ___ än lägenheten. (stor)", sentence: Huset är större än lägenheten., accept: [större], errors: [{answer: storare, tag: own_form}, {answer: stort, tag: ending}, {answer: mer stort, tag: with_more}]}
+  - {id: g37-05, type: translate, prompt: Die Suppe ist wärmer als der Kaffee., accept: [Soppan är varmare än kaffet.], errors: [{answer: Soppan är varmare som kaffet, tag: than}, {answer: Soppan är mer varm än kaffet, tag: with_more}]}
+  - {id: g37-06, type: gap, prompt: "Min syster är ___ än jag. (gammal)", sentence: Min syster är äldre än jag., accept: [äldre], errors: [{answer: gammalare, tag: own_form}, {answer: gammal, tag: ending}]}
+  - {id: g37-07, type: order, prompt: Dieses Zimmer ist kleiner als die Küche., accept: [Det här rummet är mindre än köket.]}
+  - {id: g37-08, type: gap, prompt: "Jackan är ___ än tröjan. (dyr)", sentence: Jackan är dyrare än tröjan., accept: [dyrare], errors: [{answer: dyr, tag: ending}, {answer: mer dyr, tag: with_more}]}
+  - {id: g37-09, type: translate, prompt: Dein Kaffee ist besser., accept: [Ditt kaffe är bättre.], errors: [{answer: Ditt kaffe är braare, tag: own_form}, {answer: Ditt kaffe är mer bra, tag: with_more}]}
+  - {id: g37-10, type: gap, prompt: "Berget är ___ än kyrkan. (hög)", sentence: Berget är högre än kyrkan., accept: [högre], errors: [{answer: högare, tag: own_form}, {answer: högt, tag: ending}]}
+  - {id: g37-11, type: order, prompt: Sie ist jünger als mein Bruder., accept: [Hon är yngre än min bror.]}
+  - {id: g37-12, type: translate, prompt: Das Meer ist tiefer als der See., accept: [Havet är djupare än sjön.], errors: [{answer: Havet är djupare som sjön, tag: than}, {answer: Havet är djup än sjön, tag: ending}]}
+  - {id: g37-13, type: transform, prompt: "Bussen är billig. Tåget är dyrt. (Vergleiche mit „dyrare“)", accept: [Tåget är dyrare än bussen.], errors: [{answer: Tåget är dyrare som bussen, tag: than}]}
+  - {id: g37-14, type: gap, prompt: "{relative} är ___ än {person}. (stark)", sentence: "{relative} är starkare än {person}.", accept: [starkare], errors: [{answer: stark, tag: ending}, {answer: mer stark, tag: with_more}]}
+  - {id: g37-15, type: translate, prompt: Der Winter ist länger als der Sommer., accept: [Vintern är längre än sommaren.], errors: [{answer: Vintern är långare än sommaren, tag: own_form}, {answer: Vintern är längre som sommaren, tag: than}], holdout: true}
+  - {id: g37-16, type: gap, prompt: "Den här väskan är ___. (billig, im Vergleich)", sentence: Den här väskan är billigare., accept: [billigare], errors: [{answer: billig, tag: ending}, {answer: mer billig, tag: with_more}], holdout: true}

@@ -1,0 +1,34 @@
+id: g14
+lesson: 7
+title: "Komm! Warte! Schau!"
+rule: |-
+  Verben auf -ar behalten das a: väntar, vänta!
+  Verben auf -er verlieren die Endung: köper, köp!
+  Kurze Verben verlieren nur das r: tar, ta!
+  „Bitte“ sagst du mit tack am Ende.
+contrast: "Es gibt nur eine Form, egal ob du mit einem oder mehreren Menschen sprichst."
+examples:
+  - {text: "Vänta fem minuter!", translation: "Warte fünf Minuten!"}
+  - {text: "Köp bröd, tack!", translation: "Kauf bitte Brot!"}
+  - {text: "Ta ett äpple!", translation: "Nimm einen Apfel!"}
+tags:
+  present: Die Aufforderung hat keine Endung auf -r.
+  keep_a: "Verben auf -ar behalten das a: väntar, vänta!"
+  drop_a: "Verben auf -er verlieren die ganze Endung: köper, köp!"
+exercises:
+  - {id: g14-01, type: choice, prompt: "___ dörren! (öffnen)", sentence: "Öppna dörren!", accept: [Öppna], choices: [Öppna, Öppnar, Öppn], errors: [{answer: Öppnar, tag: present}, {answer: Öppn, tag: keep_a}]}
+  - {id: g14-02, type: gap, prompt: "___ fönstret! (schließen: stänger)", sentence: "Stäng fönstret!", accept: [Stäng], errors: [{answer: Stänga, tag: drop_a}, {answer: Stänger, tag: present}]}
+  - {id: g14-03, type: translate, prompt: "Warte hier!", accept: ["Vänta här!"], errors: [{answer: Väntar här, tag: present}, {answer: Vänt här, tag: keep_a}]}
+  - {id: g14-04, type: gap, prompt: "___ en bok! (lesen: läser)", sentence: "Läs en bok!", accept: [Läs], errors: [{answer: Läsa, tag: drop_a}, {answer: Läser, tag: present}]}
+  - {id: g14-05, type: translate, prompt: "Kauf Milch!", accept: ["Köp mjölk!"], errors: [{answer: Köpa mjölk, tag: drop_a}, {answer: Köper mjölk, tag: present}]}
+  - {id: g14-06, type: transform, prompt: "Du tittar på klockan. (Fordere jemanden dazu auf)", accept: ["Titta på klockan!"], errors: [{answer: Tittar på klockan, tag: present}, {answer: Titt på klockan, tag: keep_a}]}
+  - {id: g14-07, type: gap, prompt: "___ ett äpple! (nehmen: tar)", sentence: "Ta ett äpple!", accept: [Ta], errors: [{answer: Tar, tag: present}]}
+  - {id: g14-08, type: order, prompt: "Ruf morgen an!", accept: ["Ring i morgon!"]}
+  - {id: g14-09, type: translate, prompt: "Schreib deinen Namen!", accept: ["Skriv ditt namn!"], errors: [{answer: Skriva ditt namn, tag: drop_a}, {answer: Skriver ditt namn, tag: present}]}
+  - {id: g14-10, type: gap, prompt: "___ {relative}! (fragen: frågar)", sentence: "Fråga {relative}!", accept: [Fråga], errors: [{answer: Frågar, tag: present}, {answer: Fråg, tag: keep_a}]}
+  - {id: g14-11, type: transform, prompt: "Du dricker din mjölk. (Fordere jemanden dazu auf)", accept: ["Drick din mjölk!"], errors: [{answer: Dricka din mjölk, tag: drop_a}, {answer: Dricker din mjölk, tag: present}]}
+  - {id: g14-12, type: translate, prompt: "Sag das noch einmal!", accept: ["Säg det igen!"], errors: [{answer: Säga det igen, tag: drop_a}, {answer: Säger det igen, tag: present}]}
+  - {id: g14-13, type: gap, prompt: "___ långsamt! (sprechen: pratar)", sentence: "Prata långsamt!", accept: [Prata], errors: [{answer: Pratar, tag: present}, {answer: Prat, tag: keep_a}]}
+  - {id: g14-14, type: order, prompt: "Iss dein Brot!", accept: ["Ät ditt bröd!"]}
+  - {id: g14-15, type: translate, prompt: "Öffne die Tür!", accept: ["Öppna dörren!"], errors: [{answer: Öppnar dörren, tag: present}, {answer: Öppn dörren, tag: keep_a}], holdout: true}
+  - {id: g14-16, type: gap, prompt: "___ brödet, tack! (kaufen: köper)", sentence: "Köp brödet, tack!", accept: [Köp], errors: [{answer: Köpa, tag: drop_a}, {answer: Köper, tag: present}], holdout: true}

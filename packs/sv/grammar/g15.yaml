@@ -1,0 +1,34 @@
+id: g15
+lesson: 8
+title: "Immer, oft, nie"
+rule: |-
+  Wörter wie alltid, ofta, ibland und aldrig stehen wie inte direkt nach dem gebeugten Verb.
+  Steht ibland vorn, kommt danach gleich das Verb.
+  aldrig heißt schon „nie“, ein inte kommt nicht dazu.
+contrast: "Deutsch: Ich trinke Kaffee nie. Schwedisch: Jag dricker aldrig kaffe."
+examples:
+  - {text: Jag vaknar alltid tidigt., translation: Ich wache immer früh auf.}
+  - {text: Hon dricker aldrig kaffe., translation: Sie trinkt nie Kaffee.}
+  - {text: Ibland åker vi buss., translation: Manchmal fahren wir Bus.}
+tags:
+  before_verb: "Das Wort steht nach dem Verb, nicht davor."
+  too_late: "Das Wort steht direkt nach dem Verb, vor dem Rest."
+  double_no: "aldrig heißt schon „nie“. inte ist zu viel."
+  verb_third: Nach dem ersten Satzteil kommt gleich das Verb.
+exercises:
+  - {id: g15-01, type: choice, prompt: "Jag ___ kaffe. (trinke nie)", sentence: Jag dricker aldrig kaffe., accept: [dricker aldrig], choices: [dricker aldrig, aldrig dricker, dricker inte aldrig], errors: [{answer: aldrig dricker, tag: before_verb}, {answer: dricker inte aldrig, tag: double_no}]}
+  - {id: g15-02, type: order, prompt: Wir essen immer um sieben Uhr., accept: [Vi äter alltid klockan sju.], errors: [{answer: Vi alltid äter klockan sju, tag: before_verb}, {answer: Vi äter klockan sju alltid, tag: too_late}]}
+  - {id: g15-03, type: translate, prompt: Er kommt nie spät., accept: [Han kommer aldrig sent.], errors: [{answer: Han aldrig kommer sent, tag: before_verb}, {answer: Han kommer sent aldrig, tag: too_late}, {answer: Han kommer inte aldrig sent, tag: double_no}]}
+  - {id: g15-04, type: order, prompt: Ich fahre oft Bus., accept: [Jag åker ofta buss.], errors: [{answer: Jag ofta åker buss, tag: before_verb}, {answer: Jag åker buss ofta, tag: too_late}]}
+  - {id: g15-05, type: transform, prompt: "Jag duschar på morgonen. (Füge „immer“ ein)", accept: [Jag duschar alltid på morgonen.], errors: [{answer: Jag alltid duschar på morgonen, tag: before_verb}, {answer: Jag duschar på morgonen alltid, tag: too_late}]}
+  - {id: g15-06, type: translate, prompt: "Sie isst nie Käse. (eine Frau)", accept: [Hon äter aldrig ost.], errors: [{answer: Hon aldrig äter ost, tag: before_verb}, {answer: Hon äter ost aldrig, tag: too_late}, {answer: Hon äter inte aldrig ost, tag: double_no}]}
+  - {id: g15-07, type: order, prompt: Manchmal essen wir zu Hause., accept: [Ibland äter vi hemma., Vi äter ibland hemma.], errors: [{answer: Ibland vi äter hemma, tag: verb_third}]}
+  - {id: g15-08, type: gap, prompt: "Jag är ___ trött. (nie)", sentence: Jag är aldrig trött., accept: [aldrig], errors: [{answer: inte aldrig, tag: double_no}]}
+  - {id: g15-09, type: translate, prompt: Der Bus kommt oft spät., accept: [Bussen kommer ofta sent.], errors: [{answer: Bussen ofta kommer sent, tag: before_verb}]}
+  - {id: g15-10, type: transform, prompt: "Han äter frukost. (Füge „nie“ ein)", accept: [Han äter aldrig frukost.], errors: [{answer: Han aldrig äter frukost, tag: before_verb}, {answer: Han äter frukost aldrig, tag: too_late}]}
+  - {id: g15-11, type: translate, prompt: Manchmal arbeitet sie zu Hause., accept: [Ibland arbetar hon hemma., Hon arbetar ibland hemma.], errors: [{answer: Ibland hon arbetar hemma, tag: verb_third}]}
+  - {id: g15-12, type: order, prompt: Die Kinder sind nie müde., accept: [Barnen är aldrig trötta.], errors: [{answer: Barnen aldrig är trötta, tag: before_verb}]}
+  - {id: g15-13, type: transform, prompt: "Vi vaknar tidigt. (Füge „oft“ ein)", accept: [Vi vaknar ofta tidigt.], errors: [{answer: Vi ofta vaknar tidigt, tag: before_verb}, {answer: Vi vaknar tidigt ofta, tag: too_late}]}
+  - {id: g15-14, type: translate, prompt: "Trinkst du immer Kaffee?", accept: ["Dricker du alltid kaffe?"], errors: [{answer: Dricker alltid du kaffe, tag: too_late}, {answer: Du alltid dricker kaffe, tag: before_verb}]}
+  - {id: g15-15, type: translate, prompt: Ich fahre nie mit dem Auto., accept: [Jag åker aldrig bil.], errors: [{answer: Jag aldrig åker bil, tag: before_verb}, {answer: Jag åker bil aldrig, tag: too_late}], holdout: true}
+  - {id: g15-16, type: order, prompt: Mein Bruder kommt immer spät., accept: [Min bror kommer alltid sent.], errors: [{answer: Min bror alltid kommer sent, tag: before_verb}, {answer: Min bror kommer sent alltid, tag: too_late}], holdout: true}

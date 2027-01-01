@@ -1,0 +1,34 @@
+id: g09
+lesson: 5
+title: "Er, sie, es und sie"
+rule: |-
+  „Er“ heißt han, „sie“ heißt hon, beides nur für Menschen und Haustiere.
+  Für Dinge nimmst du den (en-Wörter) oder det (ett-Wörter).
+  Mehrere sind immer de, gesprochen „dom“.
+contrast: "Deutsch: Die Lampe ist teuer. Sie ist teuer. Schwedisch: Lampan är dyr. Den är dyr."
+examples:
+  - {text: "Det här är {relative}. {relative:Han|Hon} är trevlig.", translation: "Das hier ist {relative}. {relative:Er|Sie} ist nett."}
+  - {text: Jag har en lampa. Den är dyr., translation: Ich habe eine Lampe. Sie ist teuer.}
+  - {text: De bor i Sverige., translation: Sie wohnen in Schweden.}
+tags:
+  person_thing: han und hon stehen nur für Menschen und Haustiere. Dinge sind den oder det.
+  en_ett: "den steht für en-Wörter, det für ett-Wörter."
+  one_many: "hon ist eine einzelne Frau, de sind mehrere."
+  he_she: "han heißt „er“, hon heißt „sie“."
+exercises:
+  - {id: g09-01, type: choice, prompt: Min mamma är här. ___ är trevlig., sentence: Min mamma är här. Hon är trevlig., accept: [Hon], choices: [hon, han, den], errors: [{answer: han, tag: he_she}, {answer: den, tag: person_thing}]}
+  - {id: g09-02, type: gap, prompt: "Min bror heter Erik. ___ är fem år. (er)", sentence: Min bror heter Erik. Han är fem år., accept: [Han], errors: [{answer: hon, tag: he_she}, {answer: den, tag: person_thing}]}
+  - {id: g09-03, type: translate, prompt: "Sie ist jung. (eine Frau)", accept: [Hon är ung.], errors: [{answer: De är ung, tag: one_many}, {answer: Han är ung, tag: he_she}]}
+  - {id: g09-04, type: gap, prompt: "Jag köper en lampa. ___ är dyr. (sie)", sentence: Jag köper en lampa. Den är dyr., accept: [Den], errors: [{answer: hon, tag: person_thing}, {answer: det, tag: en_ett}]}
+  - {id: g09-05, type: order, prompt: Sie haben zwei Kinder., accept: [De har två barn.]}
+  - {id: g09-06, type: gap, prompt: "Vi har ett hus. ___ är dyrt. (es)", sentence: Vi har ett hus. Det är dyrt., accept: [Det], errors: [{answer: den, tag: en_ett}, {answer: han, tag: person_thing}]}
+  - {id: g09-07, type: translate, prompt: Er wohnt hier., accept: [Han bor här.], errors: [{answer: Hon bor här, tag: he_she}, {answer: Den bor här, tag: person_thing}]}
+  - {id: g09-08, type: gap, prompt: "Anna och Erik är hemma. ___ äter. (sie)", sentence: Anna och Erik är hemma. De äter., accept: [De], errors: [{answer: hon, tag: one_many}]}
+  - {id: g09-09, type: transform, prompt: "Min syster arbetar. (Ersetze „Min syster“)", accept: [Hon arbetar.], errors: [{answer: Han arbetar, tag: he_she}, {answer: De arbetar, tag: one_many}]}
+  - {id: g09-10, type: translate, prompt: "Sie kommen aus Schweden. (mehrere)", accept: [De kommer från Sverige.], errors: [{answer: Hon kommer från Sverige, tag: one_many}]}
+  - {id: g09-11, type: gap, prompt: "Jag söker nyckeln. Var är ___? (er)", sentence: "Jag söker nyckeln. Var är den?", accept: [den], errors: [{answer: han, tag: person_thing}, {answer: det, tag: en_ett}]}
+  - {id: g09-12, type: transform, prompt: "Min man ringer. (Ersetze „Min man“)", accept: [Han ringer.], errors: [{answer: Hon ringer, tag: he_she}]}
+  - {id: g09-13, type: order, prompt: "Ist er zu Hause?", accept: ["Är han hemma?"]}
+  - {id: g09-14, type: gap, prompt: "Var är kvittot? ___ är i påsen. (sie)", sentence: "Var är kvittot? Det är i påsen.", accept: [Det], errors: [{answer: den, tag: en_ett}, {answer: hon, tag: person_thing}]}
+  - {id: g09-15, type: translate, prompt: "Sie ist nicht hier. (eine Frau)", accept: [Hon är inte här.], errors: [{answer: De är inte här, tag: one_many}, {answer: Han är inte här, tag: he_she}], holdout: true}
+  - {id: g09-16, type: gap, prompt: "Boken är bra. ___ kostar fem kronor. (es)", sentence: Boken är bra. Den kostar fem kronor., accept: [Den], errors: [{answer: det, tag: en_ett}, {answer: han, tag: person_thing}], holdout: true}

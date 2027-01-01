@@ -1,0 +1,36 @@
+id: g21
+lesson: 11
+title: "Groß, großes, große"
+rule: |-
+  Das Adjektiv richtet sich nach dem Nomen:
+  en-Wörter: en stor bil
+  ett-Wörter mit -t: ett stort hus
+  mehrere mit -a: stora hus
+  Das gilt auch nach är: Huset är stort.
+  liten wird litet und små, bra bleibt gleich.
+contrast: "Deutsch: Das Haus ist groß. Schwedisch: Huset är stort."
+examples:
+  - {text: Vi har ett nytt kök., translation: Wir haben eine neue Küche.}
+  - {text: Stolarna är gamla., translation: Die Stühle sind alt.}
+  - {text: Jag har två små rum., translation: Ich habe zwei kleine Zimmer.}
+tags:
+  needs_t: Bei ett-Wörtern bekommt das Adjektiv ein -t.
+  no_t: Bei en-Wörtern steht das Adjektiv ohne Endung.
+  needs_a: Bei mehreren bekommt das Adjektiv ein -a. Aus liten wird små.
+exercises:
+  - {id: g21-01, type: choice, prompt: ett ___ hus, sentence: ett stort hus, accept: [stort], choices: [stor, stort, stora], errors: [{answer: stor, tag: needs_t}, {answer: stora, tag: needs_t}]}
+  - {id: g21-02, type: gap, prompt: "Vi har en ___ bil. (neu)", sentence: Vi har en ny bil., accept: [ny], errors: [{answer: nytt, tag: no_t}, {answer: nya, tag: no_t}]}
+  - {id: g21-03, type: translate, prompt: Das Haus ist groß., accept: [Huset är stort.], errors: [{answer: Huset är stor, tag: needs_t}]}
+  - {id: g21-04, type: gap, prompt: "Mina böcker är ___. (alt)", sentence: Mina böcker är gamla., accept: [gamla], errors: [{answer: gammal, tag: needs_a}, {answer: gammalt, tag: needs_a}]}
+  - {id: g21-05, type: translate, prompt: Wir haben eine kleine Küche., accept: [Vi har ett litet kök.], errors: [{answer: Vi har ett liten kök, tag: needs_t}, {answer: Vi har en liten kök, tag: needs_t}]}
+  - {id: g21-06, type: gap, prompt: "Köket är ___. (neu)", sentence: Köket är nytt., accept: [nytt], errors: [{answer: ny, tag: needs_t}, {answer: nya, tag: needs_t}]}
+  - {id: g21-07, type: order, prompt: Ich habe drei große Zimmer., accept: [Jag har tre stora rum.]}
+  - {id: g21-08, type: translate, prompt: Die Kinder sind klein., accept: [Barnen är små.], errors: [{answer: Barnen är liten, tag: needs_a}, {answer: Barnen är litet, tag: needs_a}]}
+  - {id: g21-09, type: gap, prompt: "Det är en ___ soffa. (schön)", sentence: Det är en fin soffa., accept: [fin], errors: [{answer: fint, tag: no_t}, {answer: fina, tag: no_t}]}
+  - {id: g21-10, type: translate, prompt: Das Zimmer ist klein., accept: [Rummet är litet.], errors: [{answer: Rummet är liten, tag: needs_t}]}
+  - {id: g21-11, type: transform, prompt: "en stor hund (Mach daraus zwei)", accept: [två stora hundar], errors: [{answer: två stor hundar, tag: needs_a}, {answer: två stort hundar, tag: needs_a}]}
+  - {id: g21-12, type: gap, prompt: "Brödet är ___. (teuer)", sentence: Brödet är dyrt., accept: [dyrt], errors: [{answer: dyr, tag: needs_t}, {answer: dyra, tag: needs_t}]}
+  - {id: g21-13, type: translate, prompt: Ich kaufe zwei neue Stühle., accept: [Jag köper två nya stolar.], errors: [{answer: Jag köper två ny stolar, tag: needs_a}, {answer: Jag köper två nytt stolar, tag: needs_a}]}
+  - {id: g21-14, type: order, prompt: Der Schrank ist alt., accept: [Skåpet är gammalt.]}
+  - {id: g21-15, type: translate, prompt: Meine Wohnung ist groß., accept: [Min lägenhet är stor.], errors: [{answer: Min lägenhet är stort, tag: no_t}], holdout: true}
+  - {id: g21-16, type: gap, prompt: "Glasen är ___. (schön)", sentence: Glasen är fina., accept: [fina], errors: [{answer: fin, tag: needs_a}, {answer: fint, tag: needs_a}], holdout: true}

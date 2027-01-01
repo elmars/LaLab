@@ -1,0 +1,32 @@
+id: g11
+lesson: 6
+title: "Können, wollen, müssen"
+rule: |-
+  Nach kan, vill und måste steht das zweite Verb in der Grundform. Sie endet fast immer auf -a: prata, köpa, läsa.
+  Das zweite Verb steht gleich hinter dem ersten und nicht am Satzende.
+contrast: "Deutsch: Ich will ein Haus kaufen. Schwedisch: Jag vill köpa ett hus."
+examples:
+  - {text: Jag kan prata svenska., translation: Ich kann Schwedisch sprechen.}
+  - {text: Vi måste vänta., translation: Wir müssen warten.}
+  - {text: "Vill du äta nu?", translation: "Willst du jetzt essen?"}
+tags:
+  present: "Nach kan, vill und måste steht die Grundform auf -a, nicht die Gegenwart auf -r."
+  verb_last: "Das zweite Verb steht gleich nach dem ersten, nicht am Ende."
+  with_att: "Nach kan, vill und måste steht kein att."
+exercises:
+  - {id: g11-01, type: choice, prompt: "Jag vill ___ ett hus. (kaufen)", sentence: Jag vill köpa ett hus., accept: [köpa], choices: [köpa, köper, att köpa], errors: [{answer: köper, tag: present}, {answer: att köpa, tag: with_att}]}
+  - {id: g11-02, type: gap, prompt: "Kan du ___ långsamt? (sprechen)", sentence: "Kan du prata långsamt?", accept: [prata], errors: [{answer: pratar, tag: present}, {answer: att prata, tag: with_att}]}
+  - {id: g11-03, type: translate, prompt: Ich will Kaffee trinken., accept: [Jag vill dricka kaffe.], errors: [{answer: Jag vill kaffe dricka, tag: verb_last}, {answer: Jag vill dricker kaffe, tag: present}, {answer: Jag vill att dricka kaffe, tag: with_att}]}
+  - {id: g11-04, type: order, prompt: Wir müssen ein Brett kaufen., accept: [Vi måste köpa en bräda.], errors: [{answer: Vi måste en bräda köpa, tag: verb_last}]}
+  - {id: g11-05, type: gap, prompt: "Jag måste ___ nu. (arbeiten)", sentence: Jag måste arbeta nu., accept: [arbeta], errors: [{answer: arbetar, tag: present}, {answer: att arbeta, tag: with_att}]}
+  - {id: g11-06, type: translate, prompt: "Kannst du morgen kommen?", accept: ["Kan du komma i morgon?"], errors: [{answer: Kan du i morgon komma, tag: verb_last}, {answer: Kan du kommer i morgon, tag: present}]}
+  - {id: g11-07, type: transform, prompt: "Jag läser boken. (Sag, dass du es kannst)", accept: [Jag kan läsa boken.], errors: [{answer: Jag kan läser boken, tag: present}, {answer: Jag kan boken läsa, tag: verb_last}]}
+  - {id: g11-08, type: gap, prompt: "Vill ni ___ här? (essen)", sentence: "Vill ni äta här?", accept: [äta], errors: [{answer: äter, tag: present}, {answer: att äta, tag: with_att}]}
+  - {id: g11-09, type: order, prompt: Sie will ein Buch lesen., accept: [Hon vill läsa en bok.], errors: [{answer: Hon vill en bok läsa, tag: verb_last}]}
+  - {id: g11-10, type: translate, prompt: Ich muss den Schlüssel suchen., accept: [Jag måste söka nyckeln.], errors: [{answer: Jag måste nyckeln söka, tag: verb_last}, {answer: Jag måste söker nyckeln, tag: present}]}
+  - {id: g11-11, type: gap, prompt: "De kan ___ svenska. (verstehen)", sentence: De kan förstå svenska., accept: [förstå], errors: [{answer: förstår, tag: present}, {answer: att förstå, tag: with_att}]}
+  - {id: g11-12, type: transform, prompt: "Vi bor i Sverige. (Sag, dass ihr es wollt)", accept: [Vi vill bo i Sverige.], errors: [{answer: Vi vill bor i Sverige, tag: present}, {answer: Vi vill i Sverige bo, tag: verb_last}]}
+  - {id: g11-13, type: translate, prompt: "Kannst du das sagen?", accept: ["Kan du säga det?"], errors: [{answer: Kan du det säga, tag: verb_last}, {answer: Kan du säger det, tag: present}]}
+  - {id: g11-14, type: gap, prompt: "Hon måste ___ på tyska. (schreiben)", sentence: Hon måste skriva på tyska., accept: [skriva], errors: [{answer: skriver, tag: present}, {answer: att skriva, tag: with_att}]}
+  - {id: g11-15, type: order, prompt: Ich kann den Hammer nicht finden., accept: [Jag kan inte hitta hammaren.], errors: [{answer: Jag kan inte hammaren hitta, tag: verb_last}], holdout: true}
+  - {id: g11-16, type: translate, prompt: "Wollt ihr ein Haus haben?", accept: ["Vill ni ha ett hus?"], errors: [{answer: Vill ni ett hus ha, tag: verb_last}, {answer: Vill ni har ett hus, tag: present}], holdout: true}

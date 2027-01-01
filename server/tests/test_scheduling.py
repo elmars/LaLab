@@ -108,3 +108,34 @@ def test_people_and_languages_do_not_mix(memory, conn):
     clock = Clock("Europe/Berlin", 4)
     assert Memory(conn, other, "sv", clock).states() == []
     assert Memory(conn, memory.user_id, "fi", clock).states() == []
+
+
+def test_producing_a_word_also_shows_that_it_is_understood(memory):
+    for item in (HEAR, READ):
+        memory.introduce(item, NOW)
+        answer(memory, item)
+    later = NOW + timedelta(days=30)
+    answer(memory, WRITE, now=later)
+    after = states(memory)
+    assert after["hus", "read"].due > later + timedelta(days=5), "no need to ask for the meaning as well"
+    assert after["hus", "hear"].due < later, "listening is another matter"
+    assert len(memory.recent_outcomes(READ, 10)) == 1, "what was not asked is no answer"
+
+
+@pytest.mark.parametrize("outcome", ["corrected", "wrong"])
+def test_only_what_was_right_at_once_covers_the_easier_skill(memory, outcome):
+    for item in (HEAR, READ):
+        memory.introduce(item, NOW)
+        answer(memory, item)
+    due = states(memory)["hus", "read"].due
+    answer(memory, WRITE, outcome, now=NOW + timedelta(days=30))
+    assert states(memory)["hus", "read"].due == due
+
+
+def test_what_is_not_due_yet_stays_where_it_is(memory):
+    for item in (HEAR, READ):
+        memory.introduce(item, NOW)
+        answer(memory, item)
+    due = states(memory)["hus", "read"].due
+    answer(memory, WRITE, now=NOW + timedelta(hours=1))
+    assert states(memory)["hus", "read"].due == due

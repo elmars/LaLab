@@ -38,12 +38,12 @@ export const texts = {
   notForMe: 'Trifft auf mich nicht zu',
   askLater: 'Frag mich später',
   nowPersonal: 'Ab jetzt kommt das in deinen Sätzen vor.',
-  whereItGoes: 'Andere sehen deine Antwort in der App nicht. Ändern oder löschen kannst du sie unter „Fortschritt“.',
+  whereItGoes: 'Andere sehen deine Antworten nicht, nur deinen Namen, falls ihr verbunden seid. Ändern oder löschen kannst du sie unter „Fortschritt“.',
   whereItGoesWithVoice:
-    'Andere sehen deine Antwort in der App nicht. Zum Vorlesen und Prüfen geht der Satz an den Sprachdienst. ' +
+    'Andere sehen deine Antworten nicht, nur deinen Namen, falls ihr verbunden seid. Zum Vorlesen und Prüfen geht der Satz an den Sprachdienst. ' +
     'Ändern oder löschen kannst du sie unter „Fortschritt“.',
   aboutYou: 'Was LaLab über dich weiß',
-  aboutYouHint: 'Diese Antworten stecken in deinen Sätzen. Andere sehen sie in der App nicht.',
+  aboutYouHint: 'Diese Antworten stecken in deinen Sätzen. Wer mit dir verbunden ist, sieht nur deinen Namen.',
   nothingKnown: 'Noch nichts. LaLab fragt dich in den Lektionen danach.',
   change: 'Ändern',
   forget: 'Löschen',
@@ -88,7 +88,7 @@ export const texts = {
   wordsMissing: 'Am Ende fehlt noch etwas.',
   articleMissing: 'Der Artikel fehlt.',
   articleWrong: 'Der Artikel stimmt nicht.',
-  otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt ist die Grundform mit Artikel.',
+  otherForm: 'Das ist eine andere Form dieses Wortes. Gefragt sind Nomen in der Einzahl mit Artikel und Verben in der Gegenwart.',
 
   speak: 'Jetzt sprechen',
   speakAgain: 'Noch einmal sprechen',

@@ -1,0 +1,34 @@
+id: g38
+lesson: 19
+title: "Am schnellsten, am besten"
+rule: |-
+  „Am schnellsten“ ist ein einziges Wort auf -ast: snabbast.
+  Eigene Formen: störst, minst, äldst, yngst, bäst, högst, längst.
+  „Am liebsten, am meisten“ heißt helst und mest.
+  Ein Wort für „am“ gibt es nicht.
+contrast: "Deutsch: Der Zug ist am schnellsten. Schwedisch: Tåget är snabbast."
+examples:
+  - {text: "Vem är äldst?", translation: "Wer ist am ältesten?"}
+  - {text: Den här bilen är billigast., translation: Dieses Auto ist am billigsten.}
+  - {text: På sommaren är det bäst., translation: Im Sommer ist es am besten.}
+tags:
+  at: "Für „am“ steht im Schwedischen nichts."
+  comparative: "Das ist „-er“. „Am -sten“ endet auf -ast oder -st."
+  own_form: Dieses Adjektiv hat eine eigene Form.
+exercises:
+  - {id: g38-01, type: choice, prompt: "Tåget är ___. (am schnellsten)", sentence: Tåget är snabbast., accept: [snabbast], choices: [snabbare, snabbast, på snabbast], errors: [{answer: snabbare, tag: comparative}, {answer: på snabbast, tag: at}]}
+  - {id: g38-02, type: gap, prompt: "Vem är ___? (gammal)", sentence: "Vem är äldst?", accept: [äldst], errors: [{answer: äldre, tag: comparative}, {answer: gammalast, tag: own_form}]}
+  - {id: g38-03, type: translate, prompt: Mein Bruder ist am stärksten., accept: [Min bror är starkast.], errors: [{answer: Min bror är starkare, tag: comparative}, {answer: Min bror är på starkast, tag: at}]}
+  - {id: g38-04, type: gap, prompt: "På vintern är det ___. (kall)", sentence: På vintern är det kallast., accept: [kallast], errors: [{answer: kallare, tag: comparative}]}
+  - {id: g38-05, type: translate, prompt: Dieses Haus ist am größten., accept: [Det här huset är störst.], errors: [{answer: Det här huset är större, tag: comparative}, {answer: Det här huset är storast, tag: own_form}]}
+  - {id: g38-06, type: gap, prompt: "Din soppa är ___. (god)", sentence: Din soppa är godast., accept: [godast], errors: [{answer: godare, tag: comparative}]}
+  - {id: g38-07, type: order, prompt: "Wer ist am jüngsten?", accept: ["Vem är yngst?"]}
+  - {id: g38-08, type: gap, prompt: "Bussen är ___. (billig)", sentence: Bussen är billigast., accept: [billigast], errors: [{answer: billigare, tag: comparative}]}
+  - {id: g38-09, type: translate, prompt: Im Sommer ist das Wasser am wärmsten., accept: [På sommaren är vattnet varmast., Vattnet är varmast på sommaren.], errors: [{answer: På sommaren är vattnet varmare, tag: comparative}]}
+  - {id: g38-10, type: gap, prompt: "Vem är ___ på svenska? (bra)", sentence: "Vem är bäst på svenska?", accept: [bäst], errors: [{answer: bättre, tag: comparative}, {answer: braast, tag: own_form}]}
+  - {id: g38-11, type: transform, prompt: "Katten är mindre än hunden. Fågeln är mindre än katten. (Wer ist am kleinsten? Antworte mit drei Wörtern)", accept: [Fågeln är minst.], errors: [{answer: Fågeln är mindre, tag: comparative}]}
+  - {id: g38-12, type: translate, prompt: "Was ist am wichtigsten?", accept: ["Vad är viktigast?"], errors: [{answer: Vad är viktigare, tag: comparative}]}
+  - {id: g38-13, type: order, prompt: Meine Tasche ist am schwersten., accept: [Min väska är tyngst.]}
+  - {id: g38-14, type: gap, prompt: "Berget i norr är ___. (hög)", sentence: Berget i norr är högst., accept: [högst], errors: [{answer: högre, tag: comparative}, {answer: högast, tag: own_form}]}
+  - {id: g38-15, type: translate, prompt: Dein Kaffee ist am besten., accept: [Ditt kaffe är bäst.], errors: [{answer: Ditt kaffe är bättre, tag: comparative}, {answer: Ditt kaffe är på bäst, tag: at}], holdout: true}
+  - {id: g38-16, type: gap, prompt: "Vilken sjö är ___? (djup)", sentence: "Vilken sjö är djupast?", accept: [djupast], errors: [{answer: djupare, tag: comparative}], holdout: true}

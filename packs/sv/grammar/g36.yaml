@@ -1,0 +1,33 @@
+id: g36
+lesson: 18
+title: "Der Mann, der hier wohnt"
+rule: |-
+  „Der, die, das“ am Anfang eines Nebensatzes heißt immer som, egal wofür es steht: mannen som bor här, huset som vi köpte.
+  Das Verb rückt nicht ans Ende.
+  Kommt nach som eine andere Person, darfst du som weglassen.
+contrast: "Deutsch: das Haus, das wir gekauft haben. Schwedisch: huset som vi köpte."
+examples:
+  - {text: "Jag har en bror som bor i {city}.", translation: "Ich habe einen Bruder, der in {city} wohnt."}
+  - {text: Boken som du läser är bra., translation: "Das Buch, das du liest, ist gut."}
+  - {text: Huset vi köpte är rött., translation: "Das Haus, das wir gekauft haben, ist rot."}
+tags:
+  which: "„Der, die, das“ im Nebensatz heißt som."
+  verb_last: Das Verb rückt im Nebensatz nicht ans Ende.
+  no_som: "Hier darf som nicht fehlen, weil es selbst die Person oder Sache ist, die etwas tut."
+exercises:
+  - {id: g36-01, type: choice, prompt: mannen ___ bor här, sentence: mannen som bor här, accept: [som], choices: [som, den, vilken], errors: [{answer: den, tag: which}, {answer: vilken, tag: which}]}
+  - {id: g36-02, type: gap, prompt: "Jag har en syster ___ bor i {city}.", sentence: "Jag har en syster som bor i {city}.", accept: [som], errors: [{answer: den, tag: which}, {answer: hon, tag: which}, {answer: vilken, tag: which}]}
+  - {id: g36-03, type: translate, prompt: "Das Haus, das wir gekauft haben, ist rot.", accept: [Huset som vi köpte är rött., Huset vi köpte är rött.], errors: [{answer: Huset det vi köpte är rött, tag: which}, {answer: Huset som vi huset köpte är rött, tag: verb_last}]}
+  - {id: g36-04, type: order, prompt: "Ich suche den Bus, der nach {city} fährt.", accept: ["Jag söker bussen som går till {city}."], errors: [{answer: "Jag söker bussen som till {city} går", tag: verb_last}]}
+  - {id: g36-05, type: gap, prompt: Barnen ___ leker där är mina., sentence: Barnen som leker där är mina., accept: [som], errors: [{answer: de, tag: which}, {answer: vilka, tag: which}]}
+  - {id: g36-06, type: translate, prompt: "Der Mann, der dort steht, ist mein Nachbar.", accept: [Mannen som står där är min granne.], errors: [{answer: Mannen som där står är min granne, tag: verb_last}, {answer: Mannen står där är min granne, tag: no_som}]}
+  - {id: g36-07, type: order, prompt: "Das Buch, das du liest, ist langweilig.", accept: [Boken som du läser är tråkig.]}
+  - {id: g36-08, type: gap, prompt: Det finns en affär ___ säljer tält., sentence: Det finns en affär som säljer tält., accept: [som], errors: [{answer: det, tag: which}, {answer: den, tag: which}]}
+  - {id: g36-09, type: translate, prompt: "Ich habe einen Freund, der Deutsch spricht.", accept: [Jag har en vän som pratar tyska., Jag har en kompis som pratar tyska.], errors: [{answer: Jag har en vän som tyska pratar, tag: verb_last}, {answer: Jag har en vän den pratar tyska, tag: which}]}
+  - {id: g36-10, type: order, prompt: "Die Fische, die wir gekauft haben, sind in der Küche.", accept: [Fiskarna som vi köpte är i köket.]}
+  - {id: g36-11, type: gap, prompt: Hunden ___ ligger på soffan är gammal., sentence: Hunden som ligger på soffan är gammal., accept: [som], errors: [{answer: den, tag: which}, {answer: han, tag: which}]}
+  - {id: g36-12, type: translate, prompt: "Die Hütte, die wir mieten, liegt am See.", accept: [Stugan som vi hyr ligger vid sjön., Stugan vi hyr ligger vid sjön.], errors: [{answer: Stugan den vi hyr ligger vid sjön, tag: which}]}
+  - {id: g36-13, type: transform, prompt: "Jag har en dotter. Hon är nio år. (Mach daraus einen Satz mit som)", accept: [Jag har en dotter som är nio år.], errors: [{answer: Jag har en dotter som nio år är, tag: verb_last}]}
+  - {id: g36-14, type: translate, prompt: "Kennst du jemanden, der Golf spielt?", accept: ["Känner du någon som spelar golf?"], errors: [{answer: Känner du någon som golf spelar, tag: verb_last}, {answer: Känner du någon spelar golf, tag: no_som}]}
+  - {id: g36-15, type: translate, prompt: "Das ist der Arzt, der uns geholfen hat.", accept: [Det är läkaren som hjälpte oss.], errors: [{answer: Det är läkaren som oss hjälpte, tag: verb_last}, {answer: Det är läkaren hjälpte oss, tag: no_som}], holdout: true}
+  - {id: g36-16, type: gap, prompt: Jag gillar jackan ___ du har., sentence: Jag gillar jackan som du har., accept: [som], errors: [{answer: den, tag: which}, {answer: vilken, tag: which}], holdout: true}

@@ -1,0 +1,34 @@
+id: g22
+lesson: 11
+title: "In, auf, an"
+rule: |-
+  i heißt „in“, på heißt „auf“.
+  An einer Wand ist es på väggen, an der Decke aber i taket.
+  Auch i skolan und på restaurang sind feste Paare.
+  Danach steht das Nomen meist mit Endung: på bordet, i köket.
+contrast: "Deutsch: an der Wand, auf dem Tisch. Schwedisch: på väggen, på bordet."
+examples:
+  - {text: Boken ligger på bordet., translation: Das Buch liegt auf dem Tisch.}
+  - {text: Glasen står i skåpet., translation: Die Gläser stehen im Schrank.}
+  - {text: Lampan hänger i taket., translation: Die Lampe hängt an der Decke.}
+tags:
+  in_on: "i heißt „in“, på heißt „auf“ und oft „an“."
+  ending: "Hier ist ein bestimmtes Ding gemeint, also mit Endung: bordet, nicht bord."
+  place: Das ist ein anderer Ort.
+exercises:
+  - {id: g22-01, type: choice, prompt: "Katten ligger ___ bordet. (unter)", sentence: Katten ligger under bordet., accept: [under], choices: [under, på, bakom], errors: [{answer: på, tag: place}, {answer: bakom, tag: place}]}
+  - {id: g22-02, type: gap, prompt: "Boken ligger ___ bordet. (auf)", sentence: Boken ligger på bordet., accept: [på], errors: [{answer: i, tag: in_on}]}
+  - {id: g22-03, type: translate, prompt: Die Gläser stehen im Schrank., accept: [Glasen står i skåpet.], errors: [{answer: Glasen står på skåpet, tag: in_on}, {answer: Glasen står i skåp, tag: ending}]}
+  - {id: g22-04, type: gap, prompt: "Klockan hänger ___ väggen. (an)", sentence: Klockan hänger på väggen., accept: [på], errors: [{answer: i, tag: in_on}]}
+  - {id: g22-05, type: gap, prompt: "Lampan hänger ___ taket. (an)", sentence: Lampan hänger i taket., accept: [i], errors: [{answer: på, tag: in_on}]}
+  - {id: g22-06, type: translate, prompt: Der Hund liegt auf dem Sofa., accept: [Hunden ligger på soffan.], errors: [{answer: Hunden ligger i soffan, tag: in_on}, {answer: Hunden ligger på soffa, tag: ending}]}
+  - {id: g22-07, type: order, prompt: Das Auto steht vor dem Haus., accept: [Bilen står framför huset.]}
+  - {id: g22-08, type: gap, prompt: "Vi äter frukost ___ köket. (in)", sentence: Vi äter frukost i köket., accept: [i], errors: [{answer: på, tag: in_on}]}
+  - {id: g22-09, type: translate, prompt: Die Katze sitzt hinter dem Schrank., accept: [Katten sitter bakom skåpet.], errors: [{answer: Katten sitter bakom skåp, tag: ending}, {answer: Katten sitter framför skåpet, tag: place}]}
+  - {id: g22-10, type: gap, prompt: Vi äter ___ restaurang i kväll., sentence: Vi äter på restaurang i kväll., accept: [på], errors: [{answer: i, tag: in_on}]}
+  - {id: g22-11, type: transform, prompt: "Nyckeln ligger på mattan. (Sag, dass er darunter liegt)", accept: [Nyckeln ligger under mattan.], errors: [{answer: Nyckeln ligger bakom mattan, tag: place}]}
+  - {id: g22-12, type: translate, prompt: Der Stuhl steht neben dem Bett., accept: [Stolen står bredvid sängen.], errors: [{answer: Stolen står bredvid säng, tag: ending}]}
+  - {id: g22-13, type: order, prompt: Ich liege im Bett., accept: [Jag ligger i sängen.]}
+  - {id: g22-14, type: gap, prompt: Barnen är ___ skolan., sentence: Barnen är i skolan., accept: [i], errors: [{answer: på, tag: in_on}]}
+  - {id: g22-15, type: translate, prompt: Der Teppich liegt auf dem Boden., accept: [Mattan ligger på golvet.], errors: [{answer: Mattan ligger i golvet, tag: in_on}, {answer: Mattan ligger på golv, tag: ending}], holdout: true}
+  - {id: g22-16, type: translate, prompt: Die Kinder sind in der Küche., accept: [Barnen är i köket.], errors: [{answer: Barnen är på köket, tag: in_on}, {answer: Barnen är i kök, tag: ending}], holdout: true}

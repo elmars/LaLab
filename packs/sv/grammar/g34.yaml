@@ -1,0 +1,33 @@
+id: g34
+lesson: 17
+title: "War, hatte, kam"
+rule: |-
+  Häufige Verben haben eine eigene Form:
+  är – var, har – hade, kommer – kom, går – gick, gör – gjorde, får – fick, ser – såg, äter – åt, dricker – drack, skriver – skrev, ger – gav, säger – sa.
+  Auch sie ist für alle Personen gleich.
+contrast: "Deutsch: ich war, du warst, wir waren. Schwedisch: jag var, du var, vi var."
+examples:
+  - {text: Jag var hemma i går., translation: Ich war gestern zu Hause.}
+  - {text: Vi hade tid., translation: Wir hatten Zeit.}
+  - {text: Hon gick hem., translation: Sie ist nach Hause gegangen.}
+tags:
+  present: "Gestern ist vorbei: Hier braucht es die Form der Vergangenheit."
+  regular: Dieses Verb hat eine eigene Form.
+  have: Hier brauchst du kein har und kein är. Eine Form reicht.
+exercises:
+  - {id: g34-01, type: choice, prompt: Jag ___ sjuk i går., sentence: Jag var sjuk i går., accept: [var], choices: [är, var, varade], errors: [{answer: är, tag: present}, {answer: varade, tag: regular}]}
+  - {id: g34-02, type: gap, prompt: "Vi ___ inte tid i går. (ha)", sentence: Vi hade inte tid i går., accept: [hade], errors: [{answer: har, tag: present}]}
+  - {id: g34-03, type: translate, prompt: Der Bus kam spät., accept: [Bussen kom sent.], errors: [{answer: Bussen kommer sent, tag: present}, {answer: Bussen kommde sent, tag: regular}, {answer: Bussen är kom sent, tag: have}]}
+  - {id: g34-04, type: gap, prompt: "Barnen ___ hem klockan två. (gå, gestern)", sentence: Barnen gick hem klockan två., accept: [gick], errors: [{answer: går, tag: present}, {answer: gådde, tag: regular}]}
+  - {id: g34-05, type: translate, prompt: "Was hast du gestern gemacht?", accept: ["Vad gjorde du i går?"], errors: [{answer: Vad gör du i går, tag: present}, {answer: Vad har du gjorde i går, tag: have}]}
+  - {id: g34-06, type: gap, prompt: "Jag ___ en film i går. (se)", sentence: Jag såg en film i går., accept: [såg], errors: [{answer: ser, tag: present}, {answer: sedde, tag: regular}]}
+  - {id: g34-07, type: order, prompt: Wir haben gestern Fisch gegessen., accept: [Vi åt fisk i går., I går åt vi fisk.]}
+  - {id: g34-08, type: transform, prompt: "Han dricker kaffe. (Sag, dass es gestern war)", accept: [Han drack kaffe., Han drack kaffe i går.], errors: [{answer: Han drickte kaffe, tag: regular}]}
+  - {id: g34-09, type: gap, prompt: "Hon ___ ett brev. (skriva, gestern)", sentence: Hon skrev ett brev., accept: [skrev], errors: [{answer: skriver, tag: present}, {answer: skrivde, tag: regular}]}
+  - {id: g34-10, type: translate, prompt: "Ich war gestern in {city}.", accept: ["Jag var i {city} i går.", "I går var jag i {city}."], errors: [{answer: "Jag är i {city} i går", tag: present}]}
+  - {id: g34-11, type: gap, prompt: "Jag ___ ett brev från pappa. (få, gestern)", sentence: Jag fick ett brev från pappa., accept: [fick], errors: [{answer: får, tag: present}, {answer: fådde, tag: regular}]}
+  - {id: g34-12, type: order, prompt: "Was hat sie gesagt?", accept: ["Vad sa hon?"]}
+  - {id: g34-13, type: transform, prompt: "Vi har två katter. (Sag, dass es früher war)", accept: [Vi hade två katter.], errors: [{answer: Vi havde två katter, tag: regular}]}
+  - {id: g34-14, type: translate, prompt: Er hat mir das Buch gegeben., accept: [Han gav mig boken., Han gav boken till mig.], errors: [{answer: Han ger mig boken, tag: present}, {answer: Han gedde mig boken, tag: regular}]}
+  - {id: g34-15, type: translate, prompt: Meine Schwester kam gestern., accept: [Min syster kom i går., I går kom min syster.], errors: [{answer: Min syster kommer i går, tag: present}, {answer: Min syster kommde i går, tag: regular}], holdout: true}
+  - {id: g34-16, type: gap, prompt: "Vi ___ hemma hela dagen. (vara, gestern)", sentence: Vi var hemma hela dagen., accept: [var], errors: [{answer: är, tag: present}], holdout: true}

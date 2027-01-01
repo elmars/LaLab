@@ -385,3 +385,17 @@ def test_wrong_choices_are_words_of_the_same_kind():
 def test_two_tiles_are_never_shown_in_the_right_order():
     for answer in ("ett två", "två ett"):
         assert " ".join(order_exercise(answer).choices) != answer
+
+
+def test_the_meaning_is_not_asked_on_a_day_when_the_word_has_to_be_produced(memory):
+    audio = Audio(file="a.mp3", source="t", licence="CC0")
+    pack = LanguagePack(META, [make_word(n, audio=audio) for n in range(3)])
+    for n in range(3):
+        for skill in ("hear", "read"):
+            learn(memory, ItemKey("word", f"w{n}", skill))
+    later = NOW + timedelta(days=30)
+    asked = {(s.exercise.item_id, s.exercise.skill) for s in compose(memory, pack, later) if s.exercise}
+    assert asked == {(f"w{n}", skill) for n in range(3) for skill in ("hear", "write")}
+    memory.record_answer(ItemKey("word", "w0", "write"), "wrong", uuid.uuid4(), later)
+    again = {(s.exercise.item_id, s.exercise.skill) for s in compose(memory, pack, later) if s.exercise}
+    assert ("w0", "read") in again, "after a mistake it is worth asking"

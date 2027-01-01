@@ -1,0 +1,35 @@
+id: g40
+lesson: 20
+title: Am fünften Mai
+rule: |-
+  Ein Datum hat immer den: den femte maj.
+  „Am“ fällt weg: Jag kommer den femte maj.
+  Nach i kommt nur der Monat: i maj.
+  Die ersten zehn: första, andra, tredje, fjärde, femte, sjätte, sjunde, åttonde, nionde, tionde.
+contrast: "Deutsch: Ich komme am fünften Mai. Schwedisch: Jag kommer den femte maj."
+examples:
+  - {text: I dag är det den första juni., translation: Heute ist der erste Juni.}
+  - {text: Hon fyller år den tredje juli., translation: Sie hat am dritten Juli Geburtstag.}
+  - {text: Vi har semester i augusti., translation: Wir haben im August Urlaub.}
+tags:
+  am: "„Am“ fällt beim Datum weg, es steht nur den."
+  counting: "Ein Datum braucht „erster, zweiter, dritter“, nicht „eins, zwei, drei“."
+  no_den: Beim Datum steht immer den davor.
+  month: Vor einem Monat allein steht i.
+exercises:
+  - {id: g40-01, type: choice, prompt: "Jag kommer ___ maj. (am 5.)", sentence: Jag kommer den femte maj., accept: [den femte], choices: [den femte, på femte, den fem], errors: [{answer: på femte, tag: am}, {answer: den fem, tag: counting}]}
+  - {id: g40-02, type: gap, prompt: "Vi har semester ___ juli. (im)", sentence: Vi har semester i juli., accept: [i], errors: [{answer: på, tag: month}, {answer: den, tag: month}]}
+  - {id: g40-03, type: translate, prompt: Ich komme am ersten Juni., accept: [Jag kommer den första juni.], errors: [{answer: Jag kommer på den första juni, tag: am}, {answer: Jag kommer första juni, tag: no_den}]}
+  - {id: g40-04, type: gap, prompt: "I dag är det den ___ maj. (3.)", sentence: I dag är det den tredje maj., accept: [tredje], errors: [{answer: tre, tag: counting}]}
+  - {id: g40-05, type: order, prompt: Mein Sohn hat am vierten Juli Geburtstag., accept: [Min son fyller år den fjärde juli.]}
+  - {id: g40-06, type: translate, prompt: Im Dezember ist es kalt., accept: [I december är det kallt., Det är kallt i december.], errors: [{answer: På december är det kallt, tag: month}]}
+  - {id: g40-07, type: gap, prompt: "Festen är ___ tionde augusti. (am)", sentence: Festen är den tionde augusti., accept: [den], errors: [{answer: på, tag: am}, {answer: på den, tag: am}]}
+  - {id: g40-08, type: translate, prompt: Heute ist der sechste Juni., accept: [I dag är det den sjätte juni., Det är den sjätte juni i dag.], errors: [{answer: I dag är det sjätte juni, tag: no_den}, {answer: I dag är det den sex juni, tag: counting}]}
+  - {id: g40-09, type: gap, prompt: "Den ___ januari åker vi hem. (10.)", sentence: Den tionde januari åker vi hem., accept: [tionde], errors: [{answer: tio, tag: counting}]}
+  - {id: g40-10, type: order, prompt: Wir feiern am zweiten Mai., accept: [Vi firar den andra maj.]}
+  - {id: g40-11, type: translate, prompt: "Was machst du am ersten Januar?", accept: ["Vad gör du den första januari?"], errors: [{answer: Vad gör du på första januari, tag: am}, {answer: Vad gör du den en januari, tag: counting}]}
+  - {id: g40-12, type: gap, prompt: "Skolan börjar ___ augusti. (im)", sentence: Skolan börjar i augusti., accept: [i], errors: [{answer: på, tag: month}]}
+  - {id: g40-13, type: transform, prompt: "Festen är i juni. (Sag, dass sie am 5. ist)", accept: [Festen är den femte juni.], errors: [{answer: Festen är på femte juni, tag: am}, {answer: Festen är den fem juni, tag: counting}]}
+  - {id: g40-14, type: translate, prompt: Die Gäste kommen am dritten Dezember., accept: [Gästerna kommer den tredje december.], errors: [{answer: Gästerna kommer på den tredje december, tag: am}, {answer: Gästerna kommer tredje december, tag: no_den}]}
+  - {id: g40-15, type: translate, prompt: Ich habe am vierten Mai Geburtstag., accept: [Jag fyller år den fjärde maj., Jag har födelsedag den fjärde maj.], errors: [{answer: Jag fyller år på den fjärde maj, tag: am}, {answer: Jag fyller år den fyra maj, tag: counting}], holdout: true}
+  - {id: g40-16, type: gap, prompt: "Hantverkaren kommer den ___ juli. (1.)", sentence: Hantverkaren kommer den första juli., accept: [första], errors: [{answer: en, tag: counting}, {answer: ett, tag: counting}], holdout: true}

@@ -15,8 +15,10 @@ from ..db import Connection
 from .rules import MAX_CONNECTIONS
 
 PEOPLE_SHOWN = 100
-_PAIRS = """SELECT p.id, u.id AS partner, u.username, u.recordable FROM pairs p
+# Once both have agreed, they see what the other one is called, and not just a user name.
+_PAIRS = """SELECT p.id, u.id AS partner, coalesce(a.value, u.username) AS name, u.recordable FROM pairs p
             JOIN users u ON u.id = CASE p.inviter WHEN %(me)s THEN p.invitee ELSE p.inviter END
+            LEFT JOIN about a ON (a.user_id, a.pack, a.key) = (u.id, p.pack, 'name')
             WHERE p.pack = %(pack)s AND %(me)s IN (p.inviter, p.invitee)"""
 
 
@@ -136,7 +138,7 @@ def remember_recordable(conn: Connection, person: int, recordable: bool) -> None
 
 
 def _pair(row: dict[str, Any]) -> Pair:
-    return Pair(row["id"], row["partner"], row["username"], row["recordable"])
+    return Pair(row["id"], row["partner"], row["name"], row["recordable"])
 
 
 def _person(conn: Connection, username: str) -> int:

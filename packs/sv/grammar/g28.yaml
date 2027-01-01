@@ -1,0 +1,35 @@
+id: g28
+lesson: 14
+title: "Zu, bei, an"
+rule: |-
+  till ist das Ziel: Jag går till banken.
+  hos steht bei Menschen: Jag bor hos Lisa.
+  vid heißt „an, neben“ bei Orten: huset vid sjön.
+  från ist der Anfang: från stationen till torget.
+contrast: "Deutsch: zur Schule, zum Arzt, nach Schweden. Schwedisch: till skolan, till läkaren, till Sverige."
+examples:
+  - {text: Vi åker till Sverige., translation: Wir fahren nach Schweden.}
+  - {text: Hon är hos läkaren., translation: Sie ist beim Arzt.}
+  - {text: Stugan ligger vid sjön., translation: Die Hütte liegt am See.}
+tags:
+  goal: "Wohin? Dann till."
+  people: Bei Menschen heißt es hos.
+  near: "„An“ einem See oder einer Kirche heißt vid."
+  start: "„Von“ einem Ort heißt från."
+exercises:
+  - {id: g28-01, type: choice, prompt: "Jag går ___ banken. (zur)", sentence: Jag går till banken., accept: [till], choices: [till, hos, vid], errors: [{answer: hos, tag: goal}, {answer: vid, tag: goal}]}
+  - {id: g28-02, type: gap, prompt: "Jag bor ___ min syster. (bei)", sentence: Jag bor hos min syster., accept: [hos], errors: [{answer: vid, tag: people}, {answer: till, tag: people}]}
+  - {id: g28-03, type: translate, prompt: "Wir fahren nach {city}.", accept: ["Vi åker till {city}."], errors: [{answer: "Vi åker i {city}", tag: goal}, {answer: "Vi åker hos {city}", tag: goal}]}
+  - {id: g28-04, type: gap, prompt: "Huset ligger ___ sjön. (am)", sentence: Huset ligger vid sjön., accept: [vid], errors: [{answer: hos, tag: near}, {answer: till, tag: near}]}
+  - {id: g28-05, type: gap, prompt: "Tåget kommer ___ {city}. (aus)", sentence: "Tåget kommer från {city}.", accept: [från], errors: [{answer: till, tag: start}]}
+  - {id: g28-06, type: translate, prompt: Ich bin beim Arzt., accept: [Jag är hos läkaren.], errors: [{answer: Jag är vid läkaren, tag: people}, {answer: Jag är till läkaren, tag: people}]}
+  - {id: g28-07, type: order, prompt: "Wie komme ich zum Bahnhof?", accept: ["Hur kommer jag till stationen?"]}
+  - {id: g28-08, type: gap, prompt: "Vi går från torget ___ kyrkan. (zu)", sentence: Vi går från torget till kyrkan., accept: [till], errors: [{answer: hos, tag: goal}, {answer: vid, tag: goal}]}
+  - {id: g28-09, type: translate, prompt: "Die Kinder sind bei {relative}.", accept: ["Barnen är hos {relative}."], errors: [{answer: "Barnen är vid {relative}", tag: people}, {answer: "Barnen är till {relative}", tag: people}]}
+  - {id: g28-10, type: gap, prompt: "Hållplatsen ligger ___ kyrkan. (an)", sentence: Hållplatsen ligger vid kyrkan., accept: [vid], errors: [{answer: hos, tag: near}]}
+  - {id: g28-11, type: translate, prompt: Der Bus fährt vom Bahnhof zum See., accept: [Bussen går från stationen till sjön.], errors: [{answer: Bussen går till stationen från sjön, tag: start}]}
+  - {id: g28-12, type: order, prompt: "Sie kauft Blumen für ihn. (eine Frau)", accept: [Hon köper blommor till honom.]}
+  - {id: g28-13, type: gap, prompt: "Är det långt ___ skolan? (bis zur)", sentence: "Är det långt till skolan?", accept: [till], errors: [{answer: vid, tag: goal}]}
+  - {id: g28-14, type: translate, prompt: Ich gehe zur Apotheke., accept: [Jag går till apoteket.], errors: [{answer: Jag går hos apoteket, tag: goal}, {answer: Jag går i apoteket, tag: goal}]}
+  - {id: g28-15, type: translate, prompt: Wir wohnen an einem See., accept: [Vi bor vid en sjö.], errors: [{answer: Vi bor hos en sjö, tag: near}], holdout: true}
+  - {id: g28-16, type: gap, prompt: "Min son är ___ {person}. (bei)", sentence: "Min son är hos {person}.", accept: [hos], errors: [{answer: vid, tag: people}, {answer: till, tag: people}], holdout: true}

@@ -1,0 +1,37 @@
+id: g35
+lesson: 18
+title: "Warst du da? Ich war nicht da"
+rule: |-
+  In der Vergangenheit bleibt alles an seinem Platz:
+  Frage: Var du där?
+  Verneinung: Jag var inte där.
+  Zeit vorn: I går kom hon.
+  „Vor drei Tagen“ heißt för tre dagar sedan: för vorn, sedan hinten.
+contrast: "Deutsch: vor einem Jahr. Schwedisch: för ett år sedan."
+examples:
+  - {text: "Såg du älgen?", translation: "Hast du den Elch gesehen?"}
+  - {text: Vi åkte inte båt., translation: Wir sind nicht Boot gefahren.}
+  - {text: De kom för en vecka sedan., translation: Sie sind vor einer Woche gekommen.}
+tags:
+  order: In der Frage steht das Verb vorn.
+  not_place: inte steht direkt nach dem Verb.
+  ago: "„Vor“ einer Zeit heißt för … sedan."
+  present: "Vorbei ist vorbei: Das Verb braucht die Vergangenheit."
+  verb_third: Nach dem ersten Satzteil kommt gleich das Verb.
+exercises:
+  - {id: g35-01, type: choice, prompt: "___ hemma i går? (Warst du)", sentence: "Var du hemma i går?", accept: [Var du], choices: [Var du, Du var, Är du], errors: [{answer: Du var, tag: order}, {answer: Är du, tag: present}]}
+  - {id: g35-02, type: translate, prompt: Ich war gestern nicht zu Hause., accept: [Jag var inte hemma i går., I går var jag inte hemma.], errors: [{answer: Jag inte var hemma i går, tag: not_place}, {answer: Jag är inte hemma i går, tag: present}, {answer: I går jag var inte hemma, tag: verb_third}]}
+  - {id: g35-03, type: gap, prompt: Vi köpte huset ___ två år sedan., sentence: Vi köpte huset för två år sedan., accept: [för], errors: [{answer: före, tag: ago}, {answer: i, tag: ago}]}
+  - {id: g35-04, type: order, prompt: "Habt ihr den Elch gesehen?", accept: ["Såg ni älgen?"], errors: [{answer: Ni såg älgen, tag: order}]}
+  - {id: g35-05, type: translate, prompt: "Sie kam vor einer Stunde. (eine Frau)", accept: [Hon kom för en timme sedan.], errors: [{answer: Hon kom före en timme, tag: ago}, {answer: Hon kommer för en timme sedan, tag: present}]}
+  - {id: g35-06, type: transform, prompt: "Ni badade i havet. (Mach daraus eine Frage)", accept: ["Badade ni i havet?"], errors: [{answer: Ni badade i havet, tag: order}]}
+  - {id: g35-07, type: gap, prompt: "Jag var i {city} för fem år ___.", sentence: "Jag var i {city} för fem år sedan.", accept: [sedan]}
+  - {id: g35-08, type: order, prompt: Wir haben den Bus nicht genommen., accept: [Vi tog inte bussen.], errors: [{answer: Vi inte tog bussen, tag: not_place}, {answer: Vi tog bussen inte, tag: not_place}]}
+  - {id: g35-09, type: translate, prompt: "Hast du gestern gearbeitet?", accept: ["Arbetade du i går?"], errors: [{answer: Du arbetade i går, tag: order}, {answer: Arbetar du i går, tag: present}]}
+  - {id: g35-10, type: transform, prompt: "Han ringde mig. (Verneine den Satz)", accept: [Han ringde mig inte., Han ringde inte mig.], errors: [{answer: Han inte ringde mig, tag: not_place}]}
+  - {id: g35-11, type: translate, prompt: Wir haben vor zwei Wochen die Hütte gemietet., accept: [Vi hyrde stugan för två veckor sedan., För två veckor sedan hyrde vi stugan.], errors: [{answer: Vi hyrde stugan före två veckor, tag: ago}, {answer: För två veckor sedan vi hyrde stugan, tag: verb_third}]}
+  - {id: g35-12, type: order, prompt: Gestern haben die Kinder nicht gebadet., accept: [I går badade barnen inte., I går badade inte barnen.], errors: [{answer: I går barnen badade inte, tag: verb_third}]}
+  - {id: g35-13, type: gap, prompt: "___ du boken? (läsa, gestern)", sentence: "Läste du boken?", accept: [Läste], errors: [{answer: Läser, tag: present}]}
+  - {id: g35-14, type: transform, prompt: "Det regnade. (Verneine den Satz)", accept: [Det regnade inte.], errors: [{answer: Det inte regnade, tag: not_place}]}
+  - {id: g35-15, type: translate, prompt: "Warst du letztes Jahr in Schweden?", accept: ["Var du i Sverige förra året?"], errors: [{answer: Du var i Sverige förra året, tag: order}, {answer: Är du i Sverige förra året, tag: present}], holdout: true}
+  - {id: g35-16, type: translate, prompt: Wir kamen vor drei Tagen., accept: [Vi kom för tre dagar sedan., För tre dagar sedan kom vi.], errors: [{answer: Vi kom före tre dagar, tag: ago}, {answer: För tre dagar sedan vi kom, tag: verb_third}], holdout: true}

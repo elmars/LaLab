@@ -1,0 +1,34 @@
+id: g30
+lesson: 15
+title: Mit att oder ohne
+rule: |-
+  Nach kan, vill, måste und får steht das Verb ohne att.
+  Nach tycker om und nach „es ist schön, lustig, wichtig“ steht att davor: Det är roligt att sjunga.
+  Das Verb steht gleich nach att und nicht am Ende.
+contrast: "Deutsch: Es macht Spaß, Fußball zu spielen. Schwedisch: Det är roligt att spela fotboll."
+examples:
+  - {text: Jag tycker om att simma., translation: Ich schwimme gern.}
+  - {text: Det är roligt att dansa., translation: Tanzen macht Spaß.}
+  - {text: Jag vill dansa., translation: Ich will tanzen.}
+tags:
+  needs_att: Hier braucht es att vor dem Verb.
+  no_att: "Nach kan, vill, måste und får steht kein att."
+  verb_last: "Das Verb steht gleich nach att, nicht am Ende."
+  present: "Nach att steht die Grundform, nicht die Gegenwart."
+exercises:
+  - {id: g30-01, type: choice, prompt: "Jag tycker om ___ musik. (hören)", sentence: Jag tycker om att lyssna på musik., accept: [att lyssna på], choices: [att lyssna på, lyssnar på, lyssna på], errors: [{answer: lyssnar på, tag: present}, {answer: lyssna på, tag: needs_att}]}
+  - {id: g30-02, type: gap, prompt: "Jag vill ___. (schwimmen)", sentence: Jag vill simma., accept: [simma], errors: [{answer: att simma, tag: no_att}, {answer: simmar, tag: present}]}
+  - {id: g30-03, type: translate, prompt: Es macht Spaß zu singen., accept: [Det är roligt att sjunga., Det är kul att sjunga.], errors: [{answer: Det är roligt sjunga, tag: needs_att}, {answer: Det är roligt att sjunger, tag: present}]}
+  - {id: g30-04, type: gap, prompt: "Hon tycker om ___ böcker. (zu lesen)", sentence: Hon tycker om att läsa böcker., accept: [att läsa], errors: [{answer: läsa, tag: needs_att}, {answer: att läser, tag: present}]}
+  - {id: g30-05, type: order, prompt: "Es macht Spaß, Golf zu spielen.", accept: [Det är roligt att spela golf.], errors: [{answer: Det är roligt att golf spela, tag: verb_last}]}
+  - {id: g30-06, type: translate, prompt: Ich muss trainieren., accept: [Jag måste träna.], errors: [{answer: Jag måste att träna, tag: no_att}, {answer: Jag måste tränar, tag: present}]}
+  - {id: g30-07, type: translate, prompt: "Ich lese gern. (mit „tycker om“)", accept: [Jag tycker om att läsa.], errors: [{answer: Jag tycker om läsa, tag: needs_att}, {answer: Jag tycker om att läser, tag: present}]}
+  - {id: g30-08, type: gap, prompt: "Får jag ___ här? (sitzen)", sentence: "Får jag sitta här?", accept: [sitta], errors: [{answer: att sitta, tag: no_att}, {answer: sitter, tag: present}]}
+  - {id: g30-09, type: order, prompt: "Es ist nett, hier zu wohnen.", accept: [Det är trevligt att bo här.], errors: [{answer: Det är trevligt att här bo, tag: verb_last}]}
+  - {id: g30-10, type: transform, prompt: "Vi spelar fotboll. (Sag mit „tycker om“, dass ihr das mögt)", accept: [Vi tycker om att spela fotboll.], errors: [{answer: Vi tycker om spela fotboll, tag: needs_att}, {answer: Vi tycker om att fotboll spela, tag: verb_last}]}
+  - {id: g30-11, type: translate, prompt: "Kannst du tanzen?", accept: ["Kan du dansa?"], errors: [{answer: Kan du att dansa, tag: no_att}, {answer: Kan du dansar, tag: present}]}
+  - {id: g30-12, type: gap, prompt: "Det är tråkigt ___ på bussen. (zu warten)", sentence: Det är tråkigt att vänta på bussen., accept: [att vänta], errors: [{answer: vänta, tag: needs_att}, {answer: att väntar, tag: present}]}
+  - {id: g30-13, type: translate, prompt: "Mein Sohn mag es, im See zu baden.", accept: [Min son tycker om att bada i sjön.], errors: [{answer: Min son tycker om bada i sjön, tag: needs_att}, {answer: Min son tycker om att i sjön bada, tag: verb_last}]}
+  - {id: g30-14, type: order, prompt: "Es ist langweilig, nur zu arbeiten.", accept: [Det är tråkigt att bara arbeta., Det är tråkigt bara att arbeta.]}
+  - {id: g30-15, type: translate, prompt: "Es macht Spaß, im Wald zu laufen.", accept: [Det är roligt att springa i skogen., Det är kul att springa i skogen.], errors: [{answer: Det är roligt springa i skogen, tag: needs_att}, {answer: Det är roligt att i skogen springa, tag: verb_last}], holdout: true}
+  - {id: g30-16, type: gap, prompt: "De vill ___ en film. (sehen)", sentence: De vill se en film., accept: [se], errors: [{answer: att se, tag: no_att}, {answer: ser, tag: present}], holdout: true}

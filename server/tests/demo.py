@@ -129,8 +129,23 @@ def demo_pack(root: Path) -> Path:
     return path
 
 
-def knows_all_words(db: Database, clock: Clock, name: str, *, asked: bool) -> None:
-    """Somebody who learnt the words yesterday and is ready for the first rule.
+ALL_WORDS = [w for w, *_ in WORDS]
+# Ben and Bea are ready for the first rule. The others learn together.
+PEOPLE = {
+    "ben": ALL_WORDS, "bea": ALL_WORDS, "frida": ALL_WORDS,
+    "greta": ALL_WORDS, "hugo": ALL_WORDS,
+    "ines": ["hus"], "jonas": ["hus"],
+    "kira": ALL_WORDS, "leo": ALL_WORDS,
+    "maja": ALL_WORDS, "nils.with.a.long.name@mail.example.org": ALL_WORDS,
+    "otto": ALL_WORDS, "pia": ALL_WORDS,
+    "rolf": ALL_WORDS, "sanna": ALL_WORDS, "tilda": ALL_WORDS,
+    "uwe": ALL_WORDS, "vera": ALL_WORDS,
+    "wilma": ["hus"], "xaver": ["hus"],
+}  # fmt: skip
+
+
+def knows(db: Database, clock: Clock, name: str, words: list[str], *, asked: bool) -> None:
+    """Somebody who learnt these words yesterday.
 
     Without `asked`, the questions about the learner are still to come.
     """
@@ -140,7 +155,7 @@ def knows_all_words(db: Database, clock: Clock, name: str, *, asked: bool) -> No
         for question in ("name", "person") if asked else ():
             remember(conn, user, "sv", question, None, yesterday)
         memory = Memory(conn, user, "sv", clock)
-        for word, *_ in WORDS:
+        for word in words:
             for skill in ("hear", "read"):
                 item = ItemKey("word", word, skill)
                 memory.introduce(item, yesterday)
@@ -166,8 +181,8 @@ def main(port: int, *, speaking: bool = False) -> None:
             with Database(url) as db:
                 db.migrate()
                 clock = Clock(settings.timezone, settings.day_start_hour)
-                for name in ("ben", "bea", "frida"):
-                    knows_all_words(db, clock, name, asked=name != "frida")
+                for name, words in PEOPLE.items():
+                    knows(db, clock, name, words, asked=name != "frida")
             app = create_app(settings)
             if speaking:
                 app.state.assessor = Ear()

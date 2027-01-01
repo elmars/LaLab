@@ -1,6 +1,20 @@
 // Talks to the server and tells the ways apart in which that can fail.
 
-import type { Known, Me, Practice, PracticeItem, Progress, Reply, Session, Spoken, Told } from './types'
+import type {
+  Arena,
+  DuelKind,
+  Known,
+  Me,
+  PairPage,
+  People,
+  Practice,
+  PracticeItem,
+  Progress,
+  Reply,
+  Session,
+  Spoken,
+  Told,
+} from './types'
 
 const TIMEOUT_MS = 15_000
 // The server itself waits up to ten seconds for the speech service.
@@ -14,19 +28,23 @@ export class ApiError extends Error {
   }
 }
 
-export interface Answer {
+export interface Given {
   /** Stays the same when an answer is sent again, so that it counts only once. */
   answerId: string
-  sessionId: string
-  step: number
-  round: number
   answer: string
   giveUp: boolean
   /** Written although the exercise asks to say it. */
   typed?: boolean
 }
 
-export type SpokenAnswer = Omit<Answer, 'answer' | 'giveUp'>
+export interface SpokenAnswer {
+  answerId: string
+  sessionId: string
+  step: number
+  round: number
+}
+
+export type Answer = Given & SpokenAnswer
 
 /** Nothing at all means that the question does not apply. */
 export interface AboutAnswer {
@@ -112,6 +130,29 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
     forget: (key: string) =>
       request<void>(`/about/${encodeURIComponent(key)}`, undefined, { method: 'DELETE' }),
     progress: () => request<Progress>('/progress'),
+    people: () => request<People>('/together'),
+    invite: (username: string) => request<People>('/together/invite', { username }),
+    accept: (username: string) => request<People>('/together/accept', { username }),
+    /** Turns an invitation down, or takes back my own. */
+    decline: (username: string) => request<People>('/together/decline', { username }),
+    pair: (id: string) => request<PairPage>(`/together/pairs/${id}`),
+    endPair: (id: string) => request<People>(`/together/pairs/${id}/end`, {}),
+    proposeStake: (id: string, text: string) => request<PairPage>(`/together/pairs/${id}/stake`, { text }),
+    agreeToStake: (id: string, proposal: string) =>
+      request<PairPage>(`/together/pairs/${id}/stake/agree`, { proposal }),
+    /** Starts a duel, or returns the one that is open already. */
+    challenge: (pairId: string, kind: DuelKind, quiet: boolean) =>
+      request<Arena>(`/together/pairs/${pairId}/duels`, { kind, quiet }),
+    duel: (id: string) => request<Arena>(`/together/duels/${id}`),
+    answerDuel: (id: string, task: number, { answerId, answer, giveUp }: Given) =>
+      request<Reply>(`/together/duels/${id}/answers`, {
+        answer_id: answerId,
+        task,
+        answer: giveUp ? '' : answer,
+      }),
+    sayInDuel: (id: string, answerId: string, recording: Blob) =>
+      request<Spoken>(`/together/say/${id}?${new URLSearchParams({ answer_id: answerId })}`, recording),
+    stopDuel: (id: string) => request<Arena>(`/together/duels/${id}/stop`, {}),
     report: (exerciseId: string) =>
       request<void>('/reports', { kind: 'content', exercise_id: exerciseId }),
     soundUrl: (path: string, slow = false) => `${base}/api/${path}${slow && path.includes('?') ? '&slow=true' : ''}`,

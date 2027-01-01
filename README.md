@@ -1,7 +1,7 @@
 # LaLab
 
 **Language Lab.** A self-hosted trainer for learning a language actively: you produce words, sentences
-and sounds instead of tapping on answers. Built for one household, usable alone or as a couple.
+and sounds instead of tapping on answers. Built for one household, usable alone or together.
 
 The first language pack is **Swedish for German speakers**. Languages live in packs, so nothing about
 Swedish is hard-coded.
@@ -17,7 +17,24 @@ Swedish is hard-coded.
 | Explained, then mixed grammar | A short rule, four focused exercises, then always mixed with older topics |
 | About you | Lessons ask for your name or town in Swedish, and from then on the sentences are about you |
 | Honest feedback | The app says "not sure" instead of guessing, above all for pronunciation |
-| No streaks, points or rankings | Progress means what you can recall, not how often you opened the app |
+| No streaks, no points for time | Progress means what you can recall, not how often you opened the app. Who wants to can challenge somebody else, see below. There are no all-time rankings |
+
+## Learning together
+
+Two people can connect, for example a couple, siblings, or a parent and a child. One invites, the other accepts.
+Somebody can be connected with up to ten others, and each connection stands for itself. Everybody plays on their
+own phone, when it suits them.
+
+- **Weekly goal:** one bar that no one can fill alone. Half of it is days on which somebody learnt, the other half
+  is words that were still there on a later day.
+- **Word duel:** the same tasks for both, up to ten, about words that both have got right before. One try each,
+  and speed does not count.
+- **Pronunciation duel:** the same word for both, three tries, the best one counts. Less than three points apart is a
+  draw, because the measurement is not finer than that. Needs the speech service.
+- **Weekly stake:** something small that whoever wins fewer duels has to do. Both have to agree to it. Every week
+  starts at zero.
+
+The result of a duel appears once both have played. Duels never change when a word comes back.
 
 ## How it is built
 

@@ -43,3 +43,11 @@ def summary(conn: Connection, user_id: int, pack: str, day: date) -> dict[str, A
         {"user": user_id, "pack": pack, "day": day},
     ).fetchone()
     return {"seconds": seconds_on(conn, user_id, day), **(row or {})}
+
+
+def reported_exercises(conn: Connection, pack: str) -> set[str]:
+    """Exercises with a mistake in them. Nobody gets these any more."""
+    rows = conn.execute(
+        "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'", (pack,)
+    )
+    return {r["exercise_id"] for r in rows}

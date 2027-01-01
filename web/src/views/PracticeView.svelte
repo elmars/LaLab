@@ -54,7 +54,7 @@
       seconds={kind === 'words' ? 6 : 12}
       {api}
     />
-    <button class="next" type="button" onclick={() => position++}>{texts.nextItem}</button>
+    <button class="outlined" type="button" onclick={() => position++}>{texts.nextItem}</button>
   {/key}
 {:else}
   <p>{texts.noPractice}</p>
@@ -111,12 +111,5 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .next {
-    min-height: 3.25rem;
-    border: 2px solid var(--ink);
-    border-radius: 0.5rem;
-    background: none;
-    font-weight: 650;
   }
 </style>

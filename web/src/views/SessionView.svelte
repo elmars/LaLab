@@ -4,8 +4,8 @@
   import { texts } from '../lib/texts'
   import type { Me, Session } from '../lib/types'
   import Intro from '../parts/Intro.svelte'
+  import PlayHeader from '../parts/PlayHeader.svelte'
   import Rule from '../parts/Rule.svelte'
-  import Clock from '../parts/Clock.svelte'
   import AboutStep from './AboutStep.svelte'
   import Exercise from './Exercise.svelte'
   import SayExercise from './SayExercise.svelte'
@@ -45,13 +45,7 @@
 </script>
 
 {#if turn}
-  <header>
-    <progress max="1" value={share(run)} aria-label={texts.progress}></progress>
-    <Clock seconds={learned} />
-    <button type="button" aria-label={texts.leave} onclick={onleave}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-    </button>
-  </header>
+  <PlayHeader share={share(run)} seconds={learned} leave={texts.leave} {onleave} />
   {#key run.position}
     {#if turn.step.type === 'exercise' && turn.step.exercise.type === 'say_word' && !typing}
       <SayExercise
@@ -67,9 +61,8 @@
     {:else if turn.step.type === 'exercise'}
       <Exercise
         exercise={turn.step.exercise}
-        sessionId={run.sessionId}
-        step={turn.index}
-        round={turn.round}
+        submit={(given) =>
+          api.answer({ ...given, sessionId: run.sessionId, step: turn.index, round: turn.round })}
         lastRound={turn.round >= EXTRA_ROUNDS}
         {me}
         {api}
@@ -118,45 +111,6 @@
 {/if}
 
 <style>
-  header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  progress {
-    flex: 1;
-    height: 0.375rem;
-    border: 0;
-    border-radius: 1rem;
-    appearance: none;
-    background: var(--rule);
-    overflow: hidden;
-  }
-  progress::-webkit-progress-bar {
-    background: var(--rule);
-  }
-  progress::-webkit-progress-value {
-    background: var(--ink);
-  }
-  progress::-moz-progress-bar {
-    background: var(--ink);
-  }
-  header button {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-right: -0.6rem;
-    border: 0;
-    background: none;
-  }
-  svg {
-    width: 1.375rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.25;
-    stroke-linecap: round;
-  }
   h1 {
     margin-top: 2rem;
     font-size: 2.25rem;

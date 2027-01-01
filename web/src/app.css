@@ -96,8 +96,52 @@ main {
   font-weight: 650;
 }
 
-.primary:disabled {
+.primary:disabled,
+.outlined:disabled {
   opacity: 0.45;
+}
+
+/* Useful, but not the one thing to do. */
+.outlined {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: none;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* The large ways to go on. The first one is the one to take. */
+.ways {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ways button {
+  display: grid;
+  gap: 0.1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.ways .first {
+  padding-block: 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ways strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ways button:disabled {
+  opacity: 0.6;
 }
 
 .quiet {

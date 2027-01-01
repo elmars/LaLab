@@ -1,0 +1,37 @@
+id: g41
+lesson: 21
+title: Ich habe gearbeitet
+rule: |-
+  Das Perfekt bildest du immer mit har, nie mit är.
+  Das zweite Verb endet auf -t:
+  -ar wird zu -at: jobbat
+  -er wird zu -t: ringt, köpt
+  kurze Verben haben -tt: bott
+  Es steht gleich hinter har und nicht am Satzende.
+contrast: "Deutsch: Ich bin nach Hause gefahren. Schwedisch: Jag har åkt hem."
+examples:
+  - {text: Jag har jobbat i dag., translation: Ich habe heute gearbeitet.}
+  - {text: Vi har köpt en dator., translation: Wir haben einen Computer gekauft.}
+  - {text: "Har du ringt henne?", translation: "Hast du sie angerufen?"}
+tags:
+  with_be: "Das Perfekt steht immer mit har, nie mit är."
+  past_form: "Nach har steht die Form auf -t: jobbat, nicht jobbade."
+  base_form: "Nach har steht die Form auf -t, nicht die Grundform."
+  verb_last: "Das zweite Verb steht gleich hinter har, nicht am Ende."
+exercises:
+  - {id: g41-01, type: choice, prompt: "Jag har ___ i dag. (arbeiten)", sentence: Jag har jobbat i dag., accept: [jobbat], choices: [jobbade, jobbat, jobba], errors: [{answer: jobbade, tag: past_form}, {answer: jobba, tag: base_form}]}
+  - {id: g41-02, type: gap, prompt: "Vi har ___ huset. (streichen: måla)", sentence: Vi har målat huset., accept: [målat], errors: [{answer: målade, tag: past_form}, {answer: måla, tag: base_form}]}
+  - {id: g41-03, type: translate, prompt: Ich habe das Buch gekauft., accept: [Jag har köpt boken.], errors: [{answer: Jag har boken köpt, tag: verb_last}, {answer: Jag har köpte boken, tag: past_form}]}
+  - {id: g41-04, type: gap, prompt: "Hon ___ rest till {city}. (Sie ist gereist)", sentence: "Hon har rest till {city}.", accept: [har], errors: [{answer: är, tag: with_be}]}
+  - {id: g41-05, type: order, prompt: "Hast du die Küche aufgeräumt?", accept: ["Har du städat köket?"], errors: [{answer: Har du köket städat, tag: verb_last}]}
+  - {id: g41-06, type: translate, prompt: Wir sind nach Hause gefahren., accept: [Vi har åkt hem.], errors: [{answer: Vi är åkt hem, tag: with_be}, {answer: Vi har hem åkt, tag: verb_last}, {answer: Vi har åkte hem, tag: past_form}]}
+  - {id: g41-07, type: gap, prompt: "Har du ___ din mamma? (anrufen: ringa)", sentence: "Har du ringt din mamma?", accept: [ringt], errors: [{answer: ringde, tag: past_form}, {answer: ringa, tag: base_form}]}
+  - {id: g41-08, type: transform, prompt: "Jag skickar brevet. (Sag, dass du es getan hast)", accept: [Jag har skickat brevet.], errors: [{answer: Jag har skickade brevet, tag: past_form}, {answer: Jag har brevet skickat, tag: verb_last}]}
+  - {id: g41-09, type: translate, prompt: Er hat auf den Bus gewartet., accept: [Han har väntat på bussen.], errors: [{answer: Han har på bussen väntat, tag: verb_last}, {answer: Han har väntade på bussen, tag: past_form}]}
+  - {id: g41-10, type: gap, prompt: "De har ___ i {home}. (wohnen: bo)", sentence: "De har bott i {home}.", accept: [bott], errors: [{answer: bodde, tag: past_form}, {answer: bo, tag: base_form}]}
+  - {id: g41-11, type: order, prompt: Ich habe die Fahrkarte vergessen., accept: [Jag har glömt biljetten.], errors: [{answer: Jag har biljetten glömt, tag: verb_last}]}
+  - {id: g41-12, type: translate, prompt: Die Kinder haben draußen gespielt., accept: [Barnen har lekt ute.], errors: [{answer: Barnen har ute lekt, tag: verb_last}, {answer: Barnen har lekte ute, tag: past_form}]}
+  - {id: g41-13, type: gap, prompt: "Min kollega har inte ___. (antworten: svara)", sentence: Min kollega har inte svarat., accept: [svarat], errors: [{answer: svarade, tag: past_form}, {answer: svara, tag: base_form}]}
+  - {id: g41-14, type: transform, prompt: "Vi löser problemet. (Sag, dass ihr es getan habt)", accept: [Vi har löst problemet.], errors: [{answer: Vi har löste problemet, tag: past_form}, {answer: Vi har problemet löst, tag: verb_last}]}
+  - {id: g41-15, type: translate, prompt: "Hast du die Tür geöffnet?", accept: ["Har du öppnat dörren?"], errors: [{answer: Har du dörren öppnat, tag: verb_last}, {answer: Har du öppnade dörren, tag: past_form}], holdout: true}
+  - {id: g41-16, type: gap, prompt: "Vi har ___ bilen. (waschen: tvätta)", sentence: Vi har tvättat bilen., accept: [tvättat], errors: [{answer: tvättade, tag: past_form}, {answer: tvätta, tag: base_form}], holdout: true}

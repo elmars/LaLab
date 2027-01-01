@@ -1,0 +1,34 @@
+id: g52
+lesson: 26
+title: "…, dass er nicht kommt"
+rule: |-
+  Im Nebensatz steht inte vor dem Verb: Jag vet att han inte kommer.
+  Im Hauptsatz steht es dahinter: Han kommer inte.
+  alltid, ofta, aldrig und kanske verhalten sich genauso.
+  Mit zwei Verben steht inte vor beiden: att han inte kan komma.
+contrast: "Deutsch: dass er nicht kommt. Schwedisch: att han inte kommer."
+examples:
+  - {text: Jag hoppas att det inte regnar., translation: "Ich hoffe, dass es nicht regnet."}
+  - {text: Hon säger att hon aldrig har tid., translation: "Sie sagt, dass sie nie Zeit hat."}
+  - {text: "Ring om du inte kan komma!", translation: "Ruf an, wenn du nicht kommen kannst!"}
+tags:
+  after_verb: Im Nebensatz steht inte vor dem Verb.
+  main_clause: "Das ist ein Hauptsatz: Hier steht inte nach dem Verb."
+  verb_last: Das Verb rückt nicht ans Satzende.
+exercises:
+  - {id: g52-01, type: choice, prompt: "Jag vet att han ___. (nicht kommt)", sentence: Jag vet att han inte kommer., accept: [inte kommer], choices: [inte kommer, kommer inte], errors: [{answer: kommer inte, tag: after_verb}]}
+  - {id: g52-02, type: translate, prompt: "Ich hoffe, dass es nicht schneit.", accept: [Jag hoppas att det inte snöar., Jag hoppas det inte snöar.], errors: [{answer: Jag hoppas att det snöar inte, tag: after_verb}]}
+  - {id: g52-03, type: order, prompt: "Sie sagt, dass sie nicht müde ist.", accept: [Hon säger att hon inte är trött.], errors: [{answer: Hon säger att hon är inte trött, tag: after_verb}, {answer: Hon säger att hon inte trött är, tag: verb_last}]}
+  - {id: g52-04, type: choice, prompt: "Han ___ i dag. (kommt nicht)", sentence: Han kommer inte i dag., accept: [kommer inte], choices: [inte kommer, kommer inte], errors: [{answer: inte kommer, tag: main_clause}]}
+  - {id: g52-05, type: transform, prompt: "Hon jobbar inte på fredag. (Beginne mit: Jag tror att …)", accept: [Jag tror att hon inte jobbar på fredag.], errors: [{answer: Jag tror att hon jobbar inte på fredag, tag: after_verb}]}
+  - {id: g52-06, type: translate, prompt: "Ruf an, wenn du keine Zeit hast!", accept: ["Ring om du inte har tid!"], errors: [{answer: Ring om du har inte tid, tag: after_verb}]}
+  - {id: g52-07, type: gap, prompt: "Jag vet att de ___ har tid. (nie)", sentence: Jag vet att de aldrig har tid., accept: [aldrig]}
+  - {id: g52-08, type: order, prompt: "Ich weiß, dass er immer spät kommt.", accept: [Jag vet att han alltid kommer sent.], errors: [{answer: Jag vet att han kommer alltid sent, tag: after_verb}]}
+  - {id: g52-09, type: translate, prompt: "Er sagt, dass er nicht schwimmen kann.", accept: [Han säger att han inte kan simma.], errors: [{answer: Han säger att han kan inte simma, tag: after_verb}, {answer: Han säger att han inte simma kan, tag: verb_last}]}
+  - {id: g52-10, type: transform, prompt: "Tåget är inte försenat. (Beginne mit: Jag hoppas att …)", accept: [Jag hoppas att tåget inte är försenat.], errors: [{answer: Jag hoppas att tåget är inte försenat, tag: after_verb}]}
+  - {id: g52-11, type: translate, prompt: "Ich glaube, dass sie nicht zu Hause sind.", accept: [Jag tror att de inte är hemma., Jag tror inte att de är hemma.], errors: [{answer: Jag tror att de är inte hemma, tag: after_verb}]}
+  - {id: g52-12, type: order, prompt: "Weißt du, warum sie nicht antwortet?", accept: ["Vet du varför hon inte svarar?"], errors: [{answer: Vet du varför hon svarar inte, tag: after_verb}]}
+  - {id: g52-13, type: transform, prompt: "Jag förstår det inte. (Beginne mit: Jag säger att jag …)", accept: [Jag säger att jag inte förstår det.], errors: [{answer: Jag säger att jag förstår det inte, tag: after_verb}, {answer: Jag säger att jag förstår inte det, tag: after_verb}]}
+  - {id: g52-14, type: translate, prompt: "Er fragt, ob wir nicht warten wollen.", accept: [Han frågar om vi inte vill vänta.], errors: [{answer: Han frågar om vi vill inte vänta, tag: after_verb}]}
+  - {id: g52-15, type: translate, prompt: "Ich weiß, dass du keinen Fisch magst.", accept: [Jag vet att du inte gillar fisk.], errors: [{answer: Jag vet att du gillar inte fisk, tag: after_verb}, {answer: Jag vet att du inte fisk gillar, tag: verb_last}], holdout: true}
+  - {id: g52-16, type: order, prompt: "Sie sagt, dass sie nicht kommen kann.", accept: [Hon säger att hon inte kan komma.], errors: [{answer: Hon säger att hon kan inte komma, tag: after_verb}], holdout: true}

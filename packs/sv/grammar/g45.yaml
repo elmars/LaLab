@@ -1,0 +1,36 @@
+id: g45
+lesson: 23
+title: Das große Haus
+rule: |-
+  Steht ein Adjektiv davor, sagst du „der, die, das“ doppelt:
+  vorn den, det oder de
+  hinten die gewohnte Endung
+  Das Adjektiv endet auf -a: den stora bilen, det stora huset, de stora husen.
+  liten heißt hier lilla, in der Mehrzahl små.
+contrast: "Deutsch: das rote Haus. Schwedisch: det röda huset."
+examples:
+  - {text: Den gamla soffan är bekväm., translation: Das alte Sofa ist bequem.}
+  - {text: Jag tar det lilla rummet., translation: Ich nehme das kleine Zimmer.}
+  - {text: De nya möblerna är dyra., translation: Die neuen Möbel sind teuer.}
+tags:
+  no_article: "Vor dem Adjektiv fehlt den, det oder de."
+  no_ending: "Auch das Nomen behält seine Endung: den stora bilen."
+  needs_a: Das Adjektiv endet hier auf -a.
+  gender: "den gehört zu en-Wörtern, det zu ett-Wörtern, de zu mehreren."
+exercises:
+  - {id: g45-01, type: choice, prompt: das große Haus, sentence: det stora huset, accept: [det stora huset], choices: [det stora huset, det stort hus, stora huset], errors: [{answer: det stort hus, tag: no_ending}, {answer: stora huset, tag: no_article}]}
+  - {id: g45-02, type: gap, prompt: "Den ___ bilen är min. (neu)", sentence: Den nya bilen är min., accept: [nya], errors: [{answer: ny, tag: needs_a}, {answer: nytt, tag: needs_a}]}
+  - {id: g45-03, type: translate, prompt: Der alte Aufzug ist langsam., accept: [Den gamla hissen är långsam.], errors: [{answer: Den gamla hiss är långsam, tag: no_ending}, {answer: Gamla hissen är långsam, tag: no_article}, {answer: Den gammal hissen är långsam, tag: needs_a}]}
+  - {id: g45-04, type: gap, prompt: "Jag gillar det röda ___. (Haus)", sentence: Jag gillar det röda huset., accept: [huset], errors: [{answer: hus, tag: no_ending}]}
+  - {id: g45-05, type: gap, prompt: ___ nya lampan är fin., sentence: Den nya lampan är fin., accept: [Den], errors: [{answer: Det, tag: gender}, {answer: De, tag: gender}]}
+  - {id: g45-06, type: order, prompt: Ich nehme das kleine Zimmer., accept: [Jag tar det lilla rummet.]}
+  - {id: g45-07, type: translate, prompt: Die neuen Stühle sind bequem., accept: [De nya stolarna är bekväma.], errors: [{answer: De nya stolar är bekväma, tag: no_ending}, {answer: Nya stolarna är bekväma, tag: no_article}, {answer: Den nya stolarna är bekväma, tag: gender}]}
+  - {id: g45-08, type: gap, prompt: "Har du sett den ___ katten? (klein)", sentence: "Har du sett den lilla katten?", accept: [lilla], errors: [{answer: liten, tag: needs_a}, {answer: små, tag: needs_a}]}
+  - {id: g45-09, type: translate, prompt: Der große Schrank ist leer., accept: [Det stora skåpet är tomt.], errors: [{answer: Det stora skåp är tomt, tag: no_ending}, {answer: Den stora skåpet är tomt, tag: gender}, {answer: Det stort skåpet är tomt, tag: needs_a}]}
+  - {id: g45-10, type: gap, prompt: "Vi köper den billiga ___. (Sofa)", sentence: Vi köper den billiga soffan., accept: [soffan], errors: [{answer: soffa, tag: no_ending}]}
+  - {id: g45-11, type: order, prompt: Die kleinen Kinder schlafen., accept: [De små barnen sover.]}
+  - {id: g45-12, type: transform, prompt: "Jackan är svart. Jag tar jackan. (Sag in einem Satz, welche du nimmst)", accept: [Jag tar den svarta jackan.], errors: [{answer: Jag tar den svarta jacka, tag: no_ending}, {answer: Jag tar svarta jackan, tag: no_article}, {answer: Jag tar den svart jackan, tag: needs_a}]}
+  - {id: g45-13, type: translate, prompt: Ich mag die gelbe Lampe., accept: [Jag gillar den gula lampan.], errors: [{answer: Jag gillar den gula lampa, tag: no_ending}, {answer: Jag gillar gula lampan, tag: no_article}]}
+  - {id: g45-14, type: gap, prompt: ___ gamla träden är vackra., sentence: De gamla träden är vackra., accept: [De], errors: [{answer: Den, tag: gender}, {answer: Det, tag: gender}]}
+  - {id: g45-15, type: translate, prompt: Das rote Haus ist neu., accept: [Det röda huset är nytt.], errors: [{answer: Det röda hus är nytt, tag: no_ending}, {answer: Röda huset är nytt, tag: no_article}, {answer: Den röda huset är nytt, tag: gender}], holdout: true}
+  - {id: g45-16, type: gap, prompt: "Den ___ hunden är trött. (groß)", sentence: Den stora hunden är trött., accept: [stora], errors: [{answer: stor, tag: needs_a}, {answer: stort, tag: needs_a}], holdout: true}

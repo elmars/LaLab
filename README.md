@@ -6,8 +6,8 @@ and sounds instead of tapping on answers. Built for one household, usable alone 
 The first language pack is **Swedish for German speakers**. Languages live in packs, so nothing about
 Swedish is hard-coded.
 
-> **Status:** early development. Twenty lessons cover level A1 for reading, writing, grammar, listening and
-> speaking. The Swedish was written by an AI and checked with dictionaries and a parser, not yet by a native speaker.
+> **Status:** early development. Lessons 1 to 20 cover level A1, lessons 21 to 28 the first third of A2, for
+> reading, writing, grammar, listening and speaking. The Swedish was written by an AI and checked with dictionaries and a parser, not yet by a native speaker.
 
 ## What makes it different
 

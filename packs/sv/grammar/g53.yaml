@@ -1,0 +1,34 @@
+id: g53
+lesson: 27
+title: Weil und obwohl
+rule: |-
+  eftersom heißt „weil“, fast heißt „obwohl“.
+  Danach folgen Person und Verb, und inte steht vor dem Verb: eftersom jag inte har tid.
+  Beginnt der Satz damit, folgt im Hauptteil gleich das Verb: Eftersom det regnar stannar vi hemma.
+contrast: "Deutsch: weil ich keine Zeit habe. Schwedisch: eftersom jag inte har tid."
+examples:
+  - {text: Jag går hem eftersom jag är trött., translation: "Ich gehe nach Hause, weil ich müde bin."}
+  - {text: Hon kommer fast hon är sjuk., translation: "Sie kommt, obwohl sie krank ist."}
+  - {text: Eftersom du är här är jag glad., translation: "Da du hier bist, bin ich froh."}
+tags:
+  verb_last: Das Verb rückt nicht ans Satzende.
+  after_verb: Im Nebensatz steht inte vor dem Verb.
+  verb_third: Nach dem Nebensatz kommt gleich das Verb.
+  other_word: "eftersom heißt „weil“, fast heißt „obwohl“."
+exercises:
+  - {id: g53-01, type: choice, prompt: "Vi stannar hemma ___ det snöar. (weil)", sentence: Vi stannar hemma eftersom det snöar., accept: [eftersom], choices: [eftersom, fast, om], errors: [{answer: fast, tag: other_word}, {answer: om, tag: other_word}]}
+  - {id: g53-02, type: gap, prompt: "Han simmar ___ vattnet är kallt. (obwohl)", sentence: Han simmar fast vattnet är kallt., accept: [fast], errors: [{answer: eftersom, tag: other_word}]}
+  - {id: g53-03, type: translate, prompt: "Ich bleibe zu Hause, weil ich krank bin.", accept: [Jag stannar hemma eftersom jag är sjuk.], errors: [{answer: Jag stannar hemma eftersom jag sjuk är, tag: verb_last}, {answer: Jag stannar hemma fast jag är sjuk, tag: other_word}]}
+  - {id: g53-04, type: order, prompt: "Sie arbeitet, obwohl sie müde ist.", accept: [Hon jobbar fast hon är trött.], errors: [{answer: Hon jobbar fast hon trött är, tag: verb_last}]}
+  - {id: g53-05, type: translate, prompt: "Wir fahren mit dem Auto, weil wir nicht warten wollen.", accept: [Vi åker bil eftersom vi inte vill vänta.], errors: [{answer: Vi åker bil eftersom vi vill inte vänta, tag: after_verb}]}
+  - {id: g53-06, type: gap, prompt: "Eftersom det regnar ___ vi hemma. (bleiben)", sentence: Eftersom det regnar stannar vi hemma., accept: [stannar]}
+  - {id: g53-07, type: order, prompt: "Weil ich keine Zeit habe, kann ich nicht kommen.", accept: [Eftersom jag inte har tid kan jag inte komma.], errors: [{answer: Eftersom jag har inte tid kan jag inte komma, tag: after_verb}, {answer: Eftersom jag inte har tid jag kan inte komma, tag: verb_third}]}
+  - {id: g53-08, type: translate, prompt: "Er ist fröhlich, obwohl es regnet.", accept: [Han är glad fast det regnar.], errors: [{answer: Han är glad eftersom det regnar, tag: other_word}]}
+  - {id: g53-09, type: transform, prompt: "Jag är hungrig. Jag äter. (Verbinde mit eftersom: Jag äter …)", accept: [Jag äter eftersom jag är hungrig.], errors: [{answer: Jag äter eftersom jag hungrig är, tag: verb_last}]}
+  - {id: g53-10, type: translate, prompt: "Ich frage dich, weil ich es nicht weiß.", accept: [Jag frågar dig eftersom jag inte vet., Jag frågar dig eftersom jag inte vet det.], errors: [{answer: Jag frågar dig eftersom jag vet inte, tag: after_verb}]}
+  - {id: g53-11, type: gap, prompt: "Hon köpte jackan ___ den var dyr. (obwohl)", sentence: Hon köpte jackan fast den var dyr., accept: [fast], errors: [{answer: eftersom, tag: other_word}]}
+  - {id: g53-12, type: order, prompt: "Da der Zug Verspätung hat, nehmen wir den Bus.", accept: [Eftersom tåget är försenat tar vi bussen.], errors: [{answer: Eftersom tåget är försenat vi tar bussen, tag: verb_third}]}
+  - {id: g53-13, type: transform, prompt: "Det är kallt. Vi badar. (Verbinde mit fast: Vi badar …)", accept: [Vi badar fast det är kallt.], errors: [{answer: Vi badar fast det kallt är, tag: verb_last}]}
+  - {id: g53-14, type: translate, prompt: "Die Kinder sind traurig, weil der Hund krank ist.", accept: [Barnen är ledsna eftersom hunden är sjuk.], errors: [{answer: Barnen är ledsna eftersom hunden sjuk är, tag: verb_last}]}
+  - {id: g53-15, type: translate, prompt: "Ich rufe an, weil du nicht antwortest.", accept: [Jag ringer eftersom du inte svarar.], errors: [{answer: Jag ringer eftersom du svarar inte, tag: after_verb}], holdout: true}
+  - {id: g53-16, type: order, prompt: "Weil es schneit, fahren wir nicht.", accept: [Eftersom det snöar åker vi inte.], errors: [{answer: Eftersom det snöar vi åker inte, tag: verb_third}], holdout: true}

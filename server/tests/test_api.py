@@ -224,6 +224,7 @@ def test_progress_is_personal(anna, ben):
     anna.answer(session, step_of(session, "word:hus:read"), "Haus")
     assert anna.get("/api/progress").json()["words"]["read"] == {"met": 1, "secure": 0}
     assert ben.get("/api/progress").json()["words"]["read"] == {"met": 0, "secure": 0}
+    assert anna.get("/api/progress").json()["level"] is None, "this pack does not say anything about levels"
     pattern = anna.get("/api/progress").json()["grammar"][0]
     assert pattern == {"id": "g08", "title": "Verneinung", "lesson": 2, "status": "open", "right": 0, "of": 0}
 

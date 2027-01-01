@@ -1,0 +1,33 @@
+id: g46
+lesson: 23
+title: Mein neues Auto
+rule: |-
+  Nach min, din, vår, er und nach einem Besitzer mit -s endet das Adjektiv auf -a: min nya bil, {relative}s röda hus.
+  Das Nomen bleibt ohne Endung, und den oder det fällt weg.
+  liten wird zu lilla, in der Mehrzahl zu små.
+contrast: "Deutsch: mein neues Auto. Schwedisch: min nya bil."
+examples:
+  - {text: Mitt nya jobb är roligt., translation: Meine neue Arbeit macht Spaß.}
+  - {text: Vår lilla hund sover., translation: Unser kleiner Hund schläft.}
+  - {text: Grannens vita katt är ute., translation: Die weiße Katze des Nachbarn ist draußen.}
+tags:
+  needs_a: "Nach min, din oder einem Besitzer endet das Adjektiv auf -a."
+  ending: "Nach min, din oder einem Besitzer steht das Nomen ohne Endung."
+  article: "Nach min, din oder einem Besitzer steht kein den oder det."
+exercises:
+  - {id: g46-01, type: choice, prompt: min ___ bil, sentence: min nya bil, accept: [nya], choices: [ny, nya, nytt], errors: [{answer: ny, tag: needs_a}, {answer: nytt, tag: needs_a}]}
+  - {id: g46-02, type: translate, prompt: Mein neues Zimmer ist groß., accept: [Mitt nya rum är stort.], errors: [{answer: Mitt nytt rum är stort, tag: needs_a}, {answer: Mitt nya rummet är stort, tag: ending}, {answer: Mitt det nya rum är stort, tag: article}]}
+  - {id: g46-03, type: gap, prompt: "Vår ___ stuga ligger vid sjön. (klein)", sentence: Vår lilla stuga ligger vid sjön., accept: [lilla], errors: [{answer: liten, tag: needs_a}]}
+  - {id: g46-04, type: gap, prompt: "Var är din röda ___? (Jacke)", sentence: "Var är din röda jacka?", accept: [jacka], errors: [{answer: jackan, tag: ending}]}
+  - {id: g46-05, type: order, prompt: Unser altes Sofa ist gemütlich., accept: [Vår gamla soffa är mysig.]}
+  - {id: g46-06, type: translate, prompt: "Ist das dein neues Fahrrad?", accept: ["Är det din nya cykel?"], errors: [{answer: Är det din ny cykel, tag: needs_a}, {answer: Är det din nya cykeln, tag: ending}]}
+  - {id: g46-07, type: gap, prompt: "{relative}s ___ hus ligger i skogen. (groß)", sentence: "{relative}s stora hus ligger i skogen.", accept: [stora], errors: [{answer: stort, tag: needs_a}, {answer: stor, tag: needs_a}]}
+  - {id: g46-08, type: translate, prompt: Ich habe meine alten Schuhe verkauft., accept: [Jag har sålt mina gamla skor.], errors: [{answer: Jag har sålt mina gamla skorna, tag: ending}, {answer: Jag har sålt mina gammal skor, tag: needs_a}]}
+  - {id: g46-09, type: order, prompt: "Wo ist meine schwarze Tasche?", accept: ["Var är min svarta väska?"]}
+  - {id: g46-10, type: gap, prompt: "Mina små ___ sover. (Kinder)", sentence: Mina små barn sover., accept: [barn], errors: [{answer: barnen, tag: ending}]}
+  - {id: g46-11, type: transform, prompt: "Min dator är ny. Den är snabb. (Sag in einem Satz: Mein … ist schnell)", accept: [Min nya dator är snabb.], errors: [{answer: Min ny dator är snabb, tag: needs_a}, {answer: Min nya datorn är snabb, tag: ending}]}
+  - {id: g46-12, type: translate, prompt: Das rote Auto des Nachbarn ist schnell., accept: [Grannens röda bil är snabb.], errors: [{answer: Grannens röda bilen är snabb, tag: ending}, {answer: Grannens röd bil är snabb, tag: needs_a}]}
+  - {id: g46-13, type: gap, prompt: "Ert ___ kök är modernt. (neu)", sentence: Ert nya kök är modernt., accept: [nya], errors: [{answer: nytt, tag: needs_a}, {answer: ny, tag: needs_a}]}
+  - {id: g46-14, type: translate, prompt: Mein kleiner Bruder wohnt zu Hause., accept: [Min lilla bror bor hemma., Min lillebror bor hemma.], errors: [{answer: Min liten bror bor hemma, tag: needs_a}, {answer: Min lilla brodern bor hemma, tag: ending}]}
+  - {id: g46-15, type: translate, prompt: Unsere neue Wohnung ist hell., accept: [Vår nya lägenhet är ljus.], errors: [{answer: Vår ny lägenhet är ljus, tag: needs_a}, {answer: Vår nya lägenheten är ljus, tag: ending}], holdout: true}
+  - {id: g46-16, type: gap, prompt: "Jag söker min ___ mössa. (grün)", sentence: Jag söker min gröna mössa., accept: [gröna], errors: [{answer: grön, tag: needs_a}, {answer: grönt, tag: needs_a}], holdout: true}

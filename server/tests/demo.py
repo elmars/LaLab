@@ -90,7 +90,7 @@ def demo_pack(root: Path) -> Path:
     path = write_pack(root / "pack", {
         "meta": {"id": "sv", "name": "Schwedisch", "locale": "sv-SE", "base_language": "de",
                  "distinct_letters": "åäö", "voices": ["one", "two"],
-                 "feminine": "hon", "pronouns": {"hon": "sie", "han": "er"}},
+                 "feminine": "hon", "levels": {"A1": 20}, "pronouns": {"hon": "sie", "han": "er"}},
         "about": [
             {"id": "name", "after": ["jag", "hus"], "label": "Dein Name", "question": "Vad heter du?",
              "translation": "Wie heißt du?", "frame": "Jag heter ___.",

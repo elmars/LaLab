@@ -127,6 +127,16 @@ def current_lesson(memory: Memory, pack: LanguagePack) -> tuple[int, int, int]:
     return 1, 0, 0
 
 
+def level_of(pack: LanguagePack, lesson: int) -> dict[str, Any] | None:
+    """The level somebody is working towards, and how far within it this lesson is."""
+    before = 0
+    for name, last in pack.meta.levels.items():
+        if lesson <= last:
+            return {"name": name, "lesson": lesson - before, "of": last - before}
+        before = last
+    return None
+
+
 def grammar_unlocked(memory: Memory, pack: LanguagePack, now: datetime) -> str | None:
     """The next pattern to teach, if the previous one is settled and its words are known."""
     return _Learner(memory, pack, now, frozenset()).unlocked()

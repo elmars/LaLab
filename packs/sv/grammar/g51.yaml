@@ -1,0 +1,33 @@
+id: g51
+lesson: 26
+title: "Ich weiß, dass du kommst"
+rule: |-
+  att heißt „dass“, om heißt „ob“ und „wenn“.
+  Danach folgt die Person und gleich darauf das Verb. Es rückt nicht ans Satzende.
+  att darf oft wegfallen: Jag tror du har rätt. om nicht.
+contrast: "Deutsch: Ich glaube, dass er Schwedisch spricht. Schwedisch: Jag tror att han pratar svenska."
+examples:
+  - {text: Jag vet att du har tid., translation: "Ich weiß, dass du Zeit hast."}
+  - {text: Hon undrar om vi kommer., translation: "Sie fragt sich, ob wir kommen."}
+  - {text: "Ring om du behöver hjälp!", translation: "Ruf an, wenn du Hilfe brauchst!"}
+tags:
+  verb_last: "Das Verb steht gleich nach der Person, nicht am Ende."
+  inverted: "Nach att und om kommt zuerst die Person, dann das Verb."
+  that_if: "att heißt „dass“, om heißt „ob“ oder „wenn“."
+exercises:
+  - {id: g51-01, type: choice, prompt: "Jag tror ___ det regnar. (dass)", sentence: Jag tror att det regnar., accept: [att], choices: [att, om, när], errors: [{answer: om, tag: that_if}]}
+  - {id: g51-02, type: translate, prompt: "Ich weiß, dass er hier wohnt.", accept: [Jag vet att han bor här., Jag vet han bor här.], errors: [{answer: Jag vet att han här bor, tag: verb_last}, {answer: Jag vet att bor han här, tag: inverted}]}
+  - {id: g51-03, type: gap, prompt: "Jag undrar ___ hon är hemma. (ob)", sentence: Jag undrar om hon är hemma., accept: [om], errors: [{answer: att, tag: that_if}]}
+  - {id: g51-04, type: order, prompt: "Ich glaube, dass du recht hast.", accept: [Jag tror att du har rätt.], errors: [{answer: Jag tror att du rätt har, tag: verb_last}]}
+  - {id: g51-05, type: translate, prompt: "Sie sagt, dass sie Hunger hat. (eine Frau)", accept: [Hon säger att hon är hungrig., Hon säger hon är hungrig.], errors: [{answer: Hon säger att hon hungrig är, tag: verb_last}, {answer: Hon säger att är hon hungrig, tag: inverted}]}
+  - {id: g51-06, type: gap, prompt: "Ring mig ___ du är sjuk! (wenn)", sentence: "Ring mig om du är sjuk!", accept: [om], errors: [{answer: att, tag: that_if}]}
+  - {id: g51-07, type: order, prompt: "Weißt du, ob der Bus kommt?", accept: ["Vet du om bussen kommer?"]}
+  - {id: g51-08, type: translate, prompt: "Ich hoffe, dass ihr Zeit habt.", accept: [Jag hoppas att ni har tid., Jag hoppas ni har tid.], errors: [{answer: Jag hoppas att ni tid har, tag: verb_last}, {answer: Jag hoppas att har ni tid, tag: inverted}]}
+  - {id: g51-09, type: transform, prompt: "Han jobbar i dag. (Beginne mit: Jag tror att …)", accept: [Jag tror att han jobbar i dag.], errors: [{answer: Jag tror att han i dag jobbar, tag: verb_last}, {answer: Jag tror att jobbar han i dag, tag: inverted}]}
+  - {id: g51-10, type: gap, prompt: "Jag är glad ___ du är här. (dass)", sentence: Jag är glad att du är här., accept: [att], errors: [{answer: om, tag: that_if}]}
+  - {id: g51-11, type: translate, prompt: "Ich frage mich, ob er Deutsch spricht.", accept: [Jag undrar om han pratar tyska.], errors: [{answer: Jag undrar om han tyska pratar, tag: verb_last}, {answer: Jag undrar att han pratar tyska, tag: that_if}]}
+  - {id: g51-12, type: order, prompt: "Wir kommen, wenn die Sonne scheint.", accept: [Vi kommer om solen skiner.]}
+  - {id: g51-13, type: transform, prompt: "Är hon säker? (Beginne mit: Jag undrar om …)", accept: [Jag undrar om hon är säker.], errors: [{answer: Jag undrar om är hon säker, tag: inverted}, {answer: Jag undrar om hon säker är, tag: verb_last}]}
+  - {id: g51-14, type: translate, prompt: "Ich finde, dass das Buch gut ist.", accept: [Jag tycker att boken är bra., Jag tycker boken är bra.], errors: [{answer: Jag tycker att boken bra är, tag: verb_last}]}
+  - {id: g51-15, type: translate, prompt: "Ich glaube, dass sie ein Auto haben.", accept: [Jag tror att de har en bil., Jag tror de har en bil.], errors: [{answer: Jag tror att de en bil har, tag: verb_last}, {answer: Jag tror att har de en bil, tag: inverted}], holdout: true}
+  - {id: g51-16, type: gap, prompt: "Vet du ___ affären öppnar i dag? (ob)", sentence: "Vet du om affären öppnar i dag?", accept: [om], errors: [{answer: att, tag: that_if}], holdout: true}

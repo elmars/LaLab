@@ -1,0 +1,35 @@
+id: g48
+lesson: 24
+title: Sein eigenes Auto
+rule: |-
+  Gehört etwas der Person, die im Satz etwas tut, heißt es sin, sitt oder sina: Han tvättar sin bil.
+  hans heißt: das Auto eines anderen.
+  sin steht nie ganz vorn: Hans fru jobbar.
+  Formen wie bei min: sin bil, sitt hus, sina barn.
+contrast: "Deutsch: Er wäscht sein Auto. Wessen? Auf Schwedisch ist es klar: sin ist sein eigenes, hans ein fremdes."
+examples:
+  - {text: Hon ringer sin mamma., translation: "Sie ruft ihre (eigene) Mutter an."}
+  - {text: De har sålt sitt hus., translation: "Sie haben ihr (eigenes) Haus verkauft."}
+  - {text: Hans bil är gammal., translation: Sein Auto ist alt.}
+tags:
+  own: "Es ist sein eigenes: sin, sitt oder sina."
+  foreign: "Es gehört einem anderen: hans, hennes oder deras."
+  front: "Am Satzanfang steht hans, hennes oder deras, nicht sin."
+  gender: "sin gehört zu en-Wörtern, sitt zu ett-Wörtern, sina zu mehreren."
+exercises:
+  - {id: g48-01, type: choice, prompt: "Han tvättar ___ bil. (seine eigene)", sentence: Han tvättar sin bil., accept: [sin], choices: [sin, hans, sitt], errors: [{answer: hans, tag: own}, {answer: sitt, tag: gender}]}
+  - {id: g48-02, type: gap, prompt: "Hon har glömt ___ väska. (ihre eigene)", sentence: Hon har glömt sin väska., accept: [sin], errors: [{answer: hennes, tag: own}, {answer: sitt, tag: gender}]}
+  - {id: g48-03, type: translate, prompt: Er liebt seine Kinder., accept: [Han älskar sina barn.], errors: [{answer: Han älskar hans barn, tag: own}, {answer: Han älskar sin barn, tag: gender}]}
+  - {id: g48-04, type: gap, prompt: "___ fru jobbar på ett kontor. (seine)", sentence: Hans fru jobbar på ett kontor., accept: [Hans], errors: [{answer: Sin, tag: front}]}
+  - {id: g48-05, type: order, prompt: "Sie verkaufen ihr Haus. (ihr eigenes)", accept: [De säljer sitt hus.]}
+  - {id: g48-06, type: gap, prompt: "Erik är sjuk. Jag hämtar ___ barn. (seine)", sentence: Erik är sjuk. Jag hämtar hans barn., accept: [hans], errors: [{answer: sina, tag: foreign}, {answer: sitt, tag: foreign}]}
+  - {id: g48-07, type: translate, prompt: "Das Mädchen sucht seine Katze. (die eigene)", accept: [Flickan söker sin katt., Flickan letar efter sin katt.], errors: [{answer: Flickan söker hennes katt, tag: own}, {answer: Flickan letar efter hennes katt, tag: own}]}
+  - {id: g48-08, type: gap, prompt: "De bor med ___ tre barn. (ihren eigenen)", sentence: De bor med sina tre barn., accept: [sina], errors: [{answer: deras, tag: own}, {answer: sin, tag: gender}]}
+  - {id: g48-09, type: translate, prompt: "Sie ruft ihren Bruder an. (den eigenen)", accept: [Hon ringer sin bror.], errors: [{answer: Hon ringer hennes bror, tag: own}]}
+  - {id: g48-10, type: gap, prompt: "Hon har ett ljust rum. Jag gillar ___ rum. (ihr)", sentence: Hon har ett ljust rum. Jag gillar hennes rum., accept: [hennes], errors: [{answer: sitt, tag: foreign}, {answer: sin, tag: foreign}]}
+  - {id: g48-11, type: order, prompt: Der Junge hat sein Fahrrad gewaschen., accept: [Pojken har tvättat sin cykel.]}
+  - {id: g48-12, type: translate, prompt: "Seine Schwester wohnt in {city}.", accept: ["Hans syster bor i {city}."], errors: [{answer: "Sin syster bor i {city}", tag: front}]}
+  - {id: g48-13, type: gap, prompt: "Min chef har tagit ___ bil. (sein eigenes)", sentence: Min chef har tagit sin bil., accept: [sin], errors: [{answer: hans, tag: own}, {answer: sitt, tag: gender}]}
+  - {id: g48-14, type: transform, prompt: "Hon letar efter nycklarna. (Sag, dass es ihre eigenen sind)", accept: [Hon letar efter sina nycklar.], errors: [{answer: Hon letar efter hennes nycklar, tag: own}, {answer: Hon letar efter sin nycklar, tag: gender}]}
+  - {id: g48-15, type: translate, prompt: "Er hat sein Haus gestrichen. (das eigene)", accept: [Han har målat sitt hus.], errors: [{answer: Han har målat hans hus, tag: own}, {answer: Han har målat sin hus, tag: gender}], holdout: true}
+  - {id: g48-16, type: gap, prompt: "___ hund stör grannarna. (ihr, von einer Frau)", sentence: Hennes hund stör grannarna., accept: [Hennes], errors: [{answer: Sin, tag: front}], holdout: true}

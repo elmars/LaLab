@@ -1,0 +1,33 @@
+id: g54
+lesson: 27
+title: Deshalb und so dass
+rule: |-
+  därför heißt „deshalb“, danach kommt gleich das Verb: Därför går jag hem.
+  därför att heißt „weil“, danach kommt die Person: därför att jag är trött.
+  så heißt „also“, danach kommt die Person: Jag var trött, så jag gick hem.
+contrast: "Zwei kleine Buchstaben drehen den Sinn: därför „deshalb“, därför att „weil“."
+examples:
+  - {text: Det regnar. Därför tar vi bussen., translation: Es regnet. Deshalb nehmen wir den Bus.}
+  - {text: Vi tar bussen därför att det regnar., translation: "Wir nehmen den Bus, weil es regnet."}
+  - {text: "Det regnar, så vi tar bussen.", translation: "Es regnet, also nehmen wir den Bus."}
+tags:
+  reason_result: "därför att nennt den Grund, därför und så nennen die Folge."
+  verb_second: Nach därför kommt gleich das Verb.
+  person_first: "Nach så und därför att kommt zuerst die Person, dann das Verb."
+exercises:
+  - {id: g54-01, type: choice, prompt: "Jag är sjuk. ___ stannar jag hemma. (deshalb)", sentence: Jag är sjuk. Därför stannar jag hemma., accept: [Därför], choices: [Därför, Därför att, Eftersom], errors: [{answer: Därför att, tag: reason_result}, {answer: Eftersom, tag: reason_result}]}
+  - {id: g54-02, type: gap, prompt: "Jag stannar hemma ___ jag är sjuk. (weil, mit zwei Wörtern)", sentence: Jag stannar hemma därför att jag är sjuk., accept: [därför att], errors: [{answer: därför, tag: reason_result}]}
+  - {id: g54-03, type: translate, prompt: Es schneit. Deshalb fahren wir nicht., accept: [Det snöar. Därför åker vi inte.], errors: [{answer: Det snöar. Därför vi åker inte, tag: verb_second}, {answer: Det snöar. Därför att vi åker inte, tag: reason_result}]}
+  - {id: g54-04, type: order, prompt: "Ich war müde, also bin ich nach Hause gegangen.", accept: ["Jag var trött, så jag gick hem."], errors: [{answer: "Jag var trött, så gick jag hem", tag: person_first}]}
+  - {id: g54-05, type: gap, prompt: "Bussen kom inte, ___ vi tog bilen. (also)", sentence: "Bussen kom inte, så vi tog bilen.", accept: [så], errors: [{answer: därför, tag: person_first}, {answer: därför att, tag: reason_result}]}
+  - {id: g54-06, type: translate, prompt: "Ich lerne Schwedisch, weil ich ein Haus in Schweden habe. (mit „därför att“)", accept: [Jag lär mig svenska därför att jag har ett hus i Sverige.], errors: [{answer: Jag lär mig svenska därför jag har ett hus i Sverige, tag: reason_result}, {answer: Jag lär mig svenska därför att har jag ett hus i Sverige, tag: person_first}]}
+  - {id: g54-07, type: transform, prompt: "Hon är ledsen. Hon ringer dig. (Verbinde mit så)", accept: ["Hon är ledsen, så hon ringer dig."], errors: [{answer: "Hon är ledsen, så ringer hon dig", tag: person_first}]}
+  - {id: g54-08, type: order, prompt: Das Auto ist kaputt. Deshalb nehme ich das Fahrrad., accept: [Bilen är trasig. Därför tar jag cykeln.], errors: [{answer: Bilen är trasig. Därför jag tar cykeln, tag: verb_second}]}
+  - {id: g54-09, type: gap, prompt: "Han är glad ___ han har semester. (weil, mit zwei Wörtern)", sentence: Han är glad därför att han har semester., accept: [därför att], errors: [{answer: därför, tag: reason_result}]}
+  - {id: g54-10, type: translate, prompt: "Ich habe es eilig, also nehme ich den Bus.", accept: ["Jag har bråttom, så jag tar bussen."], errors: [{answer: "Jag har bråttom, så tar jag bussen", tag: person_first}]}
+  - {id: g54-11, type: choice, prompt: "Det är kallt. Därför ___ en jacka. (nehme ich)", sentence: Det är kallt. Därför tar jag en jacka., accept: [tar jag], choices: [tar jag, jag tar, tar], errors: [{answer: jag tar, tag: verb_second}]}
+  - {id: g54-12, type: order, prompt: "Wir bleiben hier, weil es gemütlich ist. (weil: zwei Wörter)", accept: [Vi stannar här därför att det är mysigt.], errors: [{answer: Vi stannar här därför att är det mysigt, tag: person_first}]}
+  - {id: g54-13, type: transform, prompt: "Jag har inte tid. Jag kommer inte. (Verbinde mit så)", accept: ["Jag har inte tid, så jag kommer inte."], errors: [{answer: "Jag har inte tid, så kommer jag inte", tag: person_first}]}
+  - {id: g54-14, type: translate, prompt: Der Herd ist kaputt. Deshalb essen wir im Restaurant., accept: [Spisen är trasig. Därför äter vi på restaurang.], errors: [{answer: Spisen är trasig. Därför vi äter på restaurang, tag: verb_second}]}
+  - {id: g54-15, type: translate, prompt: Ich bin krank. Deshalb arbeite ich nicht., accept: [Jag är sjuk. Därför jobbar jag inte., Jag är sjuk. Därför arbetar jag inte.], errors: [{answer: Jag är sjuk. Därför jag jobbar inte, tag: verb_second}], holdout: true}
+  - {id: g54-16, type: gap, prompt: "Vi går hem ___ det är sent. (weil, mit zwei Wörtern)", sentence: Vi går hem därför att det är sent., accept: [därför att], errors: [{answer: därför, tag: reason_result}], holdout: true}

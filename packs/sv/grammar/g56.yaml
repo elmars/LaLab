@@ -1,0 +1,34 @@
+id: g56
+lesson: 28
+title: Wie es immer war
+rule: |-
+  brukar sagt, was jemand gewöhnlich tut: Jag brukar cykla.
+  brukade sagt, was früher immer so war: Vi brukade bada.
+  Danach steht die Grundform ohne att. Ein Wort wie „normalerweise“ brauchst du dann nicht mehr.
+contrast: "Deutsch: Ich frühstücke normalerweise um sieben. Schwedisch: Jag brukar äta frukost klockan sju."
+examples:
+  - {text: "Brukar du laga mat?", translation: "Kochst du normalerweise?"}
+  - {text: Morfar brukade fiska här., translation: Opa hat hier immer geangelt.}
+  - {text: Jag brukar inte äta frukost., translation: Ich frühstücke normalerweise nicht.}
+tags:
+  present: Nach brukar steht die Grundform.
+  with_att: Nach brukar steht kein att.
+  past: "Früher war es so: brukade."
+  place: inte steht direkt nach brukar.
+exercises:
+  - {id: g56-01, type: choice, prompt: "Jag brukar ___ till jobbet. (Rad fahren)", sentence: Jag brukar cykla till jobbet., accept: [cykla], choices: [cyklar, cykla, att cykla], errors: [{answer: cyklar, tag: present}, {answer: att cykla, tag: with_att}]}
+  - {id: g56-02, type: gap, prompt: "Vi ___ bada i sjön när vi var små. (pflegten)", sentence: Vi brukade bada i sjön när vi var små., accept: [brukade], errors: [{answer: brukar, tag: past}]}
+  - {id: g56-03, type: translate, prompt: Ich stehe normalerweise früh auf., accept: [Jag brukar gå upp tidigt.], errors: [{answer: Jag brukar går upp tidigt, tag: present}, {answer: Jag brukar att gå upp tidigt, tag: with_att}]}
+  - {id: g56-04, type: order, prompt: "Opa hat uns immer Märchen erzählt. (mit brukade)", accept: [Morfar brukade berätta sagor för oss.]}
+  - {id: g56-05, type: gap, prompt: "Brukar ni ___ hemma? (essen)", sentence: "Brukar ni äta hemma?", accept: [äta], errors: [{answer: äter, tag: present}, {answer: att äta, tag: with_att}]}
+  - {id: g56-06, type: translate, prompt: "Was machst du samstags normalerweise?", accept: ["Vad brukar du göra på lördagar?", "Vad brukar du göra på lördag?"], errors: [{answer: Vad brukar du gör på lördagar, tag: present}]}
+  - {id: g56-07, type: transform, prompt: "Hon dricker kaffe på morgonen. (Sag es mit brukar)", accept: [Hon brukar dricka kaffe på morgonen.], errors: [{answer: Hon brukar dricker kaffe på morgonen, tag: present}, {answer: Hon brukar att dricka kaffe på morgonen, tag: with_att}]}
+  - {id: g56-08, type: order, prompt: Wir essen normalerweise um sieben Uhr., accept: [Vi brukar äta klockan sju.]}
+  - {id: g56-09, type: translate, prompt: Ich trinke abends normalerweise keinen Kaffee., accept: [Jag brukar inte dricka kaffe på kvällen.], errors: [{answer: Jag inte brukar dricka kaffe på kvällen, tag: place}, {answer: Jag brukar dricka inte kaffe på kvällen, tag: place}]}
+  - {id: g56-10, type: gap, prompt: "När jag var barn ___ vi åka till {cottage}. (pflegten)", sentence: "När jag var barn brukade vi åka till {cottage}.", accept: [brukade], errors: [{answer: brukar, tag: past}]}
+  - {id: g56-11, type: transform, prompt: "Vi lekte i skogen. (Sag es mit brukade)", accept: [Vi brukade leka i skogen.], errors: [{answer: Vi brukade lekte i skogen, tag: present}, {answer: Vi brukade att leka i skogen, tag: with_att}]}
+  - {id: g56-12, type: translate, prompt: "Früher haben wir hier immer gespielt. (mit brukade)", accept: [Förr brukade vi leka här., Vi brukade leka här förr.], errors: [{answer: Förr brukar vi leka här, tag: past}, {answer: Förr vi brukade leka här, tag: place}]}
+  - {id: g56-13, type: order, prompt: "Kommt der Bus normalerweise spät?", accept: ["Brukar bussen komma sent?"]}
+  - {id: g56-14, type: gap, prompt: "Min faster brukar ___ oss i juli. (besuchen)", sentence: Min faster brukar besöka oss i juli., accept: [besöka], errors: [{answer: besöker, tag: present}, {answer: att besöka, tag: with_att}]}
+  - {id: g56-15, type: translate, prompt: Meine Mutter ruft normalerweise sonntags an., accept: [Min mamma brukar ringa på söndagar., Min mamma brukar ringa på söndag.], errors: [{answer: Min mamma brukar ringer på söndagar, tag: present}, {answer: Min mamma brukar att ringa på söndagar, tag: with_att}], holdout: true}
+  - {id: g56-16, type: translate, prompt: "Wir sind immer auf die Bäume geklettert. (mit brukade)", accept: [Vi brukade klättra i träden.], errors: [{answer: Vi brukar klättra i träden, tag: past}, {answer: Vi brukade klättrade i träden, tag: present}], holdout: true}

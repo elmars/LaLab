@@ -559,3 +559,203 @@ words:
   femte: f e m t e
   sjätte: sj=sj ä tt e
   tionde: t i o n d e
+  jobb: j o bb
+  jobba: j o bb a r=r_end
+  yrke: y r=r k e
+  företag: [f ö r=r e t a g, f ö r=r e t ag]
+  kontor: k o n t o=o_as_u r=r_end
+  chef: ch=sj e f
+  kollega: k o ll e g a
+  kund: k u n d=voiced_end
+  möte: m ö t e
+  dator: d a t o=o_as_u r=r_end
+  mejl: m e j l
+  skicka: sk=sj i ck a r=r_end
+  svara: s=s v=v a r=r a r=r_end
+  projekt: p r=r o j=sj e k t
+  problem: p r=r o b l e m
+  lösa: l ö s=s e r=r_end
+  klar: k l a r=r_end
+  pengar: p e ng a r=r_end
+  tjäna: tj=tj ä n a r=r_end
+  lön: l ö n
+  paus: p au s
+  byta: b y t e r=r_end
+  länge: l ä ng e
+  just: j u s t
+  ensam: e n s=s a m
+  flygplats: f l y g p l a t s
+  flygplan: f l y g p l a n
+  pass: p a ss
+  bagage: [b a g a ge=sj, b a g a g=sj e]
+  försenad: [f ö rs=merged_r e n a d=voiced_end, f ö r=r s e n a d=voiced_end]
+  spår: s=sp p å=å r=r_end
+  perrong: p e rr=r o ng
+  färja: f ä r=r j a
+  hamn: h a m n
+  gräns: g r=r ä n s
+  utomlands: [u=long_u t o m l a nd s, u=long_u t o m l a n d s]
+  Danmark: D a n m a r=r k
+  Norge: N o r=r g=soft_g e
+  köra: k=tj ö r=r_end
+  motorväg: m o=o_as_u t o=o_as_u r=r v=v ä g=voiced_end
+  bensin: b e n s=s i n
+  parkera: p a r=r k e r=r a r=r_end
+  parkering: p a r=r k e r=r i ng
+  adress: a d r=r e ss
+  besöka: b e s=s ö k e r=r_end
+  museum: m u s=s e u m
+  slott: s l o tt
+  missa: m i ss a r=r_end
+  nyligen: [n y l ig e n, n y l i g e n]
+  olika: o=o_as_u l i k a
+  flytta: f l y tt a r=r_end
+  våning: v=v å=å n i ng
+  balkong: b a l k o ng
+  hiss: h i ss
+  källare: k=tj ä ll a r=r e
+  kylskåp: k=tj y l s k å=å p
+  spis: s=sp p i s
+  ugn: u g=gn n
+  diskmaskin: d i s k m a sk=sj i n
+  tvättmaskin: t v=v ä tt m a sk=sj i n
+  möbel: m ö b e l
+  hylla: h y ll a
+  gardin: [g a rd=merged_r i n, g a r d i n]
+  spegel: s=sp p e g e l
+  dusch: d u sch
+  toalett: t o=o_as_u a l e tt
+  värme: v=v ä r=r m e
+  el: e l
+  mysig: [m y s=s i g, m y s=s ig]
+  bekväm: b e k v=v ä m
+  tom: t o=o_as_u m
+  full: f u ll
+  bred: b r=r e d=voiced_end
+  smal: s m a l
+  modern: [m o d e rn=merged_r, m o d e r n]
+  hans: h a n s
+  hennes: h e nn e s
+  deras: d e r=r a s
+  sin: s=s i n
+  låna: l å=å n a r=r_end
+  be: b e r=r_end
+  verktyg: v=v e r=r k t y g=voiced_end
+  stege: s=sp t e g e
+  gräs: g r=r ä s
+  klippa: k l i pp e r=r_end
+  staket: s=sp t a k e t
+  post: p o s t
+  paket: p a k e t
+  brevlåda: b r=r e v=v l å=å d a
+  hälsa: h ä l s=s a r=r_end
+  snäll: s n ä ll
+  arg: a r=r g=soft_g
+  tyst: t y s t
+  nyfiken: n y f i k e n
+  störa: s=sp t ö r=r_end
+  tillbaka: t i ll b a k a
+  ägare: ä g a r=r e
+  pojke: p o j k e
+  flicka: f l i ck a
+  ljud: lj=silent_before_j u=long_u d=voiced_end
+  sig: [s ig, s i g]
+  av: a v=voiced_end
+  bli: b l i r=r_end
+  lägga: l ä gg e r=r_end
+  klä: k l ä r=r_end
+  skynda: sk=sj y n d a r=r_end
+  borsta: [b o rs=merged_r t a r=r_end, b o r=r s t a r=r_end]
+  raka: r=r a k a r=r_end
+  kamma: k a mm a r=r_end
+  gifta: g=soft_g i f t e r=r_end
+  lära: l ä r=r_end
+  röra: r=r ö r=r_end
+  somna: s=s o m n a r=r_end
+  drömma: d r=r ö mm e r=r_end
+  hår: h å=å r=r_end
+  ansikte: a n s=s i k t e
+  tvål: t v=v å=å l
+  handduk: h a n d d u=long_u k
+  tandborste: [t a n d b o rs=merged_r t e, t a n d b o r=r s t e]
+  väckarklocka: v=v ä ck a r=r k l o ck a
+  genast: g=soft_g e n a s t
+  ganska: g a n s k a
+  väldigt: [v=v ä l d ig t, v=v ä l d i g t]
+  pigg: p i gg
+  stressad: s=sp t r=r e ss a d=voiced_end
+  sms: s m s
+  meddelande: m e d d e l a n d e
+  nummer: n u mm e r=r_end
+  veta: v=v e t
+  höra: h ö r=r_end
+  kanske: k a n sk=sj e
+  säker: s=s ä k e r=r_end
+  fel: f e l
+  rätt: r=r ä tt
+  internet: [i n t e rn=merged_r e t, i n t e r n e t]
+  lösenord: [l ö s=s e n o=o_as_u rd=merged_r, l ö s=s e n o=o_as_u r d]
+  batteri: b a tt e r=r i
+  ladda: l a dd a r=r_end
+  skärm: sk=sj ä r=r m
+  app: a pp
+  försöka: [f ö rs=merged_r ö k e r=r_end, f ö r s ö k e r=r_end]
+  lova: l o v=v a r=r_end
+  undra: u n d r=r a r=r_end
+  förklara: f ö r=r k l a r=r a r=r_end
+  fundera: f u n d e r=r a r=r_end
+  bestämma: b e s t ä mm e r=r_end
+  ändra: ä n d r=r a r=r_end
+  hälsning: h ä l s n i ng
+  senare: s=s e n a r=r e
+  tillräckligt: [t i ll r=r ä ck l ig t, t i ll r=r ä ck l i g t]
+  eftersom: [e f t e rs=merged_r o m, e f t e r s o m]
+  fast: f a s t
+  trots: t r=r o t s
+  anledning: a n l e d n i ng
+  annars: [a nn a rs=merged_r, a nn a r s]
+  dessutom: d e ss u t o m
+  tyvärr: t y v=v ä rr=r_end
+  hända: h ä n d e r=r_end
+  olycka: o=o_as_u l y ck a
+  tur: t u=long_u r=r_end
+  sönder: s=s ö n d e r=r_end
+  trasig: [t r=r a s=s i g, t r=r a s=s ig]
+  reparera: r=r e p a r=r e r=r a r=r_end
+  försäkring: [f ö rs=merged_r ä k r=r i ng, f ö r s ä k r=r i ng]
+  hjälp: hj=silent_before_j ä l p
+  bråttom: b r=r å=å tt o m
+  upptagen: u pp t a g e n
+  öppen: ö pp e n
+  rädd: r=r ä dd
+  orolig: [o=o_as_u r=r o=o_as_u l i g, o=o_as_u r=r o=o_as_u l ig]
+  nöjd: n ö j d=voiced_end
+  besviken: b e s v=v i k e n
+  ledsen: [l ed s=s e n, l e d s=s e n]
+  tacka: t a ck a r=r_end
+  längta: l ä ng t a r=r_end
+  då: d å=å
+  förr: f ö rr=r_end
+  bruka: b r=r u=long_u k a r=r_end
+  barndom: [b a rn=merged_r d o=o_as_u m, b a r n d o=o_as_u m]
+  minne: m i nn e
+  född: f ö dd
+  farmor: f a r=r m o=o_as_u r=r_end
+  morfar: m o=o_as_u r=r f a r=r_end
+  moster: m o=o_as_u s t e r=r_end
+  faster: f a s t e r=r_end
+  farbror: f a r=r b r=r o=o_as_u r=r_end
+  morbror: m o=o_as_u r=r b r=r o=o_as_u r=r_end
+  kusin: k u s=s i n
+  bonde: b o=o_as_u n d e
+  gård: [g å=å rd=merged_r, g å=å r d]
+  by: b y
+  ko: k o=o_as_u
+  häst: h ä s t
+  saga: s=s a g a
+  leksak: l e k s=s a k
+  klättra: k l ä tt r=r a r=r_end
+  cykla: c y k l a r=r_end
+  växa: v=v ä x e r=r_end
+  vanlig: [v=v a n l i g, v=v a n l ig]
+  sällan: s=s ä ll a n

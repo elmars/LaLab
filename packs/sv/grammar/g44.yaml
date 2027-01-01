@@ -1,0 +1,33 @@
+id: g44
+lesson: 22
+title: "Schon, noch nicht, noch nie"
+rule: |-
+  redan heißt „schon“, aldrig „noch nie“, inte … än „noch nicht“.
+  redan, aldrig und inte stehen zwischen har und dem zweiten Verb: Jag har redan ätit.
+  än steht am Ende: Jag har inte ätit än.
+contrast: "Deutsch: Ich habe noch nicht gegessen. Schwedisch: Jag har inte ätit än."
+examples:
+  - {text: "Har du redan packat?", translation: "Hast du schon gepackt?"}
+  - {text: Hon har aldrig varit här., translation: Sie ist noch nie hier gewesen.}
+  - {text: Tåget har inte kommit än., translation: Der Zug ist noch nicht gekommen.}
+tags:
+  between: Das Wort steht zwischen har und dem zweiten Verb.
+  yet: "„Noch nicht“ ist inte … än, mit än am Ende."
+  never: "„Noch nie“ ist einfach aldrig."
+exercises:
+  - {id: g44-01, type: choice, prompt: "Jag har ___ ätit. (schon)", sentence: Jag har redan ätit., accept: [redan], choices: [redan, än, aldrig]}
+  - {id: g44-02, type: translate, prompt: Ich habe noch nicht gepackt., accept: [Jag har inte packat än.], errors: [{answer: Jag har än inte packat, tag: yet}, {answer: Jag har packat inte än, tag: between}, {answer: Jag inte har packat än, tag: between}]}
+  - {id: g44-03, type: order, prompt: Wir sind noch nie mit der Fähre gefahren., accept: [Vi har aldrig åkt färja.], errors: [{answer: Vi har åkt aldrig färja, tag: between}, {answer: Vi aldrig har åkt färja, tag: between}]}
+  - {id: g44-04, type: gap, prompt: "Tåget har inte gått ___. (noch nicht)", sentence: Tåget har inte gått än., accept: [än], errors: [{answer: redan, tag: yet}]}
+  - {id: g44-05, type: translate, prompt: "Hast du schon gegessen?", accept: ["Har du redan ätit?", "Har du ätit redan?"], errors: [{answer: Redan har du ätit, tag: between}]}
+  - {id: g44-06, type: transform, prompt: "Jag har sett filmen. (Füge „noch nie“ ein)", accept: [Jag har aldrig sett filmen.], errors: [{answer: Jag har sett aldrig filmen, tag: between}, {answer: Jag aldrig har sett filmen, tag: between}, {answer: Jag har inte aldrig sett filmen, tag: never}]}
+  - {id: g44-07, type: gap, prompt: "Hon har ___ varit i Norge. (noch nie)", sentence: Hon har aldrig varit i Norge., accept: [aldrig], errors: [{answer: inte aldrig, tag: never}]}
+  - {id: g44-08, type: order, prompt: Der Chef hat noch nicht geantwortet., accept: [Chefen har inte svarat än.], errors: [{answer: Chefen har svarat inte än, tag: between}]}
+  - {id: g44-09, type: translate, prompt: Die Gäste sind schon gegangen., accept: [Gästerna har redan gått.], errors: [{answer: Gästerna redan har gått, tag: between}]}
+  - {id: g44-10, type: transform, prompt: "Vi har köpt biljetter. (Sag, dass es noch nicht passiert ist)", accept: [Vi har inte köpt biljetter än.], errors: [{answer: Vi har köpt inte biljetter än, tag: between}, {answer: Vi har än inte köpt biljetter, tag: yet}]}
+  - {id: g44-11, type: gap, prompt: "Har du ___ parkerat bilen? (schon)", sentence: "Har du redan parkerat bilen?", accept: [redan], errors: [{answer: än, tag: yet}]}
+  - {id: g44-12, type: translate, prompt: Ich bin noch nie im Ausland gewesen., accept: [Jag har aldrig varit utomlands.], errors: [{answer: Jag har varit aldrig utomlands, tag: between}, {answer: Jag har inte aldrig varit utomlands, tag: never}]}
+  - {id: g44-13, type: order, prompt: "Hast du das Museum noch nicht besucht?", accept: ["Har du inte besökt museet än?"]}
+  - {id: g44-14, type: gap, prompt: "Jag har ___ hittat mitt pass än. (nicht)", sentence: Jag har inte hittat mitt pass än., accept: [inte]}
+  - {id: g44-15, type: translate, prompt: Der Bus ist noch nicht gekommen., accept: [Bussen har inte kommit än.], errors: [{answer: Bussen har kommit inte än, tag: between}, {answer: Bussen har än inte kommit, tag: yet}], holdout: true}
+  - {id: g44-16, type: translate, prompt: Wir haben das Schloss schon gesehen., accept: [Vi har redan sett slottet., Vi har sett slottet redan.], errors: [{answer: Vi redan har sett slottet, tag: between}], holdout: true}

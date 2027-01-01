@@ -174,7 +174,8 @@ def test_questions_come_once_their_words_are_known(anna):
     assert [s["type"] for s in session["steps"][:3]] == ["about", "about", "rule"], "two at most"
     assert session["steps"][0]["question"] == {
         "key": "name", "label": "Dein Name", "question": "Vad heter du?", "translation": "Wie heißt du?",
-        "hint": None, "frame": "Jag heter ___.", "frames": {}, "pronouns": {}, "frame_translation": "Ich heiße ___.",
+        "hint": None, "frame": "Jag heter ___.", "frames": {}, "pronouns": {},
+        "frame_translation": "Ich heiße ___.",
         "declinable": False,
     }  # fmt: skip
     assert anna.questions(minutes=7) == [], "a short review stays short"

@@ -8,6 +8,7 @@
     learned,
     onstart,
     onpractise,
+    ontogether,
     onprogress,
   }: {
     me: Me
@@ -15,6 +16,7 @@
     learned: number
     onstart: (minutes: number, extra?: boolean) => void
     onpractise: () => void
+    ontogether: () => void
     onprogress: () => void
   } = $props()
 </script>
@@ -26,12 +28,12 @@
 </p>
 <div class="ways">
   {#if me.done}
-    <button class="learn" type="button" disabled={busy} onclick={() => onstart(20, true)}>
+    <button class="first" type="button" disabled={busy} onclick={() => onstart(20, true)}>
       <strong>{texts.more}</strong>
       <span>{texts.moreHint}</span>
     </button>
   {:else}
-    <button class="learn" type="button" disabled={busy} onclick={() => onstart(20)}>
+    <button class="first" type="button" disabled={busy} onclick={() => onstart(20)}>
       <strong>{texts.learn}</strong>
       <span>{texts.learnHint}</span>
     </button>
@@ -40,6 +42,10 @@
       <span>{texts.reviewHint}</span>
     </button>
   {/if}
+  <button type="button" disabled={busy} onclick={ontogether}>
+    <strong>{texts.together}</strong>
+    <span>{texts.togetherHint(me.together.waiting)}</span>
+  </button>
   {#if me.speaking}
     <button type="button" disabled={busy} onclick={onpractise}>
       <strong>{texts.practise}</strong>
@@ -67,30 +73,5 @@
     display: block;
     color: var(--moss);
     font-size: 1.0625rem;
-  }
-  .ways {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .ways button {
-    display: grid;
-    gap: 0.1rem;
-    padding: 1rem 1.25rem;
-    border: 2px solid var(--ink);
-    border-radius: 0.5rem;
-    background: none;
-    text-align: left;
-  }
-  .ways .learn {
-    padding-block: 1.5rem;
-    background: var(--ink);
-    color: var(--paper);
-  }
-  strong {
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-  .ways button:disabled {
-    opacity: 0.6;
   }
 </style>

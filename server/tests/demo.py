@@ -117,13 +117,25 @@ def demo_pack(root: Path) -> Path:
     return path
 
 
-def knows_all_words(db: Database, clock: Clock, name: str) -> None:
-    """Somebody who learnt the words yesterday and is ready for the first rule."""
+ALL_WORDS = [w for w, *_ in WORDS]
+# Ben is ready for the first rule. The others come in pairs, to learn together.
+PEOPLE = {
+    "ben": ALL_WORDS,
+    "greta": ALL_WORDS, "hugo": ALL_WORDS,
+    "ines": ["hus"], "jonas": ["hus"],
+    "kira": ALL_WORDS, "leo": ALL_WORDS,
+    "maja": ALL_WORDS, "nils.with.a.long.name@mail.example.org": ALL_WORDS,
+    "otto": ALL_WORDS, "pia": ALL_WORDS,
+}  # fmt: skip
+
+
+def knows(db: Database, clock: Clock, name: str, words: list[str]) -> None:
+    """Somebody who learnt these words yesterday."""
     yesterday = datetime.now(UTC) - timedelta(days=1)
     with db.transaction() as conn:
         user = conn.execute("INSERT INTO users (username) VALUES (%s) RETURNING id", (name,)).fetchone()["id"]
         memory = Memory(conn, user, "sv", clock)
-        for word, *_ in WORDS:
+        for word in words:
             for skill in ("hear", "read"):
                 item = ItemKey("word", word, skill)
                 memory.introduce(item, yesterday)
@@ -148,7 +160,8 @@ def main(port: int, *, speaking: bool = False) -> None:
             )
             with Database(url) as db:
                 db.migrate()
-                knows_all_words(db, Clock(settings.timezone, settings.day_start_hour), "ben")
+                for name, words in PEOPLE.items():
+                    knows(db, Clock(settings.timezone, settings.day_start_hour), name, words)
             app = create_app(settings)
             if speaking:
                 app.state.assessor = Ear()

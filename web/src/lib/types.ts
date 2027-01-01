@@ -109,7 +109,81 @@ export interface Me {
   today: Today
   /** Everything for today is done. Going on is always possible. */
   done: boolean
+  together: { waiting: Waiting | null }
 }
+
+/** What the other one is waiting for. */
+export interface Waiting {
+  what: 'invitation' | 'challenge' | 'unfinished' | 'stake'
+  name: string
+}
+
+export type Who = 'me' | 'partner'
+export type DuelKind = 'words' | 'voice'
+
+export interface Duel {
+  id: string
+  kind: DuelKind
+  status: 'open' | 'finished' | 'expired'
+  challenger: Who
+  expires_at: string
+  /** Whether I am done, and how many tasks or tries that took so far. */
+  done: boolean
+  played: number
+  size: number
+  score: number | null
+  partner_done: boolean
+  /** Only once both are done. */
+  result: { mine: number; theirs: number; winner: Who | null } | null
+  /** What is said in a pronunciation duel. */
+  word: string | null
+}
+
+/** A duel with everything needed to play it. */
+export type Arena = Duel & { partner: string } & (
+    | { kind: 'words'; tasks: Exercise[] }
+    | { kind: 'voice'; word: string; meaning: string; audio: string }
+  )
+
+export interface DuelOffer {
+  open: Duel | null
+  /** How many words both need to have in common before a duel makes sense. */
+  missing_words: number
+}
+
+export interface GoalPart {
+  mine: number
+  theirs: number
+  total: number
+  goal: number
+  /** What one person can contribute. */
+  most: number
+}
+
+export interface Stake {
+  proposal: string
+  text: string
+  by: Who
+  agreed: boolean
+}
+
+export interface Alone {
+  partner: null
+  invited: string | null
+  invitations: string[]
+  people: string[]
+}
+
+export interface Connected {
+  partner: string
+  goal: { days: GoalPart; words: GoalPart; share: number }
+  duels: { words: DuelOffer; voice: DuelOffer | null }
+  week: { mine: number; theirs: number; stake: Stake | null }
+  last_week: { mine: number; theirs: number; stake: string | null; owes: Who | null } | null
+  finished: Duel[]
+}
+
+export type Together = Alone | Connected
 
 export type Skill = 'hear' | 'read' | 'write' | 'say'
 export type PatternStatus = 'open' | 'practising' | 'mastered' | 'parked'

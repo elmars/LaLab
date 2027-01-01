@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ApiError, type Api, type Answer, type FailureKind } from '../lib/api'
+  import { ApiError, type Api, type FailureKind, type Given } from '../lib/api'
   import type { Outcome } from '../lib/run'
   import { texts } from '../lib/texts'
   import type { Exercise, Me, Reply } from '../lib/types'
@@ -12,21 +12,18 @@
 
   let {
     exercise,
-    sessionId,
-    step,
-    round,
+    submit,
     me,
     api,
-    lastRound,
+    lastRound = true,
     onfinish,
   }: {
     exercise: Exercise
-    sessionId: string
-    step: number
-    round: number
+    submit: (given: Given) => Promise<Reply>
     me: Me
     api: Api
-    lastRound: boolean
+    /** Whether a mistake is settled with this answer, or comes back later. */
+    lastRound?: boolean
     onfinish: (outcome: Outcome) => void
   } = $props()
 
@@ -38,7 +35,7 @@
   let reply = $state<Reply | null>(null)
   let tries = $state(0)
   let gaveUp = $state(false)
-  let pending = $state<Answer | null>(null)
+  let pending = $state<Given | null>(null)
   let failure = $state<{ kind: FailureKind; retry: () => void } | null>(null)
   let report = $state<'offered' | 'asking' | 'sent'>('offered')
 
@@ -56,7 +53,7 @@
   async function send(text: string, giveUp = false) {
     if (locked || (!giveUp && !text.trim())) return
     answer = text
-    pending = { answerId: crypto.randomUUID(), sessionId, step, round, answer: text, giveUp }
+    pending = { answerId: crypto.randomUUID(), answer: text, giveUp }
     await deliver()
   }
 
@@ -65,7 +62,7 @@
     if (!pending) return
     failure = null
     try {
-      reply = await api.answer(pending)
+      reply = await submit(pending)
       given = pending.answer
       gaveUp = pending.giveUp && reply.result !== 'correct' && reply.result !== 'typo'
       tries++

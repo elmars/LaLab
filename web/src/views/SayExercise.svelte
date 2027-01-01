@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { createAnswerIds } from '../lib/answerIds'
   import { ApiError, type Api, type FailureKind } from '../lib/api'
   import type { Outcome } from '../lib/run'
   import { texts } from '../lib/texts'
@@ -37,15 +38,8 @@
   const model = $derived(revealed && exercise.audio ? api.soundUrl(exercise.audio) : null)
   const base = $derived({ sessionId, step, round })
 
-  let answerId = crypto.randomUUID()
-  let lastRecording: Blob | null = null
-
-  function submit(recording: Blob) {
-    // The same recording sent again after a lost connection must not count twice.
-    if (recording !== lastRecording) answerId = crypto.randomUUID()
-    lastRecording = recording
-    return api.say({ ...base, answerId }, recording)
-  }
+  const answerId = createAnswerIds()
+  const submit = (recording: Blob) => api.say({ ...base, answerId: answerId(recording) }, recording)
 
   function take(reply: Spoken) {
     if (reply.verdict === 'unavailable') {

@@ -1,6 +1,17 @@
 // Talks to the server and tells the ways apart in which that can fail.
 
-import type { Me, Practice, PracticeItem, Progress, Reply, Session, Spoken } from './types'
+import type {
+  Arena,
+  DuelKind,
+  Me,
+  Practice,
+  PracticeItem,
+  Progress,
+  Reply,
+  Session,
+  Spoken,
+  Together,
+} from './types'
 
 const TIMEOUT_MS = 15_000
 // The server itself waits up to ten seconds for the speech service.
@@ -14,17 +25,21 @@ export class ApiError extends Error {
   }
 }
 
-export interface Answer {
+export interface Given {
   /** Stays the same when an answer is sent again, so that it counts only once. */
   answerId: string
-  sessionId: string
-  step: number
-  round: number
   answer: string
   giveUp: boolean
 }
 
-export type SpokenAnswer = Omit<Answer, 'answer' | 'giveUp'>
+export interface SpokenAnswer {
+  answerId: string
+  sessionId: string
+  step: number
+  round: number
+}
+
+export type Answer = Given & SpokenAnswer
 
 export type Api = ReturnType<typeof createApi>
 
@@ -86,6 +101,26 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
     /** The running total of one visit, so that a report may be sent twice. */
     time: (visit: string, seconds: number) => request<{ today: number }>('/time', { visit, seconds }, true),
     progress: () => request<Progress>('/progress'),
+    together: () => request<Together>('/together'),
+    invite: (username: string) => request<Together>('/together/invite', { username }),
+    accept: (username: string) => request<Together>('/together/accept', { username }),
+    /** Turns an invitation down, or takes back my own. */
+    decline: (username: string) => request<Together>('/together/decline', { username }),
+    endTogether: (username: string) => request<Together>('/together/end', { username }),
+    proposeStake: (text: string) => request<Together>('/together/stake', { text }),
+    agreeToStake: (proposal: string) => request<Together>('/together/stake/agree', { proposal }),
+    /** Starts a duel, or returns the one that is open already. */
+    challenge: (kind: DuelKind) => request<Arena>('/together/duels', { kind }),
+    duel: (id: string) => request<Arena>(`/together/duels/${id}`),
+    answerDuel: (id: string, task: number, { answerId, answer, giveUp }: Given) =>
+      request<Reply>(`/together/duels/${id}/answers`, {
+        answer_id: answerId,
+        task,
+        answer: giveUp ? '' : answer,
+      }),
+    sayInDuel: (id: string, answerId: string, recording: Blob) =>
+      request<Spoken>(`/together/say/${id}?${new URLSearchParams({ answer_id: answerId })}`, recording),
+    stopDuel: (id: string) => request<Arena>(`/together/duels/${id}/stop`, {}),
     report: (exerciseId: string) =>
       request<void>('/reports', { kind: 'content', exercise_id: exerciseId }),
     soundUrl: (path: string, slow = false) => `${base}/api/${path}${slow && path.includes('?') ? '&slow=true' : ''}`,

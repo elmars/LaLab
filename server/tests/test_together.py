@@ -436,9 +436,14 @@ def test_duels_belong_to_one_pair(app, family):
 
 def test_recent_words_are_counted_for_each_pair(app, family):
     anna, ben, clara = family
-    sql(app, "UPDATE item_state SET ever_correct = (item_id = 'skruv')")
-    words = {ben.duel(ben.challenge("voice", other)).json()["word"] for other in (anna, clara)}
-    assert words == {"ett skruv"}
+    sql(app, "UPDATE item_state SET ever_correct = (item_id IN ('ost', 'skruv'))")
+    used = ben.duel(ben.challenge("voice", clara)).json()["word"]
+    words = set()
+    for _ in range(20):
+        duel = ben.challenge("voice", anna)
+        words.add(ben.duel(duel).json()["word"])
+        sql(app, "DELETE FROM duels WHERE id = %s", duel)
+    assert used in words, "anna and ben have not had it yet"
 
 
 def test_goals_belong_to_one_pair(app, family):
@@ -758,8 +763,11 @@ def test_only_one_open_duel_of_each_kind(app, ready):
 
 def test_two_challenges_at_once_are_one_duel(app, ready):
     anna, ben = ready
-    ids = together(*[anna.challenge, ben.challenge] * 4)
-    assert len(set(ids)) == 1
+    path = anna.path()
+    for _ in range(10):
+        replies = together(*[lambda p=p: p.post(f"{path}/duels", kind="words") for p in (anna, ben) * 4])
+        assert len({r.json()["id"] for r in replies}) == 1
+        sql(app, "DELETE FROM duels")
 
 
 def test_an_open_duel_expires_after_seven_days(app, ready):
@@ -869,7 +877,7 @@ def test_without_a_service_it_is_not_offered(app, ready, ear):
 
 
 def test_the_best_of_three_tries_counts(anna, ben, ear, voice):
-    ear.script = [WEAK_U, points(95), points(80)]
+    ear.script = [WEAK_U, points(95), points(80), points(85)]
     first = anna.say(voice).json()
     assert (first["verdict"], first["score"], first["final"]) == ("deviates", 90, False)
     assert first["tip"]["text"] == "Lippen nach vorn."
@@ -879,7 +887,9 @@ def test_the_best_of_three_tries_counts(anna, ben, ear, voice):
     assert anna.say(voice).json()["final"] is True
     assert anna.duel(voice).json()["score"] == 95
     assert anna.say(voice).status_code == 409
-    assert ear.references == [("ett hus", "sv-SE")] * 3
+    ben.say(voice)
+    assert ben.stop(voice).json()["result"] == {"mine": 85, "theirs": 95, "winner": "partner"}
+    assert ear.references == [("ett hus", "sv-SE")] * 4
 
 
 @pytest.mark.parametrize(
@@ -952,6 +962,14 @@ def test_the_same_recording_twice_counts_once(anna, ear, voice):
     ear.script, answer_id = [points(80)], uuid.uuid4()
     first = anna.say(voice, answer_id=answer_id).json()
     assert anna.say(voice, answer_id=answer_id).json() == first
+    assert anna.duel(voice).json()["played"] == 1
+
+
+def test_the_same_recording_twice_at_once_counts_once(anna, ear, voice):
+    ear.script, answer_id = [points(80)] * 6, uuid.uuid4()
+    replies = together(*[lambda: anna.say(voice, answer_id=answer_id)] * 6)
+    assert {r.status_code for r in replies} == {200}
+    assert all(r.json() == replies[0].json() for r in replies)
     assert anna.duel(voice).json()["played"] == 1
 
 
@@ -1258,3 +1276,15 @@ def test_a_duel_counts_in_the_week_in_which_it_was_finished(
     assert (page["week"]["mine"], page["last_week"]) == (1, None)
     at(app, datetime(2027, 1, 18, 9, 0, tzinfo=UTC))
     assert anna.page()["week"]["mine"] == counts_for_the_new_week
+
+
+def test_the_learning_day_decides_for_spoken_duels_too(app, anna, ben, ear, voice):
+    ear.script = [points(60)] + [points(90)] * 3
+    ben.say(voice)
+    ben.stop(voice)
+    at(app, datetime(2027, 1, 18, 2, 59, tzinfo=UTC))
+    for _ in range(3):
+        anna.say(voice)
+    assert anna.page()["week"]["mine"] == 1
+    at(app, datetime(2027, 1, 18, 9, 0, tzinfo=UTC))
+    assert (anna.page()["week"]["mine"], anna.page()["last_week"]["mine"]) == (0, 1)

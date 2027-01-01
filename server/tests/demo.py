@@ -128,6 +128,7 @@ PEOPLE = {
     "otto": ALL_WORDS, "pia": ALL_WORDS,
     "rolf": ALL_WORDS, "sanna": ALL_WORDS, "tilda": ALL_WORDS,
     "uwe": ALL_WORDS, "vera": ALL_WORDS,
+    "wilma": ["hus"], "xaver": ["hus"],
 }  # fmt: skip
 
 

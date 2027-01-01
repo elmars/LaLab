@@ -146,6 +146,33 @@ test('a pronunciation duel: one word, three tries, and stopping early', async ({
   expect(problems).toEqual([])
 })
 
+test('silence costs no try, and a weaker try does not count', async ({ browser }) => {
+  const { first: wilma, second: xaver } = await couple(browser, 'wilma', 'xaver', SPEAKING)
+  await connect(wilma, xaver, 'wilma', 'xaver')
+  await duel(wilma, 'Aussprache-Duell').click()
+  const replies = [
+    { verdict: 'no_speech', score: null },
+    { verdict: 'unavailable', score: null },
+    { verdict: 'pass', score: 90 },
+    { verdict: 'pass', score: 70 },
+  ]
+  await wilma.route('**/api/together/say/*', (route) =>
+    route.fulfill({ json: { id: null, words: [], tip: null, final: false, ...replies.shift() } }),
+  )
+  const tries = wilma.getByTestId('tries')
+  await speak(wilma)
+  await expect(wilma.getByRole('status')).toContainText('Ich habe nichts gehört')
+  await expect(tries).toHaveText('Versuch 1 von 3')
+  await speak(wilma)
+  await expect(wilma.getByRole('status')).toContainText('nicht erreichbar')
+  await expect(tries).toHaveText('Versuch 1 von 3')
+  await speak(wilma)
+  await expect(tries).toContainText('Bisher 90 Punkte')
+  await speak(wilma)
+  await expect(tries).toContainText('Versuch 3 von 3')
+  await expect(tries).toContainText('Bisher 90 Punkte')
+})
+
 test('a stake is proposed, answered with another one, and agreed', async ({ browser }) => {
   const { first: kira, second: leo, problems } = await couple(browser, 'kira', 'leo')
   await connect(kira, leo, 'kira', 'leo')

@@ -1,0 +1,31 @@
+id: g84
+lesson: 42
+title: "Bevor, nachdem, während"
+rule: |-
+  innan heißt „bevor“, efter att „nachdem“, medan „während“, tills „bis“.
+  Danach kommt zuerst die Person, dann das Verb: innan du äter.
+  Steht dieser Satz vorn, folgt danach gleich das Verb: Innan vi åker packar vi.
+contrast: "före steht bei einem Nomen: före maten. innan steht vor einem Satz: innan vi äter."
+examples:
+  - {text: "Ring innan du kommer!", translation: "Ruf an, bevor du kommst!"}
+  - {text: Efter att vi hade ätit gick vi hem., translation: "Nachdem wir gegessen hatten, gingen wir nach Hause."}
+  - {text: Han sjunger medan han lagar mat., translation: "Er singt, während er kocht."}
+tags:
+  word: "innan ist „bevor“, efter att „nachdem“, medan „während“."
+  verb_last: Das Verb rückt nicht ans Ende.
+  verb_third: Nach dem Nebensatz kommt gleich das Verb.
+exercises:
+  - {id: g84-01, type: choice, prompt: "Tvätta händerna ___ du äter! (bevor)", sentence: "Tvätta händerna innan du äter!", accept: [innan], choices: [innan, medan, efter att], errors: [{answer: medan, tag: word}, {answer: efter att, tag: word}]}
+  - {id: g84-02, type: translate, prompt: "Ruf an, bevor du kommst!", accept: ["Ring innan du kommer!"], errors: [{answer: Ring före du kommer, tag: word}]}
+  - {id: g84-03, type: gap, prompt: "Hon läser ___ barnen sover. (während)", sentence: Hon läser medan barnen sover., accept: [medan], errors: [{answer: innan, tag: word}, {answer: efter att, tag: word}]}
+  - {id: g84-04, type: order, prompt: "Bevor wir fahren, packen wir.", accept: [Innan vi åker packar vi.], errors: [{answer: Innan vi åker vi packar, tag: verb_third}]}
+  - {id: g84-05, type: translate, prompt: "Er singt, während er kocht. (kocht: lagar mat)", accept: [Han sjunger medan han lagar mat.], errors: [{answer: Han sjunger medan han mat lagar, tag: verb_last}, {answer: Han sjunger innan han lagar mat, tag: word}]}
+  - {id: g84-06, type: gap, prompt: "___ att vi hade ätit gick vi ut. (nachdem)", sentence: Efter att vi hade ätit gick vi ut., accept: [Efter], errors: [{answer: Innan, tag: word}]}
+  - {id: g84-07, type: order, prompt: "Warte hier, bis ich komme!", accept: ["Vänta här tills jag kommer!"]}
+  - {id: g84-08, type: translate, prompt: "Bevor ich esse, wasche ich mir die Hände.", accept: [Innan jag äter tvättar jag händerna., Jag tvättar händerna innan jag äter.], errors: [{answer: Innan jag äter jag tvättar händerna, tag: verb_third}]}
+  - {id: g84-09, type: transform, prompt: "Vi äter. Vi dukar först. (Verbinde: Vi dukar innan …)", accept: [Vi dukar innan vi äter.], errors: [{answer: Vi dukar innan äter vi, tag: verb_last}]}
+  - {id: g84-10, type: gap, prompt: "Vänta ___ bussen stannar! (bis)", sentence: "Vänta tills bussen stannar!", accept: [tills], errors: [{answer: medan, tag: word}, {answer: innan, tag: word}]}
+  - {id: g84-11, type: translate, prompt: "Während die Kinder schlafen, räume ich auf.", accept: [Medan barnen sover städar jag., Jag städar medan barnen sover.], errors: [{answer: Medan barnen sover jag städar, tag: verb_third}]}
+  - {id: g84-12, type: order, prompt: "Nachdem ich gegessen hatte, schlief ich ein.", accept: [Efter att jag hade ätit somnade jag.], errors: [{answer: Efter att jag hade ätit jag somnade, tag: verb_third}]}
+  - {id: g84-13, type: translate, prompt: "Schließ das Fenster, bevor du gehst!", accept: ["Stäng fönstret innan du går!"], errors: [{answer: Stäng fönstret före du går, tag: word}, {answer: Stäng fönstret innan du gå, tag: verb_last}], holdout: true}
+  - {id: g84-14, type: gap, prompt: "Jag lyssnar på radio ___ jag kör bil. (während)", sentence: Jag lyssnar på radio medan jag kör bil., accept: [medan], errors: [{answer: innan, tag: word}, {answer: tills, tag: word}], holdout: true}

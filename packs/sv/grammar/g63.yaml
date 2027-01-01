@@ -1,0 +1,35 @@
+id: g63
+lesson: 32
+title: "Finden, glauben, denken an"
+rule: |-
+  tycka ist deine Meinung: Jag tycker att filmen är bra.
+  tro ist eine Vermutung: Jag tror att han är hemma.
+  tänka ist nachdenken: Jag tänker på dig.
+  tänka mit Grundform heißt „vorhaben“.
+  „Mögen“ ist tycka om.
+contrast: "Deutsch „ich glaube, ich finde, ich denke“ wechselt oft. Auf Schwedisch sind es drei Verben."
+examples:
+  - {text: Jag tycker att du har rätt., translation: "Ich finde, dass du recht hast."}
+  - {text: Jag tror att det regnar., translation: "Ich glaube, dass es regnet."}
+  - {text: "Vad tänker du på?", translation: "Woran denkst du?"}
+tags:
+  opinion: "Das ist eine Meinung: tycka."
+  guess: "Das ist eine Vermutung: tro."
+  mind: "Hier geht etwas durch den Kopf: tänka på."
+exercises:
+  - {id: g63-01, type: choice, prompt: "Jag ___ att filmen var tråkig. (Meinung)", sentence: Jag tycker att filmen var tråkig., accept: [tycker], choices: [tycker, tror, tänker], errors: [{answer: tror, tag: opinion}, {answer: tänker, tag: opinion}]}
+  - {id: g63-02, type: choice, prompt: "Jag ___ att bussen kommer snart. (Vermutung)", sentence: Jag tror att bussen kommer snart., accept: [tror], choices: [tycker, tror, tänker], errors: [{answer: tycker, tag: guess}, {answer: tänker, tag: guess}]}
+  - {id: g63-03, type: choice, prompt: Jag ___ ofta på sommaren., sentence: Jag tänker ofta på sommaren., accept: [tänker], choices: [tycker, tror, tänker], errors: [{answer: tycker, tag: mind}, {answer: tror, tag: mind}]}
+  - {id: g63-04, type: translate, prompt: "Ich finde, dass die Suppe lecker ist.", accept: [Jag tycker att soppan är god., Jag tycker soppan är god.], errors: [{answer: Jag tror att soppan är god, tag: opinion}, {answer: Jag tänker att soppan är god, tag: opinion}]}
+  - {id: g63-05, type: translate, prompt: "Ich glaube, dass sie zu Hause ist. (eine Frau)", accept: [Jag tror att hon är hemma., Jag tror hon är hemma.], errors: [{answer: Jag tycker att hon är hemma, tag: guess}, {answer: Jag tänker att hon är hemma, tag: guess}]}
+  - {id: g63-06, type: gap, prompt: "Vad ___ du om huset? (Wie findest du)", sentence: "Vad tycker du om huset?", accept: [tycker], errors: [{answer: tror, tag: opinion}, {answer: tänker, tag: opinion}]}
+  - {id: g63-07, type: order, prompt: Sie denkt an ihre Kinder., accept: [Hon tänker på sina barn.]}
+  - {id: g63-08, type: translate, prompt: "Glaubst du, dass es morgen schneit?", accept: ["Tror du att det snöar i morgon?", "Tror du det snöar i morgon?"], errors: [{answer: Tycker du att det snöar i morgon, tag: guess}]}
+  - {id: g63-09, type: gap, prompt: "Vi ___ att det är för dyrt. (finden)", sentence: Vi tycker att det är för dyrt., accept: [tycker], errors: [{answer: tror, tag: opinion}, {answer: tänker, tag: opinion}]}
+  - {id: g63-10, type: translate, prompt: "Was denkst du gerade? (Woran …)", accept: ["Vad tänker du på?"], errors: [{answer: Vad tror du på, tag: mind}, {answer: Vad tycker du på, tag: mind}]}
+  - {id: g63-11, type: order, prompt: "Ich finde, dass du recht hast.", accept: [Jag tycker att du har rätt.]}
+  - {id: g63-12, type: gap, prompt: "___ du att affären är öppen nu? (Glaubst)", sentence: "Tror du att affären är öppen nu?", accept: [Tror], errors: [{answer: Tycker, tag: guess}, {answer: Tänker, tag: guess}]}
+  - {id: g63-13, type: translate, prompt: "Die Kinder finden die Schule langweilig. (mit „att“)", accept: [Barnen tycker att skolan är tråkig.], errors: [{answer: Barnen tror att skolan är tråkig, tag: opinion}, {answer: Barnen tänker att skolan är tråkig, tag: opinion}]}
+  - {id: g63-14, type: transform, prompt: "Jag är säker på att han kommer. (Sag, dass du es nur vermutest)", accept: [Jag tror att han kommer.], errors: [{answer: Jag tycker att han kommer, tag: guess}]}
+  - {id: g63-15, type: translate, prompt: "Ich glaube, dass er krank ist.", accept: [Jag tror att han är sjuk., Jag tror han är sjuk.], errors: [{answer: Jag tycker att han är sjuk, tag: guess}, {answer: Jag tänker att han är sjuk, tag: guess}], holdout: true}
+  - {id: g63-16, type: gap, prompt: "Jag ___ att boken är spännande. (Meinung)", sentence: Jag tycker att boken är spännande., accept: [tycker], errors: [{answer: tror, tag: opinion}, {answer: tänker, tag: opinion}], holdout: true}

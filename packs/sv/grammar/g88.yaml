@@ -1,0 +1,37 @@
+id: g88
+lesson: 44
+title: Alle Endungen auf einen Blick
+rule: |-
+  Das Adjektiv hat vier Plätze:
+  en stor bil, ett stort hus
+  stora bilar, stora hus
+  den stora bilen, det stora huset
+  min stora bil, mitt stora hus
+  Nur bei „den, det, de“ behält das Nomen seine Endung. Nach är: Huset är stort.
+contrast: "Vom Deutschen bleiben keine Fälle übrig: kein „dem großen Haus“, kein „des großen Hauses“."
+examples:
+  - {text: "Ett rött hus, det röda huset.", translation: "Ein rotes Haus, das rote Haus."}
+  - {text: Mina nya skor är svarta., translation: Meine neuen Schuhe sind schwarz.}
+  - {text: Grannens stora hund är snäll., translation: Der große Hund des Nachbarn ist lieb.}
+tags:
+  needs_t: Bei einem ett-Wort steht hier -t.
+  needs_a: Hier endet das Adjektiv auf -a.
+  no_ending: Hier behält das Nomen seine Endung.
+  extra_ending: Hier steht das Nomen ohne Endung.
+exercises:
+  - {id: g88-01, type: choice, prompt: "ett ___ hus (rot)", sentence: ett rött hus, accept: [rött], choices: [röd, rött, röda], errors: [{answer: röd, tag: needs_t}, {answer: röda, tag: needs_t}]}
+  - {id: g88-02, type: choice, prompt: "det ___ huset (rot)", sentence: det röda huset, accept: [röda], choices: [röd, rött, röda], errors: [{answer: röd, tag: needs_a}, {answer: rött, tag: needs_a}]}
+  - {id: g88-03, type: gap, prompt: "Vi har köpt ett ___ kylskåp. (neu)", sentence: Vi har köpt ett nytt kylskåp., accept: [nytt], errors: [{answer: ny, tag: needs_t}, {answer: nya, tag: needs_t}]}
+  - {id: g88-04, type: gap, prompt: "Det ___ kylskåpet är tomt. (neu)", sentence: Det nya kylskåpet är tomt., accept: [nya], errors: [{answer: nytt, tag: needs_a}, {answer: ny, tag: needs_a}]}
+  - {id: g88-05, type: translate, prompt: Mein altes Fahrrad ist kaputt., accept: [Min gamla cykel är trasig.], errors: [{answer: Min gammal cykel är trasig, tag: needs_a}, {answer: Min gamla cykeln är trasig, tag: extra_ending}]}
+  - {id: g88-06, type: translate, prompt: Die große Küche ist hell., accept: [Det stora köket är ljust.], errors: [{answer: Det stora kök är ljust, tag: no_ending}, {answer: Det stort köket är ljust, tag: needs_a}, {answer: Det stora köket är ljus, tag: needs_t}]}
+  - {id: g88-07, type: order, prompt: Ich suche eine warme Jacke., accept: [Jag söker en varm jacka.]}
+  - {id: g88-08, type: translate, prompt: Ich nehme die warme Jacke., accept: [Jag tar den varma jackan.], errors: [{answer: Jag tar den varma jacka, tag: no_ending}, {answer: Jag tar den varm jackan, tag: needs_a}]}
+  - {id: g88-09, type: gap, prompt: "Barnen är ___. (müde)", sentence: Barnen är trötta., accept: [trötta], errors: [{answer: trött, tag: needs_a}]}
+  - {id: g88-10, type: translate, prompt: Das kleine Haus liegt am See., accept: [Det lilla huset ligger vid sjön.], errors: [{answer: Det litet huset ligger vid sjön, tag: needs_a}, {answer: Det lilla hus ligger vid sjön, tag: no_ending}]}
+  - {id: g88-11, type: gap, prompt: "Har du sett grannens ___ katt? (weiß)", sentence: "Har du sett grannens vita katt?", accept: [vita], errors: [{answer: vit, tag: needs_a}, {answer: vitt, tag: needs_a}]}
+  - {id: g88-12, type: order, prompt: Die neuen Stühle sind bequem., accept: [De nya stolarna är bekväma.]}
+  - {id: g88-13, type: gap, prompt: "Vädret är ___ i dag. (schlecht)", sentence: Vädret är dåligt i dag., accept: [dåligt], errors: [{answer: dålig, tag: needs_t}, {answer: dåliga, tag: needs_t}]}
+  - {id: g88-14, type: translate, prompt: Wir haben zwei kleine Kinder., accept: [Vi har två små barn.], errors: [{answer: Vi har två liten barn, tag: needs_a}, {answer: Vi har två lilla barn, tag: needs_a}]}
+  - {id: g88-15, type: translate, prompt: Meine neue Arbeit ist interessant., accept: [Mitt nya jobb är intressant.], errors: [{answer: Mitt nytt jobb är intressant, tag: needs_a}, {answer: Mitt nya jobbet är intressant, tag: extra_ending}], holdout: true}
+  - {id: g88-16, type: translate, prompt: Das alte Auto war billig., accept: [Den gamla bilen var billig.], errors: [{answer: Den gamla bil var billig, tag: no_ending}, {answer: Den gammal bilen var billig, tag: needs_a}], holdout: true}

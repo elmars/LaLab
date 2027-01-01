@@ -759,3 +759,411 @@ words:
   växa: v=v ä x e r=r_end
   vanlig: [v=v a n l i g, v=v a n l ig]
   sällan: s=s ä ll a n
+  ingen: i ng e n
+  ingenting: i ng e n t i ng
+  allting: a ll t i ng
+  ris: r=r i s
+  pasta: p a s t a
+  lök: l ö k
+  morot: m o=o_as_u r=r o=o_as_u t
+  tomat: t o m a t
+  gurka: g u r=r k a
+  grönsak: g r=r ö n s=s a k
+  grädde: g r=r ä dd e
+  mjöl: m j ö l
+  salt: s=s a l t
+  olja: o l j a
+  recept: r=r e c e p t
+  steka: s=sp t e k e r=r_end
+  koka: k o=o_as_u k a r=r_end
+  baka: b a k a r=r_end
+  skära: sk=sj ä r=r_end
+  blanda: b l a n d a r=r_end
+  gaffel: g a ff e l
+  sked: sk=sj e d=voiced_end
+  gryta: g r=r y t a
+  flaska: f l a s k a
+  liter: l i t e r=r_end
+  kassa: k a ss a
+  vara-noun: v=v a r=r a
+  rabatt: r=r a b a tt
+  garanti: g a r=r a n t i
+  returnera: [r=r e t u rn=merged_r e r=r a r=r_end, r=r e t u r n e r=r a r=r_end]
+  klaga: k l a g a r=r_end
+  fungera: f u n g e r=r a r=r_end
+  nog: n o=o_as_u g=voiced_end
+  snygg: s n y gg
+  trång: t r=r å=å ng
+  ren: r=r e n
+  smutsig: [s m u t s=s i g, s m u t s=s ig]
+  blöt: b l ö t
+  torr: t o rr=r_end
+  mjuk: m j u=long_u k
+  hård: [h å=å rd=merged_r, h å=å r d]
+  kvalitet: k v=v a l i t e t
+  par: p a r=r_end
+  halsduk: h a l s d u=long_u k
+  handske: [h a nd s k e, h a n d s k e]
+  kappa: k a pp a
+  knapp: k n a pp
+  ficka: f i ck a
+  bälte: b ä l t e
+  tvätt: t v=v ä tt
+  utflykt: u=long_u t f l y k t
+  picknick: p i ck n i ck
+  prognos: p r=r o g n o s
+  moln: m o l n
+  storm: s=sp t o r=r m
+  åska: å=å s k a
+  dimma: d i mm a
+  paraply: p a r=r a p l y
+  solglasögon: s=s o=o_as_u l g l a s=s ö g o n
+  stövel: s=sp t ö v=v e l
+  filt: f i l t
+  matsäck: m a t s=s ä ck
+  kamera: k a m e r=r a
+  korg: k o r=r g=soft_g
+  ficklampa: f i ck l a m p a
+  mygga: m y gg a
+  stig: [s=sp t i g, s=sp t ig]
+  sten: s=sp t e n
+  topp: t o pp
+  utsikt: u=long_u t s=s i k t
+  vattenfall: v=v a tt e n f a ll
+  antagligen: [a n t a g l ig e n, a n t a g l i g e n]
+  hinna: h i nn e r=r_end
+  orka: o r=r k a r=r_end
+  följa: f ö l j e r=r_end
+  åsikt: å=å s=s i k t
+  idé: i d é
+  förslag: [f ö r=r s l a g, f ö r=r s l ag]
+  föreslå: f ö r=r e s l å=å r=r_end
+  diskutera: d i s k u t e r=r a r=r_end
+  diskussion: d i s k u ssi=sj o=o_as_u n
+  hålla: h å=å ll e r=r_end
+  överens: ö v=v e r=r e n s
+  välja: v=v ä l j e r=r_end
+  val: v=v a l
+  exempel: e x e m p e l
+  bero: b e r=r o=o_as_u r=r_end
+  sann: s=s a nn
+  intressant: i n t r=r e ss a n t
+  spännande: s=sp p ä nn a n d e
+  konstig: [k o n s t i g, k o n s t ig]
+  dum: d u m
+  klok: k l o=o_as_u k
+  självklart: [sj=sj ä l v=v k l a rt=merged_r, sj=sj ä l v=v k l a r t]
+  egentligen: [e g=soft_g e n t l ig e n, e g=soft_g e n t l i g e n]
+  faktiskt: [f a k t i sk t, f a k t i s k t]
+  precis: p r=r e c i s
+  absolut: a b s o l u=long_u t
+  verkligen: [v=v e r=r k l ig e n, v=v e r=r k l i g e n]
+  åtminstone: å=å t m i n s t o n e
+  jo: j o=o_as_u
+  person: [p e rs=merged_r o=o_as_u n, p e r s o=o_as_u n]
+  vuxen: v=v u x e n
+  tonåring: t o n å=å r=r i ng
+  ålder: å=å l d e r=r_end
+  tjock: tj=tj o ck
+  blond: b l o n d=voiced_end
+  skägg: sk=sj ä gg
+  glasögon: g l a s=s ö g o n
+  röst: r=r ö s t
+  humör: h u m ö r=r_end
+  blyg: b l y g=voiced_end
+  modig: [m o=o_as_u d i g, m o=o_as_u d ig]
+  lat: l a t
+  flitig: [f l i t i g, f l i t ig]
+  ärlig: [ä rl=merged_r i g, ä rl=merged_r ig]
+  artig: [a rt=merged_r i g, a rt=merged_r ig]
+  smart: [s m a rt=merged_r, s m a r t]
+  duktig: [d u k t i g, d u k t ig]
+  stolt: s=sp t o l t
+  lycklig: [l y ck l i g, l y ck l ig]
+  likna: l i k n a r=r_end
+  verka: v=v e r=r k a r=r_end
+  skratta: s k r=r a tt a r=r_end
+  gråta: g r=r å=å t e r=r_end
+  le: l e r=r_end
+  ut: u=long_u t
+  kurs: [k u rs=merged_r, k u r s]
+  klass: k l a ss
+  lektion: l e k ti=sj o=o_as_u n
+  läxa: l ä x a
+  prov: p r=r o=o_as_u v=voiced_end
+  betyg: b e t y g=voiced_end
+  ämne: ä m n e
+  matematik: m a t e m a t i k
+  historia: h i s t o=o_as_u r=r i a
+  studera: s=sp t u d e r=r a r=r_end
+  student: s=sp t u d e n t
+  universitet: [u n i v=v e rs=merged_r i t e t, u n i v=v e r s i t e t]
+  fråga-noun: f r=r å=å g a
+  ord: [o=o_as_u rd=merged_r, o=o_as_u r d]
+  ordbok: [o=o_as_u rd=merged_r b o=o_as_u k, o=o_as_u r d b o=o_as_u k]
+  mening: m e n i ng
+  text: t e x t
+  sida: s=s i d a
+  penna: p e nn a
+  papper: p a pp e r=r_end
+  övning: ö v=v n i ng
+  öva: ö v=v a r=r_end
+  uttala: u=long_u t t a l a r=r_end
+  upprepa: u pp r=r e p a r=r_end
+  rast: r=r a s t
+  dålig: [d å=å l i g, d å=å l ig]
+  trädgård: [t r=r äd g å=å rd=merged_r, t r=r ä d g å=å r d]
+  plantera: p l a n t e r=r a r=r_end
+  vattna: v=v a tt n a r=r_end
+  spade: s=sp p a d e
+  jord: [j o=o_as_u rd=merged_r, j o=o_as_u r d]
+  buske: b u s k e
+  löv: l ö v=voiced_end
+  bär: b ä r=r_end
+  plocka: p l o ck a r=r_end
+  svamp: s=s v=v a m p
+  terrass: t e rr=r a ss
+  grill: g r=r i ll
+  grilla: g r=r i ll a r=r_end
+  bänk: b ä n k
+  gunga: g u ng a
+  skräp: s k r=r ä p
+  slänga: s l ä ng e r=r_end
+  sopor: s=s o=o_as_u p o=o_as_u r=r_end
+  tända: t ä n d e r=r_end
+  släcka: s l ä ck e r=r_end
+  slå: s l å=å r=r_end
+  dra: d r=r a r=r_end
+  hink: h i n k
+  slang: s l a ng
+  ved: v=v e d=voiced_end
+  borra: b o rr=r a r=r_end
+  borrmaskin: b o rr=r m a sk=sj i n
+  mäta: m ä t e r=r_end
+  måttband: m å=å tt b a n d=voiced_end
+  meter: m e t e r=r_end
+  centimeter: c e n t i m e t e r=r_end
+  tejp: t e j p
+  lim: l i m
+  planka: p l a n k a
+  virke: v=v i r=r k e
+  material: m a t e r=r i a l
+  tegel: t e g e l
+  betong: b e t o ng
+  kran: k r=r a n
+  läcka: l ä ck e r=r_end
+  fuktig: [f u k t i g, f u k t ig]
+  ritning: r=r i t n i ng
+  sist: s=s i s t
+  skruva: s k r=r u=long_u v=v a r=r_end
+  spika: s=sp p i k a r=r_end
+  hål: h å=å l
+  rak: r=r a k
+  sned: s n e d=voiced_end
+  montera: m o n t e r=r a r=r_end
+  bygglov: b y gg l o v=voiced_end
+  isolera: i s=s o l e r=r a r=r_end
+  myndighet: [m y n d ig h e t, m y n d i g h e t]
+  kommun: k o mm u=long_u n
+  blankett: b l a n k e tt
+  ansöka: a n s=s ö k e r=r_end
+  ansökan: a n s=s ö k a n
+  underskrift: u n d e r=r s k r=r i f t
+  personnummer: [p e rs=merged_r o=o_as_u nn u mm e r=r_end, p e r=r s o=o_as_u nn u mm e r=r_end]
+  legitimation: l e g i t i m a ti=sj o=o_as_u n
+  tillstånd: t i ll s t å=å n d=voiced_end
+  regel: r=r e g e l
+  lag: [l a g, l ag]
+  skatt: s k a tt
+  avgift: a v=v g=soft_g i f t
+  räkning: r=r ä k n i ng
+  besked: b e sk=sj e d=voiced_end
+  beslut: b e s l u=long_u t
+  ärende: ä r=r e n d e
+  kö: k ö
+  datum: d a t u m
+  intyg: i n t y g=voiced_end
+  kopia: k o=o_as_u p i a
+  gälla: g=soft_g ä ll e r=r_end
+  giltig: [g=soft_g i l t i g, g=soft_g i l t ig]
+  förbjuden: f ö r=r b j u=long_u d e n
+  tillåten: t i l l å=å t e n
+  konto: k o n t o=o_as_u
+  spara: s=sp p a r=r a r=r_end
+  lån: l å=å n
+  ränta: r=r ä n t a
+  faktura: f a k t u=long_u r=r a
+  bankomat: b a n k o m a t
+  kod: k o d=voiced_end
+  frimärke: f r=r i m ä r=r k e
+  kuvert: [k u v=v e rt, k u v=v e r=r t]
+  avsändare: a v=v s=s ä n d a r=r e
+  mottagare: m o=o_as_u t t a g a r=r e
+  väga: v=v ä g e r=r_end
+  leverera: l e v=v e r=r e r=r a r=r_end
+  leverans: l e v=v e r=r a n s
+  beställning: b e s t ä ll n i ng
+  kundtjänst: k u n d tj=tj ä n s t
+  hemsida: h e m s=s i d a
+  länk: l ä n k
+  klicka: k l i ck a r=r_end
+  fil: f i l
+  in: i n
+  ner: n e r=r_end
+  överföra: ö v=v e r=r f ö r=r_end
+  logga: l o gg a r=r_end
+  skrivare: s k r=r i v=v a r=r e
+  nyhet: n y h e t
+  tidning: t i d n i ng
+  artikel: [a rt=merged_r i k e l, a r t i k e l]
+  rubrik: r=r u b r=r i k
+  journalist: [j=sj ou rn=merged_r a l i s t, j=sj ou r n a l i s t]
+  radio: r=r a d i o=o_as_u
+  program: p r=r o g r=r a m
+  kanal: k a n a l
+  reklam: r=r e k l a m
+  serie: s=s e r=r i e
+  avsnitt: a v=v s n i tt
+  intervju: i n t e r=r v=v j u=long_u
+  händelse: h ä n d e l s=s e
+  polis: p o=o_as_u l i s
+  brand: b r=r a n d=voiced_end
+  skada: s k a d a r=r_end
+  regering: r=r e g=soft_g e r=r i ng
+  politik: p o=o_as_u l i t i k
+  rösta: r=r ö s t a r=r_end
+  krig: [k r=r i g, k r=r ig]
+  fred: f r=r e d=voiced_end
+  enligt: [e n l ig t, e n l i g t]
+  rapportera: [r=r a pp o rt=merged_r e r=r a r=r_end, r=r a pp o r t e r=r a r=r_end]
+  värld: v=v ä rld=merged_r
+  kring: k r=r i ng
+  inbjudan: i n b j u=long_u d a n
+  värd: [v=v ä rd=merged_r, v=v ä r d]
+  välkommen: v=v ä l k o mm e n
+  duka: d u=long_u k a r=r_end
+  bestick: b e s t i ck
+  servera: s=s e r=r v=v e r=r a r=r_end
+  förrätt: f ö r=r r=r ä tt
+  huvudrätt: h u=long_u v=v u d r=r ä tt
+  efterrätt: e f t e r=r r=r ä tt
+  dryck: d r=r y ck
+  skål: s k å=å l
+  dela: d e l a r=r_end
+  överraskning: ö v=v e r=r r=r a s k n i ng
+  bröllop: b r=r ö ll o p
+  dop: d o=o_as_u p
+  kalas: k a l a s
+  ballong: b a ll o ng
+  tal: t a l
+  dans: d a n s
+  presentera: p r=r e s=s e n t e r=r a r=r_end
+  tillbringa: t i ll b r=r i ng a r=r_end
+  både: b å=å d e
+  antingen: a n t i ng e n
+  varken: v=v a r=r k e n
+  sista: s=s i s t a
+  natur: n a t u=long_u r=r_end
+  allemansrätt: a ll e m a n s r=r ä tt
+  miljö: m i l j ö
+  mark: m a r=r k
+  äng: ä ng
+  älv: ä l v=voiced_end
+  gran: g r=r a n
+  tall: t a ll
+  björk: b j ö r=r k
+  blad: b l a d=voiced_end
+  räv: r=r ä v=voiced_end
+  björn: [b j ö rn=merged_r, b j ö r n]
+  varg: v=v a r=r g=soft_g
+  hare: h a r=r e
+  orm: o=o_as_u r=r m
+  fjäril: f j ä r=r i l
+  himmel: h i mm e l
+  stjärna: [stj=sj ä rn=merged_r a, stj=sj ä r n a]
+  måne: m å=å n e
+  tystnad: t y s t n a d=voiced_end
+  tälta: t ä l t a r=r_end
+  elda: e l d a r=r_end
+  övernatta: ö v=v e r=r n a tt a r=r_end
+  skydda: sk=sj y dd a r=r_end
+  i-morse: [i | m o rs=merged_r e, i | m o r s e]
+  i-somras: i | s=s o m r=r a s
+  fiskekort: [f i s k e k o=o_as_u rt=merged_r, f i s k e k o=o_as_u r t]
+  trafik: t r=r a f i k
+  trafikljus: t r=r a f i k lj=silent_before_j u=long_u s
+  korsning: [k o rs=merged_r n i ng, k o r=r s n i ng]
+  rondell: r=r o n d e ll
+  övergångsställe: ö v=v e r=r g å=å ng s s t ä ll e
+  cykelväg: c y k e l v=v ä g=voiced_end
+  skylt: sk=sj y l t
+  avfart: [a v=v f a rt=merged_r, a v=v f a r t]
+  omväg: o m v=v ä g=voiced_end
+  riktning: r=r i k t n i ng
+  hastighet: [h a s t ig h e t, h a s t i g h e t]
+  bromsa: b r=r o m s=s a r=r_end
+  svänga: s=s v=v ä ng e r=r_end
+  krocka: k r=r o ck a r=r_end
+  körkort: [k=tj ö r=r k o rt=merged_r, k=tj ö r=r k o r t]
+  verkstad: [v=v e r=r k s t ad, v=v e r=r k s t a d]
+  däck: d ä ck
+  punktering: [p u nk t e r=r i ng, p u n k t e r=r i ng]
+  motor: m o=o_as_u t o=o_as_u r=r_end
+  ratt: r=r a tt
+  lastbil: l a s t b i l
+  motorcykel: m o=o_as_u t o=o_as_u r=r c y k e l
+  ambulans: a m b u l a n s
+  plötsligt: [p l ö t s l ig t, p l ö t s l i g t]
+  innan: i nn a n
+  medan: m e d a n
+  tills: t i ll s
+  vana: v=v a n a
+  motion: m o t i=sj o=o_as_u n
+  promenad: p r=r o=o_as_u m e n a d=voiced_end
+  promenera: p r=r o=o_as_u m e n e r=r a r=r_end
+  gym: g=soft_g y m
+  nyttig: [n y tt i g, n y tt ig]
+  godis: g o=o_as_u d i s
+  röka: r=r ö k e r=r_end
+  stress: s=sp t r=r e ss
+  väcka: v=v ä ck e r=r_end
+  dröm: d r=r ö m
+  förkyld: f ö r=r k=tj y l d=voiced_end
+  förkylning: f ö r=r k=tj y l n i ng
+  hosta: h o=o_as_u s t a r=r_end
+  nysa: n y s=s e r=r_end
+  värk: v=v ä r=r k
+  tablett: t a b l e tt
+  tandläkare: t a n d l ä k a r=r e
+  njuta: n j u=long_u t e r=r_end
+  vänja: v=v ä n j e r=r_end
+  undvika: u n d v=v i k e r=r_end
+  regelbundet: r=r e g e l b u n d e t
+  dagligen: [d a g l ig e n, d a g l i g e n]
+  äntligen: [ä n t l ig e n, ä n t l i g e n]
+  själv: sj=sj ä l v=voiced_end
+  mål: m å=å l
+  framtid: f r=r a m t i d=voiced_end
+  erfarenhet: e r=r f a r=r e n h e t
+  chans: ch=sj a n s
+  steg: s=sp t e g=voiced_end
+  förändring: f ö r=r ä n d r=r i ng
+  betydelse: b e t y d e l s=s e
+  möjlig: [m ö j l i g, m ö j l ig]
+  omöjlig: [o=o_as_u m ö j l i g, o=o_as_u m ö j l ig]
+  nödvändig: [n ö d v=v ä n d i g, n ö d v=v ä n d ig]
+  lyckas: l y ck a s
+  misslyckas: m i ss l y ck a s
+  nå: n å=å r=r_end
+  öka: ö k a r=r_end
+  minska: m i n s k a r=r_end
+  jämföra: j ä m f ö r=r_end
+  påverka: p å=å v=v e r=r k a r=r_end
+  därefter: d ä r=r e f t e r=r_end
+  slutligen: [s l u=long_u t l ig e n, s l u=long_u t l i g e n]
+  ungefär: u n g=soft_g e f ä r=r_end
+  nästan: n ä s t a n
+  särskilt: [s=s ä rsk i l t, s=s ä r s k i l t]
+  bland: b l a n d=voiced_end
+  utom: u=long_u t o m
+  i-stället: i | s=sp t ä ll e t

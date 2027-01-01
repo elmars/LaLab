@@ -1,0 +1,33 @@
+id: g69
+lesson: 35
+title: "Ausmachen, anmachen"
+rule: |-
+  Manche Verben haben ein kleines Wort dabei: stänga av (ausmachen), sätta på (anmachen), ta med (mitnehmen), tycka om (mögen).
+  Es steht gleich nach dem Verb und vor dem Ding: Stäng av lampan!
+  Es wird betont gesprochen und rückt nie ans Satzende.
+contrast: "Deutsch: Mach das Radio aus! Schwedisch: Stäng av radion!"
+examples:
+  - {text: "Sätt på kaffet!", translation: "Mach Kaffee! (Stell ihn an.)"}
+  - {text: Hon tog med en kaka., translation: Sie hat einen Kuchen mitgebracht.}
+  - {text: "Har du stängt av datorn?", translation: "Hast du den Computer ausgemacht?"}
+tags:
+  end: "Das kleine Wort steht vor dem Ding, nicht am Satzende."
+  front: "Das kleine Wort steht nach dem Verb, nicht davor."
+  particle: Hier fehlt das kleine Wort oder es ist ein anderes.
+exercises:
+  - {id: g69-01, type: choice, prompt: "Stäng ___! (die Lampe aus)", sentence: "Stäng av lampan!", accept: [av lampan], choices: [av lampan, lampan av, lampan], errors: [{answer: lampan av, tag: end}, {answer: lampan, tag: particle}]}
+  - {id: g69-02, type: translate, prompt: "Mach den Computer aus!", accept: ["Stäng av datorn!"], errors: [{answer: Stäng datorn av, tag: end}, {answer: Stäng datorn, tag: particle}]}
+  - {id: g69-03, type: gap, prompt: "Kan du sätta ___ diskmaskinen? (anmachen)", sentence: "Kan du sätta på diskmaskinen?", accept: [på], errors: [{answer: av, tag: particle}]}
+  - {id: g69-04, type: order, prompt: "Hast du den Herd ausgemacht?", accept: ["Har du stängt av spisen?"], errors: [{answer: Har du stängt spisen av, tag: end}]}
+  - {id: g69-05, type: translate, prompt: "Nimm eine Jacke mit!", accept: ["Ta med en jacka!", "Ta med dig en jacka!"], errors: [{answer: Ta en jacka med, tag: end}]}
+  - {id: g69-06, type: gap, prompt: "Jag tycker ___ din trädgård. (mag)", sentence: Jag tycker om din trädgård., accept: [om], errors: [{answer: på, tag: particle}, {answer: av, tag: particle}]}
+  - {id: g69-07, type: order, prompt: Sie hat ihren Sohn mitgenommen., accept: [Hon tog med sin son.], errors: [{answer: Hon tog sin son med, tag: end}]}
+  - {id: g69-08, type: translate, prompt: "Kannst du die Lampe anmachen? (mit sätta)", accept: ["Kan du sätta på lampan?"], errors: [{answer: Kan du sätta lampan på, tag: end}, {answer: Kan du på sätta lampan, tag: front}]}
+  - {id: g69-09, type: gap, prompt: "Ta ___ dig skorna! (aus)", sentence: "Ta av dig skorna!", accept: [av], errors: [{answer: ut, tag: particle}, {answer: på, tag: particle}]}
+  - {id: g69-10, type: transform, prompt: "Spisen är varm. (Fordere jemanden auf, ihn auszumachen)", accept: ["Stäng av spisen!"], errors: [{answer: Stäng spisen av, tag: end}, {answer: Stäng spisen, tag: particle}]}
+  - {id: g69-11, type: translate, prompt: Ich habe Brot mitgebracht., accept: [Jag har tagit med bröd., Jag tog med bröd.], errors: [{answer: Jag har tagit bröd med, tag: end}]}
+  - {id: g69-12, type: order, prompt: "Nimm den Eimer mit!", accept: ["Ta med hinken!"]}
+  - {id: g69-13, type: gap, prompt: "Plocka ___ papperet! (auf)", sentence: "Plocka upp papperet!", accept: [upp], errors: [{answer: ut, tag: particle}, {answer: på, tag: particle}]}
+  - {id: g69-14, type: translate, prompt: "Sie mag den Garten. (eine Frau, mit tycka)", accept: [Hon tycker om trädgården.], errors: [{answer: Hon tycker trädgården om, tag: end}, {answer: Hon tycker trädgården, tag: particle}]}
+  - {id: g69-15, type: translate, prompt: "Hast du die Waschmaschine ausgemacht?", accept: ["Har du stängt av tvättmaskinen?"], errors: [{answer: Har du stängt tvättmaskinen av, tag: end}], holdout: true}
+  - {id: g69-16, type: gap, prompt: "Sätt ___ grillen! (an)", sentence: "Sätt på grillen!", accept: [på], errors: [{answer: av, tag: particle}], holdout: true}

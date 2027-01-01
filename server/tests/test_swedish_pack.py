@@ -27,7 +27,7 @@ from lalab.session import (
 from lalab.text import tokens
 
 PACK = load_pack(Path(__file__).parents[2] / "packs" / "sv")
-LAST = 28  # lessons
+LAST = 44  # lessons
 A1 = 20  # of these belong to level A1
 
 

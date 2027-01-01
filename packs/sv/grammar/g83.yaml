@@ -1,0 +1,33 @@
+id: g83
+lesson: 42
+title: Es war schon passiert
+rule: |-
+  War etwas schon vorbei, als etwas anderes geschah, nimmst du hade und die Form auf -t: Tåget hade redan gått när vi kom.
+  Auch hier steht nie var, sondern immer hade.
+  Das zweite Verb steht gleich hinter hade.
+contrast: "Deutsch: Der Zug war schon abgefahren. Schwedisch: Tåget hade redan gått."
+examples:
+  - {text: Hon hade redan ätit., translation: Sie hatte schon gegessen.}
+  - {text: Vi hade glömt nyckeln., translation: Wir hatten den Schlüssel vergessen.}
+  - {text: När jag kom hade de gått., translation: "Als ich kam, waren sie gegangen."}
+tags:
+  with_be: "Auch hier steht hade, nie var."
+  present: "Es war schon vorher vorbei: hade statt har."
+  form: Nach hade steht die Form auf -t.
+  verb_last: Das zweite Verb steht gleich hinter hade.
+exercises:
+  - {id: g83-01, type: choice, prompt: Tåget ___ redan gått när vi kom., sentence: Tåget hade redan gått när vi kom., accept: [hade], choices: [hade, har, var], errors: [{answer: har, tag: present}, {answer: var, tag: with_be}]}
+  - {id: g83-02, type: translate, prompt: Wir hatten den Schlüssel vergessen., accept: [Vi hade glömt nyckeln.], errors: [{answer: Vi hade nyckeln glömt, tag: verb_last}, {answer: Vi har glömt nyckeln, tag: present}, {answer: Vi hade glömde nyckeln, tag: form}]}
+  - {id: g83-03, type: gap, prompt: "Hon hade redan ___ när jag ringde. (essen: äta)", sentence: Hon hade redan ätit när jag ringde., accept: [ätit], errors: [{answer: åt, tag: form}, {answer: äta, tag: form}]}
+  - {id: g83-04, type: order, prompt: "Als ich kam, waren sie schon gegangen.", accept: [När jag kom hade de redan gått.]}
+  - {id: g83-05, type: translate, prompt: Die Gäste waren nach Hause gefahren., accept: [Gästerna hade åkt hem.], errors: [{answer: Gästerna var åkt hem, tag: with_be}, {answer: Gästerna har åkt hem, tag: present}]}
+  - {id: g83-06, type: gap, prompt: "Jag ___ aldrig sett en björn före i går. (hatte)", sentence: Jag hade aldrig sett en björn före i går., accept: [hade], errors: [{answer: har, tag: present}, {answer: var, tag: with_be}]}
+  - {id: g83-07, type: transform, prompt: "Hon har köpt ett hus. (Sag, dass es damals schon passiert war)", accept: [Hon hade köpt ett hus.], errors: [{answer: Hon hade köpte ett hus, tag: form}]}
+  - {id: g83-08, type: order, prompt: Er hatte den Führerschein zu Hause vergessen., accept: [Han hade glömt körkortet hemma.]}
+  - {id: g83-09, type: translate, prompt: Der Bus war schon abgefahren., accept: [Bussen hade redan gått., Bussen hade redan åkt.], errors: [{answer: Bussen var redan gått, tag: with_be}, {answer: Bussen har redan gått, tag: present}]}
+  - {id: g83-10, type: gap, prompt: "När vi kom fram hade det ___ regna. (aufhören: sluta)", sentence: När vi kom fram hade det slutat regna., accept: [slutat], errors: [{answer: slutade, tag: form}, {answer: sluta, tag: form}]}
+  - {id: g83-11, type: order, prompt: "Wir hatten zwei Stunden gewartet, als der Zug kam.", accept: [Vi hade väntat i två timmar när tåget kom.]}
+  - {id: g83-12, type: translate, prompt: Sie hatte noch nie Schnee gesehen., accept: [Hon hade aldrig sett snö.], errors: [{answer: Hon har aldrig sett snö, tag: present}, {answer: Hon hade aldrig såg snö, tag: form}]}
+  - {id: g83-13, type: transform, prompt: "Jag har glömt mitt pass. (Beginne mit: Jag såg att jag …)", accept: [Jag såg att jag hade glömt mitt pass.], errors: [{answer: Jag såg att jag har glömt mitt pass, tag: present}]}
+  - {id: g83-14, type: translate, prompt: "Als wir kamen, hatten sie schon gegessen.", accept: [När vi kom hade de redan ätit., De hade redan ätit när vi kom.], errors: [{answer: När vi kom har de redan ätit, tag: present}, {answer: När vi kom de hade redan ätit, tag: verb_last}], holdout: true}
+  - {id: g83-15, type: gap, prompt: "Motorn ___ stannat. (war stehen geblieben)", sentence: Motorn hade stannat., accept: [hade], errors: [{answer: var, tag: with_be}, {answer: har, tag: present}], holdout: true}

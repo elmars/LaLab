@@ -1,0 +1,33 @@
+id: g74
+lesson: 37
+title: Das Haus wurde gebaut
+rule: |-
+  In der Vergangenheit hängst du das -s an die Vergangenheitsform: byggdes, såldes, skrevs.
+  Nach har: har byggts.
+  „Von“ heißt av: Huset byggdes av min farfar.
+  Auch blev mit der Form auf -d oder -t geht: Huset blev sålt.
+contrast: "Deutsch: Das Haus wurde von meinem Opa gebaut. Schwedisch: Huset byggdes av min farfar."
+examples:
+  - {text: Kyrkan byggdes för hundra år sedan., translation: Die Kirche wurde vor hundert Jahren gebaut.}
+  - {text: Brevet skickades i går., translation: Der Brief wurde gestern abgeschickt.}
+  - {text: Boken skrevs av en lärare., translation: Das Buch wurde von einem Lehrer geschrieben.}
+tags:
+  active: "Hier wurde etwas getan: Das Verb braucht ein -s."
+  present: "Das ist vorbei: Hier braucht es die Vergangenheit mit -s."
+  by: "„Von“ jemandem heißt hier av."
+exercises:
+  - {id: g74-01, type: choice, prompt: "Kyrkan ___ för hundra år sedan. (wurde gebaut)", sentence: Kyrkan byggdes för hundra år sedan., accept: [byggdes], choices: [byggde, byggdes, byggs], errors: [{answer: byggde, tag: active}, {answer: byggs, tag: present}]}
+  - {id: g74-02, type: translate, prompt: Das Haus wurde gestern verkauft., accept: [Huset såldes i går., I går såldes huset., Huset blev sålt i går.], errors: [{answer: Huset sålde i går, tag: active}, {answer: Huset säljs i går, tag: present}]}
+  - {id: g74-03, type: gap, prompt: "Huset byggdes ___ min morfar. (von)", sentence: Huset byggdes av min morfar., accept: [av], errors: [{answer: från, tag: by}]}
+  - {id: g74-04, type: gap, prompt: "Brevet ___ i måndags. (wurde geschickt: skickade)", sentence: Brevet skickades i måndags., accept: [skickades], errors: [{answer: skickade, tag: active}, {answer: skickas, tag: present}]}
+  - {id: g74-05, type: order, prompt: Der Brief wurde von der Gemeinde geschickt., accept: [Brevet skickades av kommunen.]}
+  - {id: g74-06, type: translate, prompt: Die Tür wurde um neun Uhr geöffnet., accept: [Dörren öppnades klockan nio.], errors: [{answer: Dörren öppnade klockan nio, tag: active}, {answer: Dörren öppnas klockan nio, tag: present}]}
+  - {id: g74-07, type: transform, prompt: "Min bror målade staketet. (Beginne mit: Staketet …)", accept: [Staketet målades av min bror.], errors: [{answer: Staketet målade av min bror, tag: active}, {answer: Staketet målades från min bror, tag: by}]}
+  - {id: g74-08, type: order, prompt: Die Rechnung wurde letzte Woche bezahlt., accept: [Räkningen betalades förra veckan.]}
+  - {id: g74-09, type: translate, prompt: Das Buch wurde von meiner Lehrerin geschrieben., accept: [Boken skrevs av min lärare.], errors: [{answer: Boken skrev av min lärare, tag: active}, {answer: Boken skrevs från min lärare, tag: by}]}
+  - {id: g74-10, type: gap, prompt: "Bilen ___ i går. (wurde repariert: reparerade)", sentence: Bilen reparerades i går., accept: [reparerades], errors: [{answer: reparerade, tag: active}, {answer: repareras, tag: present}]}
+  - {id: g74-11, type: transform, prompt: "De stängde affären klockan fem. (Beginne mit: Affären …, ohne „de“)", accept: [Affären stängdes klockan fem.], errors: [{answer: Affären stängde klockan fem, tag: active}, {answer: Affären stängs klockan fem, tag: present}]}
+  - {id: g74-12, type: translate, prompt: Das Auto wurde von einem Nachbarn gefunden., accept: [Bilen hittades av en granne.], errors: [{answer: Bilen hittade av en granne, tag: active}, {answer: Bilen hittades från en granne, tag: by}]}
+  - {id: g74-13, type: gap, prompt: "Tältet ___ för två år sedan. (wurde gekauft: köpte)", sentence: Tältet köptes för två år sedan., accept: [köptes], errors: [{answer: köpte, tag: active}, {answer: köps, tag: present}]}
+  - {id: g74-14, type: translate, prompt: Die Schule wurde vor zehn Jahren gebaut., accept: [Skolan byggdes för tio år sedan., För tio år sedan byggdes skolan.], errors: [{answer: Skolan byggde för tio år sedan, tag: active}, {answer: Skolan byggs för tio år sedan, tag: present}], holdout: true}
+  - {id: g74-15, type: gap, prompt: "Maten lagades ___ {person}. (von)", sentence: "Maten lagades av {person}.", accept: [av], errors: [{answer: från, tag: by}], holdout: true}

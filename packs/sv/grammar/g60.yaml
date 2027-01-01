@@ -1,0 +1,34 @@
+id: g60
+lesson: 30
+title: Ich würde gern
+rule: |-
+  Höflich bittest du mit skulle vilja, „ich würde gern“: Jag skulle vilja byta jackan.
+  Willst du ein Ding, kommt ha dazu: Jag skulle vilja ha en kopp te.
+  „Könnten Sie“ heißt skulle du kunna oder kunde du. Danach steht die Grundform.
+contrast: "Deutsch: Könntest du mir helfen? Schwedisch: Skulle du kunna hjälpa mig?"
+examples:
+  - {text: Jag skulle vilja boka ett bord., translation: Ich würde gern einen Tisch reservieren.}
+  - {text: "Skulle du kunna ringa mig?", translation: "Könntest du mich anrufen?"}
+  - {text: Vi skulle vilja ha notan., translation: Wir hätten gern die Rechnung.}
+tags:
+  present: Nach skulle vilja und skulle kunna steht die Grundform.
+  no_ha: Bei einem Ding braucht es ha.
+  order: In der Frage steht skulle ganz vorn.
+  with_att: Hier steht kein att.
+exercises:
+  - {id: g60-01, type: choice, prompt: "Jag skulle vilja ___ skorna. (umtauschen)", sentence: Jag skulle vilja byta skorna., accept: [byta], choices: [byta, byter, att byta], errors: [{answer: byter, tag: present}, {answer: att byta, tag: with_att}]}
+  - {id: g60-02, type: translate, prompt: Ich hätte gern eine Tasse Tee., accept: [Jag skulle vilja ha en kopp te.], errors: [{answer: Jag skulle vilja en kopp te, tag: no_ha}, {answer: Jag skulle vilja har en kopp te, tag: present}]}
+  - {id: g60-03, type: order, prompt: "Könntest du mir helfen?", accept: ["Skulle du kunna hjälpa mig?"], errors: [{answer: Du skulle kunna hjälpa mig, tag: order}]}
+  - {id: g60-04, type: gap, prompt: "Skulle du ___ öppna fönstret? (können)", sentence: "Skulle du kunna öppna fönstret?", accept: [kunna], errors: [{answer: kan, tag: present}]}
+  - {id: g60-05, type: translate, prompt: Ich würde gern einen Tisch reservieren., accept: [Jag skulle vilja boka ett bord.], errors: [{answer: Jag skulle vilja bokar ett bord, tag: present}, {answer: Jag skulle vilja att boka ett bord, tag: with_att}]}
+  - {id: g60-06, type: gap, prompt: "Vi skulle vilja ___ menyn. (haben)", sentence: Vi skulle vilja ha menyn., accept: [ha], errors: [{answer: har, tag: present}]}
+  - {id: g60-07, type: order, prompt: Wir würden gern hier parken., accept: [Vi skulle vilja parkera här.]}
+  - {id: g60-08, type: translate, prompt: "Könntest du das noch einmal sagen?", accept: ["Skulle du kunna säga det igen?", "Kunde du säga det igen?"], errors: [{answer: Skulle du kunna säger det igen, tag: present}, {answer: Du skulle kunna säga det igen, tag: order}]}
+  - {id: g60-09, type: transform, prompt: "Jag vill betala. (Sag es höflicher, mit skulle)", accept: [Jag skulle vilja betala.], errors: [{answer: Jag skulle vill betala, tag: present}, {answer: Jag skulle vilja betalar, tag: present}]}
+  - {id: g60-10, type: gap, prompt: "___ du kunna vänta lite? (Könntest)", sentence: "Skulle du kunna vänta lite?", accept: [Skulle], errors: [{answer: Ska, tag: present}]}
+  - {id: g60-11, type: translate, prompt: Ich würde gern die Jacke zurückgeben., accept: [Jag skulle vilja returnera jackan.], errors: [{answer: Jag skulle vilja returnerar jackan, tag: present}]}
+  - {id: g60-12, type: order, prompt: "Hätten Sie gern etwas zu trinken? (Sie: ni)", accept: ["Skulle ni vilja ha något att dricka?"]}
+  - {id: g60-13, type: transform, prompt: "Kan du skicka ett mejl? (Sag es höflicher, mit skulle)", accept: ["Skulle du kunna skicka ett mejl?"], errors: [{answer: Skulle du kan skicka ett mejl, tag: present}, {answer: Skulle du kunna skickar ett mejl, tag: present}]}
+  - {id: g60-14, type: translate, prompt: Wir hätten gern zwei Fahrkarten., accept: [Vi skulle vilja ha två biljetter.], errors: [{answer: Vi skulle vilja två biljetter, tag: no_ha}]}
+  - {id: g60-15, type: translate, prompt: "Könntest du die Tür schließen?", accept: ["Skulle du kunna stänga dörren?", "Kunde du stänga dörren?"], errors: [{answer: Skulle du kunna stänger dörren, tag: present}, {answer: Du skulle kunna stänga dörren, tag: order}], holdout: true}
+  - {id: g60-16, type: gap, prompt: Jag skulle vilja ___ ett kilo äpplen., sentence: Jag skulle vilja ha ett kilo äpplen., accept: [ha], errors: [{answer: har, tag: present}, {answer: köper, tag: present}], holdout: true}

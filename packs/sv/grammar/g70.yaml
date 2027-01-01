@@ -1,0 +1,33 @@
+id: g70
+lesson: 35
+title: Mach sie nicht aus
+rule: |-
+  inte steht vor dem kleinen Wort: Jag stänger inte av lampan.
+  In einer Frage steht auch die Person davor: Stänger du av lampan?
+  Ein kurzes Wort wie den oder det kommt danach: Stäng av den!
+contrast: "Deutsch: Ich mache sie nicht aus. Schwedisch: Jag stänger inte av den."
+examples:
+  - {text: Hon tycker inte om svamp., translation: Sie mag keine Pilze.}
+  - {text: "Sätter du på kaffet?", translation: "Machst du Kaffee?"}
+  - {text: "Ta med dem!", translation: "Nimm sie mit!"}
+tags:
+  not_place: inte steht zwischen dem Verb und dem kleinen Wort.
+  person_place: In der Frage steht die Person vor dem kleinen Wort.
+  short_word: "den, det und dem kommen nach dem kleinen Wort."
+exercises:
+  - {id: g70-01, type: choice, prompt: "Jag tycker ___ svamp. (mag keine)", sentence: Jag tycker inte om svamp., accept: [inte om], choices: [inte om, om inte], errors: [{answer: om inte, tag: not_place}]}
+  - {id: g70-02, type: translate, prompt: Ich mache die Lampe nicht aus., accept: [Jag stänger inte av lampan.], errors: [{answer: Jag stänger av inte lampan, tag: not_place}, {answer: Jag stänger av lampan inte, tag: not_place}]}
+  - {id: g70-03, type: order, prompt: "Magst du Beeren?", accept: ["Tycker du om bär?"], errors: [{answer: Tycker om du bär, tag: person_place}]}
+  - {id: g70-04, type: gap, prompt: "Lampan är på. Stäng av ___! (sie)", sentence: "Lampan är på. Stäng av den!", accept: [den]}
+  - {id: g70-05, type: translate, prompt: "Mach sie aus! (die Lampe)", accept: ["Stäng av den!"], errors: [{answer: Stäng den av, tag: short_word}]}
+  - {id: g70-06, type: order, prompt: Wir mögen den Winter nicht., accept: [Vi tycker inte om vintern.], errors: [{answer: Vi tycker om inte vintern, tag: not_place}]}
+  - {id: g70-07, type: transform, prompt: "Han stänger av datorn. (Verneine den Satz)", accept: [Han stänger inte av datorn.], errors: [{answer: Han stänger av inte datorn, tag: not_place}, {answer: Han inte stänger av datorn, tag: not_place}]}
+  - {id: g70-08, type: translate, prompt: "Nimmst du den Hund mit?", accept: ["Tar du med hunden?", "Tar du med dig hunden?"], errors: [{answer: Tar med du hunden, tag: person_place}, {answer: Tar du hunden med, tag: short_word}]}
+  - {id: g70-09, type: gap, prompt: "Hon tog ___ med paraplyet. (nicht)", sentence: Hon tog inte med paraplyet., accept: [inte]}
+  - {id: g70-10, type: translate, prompt: "Das Buch ist gut. Nimm es mit!", accept: ["Boken är bra. Ta med den!"], errors: [{answer: Boken är bra. Ta den med, tag: short_word}]}
+  - {id: g70-11, type: order, prompt: "Hat sie den Herd nicht ausgemacht?", accept: ["Har hon inte stängt av spisen?"], errors: [{answer: Har hon stängt inte av spisen, tag: not_place}]}
+  - {id: g70-12, type: transform, prompt: "Ni tycker om grönsaker. (Mach daraus eine Frage)", accept: ["Tycker ni om grönsaker?"], errors: [{answer: Tycker om ni grönsaker, tag: person_place}]}
+  - {id: g70-13, type: translate, prompt: Ich habe den Schirm nicht mitgenommen., accept: [Jag har inte tagit med paraplyet., Jag tog inte med paraplyet.], errors: [{answer: Jag har tagit inte med paraplyet, tag: not_place}]}
+  - {id: g70-14, type: gap, prompt: "Diskmaskinen är full. Sätt på ___! (sie)", sentence: "Diskmaskinen är full. Sätt på den!", accept: [den]}
+  - {id: g70-15, type: translate, prompt: "Die Kinder mögen keinen Fisch. (mit tycka)", accept: [Barnen tycker inte om fisk.], errors: [{answer: Barnen tycker om inte fisk, tag: not_place}, {answer: Barnen inte tycker om fisk, tag: not_place}], holdout: true}
+  - {id: g70-16, type: translate, prompt: "Machst du die Waschmaschine an? (mit sätta)", accept: ["Sätter du på tvättmaskinen?"], errors: [{answer: Sätter på du tvättmaskinen, tag: person_place}, {answer: Sätter du tvättmaskinen på, tag: short_word}], holdout: true}

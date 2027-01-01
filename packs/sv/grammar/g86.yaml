@@ -1,0 +1,34 @@
+id: g86
+lesson: 43
+title: Ich sitze und lese
+rule: |-
+  „Gerade etwas tun“ sagst du oft mit zwei Verben: Jag sitter och läser.
+  sitter, står und ligger nehmen dabei fast keine eigene Bedeutung mehr mit.
+  Auch hålla på och geht: Vi håller på och städar.
+  Beide Verben stehen in derselben Zeit.
+contrast: "Deutsch: Ich lese gerade. Schwedisch: Jag sitter och läser."
+examples:
+  - {text: Hon står och lagar mat., translation: Sie kocht gerade.}
+  - {text: Barnen låg och sov., translation: Die Kinder schliefen gerade.}
+  - {text: Jag håller på och packar., translation: Ich bin gerade am Packen.}
+tags:
+  same_tense: Beide Verben stehen in derselben Zeit.
+  and: Zwischen den beiden Verben steht och.
+  posture: "Hier passt eine andere Haltung: sitter, står oder ligger."
+exercises:
+  - {id: g86-01, type: choice, prompt: "Jag sitter ___. (und lese)", sentence: Jag sitter och läser., accept: [och läser], choices: [och läser, och läsa, att läsa], errors: [{answer: och läsa, tag: same_tense}, {answer: att läsa, tag: and}]}
+  - {id: g86-02, type: translate, prompt: "Sie sitzt und schreibt eine E-Mail. (eine Frau)", accept: [Hon sitter och skriver ett mejl.], errors: [{answer: Hon sitter och skriva ett mejl, tag: same_tense}, {answer: Hon sitter att skriva ett mejl, tag: and}]}
+  - {id: g86-03, type: gap, prompt: "Barnen låg och ___. (schliefen: sova)", sentence: Barnen låg och sov., accept: [sov], errors: [{answer: sover, tag: same_tense}, {answer: sova, tag: same_tense}]}
+  - {id: g86-04, type: order, prompt: Er steht und wartet auf den Bus., accept: [Han står och väntar på bussen.]}
+  - {id: g86-05, type: gap, prompt: "Katten ___ och sover på soffan. (liegt)", sentence: Katten ligger och sover på soffan., accept: [ligger], errors: [{answer: står, tag: posture}]}
+  - {id: g86-06, type: translate, prompt: Wir saßen und redeten., accept: [Vi satt och pratade.], errors: [{answer: Vi satt och pratar, tag: same_tense}, {answer: Vi sitter och pratade, tag: same_tense}]}
+  - {id: g86-07, type: gap, prompt: Jag håller på ___ städar., sentence: Jag håller på och städar., accept: [och], errors: [{answer: att, tag: and}]}
+  - {id: g86-08, type: order, prompt: Opa stand und angelte., accept: [Morfar stod och fiskade.]}
+  - {id: g86-09, type: transform, prompt: "Jag läser. (Sag, dass du gerade dabei sitzt)", accept: [Jag sitter och läser.], errors: [{answer: Jag sitter och läsa, tag: same_tense}, {answer: Jag sitter att läsa, tag: and}]}
+  - {id: g86-10, type: translate, prompt: "Ich koche gerade. (Beginne mit: Jag står …)", accept: [Jag står och lagar mat.], errors: [{answer: Jag står och laga mat, tag: same_tense}]}
+  - {id: g86-11, type: gap, prompt: "De satt och ___ på tv. (schauten: titta)", sentence: De satt och tittade på tv., accept: [tittade], errors: [{answer: tittar, tag: same_tense}, {answer: titta, tag: same_tense}]}
+  - {id: g86-12, type: order, prompt: Ich bin gerade am Packen., accept: [Jag håller på och packar.]}
+  - {id: g86-13, type: translate, prompt: Der Hund liegt und schläft., accept: [Hunden ligger och sover.], errors: [{answer: Hunden ligger och sova, tag: same_tense}, {answer: Hunden sitter och sover, tag: posture}]}
+  - {id: g86-14, type: transform, prompt: "Hon sitter och läser. (Sag, dass es gestern war)", accept: [Hon satt och läste., Hon satt och läste i går.], errors: [{answer: Hon satt och läser, tag: same_tense}, {answer: Hon sitter och läste, tag: same_tense}]}
+  - {id: g86-15, type: translate, prompt: Die Kinder sitzen und malen., accept: [Barnen sitter och målar.], errors: [{answer: Barnen sitter och måla, tag: same_tense}, {answer: Barnen sitter att måla, tag: and}], holdout: true}
+  - {id: g86-16, type: gap, prompt: Han stod ___ väntade i en timme., sentence: Han stod och väntade i en timme., accept: [och], errors: [{answer: att, tag: and}], holdout: true}

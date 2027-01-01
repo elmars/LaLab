@@ -1,0 +1,34 @@
+id: g77
+lesson: 39
+title: "Sie sagte, dass sie müde war"
+rule: |-
+  Erzählst du weiter, was jemand gesagt hat, rückt alles eine Stufe zurück:
+  Hon sa: Jag är trött. Hon sa att hon var trött.
+  har wird zu hade, ska wird zu skulle, kan wird zu kunde.
+  Auch die Person wechselt: jag wird zu hon oder han.
+contrast: "Deutsch: Er sagte, er komme morgen. Schwedisch: Han sa att han skulle komma i morgon."
+examples:
+  - {text: Han sa att han hade tid., translation: "Er sagte, dass er Zeit hatte."}
+  - {text: De sa att de skulle ringa., translation: "Sie sagten, dass sie anrufen würden."}
+  - {text: Hon sa att hon kunde hjälpa oss., translation: "Sie sagte, dass sie uns helfen konnte."}
+tags:
+  tense: Nach sa rückt auch das zweite Verb in die Vergangenheit.
+  person: "Aus „ich“ wird beim Weitererzählen „er“ oder „sie“."
+  verb_last: Das Verb rückt nicht ans Ende.
+exercises:
+  - {id: g77-01, type: choice, prompt: Hon sa att hon ___ trött., sentence: Hon sa att hon var trött., accept: [var], choices: [är, var, vara], errors: [{answer: är, tag: tense}]}
+  - {id: g77-02, type: translate, prompt: "Er sagte, dass er Zeit hatte.", accept: [Han sa att han hade tid.], errors: [{answer: Han sa att han har tid, tag: tense}, {answer: Han sa att han tid hade, tag: verb_last}]}
+  - {id: g77-03, type: transform, prompt: "Hon: „Jag kommer.“ (Beginne mit: Hon sa att …)", accept: [Hon sa att hon kom., Hon sa att hon skulle komma.], errors: [{answer: Hon sa att jag kommer, tag: person}, {answer: Hon sa att hon kommer, tag: tense}]}
+  - {id: g77-04, type: gap, prompt: "Han sa att han ___ ringa i morgon. (ska)", sentence: Han sa att han skulle ringa i morgon., accept: [skulle], errors: [{answer: ska, tag: tense}]}
+  - {id: g77-05, type: order, prompt: "Sie sagten, dass sie das Haus verkauft hatten.", accept: [De sa att de hade sålt huset.], errors: [{answer: De sa att de hade huset sålt, tag: verb_last}]}
+  - {id: g77-06, type: translate, prompt: "Sie sagte, dass sie krank war. (eine Frau)", accept: [Hon sa att hon var sjuk.], errors: [{answer: Hon sa att hon är sjuk, tag: tense}, {answer: Hon sa att jag var sjuk, tag: person}]}
+  - {id: g77-07, type: gap, prompt: "Chefen sa att han inte ___ komma. (kan)", sentence: Chefen sa att han inte kunde komma., accept: [kunde], errors: [{answer: kan, tag: tense}]}
+  - {id: g77-08, type: transform, prompt: "Erik: „Jag är hungrig.“ (Beginne mit: Erik sa att …)", accept: [Erik sa att han var hungrig.], errors: [{answer: Erik sa att jag är hungrig, tag: person}, {answer: Erik sa att han är hungrig, tag: tense}]}
+  - {id: g77-09, type: order, prompt: "Er sagte, dass es regnete.", accept: [Han sa att det regnade.]}
+  - {id: g77-10, type: translate, prompt: "Sie sagten, dass sie morgen kommen würden.", accept: [De sa att de skulle komma i morgon.], errors: [{answer: De sa att de ska komma i morgon, tag: tense}]}
+  - {id: g77-11, type: gap, prompt: "Mormor sa att hon ___ en katt. (har)", sentence: Mormor sa att hon hade en katt., accept: [hade], errors: [{answer: har, tag: tense}]}
+  - {id: g77-12, type: transform, prompt: "Barnen: „Vi vill bada.“ (Beginne mit: Barnen sa att …)", accept: [Barnen sa att de ville bada.], errors: [{answer: Barnen sa att vi vill bada, tag: person}, {answer: Barnen sa att de vill bada, tag: tense}]}
+  - {id: g77-13, type: translate, prompt: "Er sagte, dass er nicht schwimmen konnte.", accept: [Han sa att han inte kunde simma.], errors: [{answer: Han sa att han inte kan simma, tag: tense}, {answer: Han sa att han kunde inte simma, tag: verb_last}]}
+  - {id: g77-14, type: order, prompt: "Die Polizei sagte, dass niemand verletzt war.", accept: [Polisen sa att ingen var skadad.]}
+  - {id: g77-15, type: translate, prompt: "Sie sagte, dass sie keine Zeit hatte. (eine Frau)", accept: [Hon sa att hon inte hade tid.], errors: [{answer: Hon sa att hon inte har tid, tag: tense}, {answer: Hon sa att hon hade inte tid, tag: verb_last}], holdout: true}
+  - {id: g77-16, type: gap, prompt: "Läraren sa att provet ___ lätt. (är)", sentence: Läraren sa att provet var lätt., accept: [var], errors: [{answer: är, tag: tense}], holdout: true}

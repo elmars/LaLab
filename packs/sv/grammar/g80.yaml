@@ -1,0 +1,34 @@
+id: g80
+lesson: 40
+title: "Wollen wir …?"
+rule: |-
+  Einen Vorschlag machst du mit ska vi: Ska vi äta ute?
+  vill du fragt, ob jemand Lust hat: Vill du följa med?
+  Höflich annehmen: Ja, gärna! Ablehnen: Tyvärr kan jag inte.
+  Einladen heißt bjuda på (Essen) oder bjuda in (ein Gast).
+contrast: "Deutsch: Wollen wir tanzen? Schwedisch: Ska vi dansa? Nicht: Vill vi dansa?"
+examples:
+  - {text: "Ska vi gå?", translation: "Wollen wir gehen?"}
+  - {text: Vi bjuder er på middag., translation: Wir laden euch zum Abendessen ein.}
+  - {text: "Kan jag bjuda på en kopp kaffe?", translation: "Darf ich dich auf eine Tasse Kaffee einladen?"}
+tags:
+  lets: "Ein gemeinsamer Vorschlag beginnt mit Ska vi, nicht mit Vill vi."
+  treat: Zu Essen und Trinken heißt es bjuda på.
+  present: Nach ska und vill steht die Grundform.
+exercises:
+  - {id: g80-01, type: choice, prompt: "___ vi dansa? (Wollen wir)", sentence: "Ska vi dansa?", accept: [Ska], choices: [Ska, Vill, Måste], errors: [{answer: Vill, tag: lets}]}
+  - {id: g80-02, type: translate, prompt: "Wollen wir heute Abend essen gehen?", accept: ["Ska vi äta ute i kväll?", "Ska vi gå ut och äta i kväll?"], errors: [{answer: Vill vi äta ute i kväll, tag: lets}, {answer: Ska vi äter ute i kväll, tag: present}]}
+  - {id: g80-03, type: gap, prompt: "Jag bjuder ___ kaffe. (lade ein zu)", sentence: Jag bjuder på kaffe., accept: [på], errors: [{answer: till, tag: treat}, {answer: av, tag: treat}]}
+  - {id: g80-04, type: order, prompt: "Wollen wir uns einen Nachtisch teilen?", accept: ["Ska vi dela en efterrätt?"], errors: [{answer: Vi ska dela en efterrätt, tag: lets}]}
+  - {id: g80-05, type: translate, prompt: "Möchtest du mitkommen?", accept: ["Vill du följa med?"], errors: [{answer: Ska du följa med, tag: lets}, {answer: Vill du följer med, tag: present}]}
+  - {id: g80-06, type: gap, prompt: "Ska vi ___ en film? (sehen)", sentence: "Ska vi se en film?", accept: [se], errors: [{answer: ser, tag: present}]}
+  - {id: g80-07, type: order, prompt: Wir laden euch am Samstag zum Abendessen ein., accept: [Vi bjuder er på middag på lördag.]}
+  - {id: g80-08, type: translate, prompt: "Wollen wir jetzt gehen?", accept: ["Ska vi gå nu?"], errors: [{answer: Vill vi gå nu, tag: lets}, {answer: Ska vi går nu, tag: present}]}
+  - {id: g80-09, type: gap, prompt: "___ kan jag inte komma. (leider)", sentence: Tyvärr kan jag inte komma., accept: [Tyvärr]}
+  - {id: g80-10, type: transform, prompt: "Vi spelar ett spel. (Mach daraus einen Vorschlag: Ska …)", accept: ["Ska vi spela ett spel?"], errors: [{answer: Ska vi spelar ett spel, tag: present}]}
+  - {id: g80-11, type: translate, prompt: "Darf ich dich auf ein Eis einladen?", accept: ["Får jag bjuda dig på en glass?", "Kan jag bjuda dig på en glass?", "Får jag bjuda på en glass?", "Kan jag bjuda på en glass?"], errors: [{answer: Får jag bjuda dig till en glass, tag: treat}]}
+  - {id: g80-12, type: order, prompt: "Wollen wir eine Pause machen?", accept: ["Ska vi ta en paus?"], errors: [{answer: Vi ska ta en paus, tag: lets}]}
+  - {id: g80-13, type: gap, prompt: "De bjöd oss ___ tårta. (zu)", sentence: De bjöd oss på tårta., accept: [på], errors: [{answer: till, tag: treat}]}
+  - {id: g80-14, type: transform, prompt: "Vi åker till sjön. (Mach daraus einen Vorschlag: Ska …)", accept: ["Ska vi åka till sjön?"], errors: [{answer: Ska vi åker till sjön, tag: present}]}
+  - {id: g80-15, type: translate, prompt: "Wollen wir Freunde einladen? (einladen: bjuda in)", accept: ["Ska vi bjuda in vänner?"], errors: [{answer: Vill vi bjuda in vänner, tag: lets}, {answer: Ska vi bjuder in vänner, tag: present}], holdout: true}
+  - {id: g80-16, type: translate, prompt: "Wollen wir zusammen kochen?", accept: ["Ska vi laga mat tillsammans?"], errors: [{answer: Vill vi laga mat tillsammans, tag: lets}, {answer: Ska vi lagar mat tillsammans, tag: present}], holdout: true}

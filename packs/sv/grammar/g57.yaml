@@ -1,0 +1,34 @@
+id: g57
+lesson: 29
+title: "Kein, keine, nichts"
+rule: |-
+  „Kein“ richtet sich nach dem Nomen: ingen tid, inget salt, inga ägg.
+  ingen allein heißt „niemand“, ingenting heißt „nichts“.
+  Mit zwei Verben oder mit har und zweitem Verb sagst du lieber inte någon: Jag vill inte ha något salt.
+contrast: "Deutsch: Ich will kein Salz. Schwedisch: Jag vill inte ha något salt."
+examples:
+  - {text: Jag har ingen bil., translation: Ich habe kein Auto.}
+  - {text: Ingen vet det., translation: Niemand weiß das.}
+  - {text: Vi har inte köpt några ägg., translation: Wir haben keine Eier gekauft.}
+tags:
+  gender: "ingen gehört zu en-Wörtern, inget zu ett-Wörtern."
+  plural: Bei mehreren heißt es inga.
+  two_verbs: "Bei zwei Verben steht inte … någon, något, några."
+  nothing: "„Nichts“ ist ingenting, „niemand“ ist ingen."
+exercises:
+  - {id: g57-01, type: choice, prompt: Jag har ___ tid., sentence: Jag har ingen tid., accept: [ingen], choices: [ingen, inget, inga], errors: [{answer: inget, tag: gender}, {answer: inga, tag: plural}]}
+  - {id: g57-02, type: gap, prompt: "Det finns ___ vatten. (kein)", sentence: Det finns inget vatten., accept: [inget], errors: [{answer: ingen, tag: gender}, {answer: inga, tag: plural}]}
+  - {id: g57-03, type: translate, prompt: Wir haben keine Eier., accept: [Vi har inga ägg., Vi har inte några ägg.], errors: [{answer: Vi har inget ägg, tag: plural}, {answer: Vi har ingen ägg, tag: plural}]}
+  - {id: g57-04, type: gap, prompt: "___ är hemma. (niemand)", sentence: Ingen är hemma., accept: [Ingen], errors: [{answer: Ingenting, tag: nothing}, {answer: Inget, tag: nothing}]}
+  - {id: g57-05, type: order, prompt: Ich habe keinen Löffel., accept: [Jag har ingen sked.]}
+  - {id: g57-06, type: translate, prompt: Ich sehe nichts., accept: [Jag ser ingenting., Jag ser inget.], errors: [{answer: Jag ser ingen, tag: nothing}]}
+  - {id: g57-07, type: translate, prompt: Ich will kein Salz., accept: [Jag vill inte ha något salt., Jag vill inte ha salt.], errors: [{answer: Jag vill ha inget salt, tag: two_verbs}, {answer: Jag vill ha ingen salt, tag: two_verbs}]}
+  - {id: g57-08, type: gap, prompt: "Vi har ___ morötter hemma. (keine)", sentence: Vi har inga morötter hemma., accept: [inga], errors: [{answer: ingen, tag: plural}, {answer: inget, tag: plural}]}
+  - {id: g57-09, type: order, prompt: Niemand hat geantwortet., accept: [Ingen har svarat.]}
+  - {id: g57-10, type: translate, prompt: Wir haben keine Milch gekauft., accept: [Vi har inte köpt någon mjölk., Vi har inte köpt mjölk.], errors: [{answer: Vi har köpt ingen mjölk, tag: two_verbs}]}
+  - {id: g57-11, type: gap, prompt: "Jag har ___ problem med det. (kein)", sentence: Jag har inget problem med det., accept: [inget, inga], errors: [{answer: ingen, tag: gender}]}
+  - {id: g57-12, type: transform, prompt: "Jag har en flaska. (Sag, dass du keine hast)", accept: [Jag har ingen flaska., Jag har inte någon flaska.], errors: [{answer: Jag har inget flaska, tag: gender}]}
+  - {id: g57-13, type: translate, prompt: Im Kühlschrank ist nichts., accept: [Det är ingenting i kylskåpet., Det finns ingenting i kylskåpet., I kylskåpet finns ingenting.], errors: [{answer: Det är ingen i kylskåpet, tag: nothing}]}
+  - {id: g57-14, type: order, prompt: Wir können keinen Topf finden., accept: [Vi kan inte hitta någon gryta.]}
+  - {id: g57-15, type: translate, prompt: Ich habe kein Mehl., accept: [Jag har inget mjöl., Jag har inte något mjöl.], errors: [{answer: Jag har ingen mjöl, tag: gender}], holdout: true}
+  - {id: g57-16, type: gap, prompt: "Det finns ___ gafflar här. (keine)", sentence: Det finns inga gafflar här., accept: [inga], errors: [{answer: ingen, tag: plural}, {answer: inget, tag: plural}], holdout: true}

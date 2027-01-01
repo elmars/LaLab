@@ -1,0 +1,33 @@
+id: g58
+lesson: 29
+title: "Eine Tasse Kaffee, zwei Liter Milch"
+rule: |-
+  Nach einer Menge steht das Nomen direkt, ohne „von“: en kopp kaffe, två liter mjölk, ett kilo lök.
+  kilo und liter bleiben in der Mehrzahl gleich: tre liter.
+  Nach mycket, lite und mer steht kein Artikel.
+contrast: "Deutsch: eine Flasche von dem Wasser. Schwedisch: en flaska vatten."
+examples:
+  - {text: Jag köper två kilo morötter., translation: Ich kaufe zwei Kilo Karotten.}
+  - {text: "Vill du ha en kopp te?", translation: "Möchtest du eine Tasse Tee?"}
+  - {text: Vi behöver tre flaskor vatten., translation: Wir brauchen drei Flaschen Wasser.}
+tags:
+  of: Nach der Menge steht kein av oder från.
+  same: kilo und liter verändern sich nicht.
+  container: "Mehrere Tassen, Gläser oder Flaschen brauchen die Mehrzahl."
+exercises:
+  - {id: g58-01, type: choice, prompt: en kopp ___, sentence: en kopp kaffe, accept: [kaffe], choices: [kaffe, av kaffe, kaffet], errors: [{answer: av kaffe, tag: of}]}
+  - {id: g58-02, type: translate, prompt: Ich kaufe zwei Liter Milch., accept: [Jag köper två liter mjölk.], errors: [{answer: Jag köper två litrar mjölk, tag: same}, {answer: Jag köper två liter av mjölk, tag: of}]}
+  - {id: g58-03, type: gap, prompt: "Vi behöver tre ___ vatten. (Flaschen)", sentence: Vi behöver tre flaskor vatten., accept: [flaskor], errors: [{answer: flaska, tag: container}]}
+  - {id: g58-04, type: order, prompt: "Kannst du ein Kilo Zwiebeln kaufen?", accept: ["Kan du köpa ett kilo lök?"]}
+  - {id: g58-05, type: translate, prompt: "Möchtest du ein Glas Wasser?", accept: ["Vill du ha ett glas vatten?"], errors: [{answer: Vill du ha ett glas av vatten, tag: of}]}
+  - {id: g58-06, type: gap, prompt: "Hon dricker två ___ te på morgonen. (Tassen)", sentence: Hon dricker två koppar te på morgonen., accept: [koppar], errors: [{answer: kopp, tag: container}]}
+  - {id: g58-07, type: translate, prompt: Wir brauchen fünf Kilo Kartoffeln., accept: [Vi behöver fem kilo potatis.], errors: [{answer: Vi behöver fem kilo av potatis, tag: of}]}
+  - {id: g58-08, type: order, prompt: "Nimm einen Löffel Zucker!", accept: ["Ta en sked socker!"]}
+  - {id: g58-09, type: gap, prompt: "Jag vill ha tre ___ morötter. (Kilo)", sentence: Jag vill ha tre kilo morötter., accept: [kilo], errors: [{answer: kilon, tag: same}]}
+  - {id: g58-10, type: transform, prompt: "Jag dricker en kopp kaffe. (Sag, dass es drei sind)", accept: [Jag dricker tre koppar kaffe.], errors: [{answer: Jag dricker tre kopp kaffe, tag: container}]}
+  - {id: g58-11, type: translate, prompt: "Zwei Tassen Kaffee, bitte!", accept: ["Två koppar kaffe, tack!"], errors: [{answer: "Två kopp kaffe, tack", tag: container}, {answer: "Två koppar av kaffe, tack", tag: of}]}
+  - {id: g58-12, type: gap, prompt: "Köp en ___ vatten! (Flasche)", sentence: "Köp en flaska vatten!", accept: [flaska]}
+  - {id: g58-13, type: order, prompt: "Wie viele Liter Milch brauchen wir?", accept: ["Hur många liter mjölk behöver vi?"]}
+  - {id: g58-14, type: translate, prompt: "Sie kauft vier Gläser Saft. (eine Frau)", accept: [Hon köper fyra glas juice.], errors: [{answer: Hon köper fyra glas av juice, tag: of}]}
+  - {id: g58-15, type: translate, prompt: Ich esse zwei Teller Suppe., accept: [Jag äter två tallrikar soppa.], errors: [{answer: Jag äter två tallrik soppa, tag: container}, {answer: Jag äter två tallrikar av soppa, tag: of}], holdout: true}
+  - {id: g58-16, type: gap, prompt: "Vi köper två ___ mjölk. (Liter)", sentence: Vi köper två liter mjölk., accept: [liter], errors: [{answer: litrar, tag: same}], holdout: true}

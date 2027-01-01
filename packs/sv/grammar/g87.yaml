@@ -1,0 +1,34 @@
+id: g87
+lesson: 44
+title: Hauptsatz oder Nebensatz
+rule: |-
+  Im Hauptsatz steht das Verb an zweiter Stelle, inte danach: I dag kommer han inte.
+  Im Nebensatz steht zuerst die Person, dann inte, dann das Verb: att han inte kommer i dag.
+  Nebensätze beginnen mit att, om, när, eftersom, fast, innan oder som.
+contrast: "Diese eine Regel entscheidet über fast alle Sätze. Deutsch stellt das Verb ans Ende, Schwedisch nie."
+examples:
+  - {text: Jag vet att hon inte äter kött., translation: "Ich weiß, dass sie kein Fleisch isst."}
+  - {text: I dag äter hon inte kött., translation: Heute isst sie kein Fleisch.}
+  - {text: Eftersom du inte ringde gick jag., translation: "Weil du nicht angerufen hast, bin ich gegangen."}
+tags:
+  verb_second: Im Hauptsatz kommt das Verb an zweiter Stelle.
+  not_main: Im Hauptsatz steht inte nach dem Verb.
+  not_sub: Im Nebensatz steht inte vor dem Verb.
+  verb_last: Das Verb rückt nicht ans Ende.
+exercises:
+  - {id: g87-01, type: translate, prompt: Heute kommt er nicht., accept: [I dag kommer han inte., Han kommer inte i dag.], errors: [{answer: I dag han kommer inte, tag: verb_second}, {answer: I dag han inte kommer, tag: verb_second}]}
+  - {id: g87-02, type: translate, prompt: "Ich weiß, dass er heute nicht kommt.", accept: [Jag vet att han inte kommer i dag.], errors: [{answer: Jag vet att han kommer inte i dag, tag: not_sub}, {answer: Jag vet att han i dag inte kommer, tag: verb_last}]}
+  - {id: g87-03, type: order, prompt: Morgen werden wir nicht arbeiten., accept: [I morgon ska vi inte arbeta., Vi ska inte arbeta i morgon.], errors: [{answer: I morgon vi ska inte arbeta, tag: verb_second}]}
+  - {id: g87-04, type: order, prompt: "Sie sagt, dass sie nie Zeit hat.", accept: [Hon säger att hon aldrig har tid.], errors: [{answer: Hon säger att hon har aldrig tid, tag: not_sub}]}
+  - {id: g87-05, type: translate, prompt: "Wenn du nicht willst, gehe ich allein.", accept: [Om du inte vill går jag ensam., Om du inte vill går jag själv.], errors: [{answer: Om du vill inte går jag ensam, tag: not_sub}, {answer: Om du inte vill jag går ensam, tag: verb_second}]}
+  - {id: g87-06, type: transform, prompt: "Hon gillar inte ost. (Beginne mit: Jag vet att …)", accept: [Jag vet att hon inte gillar ost.], errors: [{answer: Jag vet att hon gillar inte ost, tag: not_sub}]}
+  - {id: g87-07, type: transform, prompt: "Vi har inte ätit än. (Beginne mit: Eftersom … är vi hungriga)", accept: [Eftersom vi inte har ätit än är vi hungriga.], errors: [{answer: Eftersom vi har inte ätit än är vi hungriga, tag: not_sub}]}
+  - {id: g87-08, type: translate, prompt: "Gestern haben wir nicht gebadet, weil es kalt war.", accept: [I går badade vi inte eftersom det var kallt., Vi badade inte i går eftersom det var kallt.], errors: [{answer: I går vi badade inte eftersom det var kallt, tag: verb_second}, {answer: I går badade vi inte eftersom det kallt var, tag: verb_last}]}
+  - {id: g87-09, type: order, prompt: "Der Mann, der nicht hören kann, wohnt hier.", accept: [Mannen som inte kan höra bor här.], errors: [{answer: Mannen som kan inte höra bor här, tag: not_sub}]}
+  - {id: g87-10, type: choice, prompt: "Jag tror att hon ___ hemma. (nicht ist)", sentence: Jag tror att hon inte är hemma., accept: [inte är], choices: [inte är, är inte], errors: [{answer: är inte, tag: not_sub}]}
+  - {id: g87-11, type: choice, prompt: "I kväll ___ tv. (schauen wir nicht)", sentence: I kväll tittar vi inte på tv., accept: [tittar vi inte på], choices: [tittar vi inte på, vi tittar inte på, vi inte tittar på], errors: [{answer: vi tittar inte på, tag: verb_second}, {answer: vi inte tittar på, tag: verb_second}]}
+  - {id: g87-12, type: translate, prompt: "Ruf an, bevor du einschläfst!", accept: ["Ring innan du somnar!"], errors: [{answer: Ring innan somnar du, tag: verb_second}]}
+  - {id: g87-13, type: order, prompt: "Obwohl er krank war, hat er gearbeitet.", accept: [Fast han var sjuk arbetade han.], errors: [{answer: Fast han var sjuk han arbetade, tag: verb_second}, {answer: Fast han sjuk var arbetade han, tag: verb_last}]}
+  - {id: g87-14, type: transform, prompt: "Jag förstår inte allting. (Beginne mit: Han vet att jag …)", accept: [Han vet att jag inte förstår allting.], errors: [{answer: Han vet att jag förstår inte allting, tag: not_sub}]}
+  - {id: g87-15, type: translate, prompt: "Ich glaube, dass wir den Zug nicht schaffen. (schaffen: hinna med)", accept: [Jag tror att vi inte hinner med tåget., Jag tror inte att vi hinner med tåget.], errors: [{answer: Jag tror att vi hinner inte med tåget, tag: not_sub}], holdout: true}
+  - {id: g87-16, type: translate, prompt: Am Samstag kann ich leider nicht kommen., accept: [På lördag kan jag tyvärr inte komma., Tyvärr kan jag inte komma på lördag., Jag kan tyvärr inte komma på lördag.], errors: [{answer: På lördag jag kan tyvärr inte komma, tag: verb_second}], holdout: true}

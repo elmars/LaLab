@@ -1,0 +1,33 @@
+id: g66
+lesson: 33
+title: Sie sieht müde aus
+rule: |-
+  „Aussehen“ ist ser … ut. Das Adjektiv steht in der Mitte: Hon ser trött ut.
+  Es richtet sich nach der Person oder Sache: Huset ser gammalt ut.
+  „Scheinen“ heißt verkar: Han verkar snäll.
+contrast: "Deutsch: Das Haus sieht neu aus. Schwedisch: Huset ser nytt ut."
+examples:
+  - {text: Du ser glad ut., translation: Du siehst fröhlich aus.}
+  - {text: Barnen ser trötta ut., translation: Die Kinder sehen müde aus.}
+  - {text: Det ser ut som regn., translation: Es sieht nach Regen aus.}
+tags:
+  out_missing: "Zu „aussehen“ gehört ut am Ende."
+  middle: Das Adjektiv steht zwischen ser und ut.
+  ending: Das Adjektiv richtet sich nach Person oder Sache.
+exercises:
+  - {id: g66-01, type: choice, prompt: "Du ser ___. (müde aus)", sentence: Du ser trött ut., accept: [trött ut], choices: [trött ut, ut trött, trött], errors: [{answer: ut trött, tag: middle}, {answer: trött, tag: out_missing}]}
+  - {id: g66-02, type: translate, prompt: "Sie sieht krank aus. (eine Frau)", accept: [Hon ser sjuk ut.], errors: [{answer: Hon ser ut sjuk, tag: middle}, {answer: Hon ser sjuk, tag: out_missing}]}
+  - {id: g66-03, type: gap, prompt: "Huset ser ___ ut. (alt)", sentence: Huset ser gammalt ut., accept: [gammalt], errors: [{answer: gammal, tag: ending}, {answer: gamla, tag: ending}]}
+  - {id: g66-04, type: order, prompt: Die Suppe sieht lecker aus., accept: [Soppan ser god ut.]}
+  - {id: g66-05, type: translate, prompt: Die Kinder sehen glücklich aus., accept: [Barnen ser lyckliga ut.], errors: [{answer: Barnen ser lycklig ut, tag: ending}, {answer: Barnen ser ut lyckliga, tag: middle}]}
+  - {id: g66-06, type: gap, prompt: Den nya jackan ser snygg ___., sentence: Den nya jackan ser snygg ut., accept: [ut]}
+  - {id: g66-07, type: translate, prompt: "Siehst du immer so fröhlich aus?", accept: ["Ser du alltid så glad ut?"], errors: [{answer: Ser du alltid ut så glad, tag: middle}]}
+  - {id: g66-08, type: transform, prompt: "Rummet är stort. (Sag, dass es so aussieht)", accept: [Rummet ser stort ut.], errors: [{answer: Rummet ser stor ut, tag: ending}, {answer: Rummet ser ut stort, tag: middle}]}
+  - {id: g66-09, type: order, prompt: "Er scheint nett zu sein. (mit drei Wörtern)", accept: [Han verkar snäll.]}
+  - {id: g66-10, type: gap, prompt: "Skorna ser ___ ut. (teuer)", sentence: Skorna ser dyra ut., accept: [dyra], errors: [{answer: dyr, tag: ending}, {answer: dyrt, tag: ending}]}
+  - {id: g66-11, type: translate, prompt: "Das Essen sieht gut aus. (gut: god)", accept: [Maten ser god ut.], errors: [{answer: Maten ser gott ut, tag: ending}, {answer: Maten ser ut god, tag: middle}]}
+  - {id: g66-12, type: translate, prompt: "Wie sieht sie aus? (eine Frau)", accept: ["Hur ser hon ut?"], errors: [{answer: Hur ser hon, tag: out_missing}, {answer: Hur ser ut hon, tag: middle}]}
+  - {id: g66-13, type: order, prompt: Der Hund sieht böse aus., accept: [Hunden ser arg ut.]}
+  - {id: g66-14, type: gap, prompt: "Vädret ser ___ ut. (schön: fin)", sentence: Vädret ser fint ut., accept: [fint], errors: [{answer: fin, tag: ending}, {answer: fina, tag: ending}]}
+  - {id: g66-15, type: translate, prompt: Du siehst jung aus., accept: [Du ser ung ut.], errors: [{answer: Du ser ut ung, tag: middle}, {answer: Du ser ung, tag: out_missing}], holdout: true}
+  - {id: g66-16, type: translate, prompt: "Die Blumen sehen schön aus. (schön: vacker)", accept: [Blommorna ser vackra ut.], errors: [{answer: Blommorna ser vacker ut, tag: ending}, {answer: Blommorna ser ut vackra, tag: middle}], holdout: true}

@@ -1,0 +1,33 @@
+id: g78
+lesson: 39
+title: "Er fragte, ob ich komme"
+rule: |-
+  Weitererzählte Fragen gehen genauso: Han frågade om jag hade tid.
+  om heißt „ob“. Ein Fragewort bleibt stehen: Hon frågade var vi bodde.
+  Danach kommt zuerst die Person, dann das Verb.
+  Eine Bitte erzählst du mit be: Hon bad mig att vänta.
+contrast: "Deutsch: Sie fragte, wo wir wohnten. Schwedisch: Hon frågade var vi bodde."
+examples:
+  - {text: De frågade vad jag hette., translation: "Sie fragten, wie ich hieß."}
+  - {text: Han frågade om det regnade., translation: "Er fragte, ob es regnete."}
+  - {text: Hon bad mig att komma., translation: Sie bat mich zu kommen.}
+tags:
+  tense: Nach frågade rückt auch das zweite Verb in die Vergangenheit.
+  inverted: "Hier kommt zuerst die Person, dann das Verb."
+  if: "„Ob“ heißt om, nicht att."
+exercises:
+  - {id: g78-01, type: choice, prompt: "Han frågade ___ jag hade tid. (ob)", sentence: Han frågade om jag hade tid., accept: [om], choices: [om, att, när], errors: [{answer: att, tag: if}]}
+  - {id: g78-02, type: translate, prompt: "Sie fragte, wo wir wohnten. (eine Frau)", accept: [Hon frågade var vi bodde.], errors: [{answer: Hon frågade var bodde vi, tag: inverted}, {answer: Hon frågade var vi bor, tag: tense}]}
+  - {id: g78-03, type: order, prompt: "Er fragte, ob das Haus groß war.", accept: [Han frågade om huset var stort.], errors: [{answer: Han frågade om var huset stort, tag: inverted}]}
+  - {id: g78-04, type: gap, prompt: "De frågade vad jag ___. (heter)", sentence: De frågade vad jag hette., accept: [hette], errors: [{answer: heter, tag: tense}]}
+  - {id: g78-05, type: transform, prompt: "Hon: „Kan du simma?“ (Beginne mit: Hon frågade om jag …)", accept: [Hon frågade om jag kunde simma.], errors: [{answer: Hon frågade om jag kan simma, tag: tense}]}
+  - {id: g78-06, type: translate, prompt: "Die Polizei fragte, was passiert war.", accept: [Polisen frågade vad som hade hänt.], errors: [{answer: Polisen frågade vad som har hänt, tag: tense}]}
+  - {id: g78-07, type: order, prompt: "Ich fragte, wann der Zug fuhr.", accept: [Jag frågade när tåget gick.], errors: [{answer: Jag frågade när gick tåget, tag: inverted}]}
+  - {id: g78-08, type: gap, prompt: "Hon ___ mig att hjälpa henne. (bat: be)", sentence: Hon bad mig att hjälpa henne., accept: [bad]}
+  - {id: g78-09, type: translate, prompt: "Er fragte, ob wir einen Hund hatten.", accept: [Han frågade om vi hade en hund.], errors: [{answer: Han frågade om hade vi en hund, tag: inverted}, {answer: Han frågade att vi hade en hund, tag: if}, {answer: Han frågade om vi har en hund, tag: tense}]}
+  - {id: g78-10, type: transform, prompt: "Han: „Var är toaletten?“ (Beginne mit: Han frågade …)", accept: [Han frågade var toaletten var.], errors: [{answer: Han frågade var var toaletten, tag: inverted}, {answer: Han frågade var toaletten är, tag: tense}]}
+  - {id: g78-11, type: order, prompt: "Sie bat uns, das Fenster zu schließen.", accept: [Hon bad oss att stänga fönstret.]}
+  - {id: g78-12, type: translate, prompt: "Die Kinder fragten, ob sie draußen spielen durften.", accept: [Barnen frågade om de fick leka ute.], errors: [{answer: Barnen frågade om de får leka ute, tag: tense}, {answer: Barnen frågade om fick de leka ute, tag: inverted}]}
+  - {id: g78-13, type: gap, prompt: "Jag frågade hur mycket det ___. (kostar)", sentence: Jag frågade hur mycket det kostade., accept: [kostade], errors: [{answer: kostar, tag: tense}]}
+  - {id: g78-14, type: translate, prompt: "Sie fragte, ob ich müde war. (eine Frau)", accept: [Hon frågade om jag var trött.], errors: [{answer: Hon frågade om jag är trött, tag: tense}, {answer: Hon frågade om var jag trött, tag: inverted}], holdout: true}
+  - {id: g78-15, type: gap, prompt: "Han frågade varför vi inte ___. (kommer)", sentence: Han frågade varför vi inte kom., accept: [kom], errors: [{answer: kommer, tag: tense}], holdout: true}

@@ -1,0 +1,34 @@
+id: g73
+lesson: 37
+title: Das Haus wird verkauft
+rule: |-
+  „Wird gemacht“ sagst du oft mit einem -s am Verb: Huset säljs. Dörren öppnas klockan nio.
+  -ar wird zu -as, -er wird zu -s: säljer – säljs.
+  Nach kan, ska und måste steht -as: Det måste betalas.
+  Auf Schildern und in Regeln ist das die übliche Form.
+contrast: "Deutsch: Das Haus wird verkauft. Schwedisch: Huset säljs."
+examples:
+  - {text: Här säljs fisk., translation: Hier wird Fisch verkauft.}
+  - {text: Brevet skickas i dag., translation: Der Brief wird heute abgeschickt.}
+  - {text: Räkningen ska betalas på fredag., translation: Die Rechnung muss am Freitag bezahlt werden.}
+tags:
+  active: "Hier wird etwas getan: Das Verb braucht ein -s."
+  with_be: "Dafür brauchst du kein är und kein blir, das -s reicht."
+  after_modal: "Nach kan, ska und måste steht die Grundform mit -s: betalas."
+exercises:
+  - {id: g73-01, type: choice, prompt: "Huset ___. (wird verkauft)", sentence: Huset säljs., accept: [säljs], choices: [säljer, säljs, är säljer], errors: [{answer: säljer, tag: active}, {answer: är säljer, tag: with_be}]}
+  - {id: g73-02, type: gap, prompt: "Affären ___ klockan sex. (wird geschlossen: stänger)", sentence: Affären stängs klockan sex., accept: [stängs], errors: [{answer: stänger, tag: active}]}
+  - {id: g73-03, type: translate, prompt: "Hier wird Schwedisch gesprochen. (Beginne mit Här)", accept: [Här pratas svenska., Här pratas det svenska., Här talas svenska.], errors: [{answer: Här pratar svenska, tag: active}, {answer: Här är pratas svenska, tag: with_be}]}
+  - {id: g73-04, type: gap, prompt: "Brevet måste ___ i dag. (abgeschickt werden: skicka)", sentence: Brevet måste skickas i dag., accept: [skickas], errors: [{answer: skicka, tag: active}, {answer: skickar, tag: after_modal}]}
+  - {id: g73-05, type: order, prompt: Das Formular wird an die Gemeinde geschickt., accept: [Blanketten skickas till kommunen.]}
+  - {id: g73-06, type: translate, prompt: Die Rechnung wird am Freitag bezahlt., accept: [Räkningen betalas på fredag.], errors: [{answer: Räkningen betalar på fredag, tag: active}, {answer: Räkningen är betalas på fredag, tag: with_be}]}
+  - {id: g73-07, type: gap, prompt: "Maten ___ i köket. (wird gekocht: lagar)", sentence: Maten lagas i köket., accept: [lagas], errors: [{answer: lagar, tag: active}]}
+  - {id: g73-08, type: transform, prompt: "De säljer huset. (Sag: Das Haus wird verkauft.)", accept: [Huset säljs.], errors: [{answer: Huset säljer, tag: active}]}
+  - {id: g73-09, type: translate, prompt: Die Tür wird um neun Uhr geöffnet., accept: [Dörren öppnas klockan nio.], errors: [{answer: Dörren öppnar klockan nio, tag: active}, {answer: Dörren är öppnas klockan nio, tag: with_be}]}
+  - {id: g73-10, type: order, prompt: Das Haus muss gestrichen werden., accept: [Huset måste målas.]}
+  - {id: g73-11, type: gap, prompt: "Bilen ska ___ i morgon. (repariert werden: reparera)", sentence: Bilen ska repareras i morgon., accept: [repareras], errors: [{answer: reparera, tag: active}, {answer: reparerar, tag: after_modal}]}
+  - {id: g73-12, type: transform, prompt: "Man bygger en ny skola här. (Beginne mit: En ny skola …)", accept: [En ny skola byggs här.], errors: [{answer: En ny skola bygger här, tag: active}]}
+  - {id: g73-13, type: translate, prompt: Alle Regeln werden hier erklärt., accept: [Alla regler förklaras här., Här förklaras alla regler.], errors: [{answer: Alla regler förklarar här, tag: active}]}
+  - {id: g73-14, type: gap, prompt: "Hur ___ ordet? (wird ausgesprochen: uttalar)", sentence: "Hur uttalas ordet?", accept: [uttalas], errors: [{answer: uttalar, tag: active}]}
+  - {id: g73-15, type: translate, prompt: Hier wird eine Brücke gebaut., accept: [Här byggs en bro., Här byggs det en bro., En bro byggs här.], errors: [{answer: Här bygger en bro, tag: active}], holdout: true}
+  - {id: g73-16, type: gap, prompt: "Skatten måste ___ i maj. (bezahlt werden: betala)", sentence: Skatten måste betalas i maj., accept: [betalas], errors: [{answer: betala, tag: active}, {answer: betalar, tag: after_modal}], holdout: true}

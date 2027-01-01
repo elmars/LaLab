@@ -52,6 +52,9 @@ export function advance(run: Run, outcome?: Outcome): Run {
   }
 }
 
+/** What is still to come reads differently once somebody has told something about themselves. */
+export const withSteps = (run: Run, steps: readonly Step[]): Run => ({ ...run, steps })
+
 /** Part of the session that is done, from 0 to 1. Exercises that will come back are not done. */
 export function share(run: Run): number {
   if (run.steps.length === 0) return 1

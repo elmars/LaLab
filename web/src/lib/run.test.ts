@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { advance, createRun, current, EXTRA_ROUNDS, share, summary, type Outcome } from './run'
+import { advance, createRun, current, EXTRA_ROUNDS, share, summary, withSteps, type Outcome } from './run'
 import type { Session, Step } from './types'
 
 const exercise = (id: string): Step => ({
@@ -23,6 +23,12 @@ describe('order of a session', () => {
     run = advance(run)
     expect(current(run)).toMatchObject({ index: 1, round: 0 })
     expect(current(advance(run, right))).toBeNull()
+  })
+
+  test('goes on at the same place when the sentences change', () => {
+    let run = advance(createRun(session(intro, exercise('Anna'))))
+    run = withSteps(run, session(intro, exercise('Ben')).steps)
+    expect(current(run)).toMatchObject({ index: 1, step: { exercise: { prompt: 'Ben' } } })
   })
 
   test('an empty session is over at once', () => {

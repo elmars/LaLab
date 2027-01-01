@@ -123,7 +123,7 @@ test('a new rule with every kind of grammar exercise', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('direkt nach dem gebeugten Verb')
   await button(page, 'Weiter').click()
 
-  await answer(page).fill('jag köper inte')
+  await answer(page).fill('erik köper inte')
   await answer(page).press('Enter')
   await button(page, 'Weiter').click()
 

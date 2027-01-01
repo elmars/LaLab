@@ -1,0 +1,54 @@
+# Questions to the learner, asked as soon as the words in "after" have been met.
+# The answers fill templates like {name} in sentences and exercises. "default" is used until then.
+
+- id: name
+  after: [jag, heta]
+  label: Dein Name
+  question: Vad heter du?
+  translation: Wie heißt du?
+  frame: Jag heter ___.
+  frame_translation: Ich heiße ___.
+  default: Anna
+  declinable: false
+
+- id: person
+  after: [heta, vara]
+  label: Ein Mensch, der dir wichtig ist
+  question: Vem är viktig för dig?
+  translation: Wer ist dir wichtig?
+  hint: >-
+    Diese Person kommt künftig in deinen Sätzen vor, zum Beispiel dein Partner, eine Freundin oder dein Bruder.
+  frames: {hon: Hon heter ___., han: Han heter ___., hen: Hen heter ___.}
+  frame_translation: Sie oder er heißt ___.
+  default: Erik
+  default_pronoun: han
+
+- id: home
+  after: [jag, bo, i]
+  label: Dein Wohnort
+  question: Var bor du?
+  translation: Wo wohnst du?
+  frame: Jag bor i ___.
+  frame_translation: Ich wohne in ___.
+  default: Hamburg
+
+- id: cottage
+  after: [vi, ha, hus, Sverige]
+  label: Euer Haus in Schweden
+  question: Har ni ett hus i Sverige?
+  translation: Habt ihr ein Haus in Schweden?
+  hint: Wenn ja, schreib den Ort in die Lücke.
+  frame: Vi har ett hus i ___.
+  frame_translation: Wir haben ein Haus in ___.
+  default: Uppsala
+
+- id: neighbour
+  after: [granne, heta]
+  label: Jemand aus der Nachbarschaft in Schweden
+  question: Vad heter din granne i Sverige?
+  translation: Wie heißt dein Nachbar oder deine Nachbarin in Schweden?
+  hint: Ein Vorname genügt.
+  frames: {han: Han heter ___., hon: Hon heter ___., hen: Hen heter ___.}
+  frame_translation: Er oder sie heißt ___.
+  default: Johan
+  default_pronoun: han

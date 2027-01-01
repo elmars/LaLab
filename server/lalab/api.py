@@ -12,14 +12,17 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from . import study
-from .access import Username, user_id
+from .about import forget, known_values, open_questions, personal_pack, remember
+from .access import Username, may_record, user_id
 from .db import Connection
 from .exercises import Exercise, ItemKey
 from .grading import MAX_ANSWER_LENGTH, grade_text
 from .pack import LanguagePack
+from .personal import MAX_VALUE_LENGTH, Value, is_plain
 from .scheduling import Memory, Outcome
-from .session import WINDOW, Speech, Step, compose_session, current_lesson, pattern_status
-from .speaking import speech_for
+from .session import WINDOW, Speech, Step, compose_session, current_lesson, pattern_status, renewed
+from .speaking import speech_for, voice_path
+from .speech.voices import Take
 from .text import normalise
 
 TRIES = 2
@@ -47,12 +50,13 @@ class Person:
 
 def signed_in(request: Request, username: Username) -> Iterator[Person]:
     state = request.app.state
-    can_speak = state.assessor is not None
+    can_speak = state.assessor is not None and may_record(request)
     with state.db.transaction() as conn:
         person = user_id(conn, username)
         memory = Memory(conn, person, state.pack.meta.id, state.clock, speech_enabled=can_speak)
         speech = speech_for(state.voices, state.pack, can_speak=can_speak)
-        yield Person(person, username, conn, memory, state.pack, state.now(), speech)
+        pack = personal_pack(conn, person, state.pack)
+        yield Person(person, username, conn, memory, pack, state.now(), speech)
 
 
 # Sign-in comes first, so that a stranger learns nothing from validation errors.
@@ -72,6 +76,8 @@ def me(person: SignedIn, *, quiet: bool = False) -> dict[str, Any]:
         "locale": meta.locale,
         "distinct_letters": meta.distinct_letters,
         "speaking": person.speech.can_speak,
+        "listening": person.speech.sound(next(iter(person.pack.words.values())), None) is not None,
+        "name": name.text if (name := person.pack.values.get("name")) else person.username,
         "today": today,
         # Everything for today is done. Going on is always possible.
         "done": today["answers"] > 0 and not _compose(person, SessionRequest(quiet=quiet)),
@@ -107,6 +113,7 @@ def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
             "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'", (pack.meta.id,)
         )
     }
+    known = {s.item.id for s in person.memory.states() if s.item.kind == "word"}
     return compose_session(
         person.memory,
         pack,
@@ -115,6 +122,7 @@ def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
         hidden=hidden,
         speech=QUIET if wanted.quiet else speech,
         extra=wanted.extra,
+        questions=open_questions(person.conn, person.id, pack, known, person.now),
     )
 
 
@@ -141,6 +149,8 @@ def _public_step(person: Person, step: Step) -> dict[str, Any]:
     pack = person.pack
     if step.exercise:
         return {"type": step.type, "new": step.new, "exercise": step.exercise.public()}
+    if step.type == "about":
+        return {"type": step.type, "new": step.new, "question": _public_question(pack, step.card_id or "")}
     if step.type == "rule":
         pattern = pack.grammar[step.card_id or ""]
         return {
@@ -165,6 +175,99 @@ def _public_step(person: Person, step: Step) -> dict[str, Any]:
             and {"text": example.text, "translation": example.translation, "ai": example.source == "ai"},
         },
     }
+
+
+def _public_question(pack: LanguagePack, key: str) -> dict[str, Any]:
+    question = pack.about[key]
+    return {
+        "key": key,
+        "label": question.label,
+        "question": question.question,
+        "translation": question.translation,
+        "hint": question.hint,
+        "frame": question.frame,
+        "frames": question.frames,
+        "pronouns": {p: pack.meta.pronouns.get(p, p) for p in question.frames},
+        "frame_translation": question.frame_translation,
+        "declinable": question.declinable,
+    }
+
+
+class AboutAnswer(BaseModel):
+    """Exactly one of: a value, nothing to answer, not now."""
+
+    value: str | None = Field(default=None, max_length=MAX_VALUE_LENGTH * 2)
+    pronoun: str | None = Field(default=None, max_length=10)
+    later: bool = False
+    # Asked within this session, whose sentences then change right away.
+    session_id: UUID | None = None
+
+
+@router.get("/about")
+def about(person: SignedIn) -> list[dict[str, Any]]:
+    """Everything that somebody has told, in the order in which it was asked."""
+    values = known_values(person.conn, person.id, person.pack.meta.id)
+    return [
+        _public_question(person.pack, key)
+        | {"value": value.text, "pronoun": value.pronoun, "sentence": person.pack.about[key].sentence(value)}
+        for key in person.pack.about
+        if (value := values.get(key))
+    ]
+
+
+@router.put("/about/{key}")
+def tell(key: str, body: AboutAnswer, person: SignedIn, request: Request) -> dict[str, Any]:
+    question = person.pack.about.get(key)
+    if question is None:
+        raise HTTPException(404, "no such question")
+    value = None
+    if body.value is not None and not body.later:
+        text = " ".join(body.value.split()).strip(".,!?")
+        if not is_plain(text):
+            raise HTTPException(422, "a name or a place, please")
+        if question.frames and body.pronoun not in question.frames:
+            raise HTTPException(422, "which pronoun?")
+        value = Value(text, body.pronoun if question.frames else None)
+    elif not body.later and not question.declinable:
+        raise HTTPException(422, "an answer is needed")
+    meta = person.pack.meta
+    remember(person.conn, person.id, meta.id, key, value, person.now, later=body.later)
+    _drop_old_recordings(person, request)
+    person.pack = personal_pack(person.conn, person.id, request.app.state.pack)
+    return {
+        "steps": body.session_id and _personalise(person, body.session_id),
+        "sentence": value and question.sentence(value),
+        "audio": voice_path(Take("about", key)) if value and request.app.state.voices.enabled else None,
+    }
+
+
+@router.delete("/about/{key}", status_code=204)
+def untell(key: str, person: SignedIn, request: Request) -> None:
+    if not forget(person.conn, person.id, person.pack.meta.id, key):
+        raise HTTPException(404, "nothing known")
+    _drop_old_recordings(person, request)
+
+
+def _personalise(person: Person, session_id: UUID) -> list[dict[str, Any]]:
+    """Puts what somebody just told into the sentences that are still to come in this session."""
+    session = person.conn.execute(
+        "SELECT steps FROM sessions WHERE id = %s AND user_id = %s FOR UPDATE", (session_id, person.id)
+    ).fetchone()
+    if session is None:
+        raise HTTPException(404, "no such session")
+    attempts = person.conn.execute("SELECT DISTINCT step FROM attempts WHERE session_id = %s", (session_id,))
+    begun = {a["step"] for a in attempts}
+    steps = [Step.from_dict(s) for s in session["steps"]]
+    steps = [s if n in begun else renewed(s, person.pack) for n, s in enumerate(steps)]
+    person.conn.execute(
+        "UPDATE sessions SET steps = %s WHERE id = %s", (Jsonb([s.to_dict() for s in steps]), session_id)
+    )
+    return [_public_step(person, s) for s in steps]
+
+
+def _drop_old_recordings(person: Person, request: Request) -> None:
+    state = request.app.state
+    state.voices.forget(person.conn, person.pack, personal_pack(person.conn, person.id, state.pack))
 
 
 class AnswerRequest(BaseModel):

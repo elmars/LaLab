@@ -15,6 +15,7 @@ Swedish is hard-coded.
 | Spaced retrieval | Every word and every grammar pattern has its own schedule ([FSRS](https://github.com/open-spaced-repetition/py-fsrs)) |
 | Production first | You type and say things. Multiple choice is for listening and for meeting a new rule |
 | Explained, then mixed grammar | A short rule, four focused exercises, then always mixed with older topics |
+| About you | Lessons ask for your name or town in Swedish, and from then on the sentences are about you |
 | Honest feedback | The app says "not sure" instead of guessing, above all for pronunciation |
 | No streaks, points or rankings | Progress means what you can recall, not how often you opened the app |
 
@@ -26,7 +27,7 @@ Swedish is hard-coded.
 - `tools/` checks that keep secrets and private data out of this repository
 
 Listening and speaking use an external speech service, Azure Speech. It gets the recording and the expected
-text, never a name, and recordings are not stored. Everything else stays on your server. Without a key for that
+text, which can contain names people told LaLab, but never who is learning. Recordings are not stored. Everything else stays on your server. Without a key for that
 service, LaLab works all the same, but silently.
 
 ## Development

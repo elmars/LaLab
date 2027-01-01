@@ -20,7 +20,7 @@ from .grading import MAX_ANSWER_LENGTH, grade_text
 from .pack import LanguagePack
 from .personal import MAX_VALUE_LENGTH, Value, is_plain
 from .scheduling import Memory, Outcome
-from .session import WINDOW, Speech, Step, compose_session, current_lesson, pattern_status, renewed
+from .session import WINDOW, Speech, Step, compose_session, current_lesson, level_of, pattern_status, renewed
 from .speaking import speech_for, voice_path
 from .speech.voices import Take
 from .text import normalise
@@ -397,6 +397,7 @@ def progress(person: SignedIn) -> dict[str, Any]:
         "today": study.summary(person.conn, person.id, person.pack.meta.id, person.today),
         "days": days["n"] if days else 0,
         "lesson": {"number": lesson, "met": met, "size": size},
+        "level": level_of(person.pack, lesson),
         "words": words,
         "grammar": grammar,
     }

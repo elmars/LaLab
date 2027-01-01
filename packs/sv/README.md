@@ -1,6 +1,7 @@
 # Swedish for German speakers
 
-Level A1 in 20 lessons: 508 words, 983 sentences and 40 grammar patterns with 640 exercises.
+28 lessons: 708 words, 1380 sentences and 56 grammar patterns with 896 exercises. Lessons 1 to 20 are level A1,
+lessons 21 to 28 the first third of A2.
 
 ## Where the content comes from
 
@@ -17,7 +18,7 @@ AI that wrote it:
 | Word forms and genders | [UniMorph](https://github.com/unimorph/swe), the Universal Dependencies treebanks [Talbanken](https://github.com/UniversalDependencies/UD_Swedish-Talbanken) and [LinES](https://github.com/UniversalDependencies/UD_Swedish-LinES), [Grammatical Framework](https://github.com/GrammaticalFramework/gf-rgl) |
 | Article and noun agree, plural after numbers, place of the verb | spaCy, model `sv_core_news_lg`, plus rules |
 | Both languages say the same | The word lists here, compared word by word with spaCy's German model |
-| Translations of single words | [GF WordNet](https://github.com/GrammaticalFramework/gf-wordnet), which covers 395 of 508. The others are function words and very common verbs |
+| Translations of single words | [GF WordNet](https://github.com/GrammaticalFramework/gf-wordnet), which covers 555 of 708. The others are function words and very common verbs |
 
 `sounds.yaml` says which letters make which sound, so that the app can point at the right letters. The number of
 sounds of the words in lessons 1 to 4 was compared with the pronunciation dictionary
@@ -33,7 +34,8 @@ wrong word order. They do not find a sentence that is correct but that nobody wo
 
 The lessons follow level A1 of the Common European Framework: introducing oneself, shopping, family, languages and
 work, the time, daily routine, food, ordering, home, weather, clothes, finding the way, free time, health, telling
-about yesterday and a journey, comparing, plans and dates. `about.yaml` asks for a few names and places on the way,
+about yesterday and a journey, comparing, plans and dates. A2 begins with work, travelling, the home, neighbours,
+mornings and evenings, messages, reasons and childhood. `about.yaml` asks for a few names and places on the way,
 so that the sentences are about the learner.
 
 ## Rules for new content

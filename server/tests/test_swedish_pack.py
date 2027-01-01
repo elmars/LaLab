@@ -15,11 +15,20 @@ from lalab.grading import grade_text
 from lalab.pack import load_pack, validate_pack
 from lalab.personal import Value
 from lalab.scheduling import Memory
-from lalab.session import SILENT, Speech, compose_session, grammar_exercise, pattern_status, word_exercise
+from lalab.session import (
+    SILENT,
+    Speech,
+    compose_session,
+    grammar_exercise,
+    level_of,
+    pattern_status,
+    word_exercise,
+)
 from lalab.text import tokens
 
 PACK = load_pack(Path(__file__).parents[2] / "packs" / "sv")
-LAST = 20  # lessons of level A1
+LAST = 28  # lessons
+A1 = 20  # of these belong to level A1
 
 
 def test_content_has_no_known_mistakes():
@@ -34,6 +43,13 @@ def test_every_lesson_is_complete():
         assert 25 <= words[lesson] <= 30
         assert sentences[lesson] >= 45
         assert [p.lesson for p in PACK.grammar.values()].count(lesson) == 2
+
+
+def test_lessons_lead_to_levels():
+    assert level_of(PACK, 1) == {"name": "A1", "lesson": 1, "of": 20}
+    assert level_of(PACK, 20) == {"name": "A1", "lesson": 20, "of": 20}
+    assert level_of(PACK, 21) == {"name": "A2", "lesson": 1, "of": 24}
+    assert level_of(PACK, 45) is None
 
 
 def test_the_past_comes_only_once_it_has_been_explained():
@@ -64,7 +80,7 @@ ALOUD = Speech(lambda word, _: word.id, can_speak=True)
         (0.7, 90, SILENT, 4),
         (1.0, 40, ALOUD, 4),
         (0.85, 50, ALOUD, 4),
-        (1.0, 150, SILENT, LAST),
+        (1.0, 150, SILENT, A1),
     ],
 )
 def test_lessons_are_reached_in_reasonable_time(database_url, right, days, speech, lesson):

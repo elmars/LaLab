@@ -1,0 +1,35 @@
+id: g50
+lesson: 25
+title: Es wird kalt
+rule: |-
+  Ändert sich etwas, heißt „werden“ bli: Det blir kallt.
+  Vergangenheit: blev, Perfekt: har blivit.
+  bli ist auch „werden“ beim Beruf: Jag vill bli läkare.
+  Für „ich werde kommen“ nimmst du nicht bli, sondern ska oder einfach die Gegenwart.
+contrast: "Deutsch: Sie ist krank geworden. Schwedisch: Hon har blivit sjuk."
+examples:
+  - {text: Jag blir trött., translation: Ich werde müde.}
+  - {text: Hon blev arg., translation: Sie wurde böse.}
+  - {text: Min son vill bli lärare., translation: Mein Sohn will Lehrer werden.}
+tags:
+  future: "Für etwas, das du tun wirst, steht ska, nicht bli."
+  state: "är beschreibt, wie etwas ist. Wenn es so wird, steht bli."
+  tense: Hier braucht es eine andere Zeitform von bli.
+  with_be: "Auch hier steht har, nicht är."
+exercises:
+  - {id: g50-01, type: choice, prompt: "Det ___ kallt i natt. (wird)", sentence: Det blir kallt i natt., accept: [blir], choices: [blir, är, ska], errors: [{answer: är, tag: state}, {answer: ska, tag: future}]}
+  - {id: g50-02, type: gap, prompt: "Hon ___ sjuk i går. (wurde)", sentence: Hon blev sjuk i går., accept: [blev], errors: [{answer: blir, tag: tense}, {answer: var, tag: state}]}
+  - {id: g50-03, type: translate, prompt: Ich werde müde., accept: [Jag blir trött.], errors: [{answer: Jag ska trött, tag: future}, {answer: Jag är trött, tag: state}]}
+  - {id: g50-04, type: gap, prompt: "Han har ___ glad. (geworden)", sentence: Han har blivit glad., accept: [blivit], errors: [{answer: blev, tag: tense}, {answer: varit, tag: state}]}
+  - {id: g50-05, type: order, prompt: Meine Tochter will Ärztin werden., accept: [Min dotter vill bli läkare.]}
+  - {id: g50-06, type: translate, prompt: Er ist krank geworden., accept: [Han har blivit sjuk., Han blev sjuk.], errors: [{answer: Han är blivit sjuk, tag: with_be}, {answer: Han har varit sjuk, tag: state}]}
+  - {id: g50-07, type: choice, prompt: "Jag ___ ringa dig i morgon. (werde)", sentence: Jag ska ringa dig i morgon., accept: [ska], choices: [ska, blir, är], errors: [{answer: blir, tag: future}]}
+  - {id: g50-08, type: gap, prompt: "Vad vill du ___? (werden)", sentence: "Vad vill du bli?", accept: [bli], errors: [{answer: blir, tag: tense}, {answer: vara, tag: state}]}
+  - {id: g50-09, type: translate, prompt: Im Winter wird es dunkel., accept: [På vintern blir det mörkt., Det blir mörkt på vintern.], errors: [{answer: På vintern är det mörkt, tag: state}, {answer: På vintern ska det mörkt, tag: future}]}
+  - {id: g50-10, type: order, prompt: Gestern wurde der Chef böse., accept: [I går blev chefen arg.]}
+  - {id: g50-11, type: transform, prompt: "Barnen är trötta. (Sag, dass sie es gerade werden)", accept: [Barnen blir trötta.], errors: [{answer: Barnen ska trötta, tag: future}]}
+  - {id: g50-12, type: translate, prompt: Die Suppe ist kalt geworden., accept: [Soppan har blivit kall., Soppan blev kall.], errors: [{answer: Soppan är blivit kall, tag: with_be}]}
+  - {id: g50-13, type: gap, prompt: "Det ___ sent i går. (wurde)", sentence: Det blev sent i går., accept: [blev], errors: [{answer: blir, tag: tense}]}
+  - {id: g50-14, type: order, prompt: Wir werden morgen kommen., accept: [Vi ska komma i morgon., I morgon ska vi komma.]}
+  - {id: g50-15, type: translate, prompt: "Sie wurde sehr froh. (eine Frau)", accept: [Hon blev väldigt glad., Hon blev mycket glad.], errors: [{answer: Hon blir väldigt glad, tag: tense}, {answer: Hon var väldigt glad, tag: state}], holdout: true}
+  - {id: g50-16, type: gap, prompt: "Det har ___ varmt. (geworden)", sentence: Det har blivit varmt., accept: [blivit], errors: [{answer: blev, tag: tense}, {answer: varit, tag: state}], holdout: true}

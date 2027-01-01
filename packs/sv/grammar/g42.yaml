@@ -1,0 +1,33 @@
+id: g42
+lesson: 21
+title: Gestern oder schon lange
+rule: |-
+  Nennst du einen vergangenen Zeitpunkt, nimmst du die Vergangenheit: Jag jobbade i går.
+  Ohne Zeitpunkt nimmst du har: Jag har jobbat mycket.
+  Dauert etwas noch an, steht auch har, wo Deutsch die Gegenwart hat: Jag har bott här i tre år.
+contrast: "Deutsch: Ich wohne seit drei Jahren hier. Schwedisch: Jag har bott här i tre år."
+examples:
+  - {text: I går ringde chefen., translation: Gestern hat der Chef angerufen.}
+  - {text: Chefen har ringt., translation: Der Chef hat angerufen.}
+  - {text: Jag har väntat länge., translation: Ich warte schon lange.}
+tags:
+  point: "Mit i går, förra veckan oder i måndags steht die Vergangenheit ohne har."
+  lasting: "Was noch andauert, steht mit har: Jag har bott här i tre år."
+  since: "„Seit drei Jahren“ heißt i tre år."
+exercises:
+  - {id: g42-01, type: choice, prompt: "I går ___ jag hemma. (arbeiten)", sentence: I går jobbade jag hemma., accept: [jobbade], choices: [jobbade, har jobbat, jobbar], errors: [{answer: har jobbat, tag: point}, {answer: jobbar, tag: point}]}
+  - {id: g42-02, type: translate, prompt: Ich wohne seit drei Jahren hier., accept: [Jag har bott här i tre år.], errors: [{answer: Jag bor här i tre år, tag: lasting}, {answer: Jag har bott här sedan tre år, tag: since}, {answer: Jag bor här sedan tre år, tag: lasting}]}
+  - {id: g42-03, type: gap, prompt: "Förra veckan ___ vi en bil. (köpa)", sentence: Förra veckan köpte vi en bil., accept: [köpte], errors: [{answer: har köpt, tag: point}]}
+  - {id: g42-04, type: gap, prompt: "Jag ___ här länge. (jobba, immer noch)", sentence: Jag har jobbat här länge., accept: [har jobbat], errors: [{answer: jobbar, tag: lasting}]}
+  - {id: g42-05, type: order, prompt: Gestern hat sie den Chef angerufen., accept: [I går ringde hon chefen., Hon ringde chefen i går.]}
+  - {id: g42-06, type: translate, prompt: Ich warte seit einer Stunde., accept: [Jag har väntat i en timme.], errors: [{answer: Jag väntar i en timme, tag: lasting}, {answer: Jag har väntat sedan en timme, tag: since}]}
+  - {id: g42-07, type: choice, prompt: Vi ___ problemet i måndags., sentence: Vi löste problemet i måndags., accept: [löste], choices: [löste, har löst, löser], errors: [{answer: har löst, tag: point}]}
+  - {id: g42-08, type: translate, prompt: Gestern haben wir den Brief geschickt., accept: [I går skickade vi brevet., Vi skickade brevet i går.], errors: [{answer: I går har vi skickat brevet, tag: point}]}
+  - {id: g42-09, type: translate, prompt: "Wie lange wohnst du schon in Schweden?", accept: ["Hur länge har du bott i Sverige?"], errors: [{answer: Hur länge bor du i Sverige, tag: lasting}]}
+  - {id: g42-10, type: order, prompt: Die Kinder schlafen schon lange., accept: [Barnen har sovit länge.]}
+  - {id: g42-11, type: translate, prompt: Er hat letztes Jahr die Stelle gewechselt., accept: [Han bytte jobb förra året., Förra året bytte han jobb.], errors: [{answer: Han har bytt jobb förra året, tag: point}]}
+  - {id: g42-12, type: gap, prompt: "Min dotter ___ sjuk i två dagar. (vara, noch immer)", sentence: Min dotter har varit sjuk i två dagar., accept: [har varit], errors: [{answer: är, tag: lasting}]}
+  - {id: g42-13, type: transform, prompt: "Jag jobbar här. (Sag, dass es schon fünf Jahre sind)", accept: [Jag har jobbat här i fem år.], errors: [{answer: Jag jobbar här i fem år, tag: lasting}, {answer: Jag har jobbat här sedan fem år, tag: since}]}
+  - {id: g42-14, type: translate, prompt: Am Montag hat es geregnet., accept: [I måndags regnade det., Det regnade i måndags.], errors: [{answer: I måndags har det regnat, tag: point}]}
+  - {id: g42-15, type: translate, prompt: Ich arbeite seit zwei Jahren hier., accept: [Jag har jobbat här i två år., Jag har arbetat här i två år.], errors: [{answer: Jag jobbar här i två år, tag: lasting}, {answer: Jag har jobbat här sedan två år, tag: since}], holdout: true}
+  - {id: g42-16, type: gap, prompt: "I går ___ jag ett mejl. (skriva)", sentence: I går skrev jag ett mejl., accept: [skrev], errors: [{answer: har skrivit, tag: point}], holdout: true}

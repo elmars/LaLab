@@ -160,6 +160,8 @@ export const texts = {
     mastered: 'sitzt',
     parked: 'kommt später wieder',
   },
+  level: (name: string, lesson: number, of: number) => `Auf dem Weg zu ${name}: Lektion ${lesson} von ${of}`,
+  laterRules: 'Weitere Regeln kommen mit den nächsten Lektionen.',
   lastAnswers: (right: number, of: number) => `Zuletzt ${right} von ${of} richtig`,
 
   together: 'Zu zweit',

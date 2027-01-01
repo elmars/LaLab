@@ -1,0 +1,33 @@
+id: g55
+lesson: 28
+title: Als ich klein war
+rule: |-
+  när heißt „wann“, „wenn“ und „als“.
+  Im Satz danach folgen Person und Verb, und das Verb rückt nicht ans Ende: när jag var liten.
+  Beginnt der Satz mit när, folgt danach gleich das Verb: När jag var liten bodde vi i en by.
+contrast: "Deutsch: Als ich klein war, … Schwedisch: När jag var liten …"
+examples:
+  - {text: Jag sov när du ringde., translation: "Ich habe geschlafen, als du angerufen hast."}
+  - {text: När det regnar läser vi., translation: "Wenn es regnet, lesen wir."}
+  - {text: När hon kom var vi glada., translation: "Als sie kam, waren wir froh."}
+tags:
+  verb_last: "Das Verb steht gleich nach der Person, nicht am Ende."
+  verb_third: Nach dem Nebensatz kommt gleich das Verb.
+  when: "„Als“ heißt hier när, nicht som oder än."
+exercises:
+  - {id: g55-01, type: choice, prompt: "___ jag var liten bodde vi i en by. (als)", sentence: När jag var liten bodde vi i en by., accept: [När], choices: [När, Som, Än], errors: [{answer: Som, tag: when}, {answer: Än, tag: when}]}
+  - {id: g55-02, type: translate, prompt: "Als ich klein war, hatte ich einen Hund.", accept: [När jag var liten hade jag en hund.], errors: [{answer: När jag liten var hade jag en hund, tag: verb_last}, {answer: När jag var liten jag hade en hund, tag: verb_third}]}
+  - {id: g55-03, type: order, prompt: "Wenn es regnet, spielen die Kinder zu Hause.", accept: [När det regnar leker barnen hemma.], errors: [{answer: När det regnar barnen leker hemma, tag: verb_third}]}
+  - {id: g55-04, type: gap, prompt: "Jag sov ___ du ringde. (als)", sentence: Jag sov när du ringde., accept: [när], errors: [{answer: som, tag: when}, {answer: än, tag: when}]}
+  - {id: g55-05, type: translate, prompt: "Sie war froh, als du kamst. (eine Frau)", accept: [Hon var glad när du kom.], errors: [{answer: Hon var glad som du kom, tag: when}]}
+  - {id: g55-06, type: order, prompt: "Als wir nach Hause kamen, schliefen die Kinder.", accept: [När vi kom hem sov barnen.], errors: [{answer: När vi kom hem barnen sov, tag: verb_third}, {answer: När vi hem kom sov barnen, tag: verb_last}]}
+  - {id: g55-07, type: transform, prompt: "Jag var ung. Jag spelade handboll. (Beginne mit: När jag …)", accept: [När jag var ung spelade jag handboll.], errors: [{answer: När jag var ung jag spelade handboll, tag: verb_third}, {answer: När jag ung var spelade jag handboll, tag: verb_last}]}
+  - {id: g55-08, type: translate, prompt: "Ruf an, wenn du zu Hause bist!", accept: ["Ring när du är hemma!"], errors: [{answer: Ring när du hemma är, tag: verb_last}]}
+  - {id: g55-09, type: gap, prompt: "När jag ___ liten lekte vi ute. (war)", sentence: När jag var liten lekte vi ute., accept: [var]}
+  - {id: g55-10, type: order, prompt: "Als Oma jung war, hatten sie Kühe.", accept: [När mormor var ung hade de kor.], errors: [{answer: När mormor var ung de hade kor, tag: verb_third}]}
+  - {id: g55-11, type: translate, prompt: "Wenn ich müde bin, trinke ich Kaffee.", accept: [När jag är trött dricker jag kaffe.], errors: [{answer: När jag är trött jag dricker kaffe, tag: verb_third}, {answer: När jag trött är dricker jag kaffe, tag: verb_last}]}
+  - {id: g55-12, type: transform, prompt: "Solen skiner. Vi äter ute. (Beginne mit: När solen …)", accept: [När solen skiner äter vi ute.], errors: [{answer: När solen skiner vi äter ute, tag: verb_third}]}
+  - {id: g55-13, type: translate, prompt: "Ich habe gelesen, als du nach Hause kamst.", accept: [Jag läste när du kom hem.], errors: [{answer: Jag läste som du kom hem, tag: when}, {answer: Jag läste när du hem kom, tag: verb_last}]}
+  - {id: g55-14, type: gap, prompt: "Han var tio år ___ de flyttade. (als)", sentence: Han var tio år när de flyttade., accept: [när], errors: [{answer: som, tag: when}, {answer: än, tag: when}]}
+  - {id: g55-15, type: translate, prompt: "Als ich jung war, wohnte ich in einer Stadt.", accept: [När jag var ung bodde jag i en stad.], errors: [{answer: När jag var ung jag bodde i en stad, tag: verb_third}, {answer: När jag ung var bodde jag i en stad, tag: verb_last}], holdout: true}
+  - {id: g55-16, type: order, prompt: "Wenn die Gäste kommen, essen wir.", accept: [När gästerna kommer äter vi.], errors: [{answer: När gästerna kommer vi äter, tag: verb_third}], holdout: true}

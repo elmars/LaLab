@@ -226,6 +226,8 @@ export interface Progress {
   today: Today
   days: number
   lesson: { number: number; met: number; size: number }
+  /** What these lessons lead to. */
+  level: { name: string; lesson: number; of: number } | null
   words: Record<Skill, { met: number; secure: number }>
   grammar: {
     id: string

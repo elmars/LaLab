@@ -1,0 +1,33 @@
+id: g47
+lesson: 24
+title: "Sein Haus, ihr Haus"
+rule: |-
+  hans heißt „sein“, hennes heißt „ihr“ bei einer Frau, deras heißt „ihr“ bei mehreren.
+  Anders als min und din verändern sie sich nie: hans bil, hans hus, hans barn.
+  Das Nomen bleibt ohne Endung.
+contrast: "Deutsch: seine Frau, seinen Hund, seine Kinder. Schwedisch: hans fru, hans hund, hans barn."
+examples:
+  - {text: Hans hus är stort., translation: Sein Haus ist groß.}
+  - {text: Hennes bil är ny., translation: Ihr Auto ist neu.}
+  - {text: Jag känner deras barn., translation: Ich kenne ihre Kinder.}
+tags:
+  owner: "hans gehört zu einem Mann, hennes zu einer Frau, deras zu mehreren."
+  ending: "Nach hans, hennes und deras steht das Nomen ohne Endung."
+  form: "hans, hennes und deras verändern sich nie."
+exercises:
+  - {id: g47-01, type: choice, prompt: Erik har en hund. ___ hund är stor., sentence: Erik har en hund. Hans hund är stor., accept: [Hans], choices: [Hans, Hennes, Deras], errors: [{answer: Hennes, tag: owner}, {answer: Deras, tag: owner}]}
+  - {id: g47-02, type: gap, prompt: "Min syster bor här. ___ hus är gult. (ihr)", sentence: Min syster bor här. Hennes hus är gult., accept: [Hennes], errors: [{answer: Hans, tag: owner}, {answer: Deras, tag: owner}]}
+  - {id: g47-03, type: translate, prompt: Seine Frau ist Ärztin., accept: [Hans fru är läkare.], errors: [{answer: Hennes fru är läkare, tag: owner}, {answer: Hans frun är läkare, tag: ending}]}
+  - {id: g47-04, type: gap, prompt: "Vi har snälla grannar. ___ barn leker här. (ihre)", sentence: Vi har snälla grannar. Deras barn leker här., accept: [Deras], errors: [{answer: Hennes, tag: owner}, {answer: Hans, tag: owner}]}
+  - {id: g47-05, type: order, prompt: "Ich kenne ihre Kinder. (von einer Frau)", accept: [Jag känner hennes barn.]}
+  - {id: g47-06, type: translate, prompt: "Ihr Hund ist alt. (von mehreren)", accept: [Deras hund är gammal.], errors: [{answer: Hennes hund är gammal, tag: owner}, {answer: Deras hunden är gammal, tag: ending}]}
+  - {id: g47-07, type: gap, prompt: "Jag har lånat ___ stege. (seine)", sentence: Jag har lånat hans stege., accept: [hans], errors: [{answer: hennes, tag: owner}, {answer: hansa, tag: form}]}
+  - {id: g47-08, type: translate, prompt: "Ist das ihr Fahrrad? (von einer Frau)", accept: ["Är det hennes cykel?"], errors: [{answer: Är det hans cykel, tag: owner}, {answer: Är det hennes cykeln, tag: ending}]}
+  - {id: g47-09, type: gap, prompt: "Jag söker hennes ___. (Tasche)", sentence: Jag söker hennes väska., accept: [väska], errors: [{answer: väskan, tag: ending}]}
+  - {id: g47-10, type: transform, prompt: "Min bror har en röd bil. (Wessen Auto? Beginne mit „Hans“ und sag, dass es rot ist)", accept: [Hans bil är röd.], errors: [{answer: Hans bilen är röd, tag: ending}, {answer: Hennes bil är röd, tag: owner}]}
+  - {id: g47-11, type: translate, prompt: "Wo sind seine Schlüssel?", accept: ["Var är hans nycklar?"], errors: [{answer: Var är hans nycklarna, tag: ending}, {answer: Var är hennes nycklar, tag: owner}]}
+  - {id: g47-12, type: order, prompt: "Ihr Haus liegt am See. (von mehreren)", accept: [Deras hus ligger vid sjön.]}
+  - {id: g47-13, type: gap, prompt: "Pojken är snäll. ___ mamma jobbar här. (seine)", sentence: Pojken är snäll. Hans mamma jobbar här., accept: [Hans], errors: [{answer: Hennes, tag: owner}, {answer: Deras, tag: owner}]}
+  - {id: g47-14, type: translate, prompt: Seine Kinder gehen zur Schule., accept: [Hans barn går till skolan.], errors: [{answer: Hans barnen går till skolan, tag: ending}, {answer: Hennes barn går till skolan, tag: owner}]}
+  - {id: g47-15, type: translate, prompt: "Ihr Auto steht dort. (von einer Frau)", accept: [Hennes bil står där.], errors: [{answer: Hans bil står där, tag: owner}, {answer: Hennes bilen står där, tag: ending}], holdout: true}
+  - {id: g47-16, type: gap, prompt: "Anna och Erik har flyttat. Jag har ___ adress. (ihre)", sentence: Anna och Erik har flyttat. Jag har deras adress., accept: [deras], errors: [{answer: hennes, tag: owner}, {answer: hans, tag: owner}], holdout: true}

@@ -180,6 +180,8 @@ class PackMeta(_Model):
     feminine: str = ""
     # What the pronouns mean, for the choice when somebody tells about a person.
     pronouns: dict[str, str] = {}
+    # Levels of the Common European Framework, each with its last lesson, in order.
+    levels: dict[str, int] = {}
     # Synthetic voices, the one for new words first.
     voices: tuple[str, ...] = ()
 

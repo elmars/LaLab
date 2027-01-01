@@ -1,0 +1,34 @@
+id: g43
+lesson: 22
+title: "Gewesen, gesehen, gegessen"
+rule: |-
+  Häufige Verben haben nach har eine eigene Form:
+  vara – varit, ha – haft, göra – gjort, gå – gått, komma – kommit, se – sett, få – fått, ta – tagit, äta – ätit, dricka – druckit, skriva – skrivit, säga – sagt.
+  Auch hier steht immer har.
+contrast: "Deutsch: Ich bin gewesen, ich bin gekommen. Schwedisch: Jag har varit, jag har kommit."
+examples:
+  - {text: "Har du ätit?", translation: "Hast du gegessen?"}
+  - {text: Jag har varit i Norge., translation: Ich bin in Norwegen gewesen.}
+  - {text: Hon har gått hem., translation: Sie ist nach Hause gegangen.}
+tags:
+  with_be: "Auch bei „gewesen“ und „gekommen“ steht har, nicht är."
+  past_form: "Nach har steht nicht die Vergangenheit, sondern die eigene Form: sett, nicht såg."
+  verb_last: "Das zweite Verb steht gleich hinter har, nicht am Ende."
+  regular: Dieses Verb hat eine eigene Form.
+exercises:
+  - {id: g43-01, type: choice, prompt: "Har du ___ i Norge? (gewesen)", sentence: "Har du varit i Norge?", accept: [varit], choices: [var, varit, vara], errors: [{answer: var, tag: past_form}]}
+  - {id: g43-02, type: gap, prompt: "Jag har ___ en älg. (sehen: se)", sentence: Jag har sett en älg., accept: [sett], errors: [{answer: såg, tag: past_form}, {answer: seat, tag: regular}]}
+  - {id: g43-03, type: translate, prompt: Ich bin in Dänemark gewesen., accept: [Jag har varit i Danmark.], errors: [{answer: Jag är varit i Danmark, tag: with_be}, {answer: Jag har i Danmark varit, tag: verb_last}, {answer: Jag har var i Danmark, tag: past_form}]}
+  - {id: g43-04, type: gap, prompt: "Har ni ___ middag? (essen: äta)", sentence: "Har ni ätit middag?", accept: [ätit], errors: [{answer: åt, tag: past_form}, {answer: ätat, tag: regular}]}
+  - {id: g43-05, type: order, prompt: Die Gäste sind schon gekommen., accept: [Gästerna har redan kommit.]}
+  - {id: g43-06, type: translate, prompt: "Sie hat einen Brief geschrieben. (eine Frau)", accept: [Hon har skrivit ett brev.], errors: [{answer: Hon har skrev ett brev, tag: past_form}, {answer: Hon har ett brev skrivit, tag: verb_last}]}
+  - {id: g43-07, type: gap, prompt: "Vad har du ___ i dag? (machen: göra)", sentence: "Vad har du gjort i dag?", accept: [gjort], errors: [{answer: gjorde, tag: past_form}]}
+  - {id: g43-08, type: translate, prompt: Die Kinder sind nach Hause gegangen., accept: [Barnen har gått hem.], errors: [{answer: Barnen är gått hem, tag: with_be}, {answer: Barnen har gick hem, tag: past_form}]}
+  - {id: g43-09, type: gap, prompt: "Jag har ___ för mycket kaffe. (trinken: dricka)", sentence: Jag har druckit för mycket kaffe., accept: [druckit], errors: [{answer: drack, tag: past_form}, {answer: drickat, tag: regular}]}
+  - {id: g43-10, type: transform, prompt: "Vi tar tåget. (Sag, dass ihr es getan habt)", accept: [Vi har tagit tåget.], errors: [{answer: Vi har tog tåget, tag: past_form}, {answer: Vi har tåget tagit, tag: verb_last}]}
+  - {id: g43-11, type: order, prompt: "Hast du das Schloss gesehen?", accept: ["Har du sett slottet?"], errors: [{answer: Har du slottet sett, tag: verb_last}]}
+  - {id: g43-12, type: translate, prompt: "Was hat er gesagt?", accept: ["Vad har han sagt?"], errors: [{answer: Vad har han sa, tag: past_form}]}
+  - {id: g43-13, type: gap, prompt: "Min son har ___ en cykel. (bekommen: få)", sentence: Min son har fått en cykel., accept: [fått], errors: [{answer: fick, tag: past_form}, {answer: fådat, tag: regular}]}
+  - {id: g43-14, type: transform, prompt: "Jag har feber. (Sag mit har, dass es vorbei ist)", accept: [Jag har haft feber.], errors: [{answer: Jag har hade feber, tag: past_form}]}
+  - {id: g43-15, type: translate, prompt: Wir haben Fisch gegessen., accept: [Vi har ätit fisk.], errors: [{answer: Vi har åt fisk, tag: past_form}, {answer: Vi har fisk ätit, tag: verb_last}], holdout: true}
+  - {id: g43-16, type: gap, prompt: "Hon har ___ bussen. (nehmen: ta)", sentence: Hon har tagit bussen., accept: [tagit], errors: [{answer: tog, tag: past_form}, {answer: tat, tag: regular}], holdout: true}

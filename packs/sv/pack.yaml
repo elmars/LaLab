@@ -5,6 +5,7 @@ base_language: de
 distinct_letters: åäö
 base_articles: [der, die, das, den, dem, ein, eine, einen, einem, einer]
 names: [Anna, Erik, Johan, Lisa]
+levels: {A1: 20, A2: 44}
 genitive: s
 feminine: hon
 pronouns: {hon: sie, han: er, hen: weder noch}

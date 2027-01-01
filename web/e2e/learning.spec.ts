@@ -142,6 +142,7 @@ test('a new rule with every kind of grammar exercise', async ({ page }) => {
   await button(page, 'Fortschritt').click()
   await expect(page.getByText('Zuletzt 3 von 4 richtig')).toBeVisible()
   await expect(page.getByText('in Übung')).toBeVisible()
+  await expect(page.getByText('Auf dem Weg zu A1: Lektion 1 von 20')).toBeVisible()
 })
 
 test('a lost connection costs nothing: the same answer is sent again', async ({ page }) => {

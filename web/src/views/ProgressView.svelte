@@ -6,6 +6,10 @@
   let { progress, onabout, onback }: { progress: Progress; onabout: () => void; onback: () => void } = $props()
 
   const order: Skill[] = ['hear', 'read', 'write', 'say']
+  // A long list of what is still to come would only discourage.
+  const near = $derived(
+    progress.grammar.filter((p) => p.status !== 'open' || p.lesson <= progress.lesson.number + 1),
+  )
   const skills = $derived(order.map((name) => ({ name, ...progress.words[name] })))
 </script>
 
@@ -34,6 +38,7 @@
 <section>
   <h2>{texts.lesson(progress.lesson.number)}</h2>
   <progress max={progress.lesson.size} value={progress.lesson.met} aria-label={texts.wordsHeading}></progress>
+  {#if progress.level}<p>{texts.level(progress.level.name, progress.level.lesson, progress.level.of)}</p>{/if}
   <p>{texts.lessonWords(progress.lesson.met, progress.lesson.size)}</p>
 </section>
 
@@ -54,7 +59,7 @@
 <section>
   <h2>{texts.grammarHeading}</h2>
   <dl>
-    {#each progress.grammar as pattern (pattern.id)}
+    {#each near as pattern (pattern.id)}
       <div class={{ open: pattern.status === 'open' }}>
         <dt>{pattern.title}</dt>
         <dd class={{ mastered: pattern.status === 'mastered' }}>{texts.status[pattern.status]}</dd>
@@ -64,6 +69,9 @@
       </div>
     {/each}
   </dl>
+  {#if near.length < progress.grammar.length}
+    <p>{texts.laterRules}</p>
+  {/if}
 </section>
 
 <button class="quiet" type="button" onclick={onabout}>{texts.aboutYou}</button>

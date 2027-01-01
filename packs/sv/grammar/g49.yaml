@@ -1,0 +1,33 @@
+id: g49
+lesson: 25
+title: "Ich wasche mich, sie waschen sich"
+rule: |-
+  Jede Person hat ihr eigenes Wort: jag – mig, du – dig, han, hon, de – sig, vi – oss, ni – er.
+  Es steht direkt nach dem Verb: Jag sätter mig.
+  Manche Verben brauchen es nur auf Schwedisch: lära sig (lernen), gifta sig (heiraten), lägga sig (ins Bett gehen).
+contrast: "Deutsch: Ich lerne Schwedisch. Schwedisch: Jag lär mig svenska."
+examples:
+  - {text: Hon tvättar sig., translation: Sie wäscht sich.}
+  - {text: Vi måste skynda oss., translation: Wir müssen uns beeilen.}
+  - {text: De har gift sig., translation: Sie haben geheiratet.}
+tags:
+  person: "Das Wort muss zur Person passen: jag – mig, vi – oss, hon – sig."
+  missing: "Dieses Verb braucht mig, dig, sig, oss oder er."
+  place: Das kleine Wort steht direkt nach dem Verb.
+exercises:
+  - {id: g49-01, type: choice, prompt: Jag måste tvätta ___., sentence: Jag måste tvätta mig., accept: [mig], choices: [mig, sig, dig], errors: [{answer: sig, tag: person}, {answer: dig, tag: person}]}
+  - {id: g49-02, type: gap, prompt: Barnen har klätt på ___., sentence: Barnen har klätt på sig., accept: [sig], errors: [{answer: dem, tag: person}, {answer: er, tag: person}]}
+  - {id: g49-03, type: translate, prompt: Ich lerne Schwedisch., accept: [Jag lär mig svenska.], errors: [{answer: Jag lär svenska, tag: missing}, {answer: Jag lär sig svenska, tag: person}, {answer: Jag lär svenska mig, tag: place}]}
+  - {id: g49-04, type: gap, prompt: Vi måste skynda ___., sentence: Vi måste skynda oss., accept: [oss], errors: [{answer: sig, tag: person}, {answer: er, tag: person}]}
+  - {id: g49-05, type: order, prompt: Sie setzt sich auf das Sofa., accept: [Hon sätter sig på soffan.]}
+  - {id: g49-06, type: translate, prompt: "Sie heiraten im Mai. (mehrere)", accept: [De gifter sig i maj.], errors: [{answer: De gifter i maj, tag: missing}, {answer: De gifter dem i maj, tag: person}]}
+  - {id: g49-07, type: gap, prompt: "Har du kammat ___?", sentence: "Har du kammat dig?", accept: [dig], errors: [{answer: sig, tag: person}]}
+  - {id: g49-08, type: translate, prompt: "Beeil dich!", accept: ["Skynda dig!"], errors: [{answer: Skynda, tag: missing}, {answer: Skynda sig, tag: person}]}
+  - {id: g49-09, type: gap, prompt: Ni kan sätta ___ här., sentence: Ni kan sätta er här., accept: [er], errors: [{answer: sig, tag: person}, {answer: oss, tag: person}]}
+  - {id: g49-10, type: order, prompt: Ich lege mich um zehn Uhr hin., accept: [Jag lägger mig klockan tio., Klockan tio lägger jag mig.]}
+  - {id: g49-11, type: translate, prompt: Er rasiert sich jeden Morgen., accept: [Han rakar sig varje morgon., Varje morgon rakar han sig.], errors: [{answer: Han rakar varje morgon, tag: missing}, {answer: Han rakar honom varje morgon, tag: person}]}
+  - {id: g49-12, type: transform, prompt: "Jag tvättar mig. (Sag es über deine Schwester: Hon …)", accept: [Hon tvättar sig.], errors: [{answer: Hon tvättar mig, tag: person}, {answer: Hon tvättar henne, tag: person}]}
+  - {id: g49-13, type: gap, prompt: Min son har lärt ___ att simma., sentence: Min son har lärt sig att simma., accept: [sig], errors: [{answer: honom, tag: person}, {answer: mig, tag: person}]}
+  - {id: g49-14, type: translate, prompt: Wir haben viel gelernt., accept: [Vi har lärt oss mycket.], errors: [{answer: Vi har lärt mycket, tag: missing}, {answer: Vi har lärt sig mycket, tag: person}]}
+  - {id: g49-15, type: translate, prompt: Die Kinder müssen sich waschen., accept: [Barnen måste tvätta sig.], errors: [{answer: Barnen måste tvätta, tag: missing}, {answer: Barnen måste sig tvätta, tag: place}, {answer: Barnen måste tvätta dem, tag: person}], holdout: true}
+  - {id: g49-16, type: gap, prompt: Jag vill inte röra ___., sentence: Jag vill inte röra mig., accept: [mig], errors: [{answer: sig, tag: person}], holdout: true}

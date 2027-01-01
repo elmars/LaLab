@@ -16,6 +16,7 @@
     me,
     api,
     lastRound = true,
+    quiet = false,
     onfinish,
   }: {
     exercise: Exercise
@@ -24,6 +25,8 @@
     api: Api
     /** Whether a mistake is settled with this answer, or comes back later. */
     lastRound?: boolean
+    /** Nothing makes a sound by itself. */
+    quiet?: boolean
     onfinish: (outcome: Outcome) => void
   } = $props()
 
@@ -93,7 +96,7 @@
 <div class="task">
   <h1>{texts.instructions[typed ? 'write_word' : exercise.type]}</h1>
   {#if exercise.audio && !typed}
-    <Listen url={api.soundUrl(exercise.audio)} auto={exercise.type === 'hear_meaning'} />
+    <Listen url={api.soundUrl(exercise.audio)} auto={exercise.type === 'hear_meaning' && !quiet} />
   {/if}
   {#if exercise.prompt}
     <p class={['prompt writing', { short: exercise.kind === 'word' }]} lang={promptLang} data-testid="prompt">

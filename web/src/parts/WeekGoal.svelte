@@ -1,8 +1,8 @@
 <script lang="ts">
   import { texts } from '../lib/texts'
-  import type { Connected } from '../lib/types'
+  import type { PairPage } from '../lib/types'
 
-  let { goal, partner }: { goal: Connected['goal']; partner: string } = $props()
+  let { goal, partner }: { goal: PairPage['goal']; partner: string } = $props()
 </script>
 
 <section>

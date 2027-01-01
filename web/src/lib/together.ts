@@ -1,12 +1,19 @@
 import { texts } from './texts'
-import type { Connected, Duel, DuelKind } from './types'
+import type { Duel, DuelKind, PairPage } from './types'
 
 const KINDS: DuelKind[] = ['words', 'voice']
 
-/** The kind of duel that deserves the one strong button: first what waits for me, then something new. */
-export function nextUp({ duels }: Connected): DuelKind | null {
-  const waits = (kind: DuelKind) => duels[kind]?.open?.done === false
-  const isFree = (kind: DuelKind) => duels[kind]?.open === null && duels[kind]?.missing_words === 0
+/**
+ * The kind of duel that deserves the one strong button: first what waits for me, then something new.
+ * While somebody learns quietly, it is nothing that has to be heard or said.
+ */
+export function nextUp({ duels }: PairPage, quiet = false): DuelKind | null {
+  const waits = (kind: DuelKind) => {
+    const open = duels[kind]?.open
+    return !!open && !open.done && !(quiet && open.aloud)
+  }
+  const isFree = (kind: DuelKind) =>
+    duels[kind]?.open === null && duels[kind]?.missing_words === 0 && !(quiet && kind === 'voice')
   return KINDS.find(waits) ?? KINDS.find(isFree) ?? null
 }
 

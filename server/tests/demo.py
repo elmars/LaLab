@@ -126,6 +126,8 @@ PEOPLE = {
     "kira": ALL_WORDS, "leo": ALL_WORDS,
     "maja": ALL_WORDS, "nils.with.a.long.name@mail.example.org": ALL_WORDS,
     "otto": ALL_WORDS, "pia": ALL_WORDS,
+    "rolf": ALL_WORDS, "sanna": ALL_WORDS, "tilda": ALL_WORDS,
+    "uwe": ALL_WORDS, "vera": ALL_WORDS,
 }  # fmt: skip
 
 

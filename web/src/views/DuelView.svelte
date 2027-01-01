@@ -13,6 +13,7 @@
     me,
     api,
     learned,
+    quiet,
     busy,
     onreload,
     onchallenge,
@@ -23,6 +24,7 @@
     api: Api
     /** Seconds spent learning today. */
     learned: number
+    quiet: boolean
     busy: boolean
     /** Asks the server how this duel stands. */
     onreload: () => void
@@ -61,7 +63,7 @@
   {:else}
     {#key played}
       {const exercise = $derived(duel.tasks[played])}
-      {#if exercise}<Exercise {exercise} {me} {api} submit={answer(played)} onfinish={next} />{/if}
+      {#if exercise}<Exercise {exercise} {me} {api} {quiet} submit={answer(played)} onfinish={next} />{/if}
     {/key}
   {/if}
 {:else}

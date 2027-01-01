@@ -147,26 +147,36 @@ export const texts = {
   together: 'Zu zweit',
   togetherHint: (waiting: Waiting | null) => {
     if (!waiting) return 'Gemeinsames Wochenziel und Duelle'
-    return {
-      invitation: `Einladung von ${waiting.name}`,
-      challenge: `${waiting.name} hat dich herausgefordert`,
-      unfinished: `Dein Duell mit ${waiting.name} wartet`,
-      stake: `${waiting.name} schlägt einen Einsatz vor`,
-    }[waiting.what]
+    const { what, name, more } = waiting
+    const hint = {
+      invitation: `Einladung von ${name}`,
+      challenge: `${name} hat dich herausgefordert`,
+      unfinished: `Dein Duell mit ${name} wartet`,
+      stake: `${name} schlägt einen Einsatz vor`,
+    }[what]
+    return more ? `${hint}, und noch mehr` : hint
   },
+  waitingHere: {
+    challenge: 'Hat dich herausgefordert',
+    unfinished: 'Euer Duell wartet auf dich',
+    stake: 'Schlägt einen Einsatz vor',
+  },
+  nothingWaits: 'Wochenziel und Duelle',
   togetherWith: (name: string) => `Du und ${name}`,
   you: 'Du',
   togetherExplained:
-    'Lernt zu zweit: mit einem gemeinsamen Wochenziel und Duellen, die jeder spielt, wann es passt.',
+    'Lernt zu zweit: mit einem gemeinsamen Wochenziel und Duellen, die jeder spielt, wann es passt. ' +
+    'Du kannst dich mit mehreren verbinden.',
   invitationFrom: (name: string) => `${name} möchte mit dir zusammen lernen.`,
   invitationMeans: 'Ihr seht dann gegenseitig eure Beiträge zum Wochenziel und die Ergebnisse eurer Duelle.',
   accept: 'Annehmen',
   decline: 'Ablehnen',
   inviteHeading: 'Wen möchtest du einladen?',
+  others: 'Mit jemand anderem lernen',
   invite: (name: string) => `${name} einladen`,
   invited: (name: string) => `Deine Einladung an ${name} ist unterwegs.`,
   withdraw: 'Einladung zurückziehen',
-  nobodyThere: 'Außer dir hat hier noch niemand LaLab geöffnet, der frei ist.',
+  nobodyThere: 'Hier ist gerade niemand, den du einladen könntest. Wer LaLab einmal geöffnet hat, erscheint hier.',
   endTogether: 'Verbindung beenden',
   endConfirm: 'Dann werden eure Duelle und Einsätze gelöscht, auch das Ergebnis dieser Woche.',
   endYes: 'Ja, beenden',
@@ -196,6 +206,7 @@ export const texts = {
   goOn: (n: number, all: number) => `Weiter geht es, ${n} von ${all} sind gespielt`,
   partnerPlayed: (name: string) => `${name} hat schon gespielt`,
   waitingFor: (name: string) => `Jetzt ist ${name} dran. Das Ergebnis seht ihr, wenn beide gespielt haben.`,
+  needsSound: 'Mit Hören oder Sprechen, also nichts für leise Momente',
   openUntil: (date: string) =>
     `Offen bis ${new Date(date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}`,
   duelScore: {
@@ -221,7 +232,7 @@ export const texts = {
   duelsWon: 'Gewonnene Duelle',
   stake: 'Einsatz',
   stakeQuestion: 'Worum spielt ihr diese Woche?',
-  stakeHint: 'Zum Beispiel: kocht am Sonntag. Einlösen muss es, wer weniger Duelle gewinnt.',
+  stakeHint: 'Zum Beispiel: deckt am Sonntag den Tisch. Einlösen muss es, wer weniger Duelle gewinnt.',
   propose: 'Vorschlagen',
   stakeMine: (name: string) => `Dein Vorschlag. ${name} muss noch zustimmen.`,
   stakeTheirs: (name: string) => `Vorschlag von ${name}`,

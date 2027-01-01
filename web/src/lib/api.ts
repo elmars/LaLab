@@ -4,13 +4,14 @@ import type {
   Arena,
   DuelKind,
   Me,
+  PairPage,
+  People,
   Practice,
   PracticeItem,
   Progress,
   Reply,
   Session,
   Spoken,
-  Together,
 } from './types'
 
 const TIMEOUT_MS = 15_000
@@ -105,16 +106,19 @@ export function createApi(base: string, fetcher: typeof fetch = (...args) => fet
     /** The running total of one visit, so that a report may be sent twice. */
     time: (visit: string, seconds: number) => request<{ today: number }>('/time', { visit, seconds }, true),
     progress: () => request<Progress>('/progress'),
-    together: () => request<Together>('/together'),
-    invite: (username: string) => request<Together>('/together/invite', { username }),
-    accept: (username: string) => request<Together>('/together/accept', { username }),
+    people: () => request<People>('/together'),
+    invite: (username: string) => request<People>('/together/invite', { username }),
+    accept: (username: string) => request<People>('/together/accept', { username }),
     /** Turns an invitation down, or takes back my own. */
-    decline: (username: string) => request<Together>('/together/decline', { username }),
-    endTogether: (username: string) => request<Together>('/together/end', { username }),
-    proposeStake: (text: string) => request<Together>('/together/stake', { text }),
-    agreeToStake: (proposal: string) => request<Together>('/together/stake/agree', { proposal }),
+    decline: (username: string) => request<People>('/together/decline', { username }),
+    pair: (id: string) => request<PairPage>(`/together/pairs/${id}`),
+    endPair: (id: string) => request<People>(`/together/pairs/${id}/end`, {}),
+    proposeStake: (id: string, text: string) => request<PairPage>(`/together/pairs/${id}/stake`, { text }),
+    agreeToStake: (id: string, proposal: string) =>
+      request<PairPage>(`/together/pairs/${id}/stake/agree`, { proposal }),
     /** Starts a duel, or returns the one that is open already. */
-    challenge: (kind: DuelKind) => request<Arena>('/together/duels', { kind }),
+    challenge: (pairId: string, kind: DuelKind, quiet: boolean) =>
+      request<Arena>(`/together/pairs/${pairId}/duels`, { kind, quiet }),
     duel: (id: string) => request<Arena>(`/together/duels/${id}`),
     answerDuel: (id: string, task: number, { answerId, answer, giveUp }: Given) =>
       request<Reply>(`/together/duels/${id}/answers`, {

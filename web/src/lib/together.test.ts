@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { createAnswerIds } from './answerIds'
+import { texts } from './texts'
 import { nextUp, outcomeOf, pairsOfScores } from './together'
-import type { Connected, Duel, DuelOffer } from './types'
+import type { Duel, DuelOffer, PairPage } from './types'
 
 const duel = (values: Partial<Duel> = {}): Duel => ({
   id: 'd',
@@ -16,11 +17,12 @@ const duel = (values: Partial<Duel> = {}): Duel => ({
   partner_done: false,
   result: null,
   word: null,
+  aloud: false,
   ...values,
 })
 const offer = (values: Partial<DuelOffer> = {}): DuelOffer => ({ open: null, missing_words: 0, ...values })
-const next = (words: DuelOffer, voice: DuelOffer | null = null) =>
-  nextUp({ duels: { words, voice } } as Connected)
+const next = (words: DuelOffer, voice: DuelOffer | null = null, quiet = false) =>
+  nextUp({ duels: { words, voice } } as PairPage, quiet)
 
 describe('what to do next', () => {
   test('a duel that waits for me goes first', () => {
@@ -32,6 +34,14 @@ describe('what to do next', () => {
     expect(next(offer(), offer())).toBe('words')
     expect(next(offer({ open: duel({ done: true }) }), offer())).toBe('voice')
     expect(next(offer({ missing_words: 2 }), offer())).toBe('voice')
+  })
+
+  test('nothing that needs sound while learning quietly', () => {
+    const spoken = duel({ kind: 'voice', aloud: true })
+    expect(next(offer(), offer({ open: spoken }), true)).toBe('words')
+    expect(next(offer({ missing_words: 1 }), offer(), true)).toBeNull()
+    expect(next(offer({ open: duel({ aloud: true }) }), offer(), true)).toBeNull()
+    expect(next(offer({ open: duel() }), offer(), true)).toBe('words')
   })
 
   test('sometimes there is nothing to do but wait', () => {
@@ -52,6 +62,18 @@ describe('how a duel ended', () => {
 
   test('without a result it has expired', () => {
     expect(outcomeOf(duel({ status: 'expired' }), 'ben')).toBe('Abgelaufen')
+  })
+})
+
+describe('what the home page says', () => {
+  test('names the person and the matter', () => {
+    expect(texts.togetherHint({ what: 'challenge', name: 'ben', more: 0 })).toBe('ben hat dich herausgefordert')
+    expect(texts.togetherHint({ what: 'invitation', name: 'ben', more: 0 })).toBe('Einladung von ben')
+    expect(texts.togetherHint(null)).not.toContain('ben')
+  })
+
+  test('mentions briefly that there is more', () => {
+    expect(texts.togetherHint({ what: 'stake', name: 'ben', more: 2 })).toMatch(/^ben .*, und noch mehr$/)
   })
 })
 

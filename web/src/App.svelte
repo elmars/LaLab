@@ -3,14 +3,15 @@
   import { createStopwatch } from './lib/stopwatch'
   import { isQuiet, rememberQuiet } from './lib/quiet'
   import { texts } from './lib/texts'
-  import type { Arena, DuelKind, Me, Practice, Progress, Session, Together } from './lib/types'
+  import type { Arena, DuelKind, Me, PairPage, People, Practice, Progress, Session } from './lib/types'
   import Failure from './parts/Failure.svelte'
   import DuelView from './views/DuelView.svelte'
   import Home from './views/Home.svelte'
+  import PairView from './views/PairView.svelte'
+  import PeopleView from './views/PeopleView.svelte'
   import PracticeView from './views/PracticeView.svelte'
   import ProgressView from './views/ProgressView.svelte'
   import SessionView from './views/SessionView.svelte'
-  import TogetherView from './views/TogetherView.svelte'
 
   // Empty means: the server that delivered this page. An app for iOS would set its address here.
   const api = createApi(import.meta.env.VITE_API_BASE ?? '')
@@ -20,7 +21,8 @@
     | { name: 'session'; session: Session }
     | { name: 'practice'; practice: Practice }
     | { name: 'progress'; progress: Progress }
-    | { name: 'together'; page: Together }
+    | { name: 'people'; people: People }
+    | { name: 'pair'; page: PairPage }
     | { name: 'duel'; duel: Arena }
 
   // Views change without changing the address, because iOS then asks for the microphone again.
@@ -84,36 +86,62 @@
     attempt(async () => {
       view = { name: 'progress', progress: await api.progress() }
     })
-  /** The page about the two of us, after doing something there if `action` is given. */
-  const showTogether = (action = api.together) =>
-    attempt(async () => {
-      const page = await action().catch((error) => {
-        // The other one was faster, so what is needed is the page as it is now.
-        if (error instanceof ApiError && error.kind === 'refused') return api.together()
-        throw error
-      })
-      if (view.name !== 'together') window.scrollTo(0, 0)
-      view = { name: 'together', page }
+  /** Whoever was faster, or ended the connection: what is needed then is what holds now. */
+  const orElse = <T,>(action: () => Promise<T>, instead: () => Promise<T>) =>
+    action().catch((error) => {
+      if (error instanceof ApiError && error.kind === 'refused') return instead()
+      throw error
     })
-  const openDuel = (action: () => Promise<Arena>) =>
+  function show(next: View) {
+    if (view.name !== next.name) window.scrollTo(0, 0)
+    view = next
+  }
+
+  // With a single connection there is nobody to choose, so the list is left out.
+  let skipped = $state(false)
+  const showPeople = (action = api.people) =>
     attempt(async () => {
-      let duel: Arena
-      try {
-        duel = await action()
-      } catch (error) {
-        if (error instanceof ApiError && error.kind === 'refused') return leaveDuel()
-        throw error
-      }
-      const before = view.name
+      skipped = false
+      show({ name: 'people', people: await orElse(action, api.people) })
+    })
+  const showTogether = () =>
+    attempt(async () => {
+      const people = await api.people()
+      const [only, another] = people.connected
+      skipped = !!only && !another && !people.invitations.length
+      if (only && skipped) await showPair(only.id)
+      else show({ name: 'people', people })
+    })
+  const accept = (name: string) =>
+    attempt(async () => {
+      const people = await orElse(() => api.accept(name), api.people)
+      const pair = people.connected.find((c) => c.name === name)
+      if (pair) await showPair(pair.id)
+      else show({ name: 'people', people })
+    })
+  const showPair = (id: string, action = () => api.pair(id)) =>
+    attempt(async () => {
+      const asItIs = () => orElse<PairPage | null>(() => api.pair(id), async () => null)
+      const page = await orElse<PairPage | null>(action, asItIs)
+      if (page) show({ name: 'pair', page })
+      else await showPeople()
+    })
+
+  const openDuel = (pairId: string, action: () => Promise<Arena>) =>
+    attempt(async () => {
+      const duel = await orElse<Arena | null>(action, async () => null)
+      if (!duel) return leaveDuel(pairId)
+      const playing = view.name === 'duel'
       view = { name: 'duel', duel }
       window.scrollTo(0, 0)
-      if (before !== 'duel') stopwatch.start(learned)
+      if (!playing) stopwatch.start(learned)
     })
-  const playDuel = (id: string) => openDuel(() => api.duel(id))
-  const challenge = (kind: DuelKind) => openDuel(() => api.challenge(kind))
-  async function leaveDuel() {
+  const playDuel = (pairId: string, id: string) => openDuel(pairId, () => api.duel(id))
+  const challenge = (pairId: string, kind: DuelKind) =>
+    openDuel(pairId, () => api.challenge(pairId, kind, quiet))
+  async function leaveDuel(pairId: string) {
     await stopwatch.stop()
-    await showTogether()
+    await showPair(pairId)
   }
   const refresh = () =>
     attempt(async () => {
@@ -148,22 +176,36 @@
       onquiet={beQuiet}
       onstart={start}
       onpractise={practise}
-      ontogether={() => showTogether()}
+      ontogether={showTogether}
       onprogress={showProgress}
     />
   {:else if view.name === 'practice'}
     <PracticeView practice={view.practice} {me} {api} {learned} onback={goHome} />
   {:else if view.name === 'progress'}
     <ProgressView progress={view.progress} onback={goHome} />
-  {:else if view.name === 'together'}
-    <TogetherView
-      page={view.page}
+  {:else if view.name === 'people'}
+    <PeopleView
+      people={view.people}
       {api}
       {busy}
-      onchange={showTogether}
-      onplay={playDuel}
-      onchallenge={challenge}
+      onchange={showPeople}
+      onaccept={accept}
+      onopen={(id) => showPair(id)}
       onback={goHome}
+    />
+  {:else if view.name === 'pair'}
+    {const { page } = $derived(view)}
+    <PairView
+      {page}
+      {api}
+      {quiet}
+      {busy}
+      onchange={(action) => showPair(page.id, action)}
+      onplay={(id) => playDuel(page.id, id)}
+      onchallenge={(kind) => challenge(page.id, kind)}
+      onend={() => showPeople(() => api.endPair(page.id))}
+      onothers={skipped ? () => showPeople() : undefined}
+      onback={skipped ? goHome : () => showPeople()}
     />
   {:else if view.name === 'duel'}
     {const { duel } = $derived(view)}
@@ -173,10 +215,11 @@
         {me}
         {api}
         {learned}
+        {quiet}
         {busy}
-        onreload={() => playDuel(duel.id)}
-        onchallenge={challenge}
-        onleave={leaveDuel}
+        onreload={() => playDuel(duel.pair, duel.id)}
+        onchallenge={(kind) => challenge(duel.pair, kind)}
+        onleave={() => leaveDuel(duel.pair)}
       />
     {/key}
   {:else}

@@ -112,10 +112,11 @@ export interface Me {
   together: { waiting: Waiting | null }
 }
 
-/** What the other one is waiting for. */
+/** The first thing that waits for me, who it is about, and how much more there is. */
 export interface Waiting {
   what: 'invitation' | 'challenge' | 'unfinished' | 'stake'
   name: string
+  more: number
 }
 
 export type Who = 'me' | 'partner'
@@ -137,10 +138,12 @@ export interface Duel {
   result: { mine: number; theirs: number; winner: Who | null } | null
   /** What is said in a pronunciation duel. */
   word: string | null
+  /** Whether there is something to hear or to say. */
+  aloud: boolean
 }
 
 /** A duel with everything needed to play it. */
-export type Arena = Duel & { partner: string } & (
+export type Arena = Duel & { pair: string; partner: string } & (
     | { kind: 'words'; tasks: Exercise[] }
     | { kind: 'voice'; word: string; meaning: string; audio: string }
   )
@@ -167,14 +170,19 @@ export interface Stake {
   agreed: boolean
 }
 
-export interface Alone {
-  partner: null
-  invited: string | null
+/** Everybody I learn with, or could learn with. */
+export interface People {
+  connected: { id: string; name: string; waiting: Exclude<Waiting['what'], 'invitation'> | null }[]
+  /** Who has invited me. */
   invitations: string[]
+  /** Whom I have invited. */
+  invited: string[]
   people: string[]
 }
 
-export interface Connected {
+/** Everything about one pair. */
+export interface PairPage {
+  id: string
   partner: string
   goal: { days: GoalPart; words: GoalPart; share: number }
   duels: { words: DuelOffer; voice: DuelOffer | null }
@@ -182,8 +190,6 @@ export interface Connected {
   last_week: { mine: number; theirs: number; stake: string | null; owes: Who | null } | null
   finished: Duel[]
 }
-
-export type Together = Alone | Connected
 
 export type Skill = 'hear' | 'read' | 'write' | 'say'
 export type PatternStatus = 'open' | 'practising' | 'mastered' | 'parked'

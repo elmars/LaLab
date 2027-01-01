@@ -68,7 +68,7 @@ test('from an invitation to the result of a word duel', async ({ browser }) => {
   await connect(greta, hugo, 'greta', 'hugo')
 
   await duel(greta, 'Wortduell').click()
-  await expect(greta.getByTestId('clock')).toBeVisible()
+  await expect(greta.getByTestId('clock'), 'time in a duel is learning time').toContainText(/0:0[1-9]/)
   let right = 0
   for (let n = 0; n < 2; n++) right += Number(await solve(greta))
 
@@ -151,7 +151,7 @@ test('a stake is proposed, answered with another one, and agreed', async ({ brow
   await connect(kira, leo, 'kira', 'leo')
   const question = 'Worum spielt ihr diese Woche?'
   await expect(button(kira, 'Vorschlagen')).toBeDisabled()
-  await kira.getByLabel(question).fill('Kocht am Sonntag')
+  await kira.getByLabel(question).fill('Deckt am Sonntag den Tisch')
   await button(kira, 'Vorschlagen').click()
   await expect(kira.getByText('leo muss noch zustimmen')).toBeVisible()
   await expect(button(kira, 'Einverstanden')).toBeHidden()
@@ -159,7 +159,7 @@ test('a stake is proposed, answered with another one, and agreed', async ({ brow
   await leo.reload()
   await expect(together(leo)).toContainText('kira schlägt einen Einsatz vor')
   await together(leo).click()
-  await expect(leo.getByText('Kocht am Sonntag')).toBeVisible()
+  await expect(leo.getByText('Deckt am Sonntag den Tisch')).toBeVisible()
   await button(leo, 'Etwas anderes vorschlagen').click()
   await leo.getByLabel(question).fill('Lädt ins Kino ein')
   await leo.getByLabel(question).press('Enter')
@@ -195,6 +195,75 @@ test('when the connection ends, an open duel leads back without an error', async
   await expect(button(otto, 'pia einladen')).toBeVisible()
   await expect(otto.getByRole('alert')).toBeHidden()
   expect(problems).toEqual([])
+})
+
+test('three people: each pair has its own duel, and ending one leaves the other', async ({ browser }) => {
+  const { first: rolf, second: sanna, problems } = await couple(browser, 'rolf', 'sanna')
+  const tilda = await browser.newPage()
+  await open(tilda, 'tilda')
+  await connect(rolf, sanna, 'rolf', 'sanna')
+  await duel(rolf, 'Wortduell').click()
+  await button(rolf, 'Duell unterbrechen').click()
+
+  await together(tilda).click()
+  await button(tilda, 'sanna einladen').click()
+  await sanna.reload()
+  await expect(together(sanna)).toContainText('Einladung von tilda, und noch mehr')
+  await together(sanna).click()
+  await expect(sanna.getByText('tilda möchte mit dir zusammen lernen.')).toBeVisible()
+  await button(sanna, 'Annehmen').click()
+  await expect(sanna.getByRole('heading', { name: 'Du und tilda' })).toBeVisible()
+  await expect(duel(sanna, 'Wortduell')).toContainText('Bis zu zehn Wörter')
+  await button(sanna, 'Zurück').click()
+
+  await expect(sanna.getByRole('button', { name: /^rolf/ })).toContainText('Hat dich herausgefordert')
+  await expect(sanna.getByRole('button', { name: /^tilda/ })).toContainText('Wochenziel und Duelle')
+  await sanna.getByRole('button', { name: /^rolf/ }).click()
+  await expect(duel(sanna, 'Wortduell')).toContainText('rolf hat dich herausgefordert')
+  await duel(sanna, 'Wortduell').click()
+  await button(sanna, 'Duell unterbrechen').click()
+  await expect(sanna.getByRole('heading', { name: 'Du und rolf' })).toBeVisible()
+
+  // Rolf sees neither Tilda's connection nor that there is one.
+  await rolf.reload()
+  await together(rolf).click()
+  await expect(rolf.getByRole('heading', { name: 'Du und sanna' })).toBeVisible()
+  await expect(rolf.getByText('tilda')).toBeHidden()
+
+  await button(sanna, 'Verbindung beenden').click()
+  await button(sanna, 'Ja, beenden').click()
+  await expect(sanna.getByRole('button', { name: /^tilda/ })).toBeVisible()
+  await expect(button(sanna, 'rolf einladen')).toBeVisible()
+  await button(sanna, 'Zurück').click()
+  await together(sanna).click()
+  await expect(sanna.getByRole('heading', { name: 'Du und tilda' }), 'only one is left').toBeVisible()
+  await button(sanna, 'Mit jemand anderem lernen').click()
+  await expect(button(sanna, 'rolf einladen')).toBeVisible()
+  expect(problems).toEqual([])
+})
+
+test('learning quietly, a duel needs neither ears nor a voice', async ({ browser }) => {
+  const { first: uwe, second: vera } = await couple(browser, 'uwe', 'vera', SPEAKING)
+  await connect(uwe, vera, 'uwe', 'vera')
+  await duel(vera, 'Aussprache-Duell').click()
+  await button(vera, 'Duell unterbrechen').click()
+  await button(uwe, 'Zurück').click()
+  await uwe.getByRole('switch', { name: /Leise lernen/ }).click()
+  await together(uwe).click()
+  const spoken = duel(uwe, 'Aussprache-Duell')
+  await expect(spoken).toContainText('nichts für leise Momente')
+  await expect(spoken).not.toHaveClass(/first/)
+  await expect(duel(uwe, 'Wortduell')).toHaveClass(/first/)
+  const request = uwe.waitForRequest('**/duels')
+  await duel(uwe, 'Wortduell').click()
+  expect((await request).postDataJSON()).toEqual({ kind: 'words', quiet: true })
+  for (let n = 0; n < 5; n++) {
+    await expect(answer(uwe), 'everything is written').toBeVisible()
+    await expect(button(uwe, 'Anhören')).toBeHidden()
+    await button(uwe, 'Weiß ich nicht').click()
+    await button(uwe, 'Weiter').click()
+  }
+  await expect(uwe.getByRole('heading', { name: 'Gespielt' })).toBeVisible()
 })
 
 test('everything fits a small phone, even with a long name', async ({ browser }) => {

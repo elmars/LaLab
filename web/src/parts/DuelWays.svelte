@@ -1,21 +1,23 @@
 <script lang="ts">
   import { texts } from '../lib/texts'
   import { nextUp } from '../lib/together'
-  import type { Connected, Duel, DuelKind } from '../lib/types'
+  import type { Duel, DuelKind, PairPage } from '../lib/types'
 
   let {
     page,
+    quiet,
     busy,
     onplay,
     onchallenge,
   }: {
-    page: Connected
+    page: PairPage
+    quiet: boolean
     busy: boolean
     onplay: (duelId: string) => void
     onchallenge: (kind: DuelKind) => void
   } = $props()
 
-  const first = $derived(nextUp(page))
+  const first = $derived(nextUp(page, quiet))
 
   function invitation(duel: Duel) {
     if (duel.played) return texts.goOn(duel.played, duel.size)
@@ -37,6 +39,7 @@
       >
         <strong>{texts.duelKinds[kind]}</strong>
         <span>{invitation(duel)}</span>
+        {#if quiet && duel.aloud}<small>{texts.needsSound}</small>{/if}
         <small>{texts.openUntil(duel.expires_at)}</small>
       </button>
     {:else if duel}
@@ -55,6 +58,7 @@
       <button class={{ first: kind === first }} type="button" disabled={busy} onclick={() => onchallenge(kind)}>
         <strong>{texts.duelKinds[kind]}</strong>
         <span>{texts.duelStart[kind]}</span>
+        {#if quiet && kind === 'voice'}<small>{texts.needsSound}</small>{/if}
       </button>
     {/if}
   {/each}

@@ -19,12 +19,14 @@ from .pack import load_pack
 from .speaking import router as speaking_router
 from .speech.azure import AzureAssessor, AzureVoice, region_url, voice_url
 from .speech.voices import VoiceLibrary
+from .together.routes import router as together_router
+from .together.routes import say_router
 
 log = logging.getLogger("lalab")
 
 MAX_BODY_BYTES = 64 * 1024
 MAX_RECORDING_BYTES = 4 * 1024 * 1024
-RECORDINGS = ("/api/speech/", "/api/answers/spoken")
+RECORDINGS = ("/api/speech/", "/api/answers/spoken", "/api/together/say/")
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; "
@@ -62,6 +64,8 @@ def create_app(settings: Settings) -> FastAPI:
     app.state.voices = VoiceLibrary(db, app.state.pack, voice)
     app.include_router(router)
     app.include_router(speaking_router)
+    app.include_router(together_router)
+    app.include_router(say_router)
 
     @app.middleware("http")
     async def add_security_headers(

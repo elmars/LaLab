@@ -86,10 +86,10 @@ def try_pronunciation(
         raise HTTPException(404, "no such item")
     with state.db.transaction() as conn:
         person = user_id(conn, username)
-    feedback = _listen(state, kind, item_id, audio)
+    feedback = listen(state, kind, item_id, audio)
     with state.db.transaction() as conn:
-        result = _remember(conn, state, person, kind, item_id, feedback)
-    return _public(state.pack, feedback, result)
+        result = remember(conn, state, person, kind, item_id, feedback)
+    return public_feedback(state.pack, feedback, result)
 
 
 @router.post("/answers/spoken")
@@ -109,10 +109,10 @@ def submit_spoken_answer(
         exercise, known, _ = _open_step(conn, person, answer_id, place)
     if known:
         return known
-    feedback = _listen(state, "word", exercise.exercise.item_id, audio)
+    feedback = listen(state, "word", exercise.exercise.item_id, audio)
     if feedback.verdict in ("no_speech", "unavailable"):
         # Nothing was learnt about the learner, so this was not a try.
-        return {**_public(state.pack, feedback, None), "final": False}
+        return {**public_feedback(state.pack, feedback, None), "final": False}
     with state.db.transaction() as conn:
         exercise, known, earlier = _open_step(conn, person, answer_id, place)
         if known:
@@ -162,8 +162,8 @@ def _finish(
     now = state.now()
     solved = feedback.verdict in SOLVED
     final = solved or len(earlier) + 1 >= TRIES
-    result = _remember(conn, state, person, "word", exercise.item_id, feedback)
-    response = {**_public(state.pack, feedback, result), "final": final}
+    result = remember(conn, state, person, "word", exercise.item_id, feedback)
+    response = {**public_feedback(state.pack, feedback, result), "final": final}
     if final:
         response["solution"] = exercise.accept[0]
     conn.execute(
@@ -180,7 +180,8 @@ def _finish(
     return response
 
 
-def _listen(state: Any, kind: str, item_id: str, audio: bytes) -> Feedback:
+def listen(state: Any, kind: str, item_id: str, audio: bytes) -> Feedback:
+    """Asks the speech service. Must be called without an open transaction."""
     pack: LanguagePack = state.pack
     text = pack.spoken_text(kind, item_id) or ""
     word = pack.words.get(item_id) if kind == "word" else None
@@ -206,7 +207,7 @@ def _disputed_features(conn: Connection, pack: str) -> frozenset[str]:
     return frozenset(r["feature"] for r in rows)
 
 
-def _remember(
+def remember(
     conn: Connection, state: Any, person: int, kind: str, item_id: str, feedback: Feedback
 ) -> UUID | None:
     if feedback.verdict in ("no_speech", "unavailable"):
@@ -229,7 +230,7 @@ def _remember(
     return result
 
 
-def _public(pack: LanguagePack, feedback: Feedback, result: UUID | None) -> dict[str, Any]:
+def public_feedback(pack: LanguagePack, feedback: Feedback, result: UUID | None) -> dict[str, Any]:
     weakness = feedback.weakness
     feature = pack.features.get(weakness.feature) if weakness and weakness.feature else None
     return {

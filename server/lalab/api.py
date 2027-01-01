@@ -21,6 +21,7 @@ from .scheduling import Memory, Outcome
 from .session import WINDOW, Speech, Step, compose_session, current_lesson, pattern_status
 from .speaking import speech_for
 from .text import normalise
+from .together.overview import waiting
 
 TRIES = 2
 # With only a few options, a second try would be a guess.
@@ -56,24 +57,26 @@ def signed_in(request: Request, username: Username) -> Iterator[Person]:
 
 # Sign-in comes first, so that a stranger learns nothing from validation errors.
 # "function" scope commits before the reply goes out: success is never reported for lost data.
-_signed_in = Depends(signed_in, scope="function")
-router = APIRouter(prefix="/api", dependencies=[_signed_in])
-SignedIn = Annotated[Person, _signed_in]
+needs_sign_in = Depends(signed_in, scope="function")
+router = APIRouter(prefix="/api", dependencies=[needs_sign_in])
+SignedIn = Annotated[Person, needs_sign_in]
 
 
 @router.get("/me")
 def me(person: SignedIn) -> dict[str, Any]:
     meta = person.pack.meta
     today = study.summary(person.conn, person.id, meta.id, person.today)
+    speaking = person.speech.can_speak
     return {
         "username": person.username,
         "language": meta.name,
         "locale": meta.locale,
         "distinct_letters": meta.distinct_letters,
-        "speaking": person.speech.can_speak,
+        "speaking": speaking,
         "today": today,
         # Everything for today is done. Going on is always possible.
         "done": today["answers"] > 0 and not _compose(person, SessionRequest()),
+        "together": {"waiting": waiting(person.conn, person.id, meta.id, person.now, person.today, speaking)},
     }
 
 
@@ -98,12 +101,7 @@ def _compose(person: Person, wanted: SessionRequest) -> list[Step]:
     person.memory.catch_up("hear", (i for i, w in pack.words.items() if speech.sound(w, None)), person.now)
     if speech.can_speak:
         person.memory.catch_up("say", pack.words, person.now)
-    hidden = {
-        r["exercise_id"]
-        for r in person.conn.execute(
-            "SELECT DISTINCT exercise_id FROM reports WHERE pack = %s AND kind = 'content'", (pack.meta.id,)
-        )
-    }
+    hidden = study.reported_exercises(person.conn, pack.meta.id)
     return compose_session(
         person.memory, pack, person.now, wanted.minutes, hidden=hidden, speech=speech, extra=wanted.extra
     )

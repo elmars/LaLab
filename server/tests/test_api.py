@@ -68,7 +68,13 @@ API = [("GET", "/api/me"), ("GET", "/api/progress"), ("POST", "/api/session"), (
        ("POST", "/api/reports"), ("GET", "/api/audio/{name}"), ("POST", "/api/time"),
        ("GET", "/api/practice"), ("GET", "/api/voice/{kind}/{item_id}"),
        ("POST", "/api/speech/{kind}/{item_id}"), ("POST", "/api/answers/spoken"),
-       ("POST", "/api/speech-results/{result_id}/dispute")]  # fmt: skip
+       ("POST", "/api/speech-results/{result_id}/dispute"),
+       ("GET", "/api/together"), ("POST", "/api/together/invite"), ("POST", "/api/together/accept"),
+       ("POST", "/api/together/decline"), ("POST", "/api/together/end"),
+       ("POST", "/api/together/stake"), ("POST", "/api/together/stake/agree"),
+       ("POST", "/api/together/duels"), ("GET", "/api/together/duels/{duel_id}"),
+       ("POST", "/api/together/duels/{duel_id}/answers"), ("POST", "/api/together/duels/{duel_id}/stop"),
+       ("POST", "/api/together/say/{duel_id}")]  # fmt: skip
 BAD_HEADERS = [
     {},
     {"X-authentik-username": "anna"},
@@ -99,7 +105,7 @@ def test_requests_from_other_sites_are_refused(http):
 def test_me(anna):
     assert anna.get("/api/me").json() == {
         "username": "anna", "language": "Schwedisch", "locale": "sv-SE", "distinct_letters": "åäö",
-        "speaking": False, "done": False,
+        "speaking": False, "done": False, "together": {"waiting": None},
         "today": {"seconds": 0, "answers": 0, "solved": 0, "new_words": 0},
     }  # fmt: skip
 

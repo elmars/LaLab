@@ -70,9 +70,10 @@ API = [("GET", "/api/me"), ("GET", "/api/progress"), ("POST", "/api/session"), (
        ("POST", "/api/speech/{kind}/{item_id}"), ("POST", "/api/answers/spoken"),
        ("POST", "/api/speech-results/{result_id}/dispute"),
        ("GET", "/api/together"), ("POST", "/api/together/invite"), ("POST", "/api/together/accept"),
-       ("POST", "/api/together/decline"), ("POST", "/api/together/end"),
-       ("POST", "/api/together/stake"), ("POST", "/api/together/stake/agree"),
-       ("POST", "/api/together/duels"), ("GET", "/api/together/duels/{duel_id}"),
+       ("POST", "/api/together/decline"), ("GET", "/api/together/pairs/{pair_id}"),
+       ("POST", "/api/together/pairs/{pair_id}/end"), ("POST", "/api/together/pairs/{pair_id}/stake"),
+       ("POST", "/api/together/pairs/{pair_id}/stake/agree"),
+       ("POST", "/api/together/pairs/{pair_id}/duels"), ("GET", "/api/together/duels/{duel_id}"),
        ("POST", "/api/together/duels/{duel_id}/answers"), ("POST", "/api/together/duels/{duel_id}/stop"),
        ("POST", "/api/together/say/{duel_id}")]  # fmt: skip
 BAD_HEADERS = [

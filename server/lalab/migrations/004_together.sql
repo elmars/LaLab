@@ -1,37 +1,33 @@
--- Two people who learn together. Ending the connection deletes the row, and with it
--- everything they shared: duels, answers in them, stakes.
+-- Two people who learn together. Somebody may be part of several pairs, which know nothing of
+-- each other. Ending a connection deletes the row, and with it everything these two shared:
+-- duels, answers in them, stakes.
 CREATE TABLE pairs (
-    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id uuid PRIMARY KEY,
     pack text NOT NULL,
     inviter bigint NOT NULL REFERENCES users ON DELETE CASCADE,
     invitee bigint NOT NULL REFERENCES users ON DELETE CASCADE,
     connected_at timestamptz NOT NULL,
     CHECK (inviter <> invitee)
 );
+-- One connection between any two people, whoever invited whom.
+CREATE UNIQUE INDEX pairs_people ON pairs (pack, least(inviter, invitee), greatest(inviter, invitee));
+CREATE INDEX pairs_inviter ON pairs (inviter);
+CREATE INDEX pairs_invitee ON pairs (invitee);
 
--- The key allows one partner per person and pack, whoever invited whom.
-CREATE TABLE pair_members (
-    pack text NOT NULL,
-    user_id bigint NOT NULL REFERENCES users ON DELETE CASCADE,
-    pair_id bigint NOT NULL REFERENCES pairs ON DELETE CASCADE,
-    PRIMARY KEY (pack, user_id)
-);
-CREATE INDEX pair_members_pair ON pair_members (pair_id);
-
--- Open invitations only. One at a time for each sender.
+-- Open invitations only.
 CREATE TABLE invitations (
     pack text NOT NULL,
     sender bigint NOT NULL REFERENCES users ON DELETE CASCADE,
     recipient bigint NOT NULL REFERENCES users ON DELETE CASCADE,
     created_at timestamptz NOT NULL,
-    PRIMARY KEY (pack, sender),
+    PRIMARY KEY (pack, sender, recipient),
     CHECK (sender <> recipient)
 );
 CREATE INDEX invitations_recipient ON invitations (pack, recipient);
 
 CREATE TABLE duels (
     id uuid PRIMARY KEY,
-    pair_id bigint NOT NULL REFERENCES pairs ON DELETE CASCADE,
+    pair_id uuid NOT NULL REFERENCES pairs ON DELETE CASCADE,
     kind text NOT NULL CHECK (kind IN ('words', 'voice')),
     challenger bigint NOT NULL REFERENCES users ON DELETE CASCADE,
     status text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'finished', 'expired')),
@@ -71,7 +67,7 @@ CREATE TABLE duel_answers (
 );
 
 CREATE TABLE stakes (
-    pair_id bigint NOT NULL REFERENCES pairs ON DELETE CASCADE,
+    pair_id uuid NOT NULL REFERENCES pairs ON DELETE CASCADE,
     week date NOT NULL, -- its Monday
     -- New with every change, so that nobody agrees to words they have not read.
     proposal uuid NOT NULL,

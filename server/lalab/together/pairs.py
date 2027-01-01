@@ -1,37 +1,45 @@
-"""Who learns with whom. Nothing of the other person is visible before both have agreed."""
+"""Who learns with whom. Nothing of the other person is visible before both have agreed.
+
+Somebody can be connected with several people. Each pair stands for itself: nobody learns
+from it whom the other one is connected with besides.
+"""
 
 from dataclasses import dataclass
 from datetime import datetime
+from uuid import UUID, uuid4
 
 from fastapi import HTTPException
 
 from ..db import Connection
+from .rules import MAX_CONNECTIONS
 
 PEOPLE_SHOWN = 100
-_PAIR = """SELECT p.id, u.id AS partner, u.username FROM pair_members mine
-           JOIN pairs p ON p.id = mine.pair_id
-           JOIN users u ON u.id = CASE p.inviter WHEN mine.user_id THEN p.invitee ELSE p.inviter END
-           WHERE mine.pack = %s AND mine.user_id = %s"""
+_PAIRS = """SELECT p.id, u.id AS partner, u.username FROM pairs p
+            JOIN users u ON u.id = CASE p.inviter WHEN %(me)s THEN p.invitee ELSE p.inviter END
+            WHERE p.pack = %(pack)s AND %(me)s IN (p.inviter, p.invitee)"""
 
 
 @dataclass(frozen=True, slots=True)
 class Pair:
-    id: int
+    id: UUID
     partner: int
     partner_name: str
 
 
-def find_pair(conn: Connection, person: int, pack: str, *, lock: bool = False) -> Pair | None:
-    row = conn.execute(_PAIR + " FOR UPDATE OF p" if lock else _PAIR, (pack, person)).fetchone()
-    return Pair(row["id"], row["partner"], row["username"]) if row else None
+def pairs_of(conn: Connection, person: int, pack: str) -> list[Pair]:
+    rows = conn.execute(_PAIRS + " ORDER BY p.connected_at, p.id", {"me": person, "pack": pack})
+    return [Pair(r["id"], r["partner"], r["username"]) for r in rows]
 
 
-def locked_pair(conn: Connection, person: int, pack: str) -> Pair:
-    """For changes: until they are saved, the connection cannot end and the partner has to wait."""
-    pair = find_pair(conn, person, pack, lock=True)
-    if pair is None:
-        raise HTTPException(409, "not connected")
-    return pair
+def find_pair(conn: Connection, person: int, pack: str, pair_id: UUID, *, lock: bool = False) -> Pair:
+    """With `lock`, the connection cannot end and the partner has to wait until changes are saved."""
+    query = _PAIRS + " AND p.id = %(id)s"
+    row = conn.execute(
+        query + " FOR UPDATE OF p" if lock else query, {"me": person, "pack": pack, "id": pair_id}
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "no such connection")
+    return Pair(row["id"], row["partner"], row["username"])
 
 
 def invite(conn: Connection, person: int, pack: str, username: str, now: datetime) -> None:
@@ -39,12 +47,13 @@ def invite(conn: Connection, person: int, pack: str, username: str, now: datetim
     if other == person:
         raise HTTPException(422, "that is you")
     _lock(conn, person, other)
-    if _are_together(conn, person, other, pack):
+    mine = pairs_of(conn, person, pack)
+    if any(p.partner == other for p in mine):
         return
-    if _is_taken(conn, person, pack):
-        raise HTTPException(409, "already connected")
-    if _is_taken(conn, other, pack):
-        # The same reply as for somebody unknown: who is connected is nobody else's business.
+    if len(mine) >= MAX_CONNECTIONS:
+        raise HTTPException(409, "too many connections")
+    if len(pairs_of(conn, other, pack)) >= MAX_CONNECTIONS:
+        # The same reply as for somebody unknown: how many others there are is their business.
         raise HTTPException(404, "nobody to invite")
     if _is_invited(conn, other, person, pack):
         # Both have asked, so both agree.
@@ -55,14 +64,12 @@ def invite(conn: Connection, person: int, pack: str, username: str, now: datetim
         " ON CONFLICT DO NOTHING",
         (pack, person, other, now),
     )
-    if not _is_invited(conn, person, other, pack):
-        raise HTTPException(409, "another invitation is still open")
 
 
 def accept(conn: Connection, person: int, pack: str, username: str, now: datetime) -> None:
     other = _person(conn, username)
     _lock(conn, person, other)
-    if _are_together(conn, person, other, pack):
+    if any(p.partner == other for p in pairs_of(conn, person, pack)):
         return
     if not _is_invited(conn, other, person, pack):
         raise HTTPException(404, "no such invitation")
@@ -78,38 +85,43 @@ def decline(conn: Connection, person: int, pack: str, username: str) -> None:
     )
 
 
-def end(conn: Connection, person: int, pack: str, username: str) -> None:
-    pair = find_pair(conn, person, pack, lock=True)
-    # By name, so that an old page cannot end a newer connection with somebody else.
-    if pair and pair.partner_name == username:
-        conn.execute("DELETE FROM pairs WHERE id = %s", (pair.id,))
+def end(conn: Connection, person: int, pack: str, pair_id: UUID) -> None:
+    conn.execute(
+        "DELETE FROM pairs WHERE id = %s AND pack = %s AND %s IN (inviter, invitee)", (pair_id, pack, person)
+    )
 
 
 def invitations_to(conn: Connection, person: int, pack: str) -> list[str]:
     rows = conn.execute(
         """SELECT username FROM invitations JOIN users ON users.id = sender
-           WHERE pack = %s AND recipient = %s ORDER BY invitations.created_at LIMIT %s""",
+           WHERE pack = %s AND recipient = %s ORDER BY invitations.created_at, sender LIMIT %s""",
         (pack, person, PEOPLE_SHOWN),
     )
     return [r["username"] for r in rows]
 
 
-def invitation_from(conn: Connection, person: int, pack: str) -> str | None:
-    row = conn.execute(
-        "SELECT username FROM invitations JOIN users ON users.id = recipient WHERE pack = %s AND sender = %s",
-        (pack, person),
-    ).fetchone()
-    return row["username"] if row else None
+def invitations_from(conn: Connection, person: int, pack: str) -> list[str]:
+    rows = conn.execute(
+        """SELECT username FROM invitations JOIN users ON users.id = recipient
+           WHERE pack = %s AND sender = %s ORDER BY invitations.created_at, recipient LIMIT %s""",
+        (pack, person, PEOPLE_SHOWN),
+    )
+    return [r["username"] for r in rows]
 
 
 def people_to_invite(conn: Connection, person: int, pack: str) -> list[str]:
+    """Everybody who has opened LaLab, without those who are connected, invited, or have no room left."""
+    if len(pairs_of(conn, person, pack)) >= MAX_CONNECTIONS:
+        return []
     rows = conn.execute(
-        """SELECT username FROM users WHERE id <> %(me)s
-             AND NOT EXISTS (SELECT FROM pair_members WHERE pack = %(pack)s AND user_id = users.id)
+        """SELECT username FROM users u WHERE id <> %(me)s
+             AND NOT EXISTS (SELECT FROM pairs WHERE pack = %(pack)s
+                             AND (inviter, invitee) IN ((u.id, %(me)s), (%(me)s, u.id)))
              AND NOT EXISTS (SELECT FROM invitations WHERE pack = %(pack)s
-                             AND (sender, recipient) IN ((users.id, %(me)s), (%(me)s, users.id)))
+                             AND (sender, recipient) IN ((u.id, %(me)s), (%(me)s, u.id)))
+             AND (SELECT count(*) FROM pairs WHERE pack = %(pack)s AND u.id IN (inviter, invitee)) < %(most)s
            ORDER BY lower(username) LIMIT %(limit)s""",
-        {"me": person, "pack": pack, "limit": PEOPLE_SHOWN},
+        {"me": person, "pack": pack, "most": MAX_CONNECTIONS, "limit": PEOPLE_SHOWN},
     )
     return [r["username"] for r in rows]
 
@@ -126,15 +138,6 @@ def _lock(conn: Connection, person: int, other: int) -> None:
     conn.execute("SELECT FROM users WHERE id = ANY(%s) ORDER BY id FOR NO KEY UPDATE", ([person, other],))
 
 
-def _are_together(conn: Connection, person: int, other: int, pack: str) -> bool:
-    pair = find_pair(conn, person, pack)
-    return pair is not None and pair.partner == other
-
-
-def _is_taken(conn: Connection, person: int, pack: str) -> bool:
-    return find_pair(conn, person, pack) is not None
-
-
 def _is_invited(conn: Connection, sender: int, recipient: int, pack: str) -> bool:
     row = conn.execute(
         "SELECT FROM invitations WHERE (pack, sender, recipient) = (%s, %s, %s)", (pack, sender, recipient)
@@ -143,16 +146,17 @@ def _is_invited(conn: Connection, sender: int, recipient: int, pack: str) -> boo
 
 
 def _connect(conn: Connection, inviter: int, invitee: int, pack: str, now: datetime) -> None:
-    row = conn.execute(
-        "INSERT INTO pairs (pack, inviter, invitee, connected_at) VALUES (%s, %s, %s, %s) RETURNING id",
-        (pack, inviter, invitee, now),
-    ).fetchone()
     conn.execute(
-        "INSERT INTO pair_members (pack, user_id, pair_id) SELECT %s, unnest(%s::bigint[]), %s",
-        (pack, [inviter, invitee], row and row["id"]),
+        "INSERT INTO pairs (id, pack, inviter, invitee, connected_at) VALUES (%s, %s, %s, %s, %s)",
+        (uuid4(), pack, inviter, invitee, now),
     )
-    both = [inviter, invitee]
     conn.execute(
-        "DELETE FROM invitations WHERE pack = %s AND (sender = ANY(%s) OR recipient = ANY(%s))",
-        (pack, both, both),
+        "DELETE FROM invitations WHERE (pack, sender, recipient) = (%s, %s, %s)", (pack, inviter, invitee)
     )
+    # Who has no room left cannot accept anything, so nothing may stay open. Everybody
+    # with an open invitation can therefore take part in it.
+    for person in (inviter, invitee):
+        if len(pairs_of(conn, person, pack)) >= MAX_CONNECTIONS:
+            conn.execute(
+                "DELETE FROM invitations WHERE pack = %s AND %s IN (sender, recipient)", (pack, person)
+            )

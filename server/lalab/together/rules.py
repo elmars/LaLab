@@ -7,6 +7,8 @@ from typing import Literal
 
 Kind = Literal["words", "voice"]
 
+MAX_CONNECTIONS = 10  # of one person
+
 # Word duel
 MAX_TASKS = 10
 MIN_SHARED_WORDS = 5

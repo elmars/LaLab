@@ -27,6 +27,7 @@ SKILLS = ("read", "write", "hear")
 @dataclass(frozen=True, slots=True)
 class Duel:
     id: UUID
+    pair_id: UUID
     person: int
     kind: Kind
     status: str
@@ -80,6 +81,8 @@ class Duel:
             if self.status == "finished"
             else None,
             "word": self.tasks[0]["text"] if self.kind == "voice" else None,
+            # Whether there is something to hear or to say, which is no good while others sleep.
+            "aloud": self.kind == "voice" or any(t["skill"] == "hear" for t in self.tasks),
         }
 
     def to_play(self) -> dict[str, Any]:
@@ -197,8 +200,8 @@ def start(
     return duel
 
 
-_DUEL = """SELECT d.* FROM duels d JOIN pair_members m ON m.pair_id = d.pair_id
-           WHERE d.id = %s AND m.pack = %s AND m.user_id = %s"""
+_DUEL = """SELECT d.* FROM duels d JOIN pairs p ON p.id = d.pair_id
+           WHERE d.id = %s AND p.pack = %s AND %s IN (p.inviter, p.invitee)"""
 
 
 def find_duel(
@@ -215,6 +218,7 @@ def find_duel(
     )
     return Duel(
         id=duel_id,
+        pair_id=row["pair_id"],
         person=person,
         kind=row["kind"],
         status="expired" if row["status"] == "open" and row["expires_at"] <= now else row["status"],

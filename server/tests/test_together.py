@@ -71,16 +71,33 @@ class Player(Person):
     def waiting(self):
         return self.get("/api/me").json()["together"]["waiting"]
 
-    def page(self):
+    def people(self):
         reply = self.get("/api/together")
+        assert reply.status_code == 200, reply.text
+        return reply.json()
+
+    def partners(self):
+        return [c["name"] for c in self.people()["connected"]]
+
+    def path(self, other=None):
+        """Below this address is everything about the pair with somebody, or about the only one."""
+        found = [c["id"] for c in self.people()["connected"] if other is None or c["name"] == other.name]
+        assert len(found) == 1, "say with whom"
+        return f"/api/together/pairs/{found[0]}"
+
+    def page(self, other=None):
+        reply = self.get(self.path(other))
         assert reply.status_code == 200, reply.text
         return reply.json()
 
     def duel(self, duel_id):
         return self.get(f"/api/together/duels/{duel_id}")
 
-    def challenge(self, kind="words"):
-        reply = self.post("/api/together/duels", kind=kind)
+    def try_to_challenge(self, kind="words", other=None, **how):
+        return self.post(f"{self.path(other)}/duels", kind=kind, **how)
+
+    def challenge(self, kind="words", other=None, **how):
+        reply = self.try_to_challenge(kind, other, **how)
         assert reply.status_code == 200, reply.text
         return reply.json()["id"]
 
@@ -130,7 +147,8 @@ def pair(anna, ben):
 
 def connect(one, other):
     assert one.post("/api/together/invite", username=other.name).status_code == 200
-    assert other.post("/api/together/accept", username=one.name).json()["partner"] == one.name
+    assert other.post("/api/together/accept", username=one.name).status_code == 200
+    assert (one.name in other.partners(), other.name in one.partners()) == (True, True)
 
 
 def sql(app, query, *args):
@@ -186,49 +204,51 @@ def together(*actions):
 # --- the connection ----------------------------------------------------------------------------
 
 
+NOBODY = {"connected": [], "invitations": [], "invited": [], "people": []}
+
+
 def test_alone_there_is_nobody_to_invite(anna):
-    assert anna.page() == {"partner": None, "invited": None, "invitations": [], "people": []}
+    assert anna.people() == NOBODY
 
 
 def test_an_invitation_has_to_be_accepted(anna, ben, clara):
-    assert anna.page()["people"] == ["ben", "clara"]
+    assert anna.people()["people"] == ["ben", "clara"]
     page = anna.post("/api/together/invite", username="ben").json()
-    assert page == {"partner": None, "invited": "ben", "invitations": [], "people": ["clara"]}
-    page = ben.page()
-    assert page == {"partner": None, "invited": None, "invitations": ["anna"], "people": ["clara"]}
-    assert ben.post("/api/together/accept", username="anna").json()["partner"] == "anna"
+    assert page == NOBODY | {"invited": ["ben"], "people": ["clara"]}
+    assert ben.people() == NOBODY | {"invitations": ["anna"], "people": ["clara"]}
+    page = ben.post("/api/together/accept", username="anna").json()
+    assert [(c["name"], c["waiting"]) for c in page["connected"]] == [("anna", None)]
+    assert (page["invitations"], page["people"]) == ([], ["clara"])
+    assert anna.partners() == ["ben"]
     assert anna.page()["partner"] == "ben"
-    assert clara.page() == {"partner": None, "invited": None, "invitations": [], "people": []}
-
-
-def test_before_that_nothing_of_the_other_one_is_visible(app, anna, ben):
-    for person in (anna, ben):
-        knows(app, person, WORDS)
-    anna.post("/api/together/invite", username="ben")
-    for person in (anna, ben):
-        assert person.page()["partner"] is None
-        assert person.post("/api/together/duels", kind="words").status_code == 409
-        assert person.post("/api/together/stake", text="Kochen").status_code == 409
-        assert "goal" not in person.page()
 
 
 def test_an_invitation_can_be_declined_and_taken_back(anna, ben):
     for who, name in ((ben, "anna"), (anna, "ben")):
         anna.post("/api/together/invite", username="ben")
         page = who.post("/api/together/decline", username=name).json()
-        assert (page["partner"], page["people"]) == (None, [name])
-        assert anna.page()["invited"] is None
+        assert page == NOBODY | {"people": [name]}
+        assert anna.people()["invited"] == []
         assert ben.post("/api/together/accept", username="anna").status_code == 404
     assert ben.post("/api/together/decline", username="anna").status_code == 200, "twice is fine"
 
 
+def test_nobody_declines_for_somebody_else(anna, ben, clara):
+    anna.post("/api/together/invite", username="ben")
+    for name in ("anna", "ben"):
+        clara.post("/api/together/decline", username=name)
+        assert clara.post("/api/together/accept", username=name).status_code == 404
+    assert ben.people()["invitations"] == ["anna"]
+
+
 def test_invitations_that_cross_connect_both(anna, ben):
     anna.post("/api/together/invite", username="ben")
-    assert ben.post("/api/together/invite", username="anna").json()["partner"] == "anna"
-    assert anna.page()["partner"] == "ben"
+    ben.post("/api/together/invite", username="anna")
+    assert (anna.partners(), ben.partners()) == (["ben"], ["anna"])
+    assert anna.people()["invited"] == ben.people()["invited"] == []
 
 
-def test_invitations_at_the_same_moment_connect_both(app, http, anna, ben):
+def test_invitations_at_the_same_moment_connect_both(app, http):
     for n in range(10):
         one, other = Player(http, f"one{n}"), Player(http, f"other{n}")
         replies = together(
@@ -236,15 +256,8 @@ def test_invitations_at_the_same_moment_connect_both(app, http, anna, ben):
             lambda a=one, b=other: b.post("/api/together/invite", username=a.name),
         )
         assert [r.status_code for r in replies] == [200, 200]
-        assert (one.page()["partner"], other.page()["partner"]) == (other.name, one.name)
+        assert (one.partners(), other.partners()) == ([other.name], [one.name])
     assert sql(app, "SELECT count(*) AS n FROM pairs") == [{"n": 10}]
-
-
-def test_only_one_invitation_at_a_time(anna, ben, clara):
-    anna.post("/api/together/invite", username="ben")
-    assert anna.post("/api/together/invite", username="ben").status_code == 200, "sent twice"
-    assert anna.post("/api/together/invite", username="clara").status_code == 409
-    assert clara.page()["invitations"] == []
 
 
 def test_nobody_invites_themselves_or_somebody_unknown(anna):
@@ -257,50 +270,83 @@ def test_nobody_invites_themselves_or_somebody_unknown(anna):
         assert reply.status_code == 422
 
 
-def test_nobody_has_two_partners(pair, clara):
+def test_there_is_one_connection_between_two_people(app, pair):
     anna, ben = pair
-    assert clara.post("/api/together/invite", username="anna").status_code == 404
-    unknown = clara.post("/api/together/invite", username="nobody")
-    taken = clara.post("/api/together/invite", username="ben")
-    assert taken.json() == unknown.json(), "who is connected is nobody else's business"
-    assert anna.post("/api/together/invite", username="clara").status_code == 409
-    assert anna.post("/api/together/invite", username="ben").status_code == 200, "already done"
-    assert ben.post("/api/together/accept", username="anna").status_code == 200, "already done"
-    assert clara.page()["people"] == []
-
-
-def test_connecting_ends_all_other_invitations(app, anna, ben, clara):
-    clara.post("/api/together/invite", username="anna")
-    ben.post("/api/together/invite", username="anna")
-    assert anna.page()["invitations"] == ["clara", "ben"]
-    anna.post("/api/together/accept", username="ben")
-    assert clara.page()["invited"] is None
-    assert anna.post("/api/together/accept", username="clara").status_code == 404
-    assert sql(app, "SELECT * FROM invitations") == []
-
-
-def test_two_acceptances_at_once_make_one_pair(app, http, anna):
-    for n in range(8):
-        target, a, b = (Player(http, f"{name}{n}") for name in ("target", "a", "b"))
-        for sender in (a, b):
-            sender.post("/api/together/invite", username=target.name)
-        replies = together(
-            lambda t=target, s=a: t.post("/api/together/accept", username=s.name),
-            lambda t=target, s=b: t.post("/api/together/accept", username=s.name),
+    for person, other, how in ((anna, ben, "invite"), (ben, anna, "invite"), (ben, anna, "accept")):
+        assert person.post(f"/api/together/{how}", username=other.name).status_code == 200, "already done"
+    assert (anna.partners(), ben.partners()) == (["ben"], ["anna"])
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        sql(
+            app,
+            """INSERT INTO pairs (id, pack, inviter, invitee, connected_at)
+               SELECT %s, pack, invitee, inviter, connected_at FROM pairs""",
+            uuid.uuid4(),
         )
-        assert sorted(r.status_code for r in replies) == [200, 404]
 
 
-def test_either_side_can_end_it_and_everything_is_gone(app, ready, clara):
+def test_repeated_acceptance_makes_one_connection(app, http):
+    for n in range(8):
+        one, other = Player(http, f"one{n}"), Player(http, f"other{n}")
+        one.post("/api/together/invite", username=other.name)
+        replies = together(*[lambda a=one, b=other: b.post("/api/together/accept", username=a.name)] * 4)
+        assert {r.status_code for r in replies} == {200}
+        assert other.partners() == [one.name]
+
+
+def befriend(app, person, amount):
+    """Connects somebody with people who have nothing else to do with the test."""
+    for n in range(amount):
+        name = f"{person.name}-friend-{n}"
+        sql(app, "INSERT INTO users (username) VALUES (%s)", name)
+        sql(
+            app,
+            """INSERT INTO pairs (id, pack, inviter, invitee, connected_at)
+               SELECT %s, 'sv', a.id, b.id, %s FROM users a, users b
+               WHERE a.username = %s AND b.username = %s""",
+            uuid.uuid4(), NOW, person.name, name,
+        )  # fmt: skip
+
+
+def test_ten_connections_are_the_limit(app, anna, ben, clara):
+    befriend(app, anna, 9)
+    clara.post("/api/together/invite", username="anna")
+    anna.post("/api/together/invite", username="ben")
+    assert ben.post("/api/together/accept", username="anna").status_code == 200, "the tenth"
+    assert len(anna.partners()) == 10
+    assert anna.people() | {"connected": []} == NOBODY, "no invitation is left that nobody could accept"
+    assert anna.post("/api/together/accept", username="clara").status_code == 404
+    assert anna.post("/api/together/invite", username="clara").status_code == 409
+    assert clara.people()["invited"] == []
+    assert "anna" not in clara.people()["people"]
+    full = clara.post("/api/together/invite", username="anna")
+    unknown = clara.post("/api/together/invite", username="nobody")
+    assert (full.status_code, full.json()) == (404, unknown.json())
+    anna.post(f"{anna.path(ben)}/end")
+    assert clara.post("/api/together/invite", username="anna").status_code == 200
+
+
+def test_the_limit_holds_at_the_same_moment(app, http, anna):
+    befriend(app, anna, 8)
+    others = [Player(http, f"other{n}") for n in range(5)]
+    for other in others:
+        other.post("/api/together/invite", username="anna")
+    replies = together(*[lambda o=o: anna.post("/api/together/accept", username=o.name) for o in others])
+    assert sorted(r.status_code for r in replies) == [200, 200, 404, 404, 404]
+    assert len(anna.partners()) == 10
+
+
+def test_either_side_can_end_it_and_everything_is_gone(app, ready):
     anna, ben = ready
-    duel = anna.challenge()
+    duel, path = anna.challenge(), anna.path()
     anna.play(app, duel)
-    anna.post("/api/together/stake", text="Kochen")
-    assert ben.post("/api/together/end", username="clara").json()["partner"] == "anna", "wrong name"
-    assert ben.post("/api/together/end", username="anna").json()["partner"] is None
-    assert ben.post("/api/together/end", username="anna").status_code == 200, "twice is fine"
+    propose(anna, "Kochen")
+    assert ben.post(f"{path}/end").json()["connected"] == []
+    assert ben.post(f"{path}/end").status_code == 200, "twice is fine"
     for person in ready:
-        assert person.page()["partner"] is None
+        assert person.partners() == []
+        assert person.get(path).status_code == 404
+        assert person.post(f"{path}/stake", text="x").status_code == 404
+        assert person.post(f"{path}/duels", kind="words").status_code == 404
         assert person.duel(duel).status_code == 404
         assert person.reply(duel, 0, "x").status_code == 404
     connect(ben, anna)
@@ -310,31 +356,148 @@ def test_either_side_can_end_it_and_everything_is_gone(app, ready, clara):
         assert sql(app, f"SELECT * FROM {table}") == []  # noqa: S608
 
 
+def waits(what, name, more=0):
+    return {"what": what, "name": name, "more": more}
+
+
 def test_the_home_page_says_what_is_waiting(app, anna, ben):
     for person in (anna, ben):
         knows(app, person, WORDS[:6])
     assert anna.waiting() is None
     anna.post("/api/together/invite", username="ben")
-    assert (anna.waiting(), ben.waiting()) == (None, {"what": "invitation", "name": "anna"})
+    assert (anna.waiting(), ben.waiting()) == (None, waits("invitation", "anna"))
     ben.post("/api/together/accept", username="anna")
     assert (anna.waiting(), ben.waiting()) == (None, None)
-    anna.post("/api/together/stake", text="Kochen")
-    assert (anna.waiting(), ben.waiting()) == (None, {"what": "stake", "name": "anna"})
+    propose(anna, "Kochen")
+    assert (anna.waiting(), ben.waiting()) == (None, waits("stake", "anna"))
     duel = anna.challenge()
-    assert anna.waiting() == {"what": "unfinished", "name": "ben"}
-    assert ben.waiting() == {"what": "challenge", "name": "anna"}
+    assert anna.waiting() == waits("unfinished", "ben")
+    assert ben.waiting() == waits("challenge", "anna", more=1)
     ben.play(app, duel)
-    assert ben.waiting() == {"what": "stake", "name": "anna"}
+    assert ben.waiting() == waits("stake", "anna")
     at(app, NOW + WEEK)
     assert (anna.waiting(), ben.waiting()) == (None, None)
+
+
+def test_several_people_can_be_waiting(app, ready, clara, http):
+    anna, ben = ready
+    knows(app, clara, WORDS[:6])
+    connect(clara, ben)
+    propose(anna, "Kochen")
+    clara.challenge()
+    Player(http, "dora").post("/api/together/invite", username="ben")
+    assert ben.waiting() == waits("invitation", "dora", more=2)
+    assert {c["name"]: c["waiting"] for c in ben.people()["connected"]} == {
+        "anna": "stake", "clara": "challenge",
+    }  # fmt: skip
+    ben.post("/api/together/decline", username="dora")
+    assert ben.waiting() == waits("challenge", "clara", more=1)
 
 
 def test_a_spoken_duel_is_only_announced_if_it_can_be_played(app, ready):
     anna, ben = ready
     anna.challenge("voice")
-    assert ben.waiting() == {"what": "challenge", "name": "anna"}
+    assert ben.waiting() == waits("challenge", "anna")
     app.state.assessor = None
     assert ben.waiting() is None
+
+
+# --- three people ------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def family(app, ready, clara):
+    """Ben is connected with Anna and with Clara. These two are not connected with each other."""
+    anna, ben = ready
+    knows(app, clara, WORDS[3:9])
+    knows(app, ben, WORDS[6:9])
+    connect(clara, ben)
+    return anna, ben, clara
+
+
+def test_duels_belong_to_one_pair(app, family):
+    anna, ben, clara = family
+    with_anna, with_clara = ben.challenge(other=anna), ben.challenge(other=clara)
+    assert with_anna != with_clara, "one open duel for each pair"
+    assert {t["item_id"] for t in stored_tasks(app, with_anna)} == set(WORDS[:6])
+    assert {t["item_id"] for t in stored_tasks(app, with_clara)} == set(WORDS[3:9])
+    for stranger, duel in ((clara, with_anna), (anna, with_clara)):
+        for reply in (stranger.duel(duel), stranger.reply(duel, 0, "x")):
+            assert reply.status_code == 404
+    for person in (ben, anna):
+        person.play(app, with_anna, right=6 if person is ben else 0)
+    assert ben.page(anna)["week"] | {"stake": None} == {"mine": 1, "theirs": 0, "stake": None}
+    assert ben.page(clara)["week"] == {"mine": 0, "theirs": 0, "stake": None}
+    assert ben.page(clara)["finished"] == []
+    assert clara.page()["week"]["theirs"] == 0
+    assert ben.page(clara)["duels"]["words"]["open"]["id"] == with_clara
+    assert ben.duel(with_clara).json()["partner"] == "clara"
+
+
+def test_recent_words_are_counted_for_each_pair(app, family):
+    anna, ben, clara = family
+    sql(app, "UPDATE item_state SET ever_correct = (item_id = 'skruv')")
+    words = {ben.duel(ben.challenge("voice", other)).json()["word"] for other in (anna, clara)}
+    assert words == {"ett skruv"}
+
+
+def test_goals_belong_to_one_pair(app, family):
+    anna, ben, clara = family
+    for person, days in ((anna, 1), (ben, 2), (clara, 3)):
+        for n in range(days):
+            answered(app, person, TODAY + timedelta(days=n), ["g08"] * 10, kind="grammar")
+
+    def days(person, other):
+        part = person.page(other)["goal"]["days"]
+        return part["mine"], part["theirs"], part["total"]
+
+    assert (days(ben, anna), days(ben, clara)) == ((2, 1, 3), (2, 3, 5))
+    assert (days(anna, ben), days(clara, ben)) == ((1, 2, 3), (3, 2, 5))
+
+
+def test_stakes_belong_to_one_pair(family):
+    anna, ben, clara = family
+    propose(anna, "Kochen")
+    propose(clara, "Kino")
+    assert (stake(ben, anna), stake(ben, clara)) == (("Kochen", "partner", False), ("Kino", "partner", False))
+    proposal = ben.page(anna)["week"]["stake"]["proposal"]
+    assert agree(ben, proposal, clara).status_code == 409, "agreed to the stake of another pair"
+    assert agree(ben, other=anna).status_code == 200
+    assert (stake(anna), stake(clara)) == (("Kochen", "me", True), ("Kino", "me", False))
+
+
+def test_nobody_learns_who_else_somebody_is_connected_with(app, family):
+    anna, ben, clara = family
+    ben.challenge(other=clara)
+    propose(ben, "Kino", clara)
+    duel = ben.challenge(other=anna)
+    seen = [anna.people()["connected"], anna.page(), anna.duel(duel).json(), anna.waiting()]
+    assert "clara" not in json.dumps(seen)
+    assert "Kino" not in json.dumps(seen)
+    assert anna.people()["people"] == ["clara"], "only that she exists, like everybody who opened LaLab"
+    theirs = clara.path()
+    attempts = [
+        anna.get(theirs),
+        anna.post(f"{theirs}/stake", text="x"),
+        anna.post(f"{theirs}/stake/agree", proposal=clara.page()["week"]["stake"]["proposal"]),
+        anna.post(f"{theirs}/duels", kind="words"),
+    ]
+    unknown = anna.get(f"/api/together/pairs/{uuid.uuid4()}")
+    assert {(a.status_code, a.text) for a in attempts} == {(404, unknown.text)}
+    assert anna.post(f"{theirs}/end").status_code == 200
+    assert clara.partners() == ["ben"], "nobody ends the connection of others"
+
+
+def test_ending_one_connection_leaves_the_other_alone(app, family):
+    anna, ben, clara = family
+    with_anna, with_clara = ben.challenge(other=anna), ben.challenge(other=clara)
+    clara.play(app, with_clara)
+    propose(clara, "Kino")
+    before = clara.page()
+    anna.post(f"{anna.path()}/end")
+    assert ben.partners() == ["clara"]
+    assert (ben.duel(with_anna).status_code, ben.duel(with_clara).status_code) == (404, 200)
+    assert clara.page() == before
 
 
 # --- word duels: what is asked -----------------------------------------------------------------
@@ -346,7 +509,7 @@ def test_five_words_in_common_are_enough_and_four_are_not(app, pair):
     knows(app, ben, WORDS[4:12])
     for person in pair:
         assert person.page()["duels"]["words"] == {"open": None, "missing_words": 1}
-        assert person.post("/api/together/duels", kind="words").status_code == 409
+        assert person.try_to_challenge().status_code == 409
     knows(app, ben, WORDS[:1])
     assert anna.page()["duels"]["words"]["missing_words"] == 0
     tasks = stored_tasks(app, anna.challenge())
@@ -381,6 +544,18 @@ def test_without_sound_nothing_has_to_be_heard(app, ready):
     assert {t["type"] for t in stored_tasks(app, ready[0].challenge())} == {"read_meaning", "write_word"}
 
 
+def test_a_quiet_duel_has_nothing_to_hear(app, ready):
+    anna, ben = ready
+    quiet = anna.challenge(quiet=True)
+    assert {t["type"] for t in stored_tasks(app, quiet)} == {"read_meaning", "write_word"}
+    assert ben.duel(quiet).json()["aloud"] is False
+    assert ben.challenge() == quiet, "the open one is meant, and stays as it is"
+    anna.play(app, quiet)
+    ben.play(app, quiet)
+    for kind in ("words", "voice"):
+        assert ben.duel(anna.challenge(kind)).json()["aloud"] is True
+
+
 def test_reported_exercises_are_not_asked(app, ready):
     anna, ben = ready
     for skill in ("read", "hear"):
@@ -390,6 +565,9 @@ def test_reported_exercises_are_not_asked(app, ready):
     for word in WORDS[:2]:
         anna.post("/api/reports", kind="content", exercise_id=f"word:{word}:write")
     assert anna.page()["duels"]["words"]["missing_words"] == 1
+    for word in WORDS[:5]:
+        anna.post("/api/reports", kind="content", exercise_id=f"word:{word}:say")
+    assert anna.duel(anna.challenge("voice")).json()["word"] == f"ett {WORDS[5]}"
 
 
 def test_both_get_the_same_in_the_same_order_without_the_answers(app, ready):
@@ -495,7 +673,7 @@ def test_the_score_of_the_other_one_stays_secret_until_both_are_done(app, ready)
     # Nothing else in there depends on how ben did.
     assert set(before_the_last) == {
         "id", "kind", "status", "challenger", "expires_at", "done", "played", "size", "score",
-        "partner_done", "result", "word", "tasks", "partner",
+        "partner_done", "result", "word", "aloud", "tasks", "partner", "pair",
     }  # fmt: skip
     view = ben.duel(duel).json()
     assert (view["done"], view["score"], view["partner_done"], view["result"]) == (True, 4, False, None)
@@ -680,14 +858,14 @@ def test_no_word_in_common_means_no_duel(app, pair):
     knows(app, anna, WORDS[:3])
     knows(app, ben, WORDS[3:6])
     assert anna.page()["duels"]["voice"] == {"open": None, "missing_words": 1}
-    assert anna.post("/api/together/duels", kind="voice").status_code == 409
+    assert anna.try_to_challenge("voice").status_code == 409
 
 
 def test_without_a_service_it_is_not_offered(app, ready, ear):
     anna, _ = ready
     app.state.assessor = None
     assert anna.page()["duels"]["voice"] is None
-    assert anna.post("/api/together/duels", kind="voice").status_code == 409
+    assert anna.try_to_challenge("voice").status_code == 409
 
 
 def test_the_best_of_three_tries_counts(anna, ben, ear, voice):
@@ -724,8 +902,15 @@ def test_the_best_score_of_the_other_one_stays_secret(anna, ben, ear, voice):
     for _ in range(3):
         ben.say(voice)
     assert anna.duel(voice).json()["partner_done"] is True
-    for text in (anna.duel(voice).text, anna.get("/api/together").text, anna.say(voice).text):
-        assert "77" not in text.replace(voice, "")
+
+    def numbers(value):
+        if isinstance(value, dict | list):
+            inner = value.values() if isinstance(value, dict) else value
+            return {n for v in inner for n in numbers(v)}
+        return {value} if isinstance(value, int | float) else set()
+
+    for seen in (anna.duel(voice).json(), anna.page(), anna.people(), anna.say(voice).json()):
+        assert 77 not in numbers(seen)
     assert ben.duel(voice).json()["partner_done"] is False
 
 
@@ -796,7 +981,7 @@ def test_nothing_is_locked_while_the_service_is_thinking(app, settings, anna, be
 def test_the_connection_ends_while_the_service_is_thinking(app, anna, ben, voice):
     class Slow:
         def assess(self, *_):
-            ben.post("/api/together/end", username="anna")
+            ben.post(f"{ben.path()}/end")
             return PERFECT
 
     app.state.assessor = Slow()
@@ -840,7 +1025,7 @@ def test_the_two_kinds_are_not_mixed_up(anna, ear, app, ready):
     assert anna.reply(voice, 0, "x").status_code == 422
     assert anna.say(words).status_code == 422
     assert anna.stop(words).status_code == 422
-    assert anna.post("/api/together/duels", kind="other").status_code == 422
+    assert anna.try_to_challenge("other").status_code == 422
     assert ear.references == []
 
 
@@ -947,17 +1132,17 @@ def test_the_week_begins_on_monday_at_four(app, pair):
 # --- the stake ---------------------------------------------------------------------------------
 
 
-def propose(person, text):
-    return person.post("/api/together/stake", text=text)
+def propose(person, text, other=None):
+    return person.post(f"{person.path(other)}/stake", text=text)
 
 
-def agree(person, proposal=None):
-    proposal = proposal or person.page()["week"]["stake"]["proposal"]
-    return person.post("/api/together/stake/agree", proposal=proposal)
+def agree(person, proposal=None, other=None):
+    proposal = proposal or person.page(other)["week"]["stake"]["proposal"]
+    return person.post(f"{person.path(other)}/stake/agree", proposal=proposal)
 
 
-def stake(person):
-    found = person.page()["week"]["stake"]
+def stake(person, other=None):
+    found = person.page(other)["week"]["stake"]
     return found and (found["text"], found["by"], found["agreed"])
 
 
@@ -1006,7 +1191,6 @@ def test_nobody_else_touches_a_stake(http, pair, clara):
     anna, ben = pair
     propose(anna, "Kochen")
     proposal = anna.page()["week"]["stake"]["proposal"]
-    assert agree(clara, proposal).status_code == 409
     connect(clara, Player(http, "dora"))
     assert agree(clara, proposal).status_code == 409
     assert stake(clara) is None
@@ -1058,18 +1242,19 @@ def test_a_stake_without_agreement_lapses(app, ready):
     assert anna.page()["last_week"] == {"mine": 1, "theirs": 0, "stake": None, "owes": None}
 
 
-def test_a_duel_counts_in_the_week_in_which_it_was_finished(app, ready):
+@pytest.mark.parametrize(("hour", "minute", "counts_for_the_new_week"), [(2, 59, 0), (3, 0, 1)])
+def test_a_duel_counts_in_the_week_in_which_it_was_finished(
+    app, ready, hour, minute, counts_for_the_new_week
+):
     anna, ben = ready
-    sunday_night = datetime(2027, 1, 18, 2, 59, tzinfo=UTC)
+    at(app, NOW + timedelta(days=2))
     duel = anna.challenge()
     anna.play(app, duel)
-    at(app, sunday_night)
-    for n in range(5):
-        ben.reply(duel, n, "xyz")
-    ben_last, late = (lambda: ben.reply(duel, 5, "xyz")), sunday_night + timedelta(minutes=1)
-    at(app, late)
-    ben_last()
-    assert anna.page()["week"]["mine"] == 1
-    assert anna.page()["last_week"] is None
-    at(app, sunday_night)
     assert anna.page()["week"]["mine"] == 0
+    # Decided in the night to Monday, just before or after four in the morning.
+    at(app, datetime(2027, 1, 18, hour, minute, tzinfo=UTC))
+    ben.play(app, duel, right=0)
+    page = anna.page()
+    assert (page["week"]["mine"], page["last_week"]) == (1, None)
+    at(app, datetime(2027, 1, 18, 9, 0, tzinfo=UTC))
+    assert anna.page()["week"]["mine"] == counts_for_the_new_week
